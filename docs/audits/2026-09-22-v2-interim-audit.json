@@ -1,0 +1,51 @@
+{
+  "kind": "interim_usage_audit",
+  "date": "2026-09-22",
+  "scope": ".stratum/factorial-live-v2 results.json after reconciliation (36 rows)",
+  "status": "interim — 12 rows pending inference; quota resets 2026-09-27 04:17 local",
+  "rows": {
+    "recorded": 36,
+    "valid_edit_format_outcomes": 23,
+    "transport_failures_retained": 13,
+    "pending_never_attempted": 12,
+    "valid_breakdown": {"verified_candidate": 14, "failed": 5, "abstained": 3, "repair_budget_exhausted": 1}
+  },
+  "m06_receipt_integrity": {
+    "checked": "every valid row: total_tokens == input+output; receipts count == calls; all receipt keys present; cached_input_tokens <= input_tokens; no unexpected usage keys",
+    "violations": 0,
+    "double_counting": "aggregates sum input+output only; cached_input_tokens is a subset signal, never added; reasoning_tokens absent from aggregate and never added",
+    "receipt_semantics": {
+      "source": "codex_delegate_reported",
+      "includes_cli_overhead": true,
+      "reasoning_tokens": "null in all receipts; where provider exposes them they are inside output_tokens",
+      "billed_cost_usd": "always null (subscription transport has no marginal dollar receipt)"
+    }
+  },
+  "transport_failures": {
+    "cause": "Codex ChatGPT-plan usage limit reached 2026-09-22; provider retry 2026-09-27 04:17",
+    "receipts": "null token counts on all 13 retained failure rows (12 adapter-failed + 1 interrupted in-flight, reconciled by user decision)",
+    "retention": "kept in results.json per frozen failure_policy; not discarded, not replayed"
+  },
+  "m08_default_gate": {
+    "gate": "complete 48-run study, complete usage, zero paired success losses, >=10% lower all-attempt tokens/success",
+    "complete_usage": false,
+    "zero_paired_losses_on_valid_outcomes": false,
+    "paired_success_losses_valid_rows_only": {
+      "unified-plain": ["py-clamp-control", "py-config-merge", "py-retry-policy"],
+      "substring-locations": [],
+      "unified-locations": ["py-config-merge", "py-cursor"]
+    },
+    "note": "The frozen summary() counts retained transport failures as unsuccessful tasks, which inflates its paired-loss lists beyond the valid outcomes above. Both readings fail the zero-loss condition, so the gate is unreachable regardless of the pending 12 rows.",
+    "default_changed": false
+  },
+  "valid_only_perspective": {
+    "successes_per_arm": {"substring-plain": 5, "unified-plain": 2, "substring-locations": 5, "unified-locations": 2},
+    "caveat": "partial N (23/48 planned rows); no ranking, equivalence or population claim from this subset"
+  },
+  "artifacts": {
+    "results_snapshot_before_reconciliation": ".stratum/factorial-live-v2/results.pre-reconciliation-2026-09-22.json",
+    "reconciled_row": ".stratum/factorial-live-v2/ts-route-match-substring-locations/{result.json,INTERRUPTED-RATE-LIMIT.md}",
+    "operator_notes": ".stratum/factorial-live-v2/RATE-LIMIT-RECONCILIATION.md"
+  },
+  "non_claims": ["no production readiness", "no dollar savings", "no cache-controlled result", "no general context-efficiency claim"]
+}

@@ -17,7 +17,7 @@ a verified candidate for explicit application. A small live comparison achieved
 3/3 tasks in both arms with 30.1% fewer reported input tokens; this does not prove
 general savings or production readiness.
 
-### Current work — 2026-09-21
+### Current work — 2026-09-22
 
 The next proof is a **frozen four-arm live experiment**, not another runtime
 feature: substring versus unified edits, each with failure locations off/on.
@@ -31,11 +31,15 @@ settings in every arm and a fresh ephemeral thread for each call. This is **not*
 a direct-HTTP comparison, a native OpenCode agent-loop benchmark, or a dollar-
 savings result. Cache hits are recorded but not experimentally controlled.
 
-The experiment is **paused at the user's request**, with partial results retained.
-Substring remains the default; unified hunks and
-`failure_context` remain opt-in. The initial run exposed an evaluation event-filter
-bug; its failures and usage remain archived separately rather than being discarded.
-See [current architecture and upcoming tasks](docs/ARCHITECTURE.md#current-status-and-immediate-work).
+The experiment resumed on 2026-09-22 and stopped again when the ChatGPT plan hit
+its usage limit (provider retry 2026-09-27 04:17 local). 36 of 48 runs are
+recorded: 23 valid edit-format outcomes, and 13 retained transport failures
+with null token receipts, including one interrupted in-flight call reconciled
+by user decision; 12 runs remain. Substring remains the default; unified hunks
+and `failure_context` remain opt-in. The interim audit lives at
+[docs/audits/2026-09-22-v2-interim-audit.json](docs/audits/2026-09-22-v2-interim-audit.json);
+the resume procedure is registered in
+[docs/TASKS.md](docs/TASKS.md#resume-without-replaying-model-calls).
 
 ## What this is
 

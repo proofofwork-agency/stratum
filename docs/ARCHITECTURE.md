@@ -25,12 +25,12 @@ from experiments and planned work.
 | Host plugins | Pi/Oh My Pi research/expand tools and MCP | They do not replace, compact or clear host history |
 | Production readiness | Local tests and reports; no hosted CI/release assurance established here | Keep prerequisites, safety and measurement limits explicit |
 
-**Pause handoff:** the active task finished and its receipts were saved; the
-runner then stopped before the next inference using its existing admission guard.
-Partial results remain partial. Detailed research (including Headless and Syntra)
-is stored in [RESEARCH_NOTES.md](RESEARCH_NOTES.md); every supplied suggestion and
-the exact resume procedure are registered in [TASKS.md](TASKS.md). Do not resume
-model calls merely because a future process finds that directory.
+**Resume state:** the study resumed on 2026-09-22 and stopped on a Codex usage
+limit (retry 2026-09-27 04:17 local). 36 rows are recorded and reconciled
+(23 valid outcomes, 13 retained transport failures); 12 rows remain. The
+interrupted in-flight run was reconciled by user decision as a retained failure
+row. See [TASKS.md](TASKS.md) for the resume procedure and the interim audit at
+[audits/2026-09-22-v2-interim-audit.json](audits/2026-09-22-v2-interim-audit.json).
 
 Experiment implementation: [runner](../evals/factorial.py),
 [fixtures](../evals/factorial_cases.py), [external grader](../evals/factorial_grader.py),

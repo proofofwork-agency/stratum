@@ -1,8 +1,9 @@
 # Task register and pause handoff
 
-Updated 2026-09-21. **PAUSED — user requested documentation, then pause.**
-Do not start additional inference, routing experiments, agents or services until
-the user resumes. ContextRelay is down and explicitly not to be contacted.
+Updated 2026-09-22. **RESUMED 2026-09-22, stopped again by the Codex ChatGPT-plan
+usage limit (provider retry 2026-09-27 04:17 local).** No further inference until
+the quota returns; no ContextRelay contact. 36 rows are recorded and reconciled;
+12 rows remain. Interim audit: [audits/2026-09-22-v2-interim-audit.json](audits/2026-09-22-v2-interim-audit.json).
 
 This register preserves the supplied reviews and suggestions; listing a task is
 not authorization to ship it or a claim it is implemented. Background/rationale:
@@ -11,30 +12,49 @@ not authorization to ship it or a claim it is implemented. Background/rationale:
 
 ## Resume without replaying model calls
 
-- V2 stopped at the existing run-directory admission guard after saving the active
-  task. **23/48 rows** are recorded in `.stratum/factorial-live-v2/results.json`.
-  No default was changed and no winner declared.
-- Next scheduled task: `py-retry-policy-unified-locations`. Its directory contains
-  only `PAUSED-BY-OPERATOR.md`; this is a deliberate barrier, **not a model attempt**.
-- Before resuming, inspect that directory. If it contains anything besides the
-  marker (especially `started.json`, `state.sqlite` or `coding-runs`), stop for
-  reconciliation; do not assume it is safe to replay.
-- With only the marker present, move that exact directory aside to an archival
-  location outside the scheduled run namespace. Do not recursively delete it.
-- Verify the task/catalog/runtime hashes still match `protocol.json`, then use:
+State after the 2026-09-22 reconciliation (interim audit:
+[audits/2026-09-22-v2-interim-audit.json](audits/2026-09-22-v2-interim-audit.json)):
 
-  ```sh
-  .venv/bin/python -m evals.factorial --output .stratum/factorial-live-v2 --model gpt-6-astra --execute
-  ```
+- 36 rows recorded in `.stratum/factorial-live-v2/results.json`: 23 valid
+  edit-format outcomes (2026-09-21), 12 adapter transport failures, and 1
+  reconciled transport failure. `ts-route-match-substring-locations` was
+  interrupted mid-call by the usage limit; the user chose to author a retained
+  failure row (see its `result.json` reconciliation block and
+  `RATE-LIMIT-RECONCILIATION.md`) rather than replay it. Its directory stays as
+  evidence. No admission barrier remains: the runner's walk reuses all 36 rows.
+- All 13 failure rows carry null token receipts and stay in `results.json`.
+  The 2026-09-22 resume attempt consumed no successful model output.
+- Repositories: `../stratum-paused` is the `main` snapshot of the paused state
+  (operator pause marker archived under `.stratum/archive/`); this `finish`
+  worktree holds the live run state and the finishing work.
 
-  Existing `result.json` records are reused; no new charge for completed rows.
-  Do not switch to GLM, reset failed run IDs, edit the fixture text, change budgets,
-  or repair the hunk parser while completing this frozen version.
-- Preserve V1 separately: its seven instrumentation failures consumed usage but
-  are not valid edit-format outcomes. Do not combine versions into one paired trial.
-- A future runner should expose an explicit stop-after-current-task flag rather
-  than relying on an admission marker. This is a small operational follow-up, not
-  an excuse to modify the current frozen runner before resumption.
+On or after 2026-09-27 04:17 local, from this worktree:
+
+1. Probe the transport (expect `ready`, `chatgpt`, `app-server`):
+
+   ```sh
+   bun evals/delegate_adapter.ts --probe
+   ```
+
+2. Resume the frozen study. Existing rows are reused without charge; the 12
+   remaining rows run fresh:
+
+   ```sh
+   .venv/bin/python -m evals.factorial --output .stratum/factorial-live-v2 --model gpt-6-astra --execute
+   ```
+
+Constraints while this frozen version completes: do not edit any file covered
+by the freeze hash (`stratum/*.py` plus `evals/factorial.py`,
+`factorial_cases.py`, `factorial_grader.py`, `delegate_adapter.ts`,
+`delegate_events.ts`) — any edit makes the runner refuse to reuse the
+experiment. Do not switch to GLM, reset failed run IDs, edit fixture text, or
+change budgets. Preserve V1 separately; never pool versions into one paired
+trial. Do not tune the hunk parser before 48 rows exist.
+
+After 48 rows exist, in this order: final M06 audit superseding the interim
+one; M12 portable report and eval index; then the explicit
+stop-after-current-task runner flag (blocked until completion exactly because
+the freeze hash covers `evals/factorial.py`).
 
 ## P0 — finish measurement before feature expansion
 
@@ -108,12 +128,12 @@ not authorization to ship it or a claim it is implemented. Background/rationale:
 
 | ID | Task / suggestion preserved | Status and acceptance condition |
 |---|---|---|
-| O01 | Git repository and useful history | Not initialized/committed here. Existing project instructions reserve git writes for coordinator/human; unavailable coordinator is not permission to change that policy. Get explicit direction if still applicable on resume. |
+| O01 | Git repository and useful history | Initialized 2026-09-22 with user authorization: `../stratum-paused` holds `main` (frozen paused-state snapshot) and this worktree holds the `finish` branch. History starts at the paused snapshot; run artifacts stay untracked under `.stratum/` by design. |
 | O02 | CI with rg and Python 3.11/3.12/3.14 | Pending. Add actual workflows and observe runs; a YAML file alone is not hosted CI evidence. Cover Linux/macOS/POSIX assumptions separately. |
 | O03 | Formatter/typechecker config, annotations already present | Pending scoped setup; no framework rewrite. Preserve the strength of small modules and avoid unrelated mechanical churn. |
 | O04 | Clean package/workbench boundary, ignore venv/egg-info/node_modules/eval caches | Ignore rules exist but no repo provenance. Verify install/package contents without deleting user work or pretending ignored files are absent. |
 | O05 | stratum doctor for rg, SQLite FTS5, Python, optional tokenizer | Pending. Missing rg caused widespread environmental test failures; diagnose prerequisites clearly without auto-installing unrelated tooling. |
-| O06 | CLI phase progress: index, verify, call n/N, stalled | Pending runtime change. Evaluator prints task start/end only. Use stderr, keep JSON receipt source-of-truth and model packets unchanged. |
+| O06 | CLI phase progress: index, verify, call n/N, stalled | Pending runtime change. Evaluator prints task start/end only. Use stderr, keep JSON receipt source-of-truth and model packets unchanged. Includes the explicit stop-after-current-task flag, which is frozen out until 48 rows exist (freeze hash covers `evals/factorial.py`). |
 | O07 | Short README, three-command start, evidence table; consolidate lab index | Current README/architecture updated; full condensation/eval index remains pending. Detailed review archive belongs in separate MD, per user's correction. |
 | O08 | Generated test counts, not prose duplicates | Fixed stale 118-test sentence in OUTSIDE_REVIEW.md. README links generated local-tests.json. Keep source hashes/counts generated whenever suite changes. |
 | O09 | Technical/business overview with Mermaid and examples | BUSINESS_README.md exists. Keep diagrams and local links validated; synchronize claims through artifact links, not copied headline numbers. |
