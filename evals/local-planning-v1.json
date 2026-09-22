@@ -1,0 +1,823 @@
+{
+  "suite": "synthetic_local_feature_ablation",
+  "chat_model_calls": 0,
+  "provider_calls": 0,
+  "meter": "cl100k_base",
+  "source_hashes": {
+    "stratum/__init__.py": "0833ce3b1ffb04d361c03229971651952abb8fbe0089968b97882af90ef36b96",
+    "stratum/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+    "stratum/accounting.py": "99dcfa23a971e2f2330f80edc71a2c7eb97939ed6623adac11618958626d979d",
+    "stratum/cli.py": "6903e6234df5816e0a9bf78b8673118ad58428273f5e22fac6fbbd86efba68d8",
+    "stratum/codex_adapter.py": "d3439e33f892a28caa4ec1590d8b90473fe1e7955391599072d4ea1a89b7da32",
+    "stratum/coding.py": "250c1c9c5ff97051827a4be1c8f2184e4f688c0bfc7ae5cfcd2ddce0e6e51e17",
+    "stratum/compiler.py": "5464144df6f706879ec6a70bd71eee17dbcc2822bc9417738f0a9ee548535bfc",
+    "stratum/core.py": "797f6ce971f5a9b67f5a9e2d828f63e89b279e77abc60d4bf8208c1e95926f0e",
+    "stratum/dependencies.py": "da8b19a55913c34e28a4a5130ba82b54c9642bac6a26979c21de203322b9d7e3",
+    "stratum/lease.py": "33b7d268a44741a861af83c260d18a29c10cf31c243e679959be3f049b68ba74",
+    "stratum/model.py": "c92675460bb7cd0b14ed34761a47d5bca86d87d03effcd87bb9e389d4a4e10e8",
+    "stratum/semantic.py": "15eeb22c3f3ca36ec4b9ff21297b907b677871712249639f3cbc055283a4f89b",
+    "stratum/session.py": "d145115e6d4f5df694ac53f889f632790804a637be6305a17bd0808ea1558be1",
+    "stratum/signals.py": "5818ac480be2a3e737e8b3ade4ab31a160c3921a5b30a31221f7e598934dcb87",
+    "stratum/store.py": "8c9c8f6c1f1aac4757fe2b42dff5685baa3f422d3bba0ab0e9ef85cebf515596",
+    "stratum/workflow.py": "85e187d1ac8992e8e5db792ee030e026823b2b8ba7b98c608692804d05a04824",
+    "evals/planning.py": "0f9c52a59078dbd463359e54b6d949194904b58e5ec390e18e4b2aafffaf539d"
+  },
+  "summary": {
+    "0": {
+      "definitions_found": 0,
+      "cases": 12,
+      "total_request_units": 2902,
+      "all_within_budget": true
+    },
+    "1": {
+      "definitions_found": 8,
+      "cases": 12,
+      "total_request_units": 4587,
+      "all_within_budget": true
+    },
+    "2": {
+      "definitions_found": 12,
+      "cases": 12,
+      "total_request_units": 5181,
+      "all_within_budget": true
+    }
+  },
+  "retrieval_cases": [
+    {
+      "case": 0,
+      "family": "one_hop",
+      "depth": 0,
+      "required_definition_present": false,
+      "request_units": 244,
+      "budget": 4000,
+      "scope_snapshot": "cd73706b697c385917e1ec91d8386b90063795e8d4d78f1ba565c390826daa43",
+      "request_hash": "ad41b49ed9854dfe1a4f48747157f96d25123119a665ef09dbe25fa29b7f49b1",
+      "local_bytes_read": 1545,
+      "planning": null
+    },
+    {
+      "case": 0,
+      "family": "one_hop",
+      "depth": 1,
+      "required_definition_present": true,
+      "request_units": 397,
+      "budget": 4000,
+      "scope_snapshot": "cd73706b697c385917e1ec91d8386b90063795e8d4d78f1ba565c390826daa43",
+      "request_hash": "3ee0d1fb2d04d638a935df459814982e03c82deb56a2e3a6ec3fcefb39aaa530",
+      "local_bytes_read": 4245,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 1,
+        "resolved_edges": 1,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 1
+      }
+    },
+    {
+      "case": 0,
+      "family": "one_hop",
+      "depth": 2,
+      "required_definition_present": true,
+      "request_units": 397,
+      "budget": 4000,
+      "scope_snapshot": "cd73706b697c385917e1ec91d8386b90063795e8d4d78f1ba565c390826daa43",
+      "request_hash": "3ee0d1fb2d04d638a935df459814982e03c82deb56a2e3a6ec3fcefb39aaa530",
+      "local_bytes_read": 5556,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 2,
+        "resolved_edges": 1,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 1
+      }
+    },
+    {
+      "case": 1,
+      "family": "one_hop",
+      "depth": 0,
+      "required_definition_present": false,
+      "request_units": 240,
+      "budget": 4000,
+      "scope_snapshot": "094a7eda3ad44d4b0e2d83d42e363088deca46de8ca1a53309f5672ebd34f7b7",
+      "request_hash": "450382e86be3e0e862599cc9a412f1a2f76967f318f0b4838bae0b641d3b1487",
+      "local_bytes_read": 1545,
+      "planning": null
+    },
+    {
+      "case": 1,
+      "family": "one_hop",
+      "depth": 1,
+      "required_definition_present": true,
+      "request_units": 393,
+      "budget": 4000,
+      "scope_snapshot": "094a7eda3ad44d4b0e2d83d42e363088deca46de8ca1a53309f5672ebd34f7b7",
+      "request_hash": "87791200a203e39450134c5c81deafc5416e830e91aabf67b6b1fee320d6a6fd",
+      "local_bytes_read": 4245,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 1,
+        "resolved_edges": 1,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 1
+      }
+    },
+    {
+      "case": 1,
+      "family": "one_hop",
+      "depth": 2,
+      "required_definition_present": true,
+      "request_units": 393,
+      "budget": 4000,
+      "scope_snapshot": "094a7eda3ad44d4b0e2d83d42e363088deca46de8ca1a53309f5672ebd34f7b7",
+      "request_hash": "87791200a203e39450134c5c81deafc5416e830e91aabf67b6b1fee320d6a6fd",
+      "local_bytes_read": 5556,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 2,
+        "resolved_edges": 1,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 1
+      }
+    },
+    {
+      "case": 2,
+      "family": "one_hop",
+      "depth": 0,
+      "required_definition_present": false,
+      "request_units": 242,
+      "budget": 4000,
+      "scope_snapshot": "87e3aa17cd98ea83ebeaf66e5b90297523d73faca6d2707ae3ecea22e2bdf2a1",
+      "request_hash": "21711536285e35e2994055a4dcdf3f55eed05d4ce06d670f79a816c5ad1260d8",
+      "local_bytes_read": 1545,
+      "planning": null
+    },
+    {
+      "case": 2,
+      "family": "one_hop",
+      "depth": 1,
+      "required_definition_present": true,
+      "request_units": 394,
+      "budget": 4000,
+      "scope_snapshot": "87e3aa17cd98ea83ebeaf66e5b90297523d73faca6d2707ae3ecea22e2bdf2a1",
+      "request_hash": "4ec1c298c91a4cea9e7ab3ac78cfffdf7b0d204bb4934cecd3ef0d1fb666c968",
+      "local_bytes_read": 4245,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 1,
+        "resolved_edges": 1,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 1
+      }
+    },
+    {
+      "case": 2,
+      "family": "one_hop",
+      "depth": 2,
+      "required_definition_present": true,
+      "request_units": 394,
+      "budget": 4000,
+      "scope_snapshot": "87e3aa17cd98ea83ebeaf66e5b90297523d73faca6d2707ae3ecea22e2bdf2a1",
+      "request_hash": "4ec1c298c91a4cea9e7ab3ac78cfffdf7b0d204bb4934cecd3ef0d1fb666c968",
+      "local_bytes_read": 5556,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 2,
+        "resolved_edges": 1,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 1
+      }
+    },
+    {
+      "case": 3,
+      "family": "one_hop",
+      "depth": 0,
+      "required_definition_present": false,
+      "request_units": 249,
+      "budget": 4000,
+      "scope_snapshot": "9fdb2984b317237f8332e8c2e2850f63dd092a3e7aa7436e7e04488a5ce95547",
+      "request_hash": "24a4a7a8b82fb517dd1f043a9879098ce692bebbd3532aeb2639878fdae13f12",
+      "local_bytes_read": 1545,
+      "planning": null
+    },
+    {
+      "case": 3,
+      "family": "one_hop",
+      "depth": 1,
+      "required_definition_present": true,
+      "request_units": 398,
+      "budget": 4000,
+      "scope_snapshot": "9fdb2984b317237f8332e8c2e2850f63dd092a3e7aa7436e7e04488a5ce95547",
+      "request_hash": "f4a535628c749a9dee6600d3b4279d2360891860318a0b29dadb6ff0734e056e",
+      "local_bytes_read": 4245,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 1,
+        "resolved_edges": 1,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 1
+      }
+    },
+    {
+      "case": 3,
+      "family": "one_hop",
+      "depth": 2,
+      "required_definition_present": true,
+      "request_units": 398,
+      "budget": 4000,
+      "scope_snapshot": "9fdb2984b317237f8332e8c2e2850f63dd092a3e7aa7436e7e04488a5ce95547",
+      "request_hash": "f4a535628c749a9dee6600d3b4279d2360891860318a0b29dadb6ff0734e056e",
+      "local_bytes_read": 5556,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 2,
+        "resolved_edges": 1,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 1
+      }
+    },
+    {
+      "case": 4,
+      "family": "one_hop",
+      "depth": 0,
+      "required_definition_present": false,
+      "request_units": 238,
+      "budget": 4000,
+      "scope_snapshot": "8d795f297086edc1fd26664178d1fc376be45e8c0ac24047e8ef019098bf1bb2",
+      "request_hash": "41aac9f616b24ef9fba3271035ec299d5561fda0773263d8b11908d95d58eae2",
+      "local_bytes_read": 1545,
+      "planning": null
+    },
+    {
+      "case": 4,
+      "family": "one_hop",
+      "depth": 1,
+      "required_definition_present": true,
+      "request_units": 386,
+      "budget": 4000,
+      "scope_snapshot": "8d795f297086edc1fd26664178d1fc376be45e8c0ac24047e8ef019098bf1bb2",
+      "request_hash": "a0713840165216164904a147a6f4c8982b642e3ca0e14acf4ae2404a2464ea6e",
+      "local_bytes_read": 4245,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 1,
+        "resolved_edges": 1,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 1
+      }
+    },
+    {
+      "case": 4,
+      "family": "one_hop",
+      "depth": 2,
+      "required_definition_present": true,
+      "request_units": 386,
+      "budget": 4000,
+      "scope_snapshot": "8d795f297086edc1fd26664178d1fc376be45e8c0ac24047e8ef019098bf1bb2",
+      "request_hash": "a0713840165216164904a147a6f4c8982b642e3ca0e14acf4ae2404a2464ea6e",
+      "local_bytes_read": 5556,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 2,
+        "resolved_edges": 1,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 1
+      }
+    },
+    {
+      "case": 5,
+      "family": "one_hop",
+      "depth": 0,
+      "required_definition_present": false,
+      "request_units": 234,
+      "budget": 4000,
+      "scope_snapshot": "dc7ed6027105b5df598ad5930d81074281b3a66296bdb846302b9c7a59c146d3",
+      "request_hash": "f22f4c9321acc657fd77ae761448ed61a152e0d7f9e0c5ea9f9efdb3970b5aa3",
+      "local_bytes_read": 1545,
+      "planning": null
+    },
+    {
+      "case": 5,
+      "family": "one_hop",
+      "depth": 1,
+      "required_definition_present": true,
+      "request_units": 385,
+      "budget": 4000,
+      "scope_snapshot": "dc7ed6027105b5df598ad5930d81074281b3a66296bdb846302b9c7a59c146d3",
+      "request_hash": "42c830169e175a1258c483b8282ec48b4d8634388916b221325a5799767a52e8",
+      "local_bytes_read": 4245,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 1,
+        "resolved_edges": 1,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 1
+      }
+    },
+    {
+      "case": 5,
+      "family": "one_hop",
+      "depth": 2,
+      "required_definition_present": true,
+      "request_units": 385,
+      "budget": 4000,
+      "scope_snapshot": "dc7ed6027105b5df598ad5930d81074281b3a66296bdb846302b9c7a59c146d3",
+      "request_hash": "42c830169e175a1258c483b8282ec48b4d8634388916b221325a5799767a52e8",
+      "local_bytes_read": 5556,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 2,
+        "resolved_edges": 1,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 1
+      }
+    },
+    {
+      "case": 6,
+      "family": "one_hop",
+      "depth": 0,
+      "required_definition_present": false,
+      "request_units": 246,
+      "budget": 4000,
+      "scope_snapshot": "13bcd0ab534b5e2fdf2719ab8cd86bbef3541d828a84ff22268f256c8921a95f",
+      "request_hash": "c5bec20b999d308b96b24e9bf2445fdaed82fb6960062880f9558af5c79c11a8",
+      "local_bytes_read": 1545,
+      "planning": null
+    },
+    {
+      "case": 6,
+      "family": "one_hop",
+      "depth": 1,
+      "required_definition_present": true,
+      "request_units": 399,
+      "budget": 4000,
+      "scope_snapshot": "13bcd0ab534b5e2fdf2719ab8cd86bbef3541d828a84ff22268f256c8921a95f",
+      "request_hash": "6f2ddcd7419b566e6735259e428743d8ffa2d30520ac938f488eedad461c5d82",
+      "local_bytes_read": 4245,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 1,
+        "resolved_edges": 1,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 1
+      }
+    },
+    {
+      "case": 6,
+      "family": "one_hop",
+      "depth": 2,
+      "required_definition_present": true,
+      "request_units": 399,
+      "budget": 4000,
+      "scope_snapshot": "13bcd0ab534b5e2fdf2719ab8cd86bbef3541d828a84ff22268f256c8921a95f",
+      "request_hash": "6f2ddcd7419b566e6735259e428743d8ffa2d30520ac938f488eedad461c5d82",
+      "local_bytes_read": 5556,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 2,
+        "resolved_edges": 1,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 1
+      }
+    },
+    {
+      "case": 7,
+      "family": "one_hop",
+      "depth": 0,
+      "required_definition_present": false,
+      "request_units": 245,
+      "budget": 4000,
+      "scope_snapshot": "c284013a58fd607fe22e66f45ac6944eb3d6f511b26f670ffdbd937b38e99e79",
+      "request_hash": "6af9476742848af0fd05115a9a7322a748a7e969763cc932d9b13146cd1c4ffa",
+      "local_bytes_read": 1545,
+      "planning": null
+    },
+    {
+      "case": 7,
+      "family": "one_hop",
+      "depth": 1,
+      "required_definition_present": true,
+      "request_units": 390,
+      "budget": 4000,
+      "scope_snapshot": "c284013a58fd607fe22e66f45ac6944eb3d6f511b26f670ffdbd937b38e99e79",
+      "request_hash": "f0290038818d577884f7f4bc65fd32ff3484ea32c6b8846052c5852c9d974295",
+      "local_bytes_read": 4245,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 1,
+        "resolved_edges": 1,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 1
+      }
+    },
+    {
+      "case": 7,
+      "family": "one_hop",
+      "depth": 2,
+      "required_definition_present": true,
+      "request_units": 390,
+      "budget": 4000,
+      "scope_snapshot": "c284013a58fd607fe22e66f45ac6944eb3d6f511b26f670ffdbd937b38e99e79",
+      "request_hash": "f0290038818d577884f7f4bc65fd32ff3484ea32c6b8846052c5852c9d974295",
+      "local_bytes_read": 5556,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 2,
+        "resolved_edges": 1,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 1
+      }
+    },
+    {
+      "case": 8,
+      "family": "two_hop",
+      "depth": 0,
+      "required_definition_present": false,
+      "request_units": 240,
+      "budget": 4000,
+      "scope_snapshot": "b4a1a3a1d5798df55d7c7af2df5a0de253b7caad83037f8a4b7398ee80dee2d0",
+      "request_hash": "5d012a660f71e262470e6e5a92fba41918b39296b930abc6b390cc4df1a1fed3",
+      "local_bytes_read": 1570,
+      "planning": null
+    },
+    {
+      "case": 8,
+      "family": "two_hop",
+      "depth": 1,
+      "required_definition_present": false,
+      "request_units": 360,
+      "budget": 4000,
+      "scope_snapshot": "b4a1a3a1d5798df55d7c7af2df5a0de253b7caad83037f8a4b7398ee80dee2d0",
+      "request_hash": "41fe79009d065b6595102a6b3efbf7db5f67010232da8d171aefeb692d8ce167",
+      "local_bytes_read": 1698,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 1,
+        "resolved_edges": 1,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 1
+      }
+    },
+    {
+      "case": 8,
+      "family": "two_hop",
+      "depth": 2,
+      "required_definition_present": true,
+      "request_units": 509,
+      "budget": 4000,
+      "scope_snapshot": "b4a1a3a1d5798df55d7c7af2df5a0de253b7caad83037f8a4b7398ee80dee2d0",
+      "request_hash": "221c0e509a315b71fd3c5f159e76d634afd6f0fa071e583c20842b39998032dc",
+      "local_bytes_read": 4345,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 2,
+        "resolved_edges": 2,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 2
+      }
+    },
+    {
+      "case": 9,
+      "family": "two_hop",
+      "depth": 0,
+      "required_definition_present": false,
+      "request_units": 244,
+      "budget": 4000,
+      "scope_snapshot": "d3c882e26b83ed10459bcb237de70572fe31ba911059516eb05f8aa9390fdf97",
+      "request_hash": "693d29be85a47067fc7d1aa74152e899e17de7375ec7d2dfc7b660b9daa832c5",
+      "local_bytes_read": 1570,
+      "planning": null
+    },
+    {
+      "case": 9,
+      "family": "two_hop",
+      "depth": 1,
+      "required_definition_present": false,
+      "request_units": 368,
+      "budget": 4000,
+      "scope_snapshot": "d3c882e26b83ed10459bcb237de70572fe31ba911059516eb05f8aa9390fdf97",
+      "request_hash": "6f5dc1de7c7585533bf5a75523f4a696ce82bbf7e27fffe9e5ea567bbb554044",
+      "local_bytes_read": 1698,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 1,
+        "resolved_edges": 1,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 1
+      }
+    },
+    {
+      "case": 9,
+      "family": "two_hop",
+      "depth": 2,
+      "required_definition_present": true,
+      "request_units": 519,
+      "budget": 4000,
+      "scope_snapshot": "d3c882e26b83ed10459bcb237de70572fe31ba911059516eb05f8aa9390fdf97",
+      "request_hash": "6d571c815c1a2a330bb2515ce28c13398fa1659e69d7cdd5ae80aac378a0335b",
+      "local_bytes_read": 4345,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 2,
+        "resolved_edges": 2,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 2
+      }
+    },
+    {
+      "case": 10,
+      "family": "two_hop",
+      "depth": 0,
+      "required_definition_present": false,
+      "request_units": 237,
+      "budget": 4000,
+      "scope_snapshot": "fc053179935d5ff07d348699e32f11cc89af413e5d2691a53a8ba4d1b730c5e2",
+      "request_hash": "db5f9e404594af09a7990da91bb7fd608aeb8086f169687df9501329b99d0be1",
+      "local_bytes_read": 1573,
+      "planning": null
+    },
+    {
+      "case": 10,
+      "family": "two_hop",
+      "depth": 1,
+      "required_definition_present": false,
+      "request_units": 356,
+      "budget": 4000,
+      "scope_snapshot": "fc053179935d5ff07d348699e32f11cc89af413e5d2691a53a8ba4d1b730c5e2",
+      "request_hash": "02f250a602e8bfcf0657eb524cece351c3f29fc958235eae4ebd7e93e10891d7",
+      "local_bytes_read": 1702,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 1,
+        "resolved_edges": 1,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 1
+      }
+    },
+    {
+      "case": 10,
+      "family": "two_hop",
+      "depth": 2,
+      "required_definition_present": true,
+      "request_units": 501,
+      "budget": 4000,
+      "scope_snapshot": "fc053179935d5ff07d348699e32f11cc89af413e5d2691a53a8ba4d1b730c5e2",
+      "request_hash": "76698df9c22aabd5b59994b111bc510078e343d3ac9c4a81e2c0958a010291f7",
+      "local_bytes_read": 4349,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 2,
+        "resolved_edges": 2,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 2
+      }
+    },
+    {
+      "case": 11,
+      "family": "two_hop",
+      "depth": 0,
+      "required_definition_present": false,
+      "request_units": 243,
+      "budget": 4000,
+      "scope_snapshot": "9b1a6263e14c154a8333f9b775f9fb4cebdcfe15f97fba53201809e5e1132a46",
+      "request_hash": "ab326eacc4124b616606444c3575111aa588f17b3666ba69a0e92da96a42d9c8",
+      "local_bytes_read": 1573,
+      "planning": null
+    },
+    {
+      "case": 11,
+      "family": "two_hop",
+      "depth": 1,
+      "required_definition_present": false,
+      "request_units": 361,
+      "budget": 4000,
+      "scope_snapshot": "9b1a6263e14c154a8333f9b775f9fb4cebdcfe15f97fba53201809e5e1132a46",
+      "request_hash": "19eff4acedb5eb168a0836f05ba684802fc9d3c8750bf7a9c3c4c6a943c495fa",
+      "local_bytes_read": 1702,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 1,
+        "resolved_edges": 1,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 1
+      }
+    },
+    {
+      "case": 11,
+      "family": "two_hop",
+      "depth": 2,
+      "required_definition_present": true,
+      "request_units": 510,
+      "budget": 4000,
+      "scope_snapshot": "9b1a6263e14c154a8333f9b775f9fb4cebdcfe15f97fba53201809e5e1132a46",
+      "request_hash": "55a1d9b7f82ffb53dbbf78d4bc4b8ad01dfd57981bf27378aef4b34c35801747",
+      "local_bytes_read": 4349,
+      "planning": {
+        "backend": "static_python_imports",
+        "sources_inspected": 2,
+        "resolved_edges": 2,
+        "unresolved_edges": 0,
+        "ambiguous_edges": 0,
+        "truncated": false,
+        "runtime_resolution_verified": false,
+        "candidate_chunks": 2
+      }
+    }
+  ],
+  "failure_cases": [
+    {
+      "case": 0,
+      "tail_has_failure": false,
+      "structured_has_failure": true,
+      "tail_bytes": 2000,
+      "structured_bytes": 183,
+      "raw_output_bytes": 110043,
+      "tail_units": 292,
+      "structured_units": 48
+    },
+    {
+      "case": 1,
+      "tail_has_failure": false,
+      "structured_has_failure": true,
+      "tail_bytes": 2000,
+      "structured_bytes": 183,
+      "raw_output_bytes": 110043,
+      "tail_units": 292,
+      "structured_units": 48
+    },
+    {
+      "case": 2,
+      "tail_has_failure": false,
+      "structured_has_failure": true,
+      "tail_bytes": 2000,
+      "structured_bytes": 183,
+      "raw_output_bytes": 110043,
+      "tail_units": 292,
+      "structured_units": 48
+    },
+    {
+      "case": 3,
+      "tail_has_failure": false,
+      "structured_has_failure": true,
+      "tail_bytes": 2000,
+      "structured_bytes": 183,
+      "raw_output_bytes": 110043,
+      "tail_units": 292,
+      "structured_units": 48
+    },
+    {
+      "case": 4,
+      "tail_has_failure": false,
+      "structured_has_failure": true,
+      "tail_bytes": 2000,
+      "structured_bytes": 183,
+      "raw_output_bytes": 110043,
+      "tail_units": 292,
+      "structured_units": 48
+    },
+    {
+      "case": 5,
+      "tail_has_failure": false,
+      "structured_has_failure": true,
+      "tail_bytes": 2000,
+      "structured_bytes": 183,
+      "raw_output_bytes": 110043,
+      "tail_units": 292,
+      "structured_units": 48
+    },
+    {
+      "case": 6,
+      "tail_has_failure": false,
+      "structured_has_failure": true,
+      "tail_bytes": 2000,
+      "structured_bytes": 183,
+      "raw_output_bytes": 110043,
+      "tail_units": 292,
+      "structured_units": 48
+    },
+    {
+      "case": 7,
+      "tail_has_failure": false,
+      "structured_has_failure": true,
+      "tail_bytes": 2000,
+      "structured_bytes": 183,
+      "raw_output_bytes": 110043,
+      "tail_units": 292,
+      "structured_units": 48
+    },
+    {
+      "case": 8,
+      "tail_has_failure": false,
+      "structured_has_failure": true,
+      "tail_bytes": 2000,
+      "structured_bytes": 183,
+      "raw_output_bytes": 110043,
+      "tail_units": 292,
+      "structured_units": 48
+    },
+    {
+      "case": 9,
+      "tail_has_failure": false,
+      "structured_has_failure": true,
+      "tail_bytes": 2000,
+      "structured_bytes": 183,
+      "raw_output_bytes": 110043,
+      "tail_units": 292,
+      "structured_units": 48
+    },
+    {
+      "case": 10,
+      "tail_has_failure": false,
+      "structured_has_failure": true,
+      "tail_bytes": 2000,
+      "structured_bytes": 184,
+      "raw_output_bytes": 110043,
+      "tail_units": 292,
+      "structured_units": 48
+    },
+    {
+      "case": 11,
+      "tail_has_failure": false,
+      "structured_has_failure": true,
+      "tail_bytes": 2000,
+      "structured_bytes": 184,
+      "raw_output_bytes": 110043,
+      "tail_units": 292,
+      "structured_units": 48
+    }
+  ],
+  "limitations": [
+    "Not independent held-out cases or a native harness comparison.",
+    "Definition presence is not semantic correctness or task completion.",
+    "Dependency expansion adds evidence and can increase context size.",
+    "No paid-model savings, latency advantage or dollar claim follows."
+  ]
+}

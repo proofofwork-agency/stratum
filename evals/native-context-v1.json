@@ -1,0 +1,2977 @@
+{
+  "suite": "native_pi_context_development_series",
+  "primary_run": "native-context-fresh-baseline-v1",
+  "notes": [
+    "All seven development runs retained, including the original two-question loss and additive ranking regression.",
+    "The primary run includes the stronger per-question fresh Pi session baseline.",
+    "Scripted independent lookups, not live coding outcomes or provider-billed tokens.",
+    "Wire request counts can vary slightly with serialized timestamps, paths and IDs.",
+    "Raw request traces remain under .stratum/<run>/http-requests.jsonl.gz; per-request sizes and hashes are retained here."
+  ],
+  "runs": [
+    {
+      "run": "native-context-pilot-001",
+      "report": {
+        "suite": "native_runtime_scripted_lookup_trace",
+        "turns": 2,
+        "remote_model_calls": 0,
+        "requests": [
+          {
+            "arm": "pi_full",
+            "wire_bytes": 3064,
+            "wire_cl100k_units": 746,
+            "request_hash": "a92a4391e4786911168b0e0aa6835e439b74f2b473a671a98cf4aab348c7f6db",
+            "messages": 2
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 17418,
+            "wire_cl100k_units": 3512,
+            "request_hash": "7d7269e4c1177e7255d51f38cabfeb6f5464ccee1f2aee1bc327f90d75c76375",
+            "messages": 4
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 17595,
+            "wire_cl100k_units": 3555,
+            "request_hash": "3ea7f58649109cba4156957c5fea56269ba09cd3251a12d6dbf18ea8bcd939f8",
+            "messages": 6
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 31949,
+            "wire_cl100k_units": 6321,
+            "request_hash": "036a73ff2d12d848aead9015b95ce3b4fb9bbe087eeebc7680dd5a73969d9ea1",
+            "messages": 8
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 7810,
+            "wire_cl100k_units": 1720,
+            "request_hash": "f571169c8ad6b55289ccb8c126f7f680d014bcf406826e33e53d427b01082a4c",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 7810,
+            "wire_cl100k_units": 1720,
+            "request_hash": "fce800e990c78f25ec69cdd49c1ce0b38a6b424010b15bcf5e60fc45b42adad0",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3064,
+            "wire_cl100k_units": 746,
+            "request_hash": "a92a4391e4786911168b0e0aa6835e439b74f2b473a671a98cf4aab348c7f6db",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3386,
+            "wire_cl100k_units": 835,
+            "request_hash": "cbdee619d303d0be4c9292e27e749403f0d7d2c70b67d88870dd86a7b8bfd024",
+            "messages": 4
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3563,
+            "wire_cl100k_units": 878,
+            "request_hash": "16d9707b5b90f431bba8d844914d705b8f7a5b1749d6bb7663f8ee6d31f0b446",
+            "messages": 6
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3885,
+            "wire_cl100k_units": 967,
+            "request_hash": "05d17b46558153ba40502c6ecc7ba7a7d16ddc16942836f34def0e06df1cc5e8",
+            "messages": 8
+          }
+        ],
+        "results": [
+          {
+            "harness": "pi",
+            "version": "0.86.1",
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001"
+            ],
+            "peak_rss_bytes": 142819328,
+            "runtime": "v26.3.0",
+            "transport": "stock_openai_completions_to_loopback_fixture",
+            "compaction_enabled": true,
+            "tools": [
+              "read"
+            ],
+            "arm": "pi_full",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 136773632,
+            "rss_samples": 15,
+            "seconds": 0.689,
+            "model_http_requests": 4,
+            "wire_cl100k_units": 14134,
+            "wire_bytes": 70026
+          },
+          {
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001"
+            ],
+            "harness": "stratum",
+            "peak_rss_bytes": 31309824,
+            "runtime": "3.14.7",
+            "transport": "stdlib_http_to_loopback_fixture",
+            "version": "working-tree",
+            "arm": "stratum",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 51527680,
+            "rss_samples": 7,
+            "seconds": 0.316,
+            "model_http_requests": 2,
+            "wire_cl100k_units": 3440,
+            "wire_bytes": 15620
+          },
+          {
+            "harness": "pi",
+            "version": "0.86.1",
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001"
+            ],
+            "peak_rss_bytes": 150224896,
+            "runtime": "v26.3.0",
+            "transport": "stock_openai_completions_to_loopback_fixture",
+            "compaction_enabled": true,
+            "tools": [
+              "read"
+            ],
+            "arm": "pi_targeted",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 136839168,
+            "rss_samples": 10,
+            "seconds": 0.475,
+            "model_http_requests": 4,
+            "wire_cl100k_units": 3426,
+            "wire_bytes": 13898
+          }
+        ],
+        "server_errors": [],
+        "source_hashes": {
+          "stratum/__init__.py": "0833ce3b1ffb04d361c03229971651952abb8fbe0089968b97882af90ef36b96",
+          "stratum/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+          "stratum/accounting.py": "99dcfa23a971e2f2330f80edc71a2c7eb97939ed6623adac11618958626d979d",
+          "stratum/cli.py": "6903e6234df5816e0a9bf78b8673118ad58428273f5e22fac6fbbd86efba68d8",
+          "stratum/codex_adapter.py": "d3439e33f892a28caa4ec1590d8b90473fe1e7955391599072d4ea1a89b7da32",
+          "stratum/coding.py": "250c1c9c5ff97051827a4be1c8f2184e4f688c0bfc7ae5cfcd2ddce0e6e51e17",
+          "stratum/compiler.py": "5464144df6f706879ec6a70bd71eee17dbcc2822bc9417738f0a9ee548535bfc",
+          "stratum/core.py": "797f6ce971f5a9b67f5a9e2d828f63e89b279e77abc60d4bf8208c1e95926f0e",
+          "stratum/dependencies.py": "da8b19a55913c34e28a4a5130ba82b54c9642bac6a26979c21de203322b9d7e3",
+          "stratum/lease.py": "33b7d268a44741a861af83c260d18a29c10cf31c243e679959be3f049b68ba74",
+          "stratum/model.py": "c92675460bb7cd0b14ed34761a47d5bca86d87d03effcd87bb9e389d4a4e10e8",
+          "stratum/semantic.py": "7d5e33d3f9c83077a0668d398f59269c8e3c38513975f9939165e41ac0f13eda",
+          "stratum/session.py": "d145115e6d4f5df694ac53f889f632790804a637be6305a17bd0808ea1558be1",
+          "stratum/signals.py": "5818ac480be2a3e737e8b3ade4ab31a160c3921a5b30a31221f7e598934dcb87",
+          "stratum/store.py": "8c9c8f6c1f1aac4757fe2b42dff5685baa3f422d3bba0ab0e9ef85cebf515596",
+          "stratum/workflow.py": "85e187d1ac8992e8e5db792ee030e026823b2b8ba7b98c608692804d05a04824",
+          "evals/native_context.py": "b70541e98927a679ba9cb692160965bbc6d9af5396e63aab410ea2174bc48875",
+          "evals/native_pi_worker.mjs": "53e37a0cc7baafecf893529db27115652b9021f079436f9b638e085dcbadbb53"
+        },
+        "limitations": [
+          "Actual native Pi SDK/read/provider path, but model decisions are scripted, not live reasoning.",
+          "Wire JSON cl100k units are not provider-billed input tokens; request framing is included.",
+          "Client RSS excludes the shared loopback model/measurement server, as remote model service memory would be excluded.",
+          "Peak process RSS and sampled process-tree RSS are separate; sampling can miss short-lived peaks.",
+          "Independent lookup questions in one native session; Stratum retains source/audit storage but compiles each objective separately.",
+          "Read-only SDK configuration with discovery disabled and default system prompt; not native interactive CLI defaults.",
+          "Only Pi compared here; does not establish superiority over all harnesses or coding quality."
+        ]
+      }
+    },
+    {
+      "run": "native-context-before-path-v1",
+      "report": {
+        "suite": "native_runtime_scripted_lookup_trace",
+        "turns": 12,
+        "remote_model_calls": 0,
+        "requests": [
+          {
+            "arm": "pi_full",
+            "wire_bytes": 3069,
+            "wire_cl100k_units": 746,
+            "request_hash": "f1b21b19e9b8bf72be6cdf3280f1bc3111c3ae69d6136664a98beca4f7141f96",
+            "messages": 2
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 17423,
+            "wire_cl100k_units": 3512,
+            "request_hash": "b4bc516d54ccba122bd2d70b7c6bd60520235f8dccbc947d5467e3b91e4b7227",
+            "messages": 4
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 17600,
+            "wire_cl100k_units": 3555,
+            "request_hash": "187f81961ec19849d254bb4fbea6a2cef8e8a0205bb8cd591aa366aaa9154672",
+            "messages": 6
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 31954,
+            "wire_cl100k_units": 6321,
+            "request_hash": "7958a39ade0c14b72db701cbee9ec77fdec424d2e029c380616c55fadbd60972",
+            "messages": 8
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 32131,
+            "wire_cl100k_units": 6364,
+            "request_hash": "c97cd89b2bf4dfe108dde649c5a1531d095691b6dcb2e373b4a9994f07bd470b",
+            "messages": 10
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 46485,
+            "wire_cl100k_units": 9130,
+            "request_hash": "b165523a846244c11bfa5fa69ff772a094a9091bd8870171b702125bb5c9b8c2",
+            "messages": 12
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 46662,
+            "wire_cl100k_units": 9173,
+            "request_hash": "7762d19969e8028c33b4f89cc7424bd3e141d2517824682c4e0dd12620fecf87",
+            "messages": 14
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 61016,
+            "wire_cl100k_units": 11939,
+            "request_hash": "dab3a7bac640574e2aa1ccde7ba23a94fefd3de7e639b1ad91ff1f56de9986ab",
+            "messages": 16
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 61193,
+            "wire_cl100k_units": 11982,
+            "request_hash": "bbb31116bf3c107da7759b57569f3478182c1e7a12a69d4afa61446b65f947d7",
+            "messages": 18
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 75547,
+            "wire_cl100k_units": 14748,
+            "request_hash": "c08aaf363c4e7d81e1b99f60d1d0823143bd3c3df3328342bd29065058c5d38e",
+            "messages": 20
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 75724,
+            "wire_cl100k_units": 14791,
+            "request_hash": "a35356022eb9f7c0f7b328ef5dadf43fe927ffd3a012e32946c041689c161c40",
+            "messages": 22
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 90080,
+            "wire_cl100k_units": 17557,
+            "request_hash": "3ff0c5cb8f83769f4aecc9177aa21b794736cc50ce85f801ab6bfc88f21a14f6",
+            "messages": 24
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 90257,
+            "wire_cl100k_units": 17600,
+            "request_hash": "844373d67d0b4874bcdec002116b5b78a62386c2df39c4389ce8937343da065c",
+            "messages": 26
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 104613,
+            "wire_cl100k_units": 20366,
+            "request_hash": "3ff9de3305291b84eca0a8983df595b62c6a7ff93bdaec1930dc705c224ebb19",
+            "messages": 28
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 104790,
+            "wire_cl100k_units": 20409,
+            "request_hash": "126253e073e12b91eaa40c86a5180bbc4038c8c1817400a63d1ffbafa671144e",
+            "messages": 30
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 119146,
+            "wire_cl100k_units": 23175,
+            "request_hash": "c14c793e095a75c9f7a345ac29fbf1f7cbbc3456128723fdac6495b39a433225",
+            "messages": 32
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 119323,
+            "wire_cl100k_units": 23218,
+            "request_hash": "9f1811b3ccee105bdac0de3ff39fd8deb79dba17706b2be9ea51037fc6034975",
+            "messages": 34
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 133679,
+            "wire_cl100k_units": 25984,
+            "request_hash": "c814ad1ab7a71dc2564a662b797d7b92123aa13aba837bb6d138aaee3dfd4139",
+            "messages": 36
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 133856,
+            "wire_cl100k_units": 26027,
+            "request_hash": "c149591c290227fa3a81e5a30d563d370e9cc01ef16acf52712bd6d93a3af7d7",
+            "messages": 38
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 148212,
+            "wire_cl100k_units": 28793,
+            "request_hash": "c671c3ccd9be12547c6dc0eec06ba7dcd4668f6d37316fcfc9e3b415107f277a",
+            "messages": 40
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 148389,
+            "wire_cl100k_units": 28836,
+            "request_hash": "449253c2549de93bfd7317cb5618582844fb17fd19b1466c30ebc1f80c283703",
+            "messages": 42
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 162745,
+            "wire_cl100k_units": 31602,
+            "request_hash": "d47bcd00ea09bcfe842f49c173249b7e36dd6295c727b8bc8179c60a955ebde7",
+            "messages": 44
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 162922,
+            "wire_cl100k_units": 31645,
+            "request_hash": "8da55043b2568f651de72997f500ce8725c247e2a27dca2bb3832c133181b950",
+            "messages": 46
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 177278,
+            "wire_cl100k_units": 34411,
+            "request_hash": "9a47a833150d9469255a3ccea5cde4cffbb93efbb82e35c0c6c3ac1435b554e3",
+            "messages": 48
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1031,
+            "request_hash": "53b0c5eb664e4c11b854c060b86a1af434741928c74b73ec1a6e3a2b2a7869d7",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1028,
+            "request_hash": "9bb6ddb34417adec3d41b81bbf5c71103f3755b137bc2ec600ad35a8c1b10bfb",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1027,
+            "request_hash": "3d74b933c8b0b7065d488573b11fa920ac1ba59d166b472cda6cf120d9e13a1a",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1030,
+            "request_hash": "28292d35330fceed03379d5b36b5423b78c0e566a8efde29394f5934a970f145",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1023,
+            "request_hash": "859883e921d345d3190e294a6bd6f0e849e26d50df98190a64b8191d0b1a57f8",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1029,
+            "request_hash": "efe3142728a49ef22d1ac79c0e7b0b0b5bdf86a799228edbb4497e977684ce55",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1023,
+            "request_hash": "f4d0372eade6a80dadce80c1dcfc8690ed963735b3cc205b33836c439400d189",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1023,
+            "request_hash": "e4e468a12462c80ef6cef30c20414b96fef5c32d5b45a1e6846637fb343e3902",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1025,
+            "request_hash": "1c2e169ebefe761a88bcf4539ad272953cc1641731ce429d5a76f73911067d69",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1019,
+            "request_hash": "e6ba7c8cf8ca3046f5ccdccda43a560ba34e0a3925a52e8487e3138b01bd2f74",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1024,
+            "request_hash": "2b3e810f682d7706139f96a5bd037b0419a314f1c65fb1a2d85733d578a387e7",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1034,
+            "request_hash": "8f4612edfa0c350d062dcdc8e9e44f05b09235b21882a4127b83d831cd30fe65",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3069,
+            "wire_cl100k_units": 746,
+            "request_hash": "f1b21b19e9b8bf72be6cdf3280f1bc3111c3ae69d6136664a98beca4f7141f96",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3393,
+            "wire_cl100k_units": 835,
+            "request_hash": "bd8cbbbec9459b2531a29ac2e42047ee75d873bbd17f7a055fd1aad77ddefc45",
+            "messages": 4
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3570,
+            "wire_cl100k_units": 878,
+            "request_hash": "52ae0923d85baaf3340cd77908b8558ed1c1fc2d8c1a65052da5dcda76217cb3",
+            "messages": 6
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3894,
+            "wire_cl100k_units": 967,
+            "request_hash": "54c749fe8c15f78af588f8243872997923bbd74405259b5eefeafc7f3f0bd02a",
+            "messages": 8
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 4071,
+            "wire_cl100k_units": 1010,
+            "request_hash": "fbaaba7f45f201a01dde4a3bc6b7676c56cc80a417b66771da9ab8eba09d4fcb",
+            "messages": 10
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 4395,
+            "wire_cl100k_units": 1099,
+            "request_hash": "8080261b91be3d3f086be10d6a33ee0d6ba16458b45aabbe4acf9089d7d87c93",
+            "messages": 12
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 4572,
+            "wire_cl100k_units": 1142,
+            "request_hash": "83b1cd620dc9923137832517151fee4de5d36b33054c630b7f5e322090a3d89b",
+            "messages": 14
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 4896,
+            "wire_cl100k_units": 1231,
+            "request_hash": "85cab492d2cf5734e5b13df8fc78992d57aaa213d782dae2fd2290900c943fda",
+            "messages": 16
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 5073,
+            "wire_cl100k_units": 1274,
+            "request_hash": "62909716738789dd4eb794a4ce4c366f87740f228dfff4afc3a35534fcdf5a30",
+            "messages": 18
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 5397,
+            "wire_cl100k_units": 1363,
+            "request_hash": "0254d57d716a225518322fef2f68bca6b766203facd9db14aaecb67e432444c4",
+            "messages": 20
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 5574,
+            "wire_cl100k_units": 1406,
+            "request_hash": "6acf0fc434d53331a749d5554948889b1e8c8267b7959e3c64d95232de5afb34",
+            "messages": 22
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 5898,
+            "wire_cl100k_units": 1495,
+            "request_hash": "dff7c6dc9e3cc4a988978e121f3cb8a13f40d2bc96d5536a254a7230bbf0b526",
+            "messages": 24
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 6075,
+            "wire_cl100k_units": 1538,
+            "request_hash": "205f57a497a0b0d2fbc194152c70b79898dffac5a1a52775b69bd9f39cb836d2",
+            "messages": 26
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 6399,
+            "wire_cl100k_units": 1627,
+            "request_hash": "c1aa9971c82c1d18e1690a428a65a70eac59c9fa7a40ca9a196054b06c998b1f",
+            "messages": 28
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 6576,
+            "wire_cl100k_units": 1670,
+            "request_hash": "9bdd4e974cb7f44b91d369971c5474f435114603d7ffb9fe2d2472844ee6abaa",
+            "messages": 30
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 6900,
+            "wire_cl100k_units": 1759,
+            "request_hash": "1c5fed40c3c09c7fe0a530f312f4638e8023c00a23cac72c901111c7aabf5823",
+            "messages": 32
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 7077,
+            "wire_cl100k_units": 1802,
+            "request_hash": "13f016478dccf42a9e80f41a50a7394e736323853429ef91d27bf25dd87c0582",
+            "messages": 34
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 7401,
+            "wire_cl100k_units": 1891,
+            "request_hash": "8bdbfc92ec36f330273a079c148839eb05826aba949c6b95fb930c335b718877",
+            "messages": 36
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 7578,
+            "wire_cl100k_units": 1934,
+            "request_hash": "47ee5ea863d6580a538e42e168a0f52e162efbd4c3ed361bee589408ee427e1b",
+            "messages": 38
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 7902,
+            "wire_cl100k_units": 2023,
+            "request_hash": "7bed929a1aabb855e286b4e3a0a2ea4e81f8f67f60ed4d0a4fa533f59416d092",
+            "messages": 40
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 8079,
+            "wire_cl100k_units": 2066,
+            "request_hash": "5c7f342170f4a28353c946c82e5bb24f69e2f977bce0b2725175c5f7ed9a173a",
+            "messages": 42
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 8403,
+            "wire_cl100k_units": 2155,
+            "request_hash": "177d621a490781e17012152ee3b02ce11861168b6358671b087441a45dca6c49",
+            "messages": 44
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 8580,
+            "wire_cl100k_units": 2198,
+            "request_hash": "9161722b5f24d938cccf1f2b98eb7ba9f94e8f0e0b5ce795613af0471bd97ea5",
+            "messages": 46
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 8904,
+            "wire_cl100k_units": 2287,
+            "request_hash": "dc18c545f9bbd120fde489128a34a72973c3f7366c29445ac3e8a93dc65d5bf0",
+            "messages": 48
+          }
+        ],
+        "results": [
+          {
+            "harness": "pi",
+            "version": "0.86.1",
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001",
+              "APPROVED_002",
+              "APPROVED_003",
+              "APPROVED_004",
+              "APPROVED_005",
+              "APPROVED_006",
+              "APPROVED_007",
+              "APPROVED_008",
+              "APPROVED_009",
+              "APPROVED_010",
+              "APPROVED_011"
+            ],
+            "peak_rss_bytes": 163397632,
+            "runtime": "v26.3.0",
+            "transport": "stock_openai_completions_to_loopback_fixture",
+            "compaction_enabled": true,
+            "tools": [
+              "read"
+            ],
+            "arm": "pi_full",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 162840576,
+            "rss_samples": 18,
+            "seconds": 0.831,
+            "model_http_requests": 24,
+            "wire_cl100k_units": 421884,
+            "wire_bytes": 2164094
+          },
+          {
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001",
+              "APPROVED_002",
+              "APPROVED_003",
+              "APPROVED_004",
+              "APPROVED_005",
+              "APPROVED_006",
+              "APPROVED_007",
+              "APPROVED_008",
+              "APPROVED_009",
+              "APPROVED_010",
+              "APPROVED_011"
+            ],
+            "harness": "stratum",
+            "peak_rss_bytes": 37027840,
+            "runtime": "3.14.7",
+            "transport": "stdlib_http_to_loopback_fixture",
+            "version": "working-tree",
+            "arm": "stratum",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 66289664,
+            "rss_samples": 29,
+            "seconds": 1.306,
+            "model_http_requests": 12,
+            "wire_cl100k_units": 12316,
+            "wire_bytes": 56676
+          },
+          {
+            "harness": "pi",
+            "version": "0.86.1",
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001",
+              "APPROVED_002",
+              "APPROVED_003",
+              "APPROVED_004",
+              "APPROVED_005",
+              "APPROVED_006",
+              "APPROVED_007",
+              "APPROVED_008",
+              "APPROVED_009",
+              "APPROVED_010",
+              "APPROVED_011"
+            ],
+            "peak_rss_bytes": 160006144,
+            "runtime": "v26.3.0",
+            "transport": "stock_openai_completions_to_loopback_fixture",
+            "compaction_enabled": true,
+            "tools": [
+              "read"
+            ],
+            "arm": "pi_targeted",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 158531584,
+            "rss_samples": 10,
+            "seconds": 0.461,
+            "model_http_requests": 24,
+            "wire_cl100k_units": 36396,
+            "wire_bytes": 143676
+          }
+        ],
+        "server_errors": [],
+        "source_hashes": {
+          "stratum/__init__.py": "0833ce3b1ffb04d361c03229971651952abb8fbe0089968b97882af90ef36b96",
+          "stratum/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+          "stratum/accounting.py": "99dcfa23a971e2f2330f80edc71a2c7eb97939ed6623adac11618958626d979d",
+          "stratum/cli.py": "6903e6234df5816e0a9bf78b8673118ad58428273f5e22fac6fbbd86efba68d8",
+          "stratum/codex_adapter.py": "d3439e33f892a28caa4ec1590d8b90473fe1e7955391599072d4ea1a89b7da32",
+          "stratum/coding.py": "250c1c9c5ff97051827a4be1c8f2184e4f688c0bfc7ae5cfcd2ddce0e6e51e17",
+          "stratum/compiler.py": "5464144df6f706879ec6a70bd71eee17dbcc2822bc9417738f0a9ee548535bfc",
+          "stratum/core.py": "797f6ce971f5a9b67f5a9e2d828f63e89b279e77abc60d4bf8208c1e95926f0e",
+          "stratum/dependencies.py": "da8b19a55913c34e28a4a5130ba82b54c9642bac6a26979c21de203322b9d7e3",
+          "stratum/lease.py": "33b7d268a44741a861af83c260d18a29c10cf31c243e679959be3f049b68ba74",
+          "stratum/model.py": "c92675460bb7cd0b14ed34761a47d5bca86d87d03effcd87bb9e389d4a4e10e8",
+          "stratum/semantic.py": "7d5e33d3f9c83077a0668d398f59269c8e3c38513975f9939165e41ac0f13eda",
+          "stratum/session.py": "d145115e6d4f5df694ac53f889f632790804a637be6305a17bd0808ea1558be1",
+          "stratum/signals.py": "5818ac480be2a3e737e8b3ade4ab31a160c3921a5b30a31221f7e598934dcb87",
+          "stratum/store.py": "8c9c8f6c1f1aac4757fe2b42dff5685baa3f422d3bba0ab0e9ef85cebf515596",
+          "stratum/workflow.py": "85e187d1ac8992e8e5db792ee030e026823b2b8ba7b98c608692804d05a04824",
+          "evals/native_context.py": "b70541e98927a679ba9cb692160965bbc6d9af5396e63aab410ea2174bc48875",
+          "evals/native_pi_worker.mjs": "53e37a0cc7baafecf893529db27115652b9021f079436f9b638e085dcbadbb53"
+        },
+        "limitations": [
+          "Actual native Pi SDK/read/provider path, but model decisions are scripted, not live reasoning.",
+          "Wire JSON cl100k units are not provider-billed input tokens; request framing is included.",
+          "Client RSS excludes the shared loopback model/measurement server, as remote model service memory would be excluded.",
+          "Peak process RSS and sampled process-tree RSS are separate; sampling can miss short-lived peaks.",
+          "Independent lookup questions in one native session; Stratum retains source/audit storage but compiles each objective separately.",
+          "Read-only SDK configuration with discovery disabled and default system prompt; not native interactive CLI defaults.",
+          "Only Pi compared here; does not establish superiority over all harnesses or coding quality."
+        ]
+      }
+    },
+    {
+      "run": "native-context-after-path-pilot-v1",
+      "report": {
+        "suite": "native_runtime_scripted_lookup_trace",
+        "turns": 2,
+        "remote_model_calls": 0,
+        "requests": [
+          {
+            "arm": "pi_full",
+            "wire_bytes": 3074,
+            "wire_cl100k_units": 748,
+            "request_hash": "e881fe951f226d9a6bf29dce070edd445d0b8bfe8912d7020bd486f68623b473",
+            "messages": 2
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 17428,
+            "wire_cl100k_units": 3514,
+            "request_hash": "4603f0848842bb640b47c236dd08e956ae4d4ff83c6b6e0a2eb722120bea207f",
+            "messages": 4
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 17605,
+            "wire_cl100k_units": 3557,
+            "request_hash": "d4967028df43d9479ee8c5326eda24a9062cdf25858f389c35c901a8dbb45ccb",
+            "messages": 6
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 31959,
+            "wire_cl100k_units": 6323,
+            "request_hash": "0700adcc6ee8eaf17a283abb8e8417b512c488a9c2c87a88b301cc833c877734",
+            "messages": 8
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1031,
+            "request_hash": "53b0c5eb664e4c11b854c060b86a1af434741928c74b73ec1a6e3a2b2a7869d7",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 8409,
+            "wire_cl100k_units": 1944,
+            "request_hash": "06aab0f14ea9d23b185c81e21a4943cca6fb7c1b14806c1b836c5644d0b3de8d",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3074,
+            "wire_cl100k_units": 748,
+            "request_hash": "e881fe951f226d9a6bf29dce070edd445d0b8bfe8912d7020bd486f68623b473",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3396,
+            "wire_cl100k_units": 837,
+            "request_hash": "3e10f935b9406f568aee162657b4549ba2719c37589ab63f8cf37b1eb3dff12f",
+            "messages": 4
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3573,
+            "wire_cl100k_units": 880,
+            "request_hash": "af73c04d040c9657d3533708d6ea4d265462862a75cd091f6a22e8bae55d3ed8",
+            "messages": 6
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3895,
+            "wire_cl100k_units": 969,
+            "request_hash": "178d35ec551a7b1db160d11966b82b7af020cbcbe95b3de2ac100b7ab0016387",
+            "messages": 8
+          }
+        ],
+        "results": [
+          {
+            "harness": "pi",
+            "version": "0.86.1",
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001"
+            ],
+            "peak_rss_bytes": 143720448,
+            "runtime": "v26.3.0",
+            "transport": "stock_openai_completions_to_loopback_fixture",
+            "compaction_enabled": true,
+            "tools": [
+              "read"
+            ],
+            "arm": "pi_full",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 136986624,
+            "rss_samples": 16,
+            "seconds": 0.727,
+            "model_http_requests": 4,
+            "wire_cl100k_units": 14142,
+            "wire_bytes": 70066
+          },
+          {
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001"
+            ],
+            "harness": "stratum",
+            "peak_rss_bytes": 30621696,
+            "runtime": "3.14.7",
+            "transport": "stdlib_http_to_loopback_fixture",
+            "version": "working-tree",
+            "arm": "stratum",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 54099968,
+            "rss_samples": 7,
+            "seconds": 0.32,
+            "model_http_requests": 2,
+            "wire_cl100k_units": 2975,
+            "wire_bytes": 13132
+          },
+          {
+            "harness": "pi",
+            "version": "0.86.1",
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001"
+            ],
+            "peak_rss_bytes": 144474112,
+            "runtime": "v26.3.0",
+            "transport": "stock_openai_completions_to_loopback_fixture",
+            "compaction_enabled": true,
+            "tools": [
+              "read"
+            ],
+            "arm": "pi_targeted",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 135905280,
+            "rss_samples": 10,
+            "seconds": 0.466,
+            "model_http_requests": 4,
+            "wire_cl100k_units": 3434,
+            "wire_bytes": 13938
+          }
+        ],
+        "server_errors": [],
+        "source_hashes": {
+          "stratum/__init__.py": "0833ce3b1ffb04d361c03229971651952abb8fbe0089968b97882af90ef36b96",
+          "stratum/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+          "stratum/accounting.py": "99dcfa23a971e2f2330f80edc71a2c7eb97939ed6623adac11618958626d979d",
+          "stratum/cli.py": "6903e6234df5816e0a9bf78b8673118ad58428273f5e22fac6fbbd86efba68d8",
+          "stratum/codex_adapter.py": "d3439e33f892a28caa4ec1590d8b90473fe1e7955391599072d4ea1a89b7da32",
+          "stratum/coding.py": "250c1c9c5ff97051827a4be1c8f2184e4f688c0bfc7ae5cfcd2ddce0e6e51e17",
+          "stratum/compiler.py": "b8afc17f5fc2dba497b17b817d487ac873ccab2b13fbcfd4379d875203d928fe",
+          "stratum/core.py": "797f6ce971f5a9b67f5a9e2d828f63e89b279e77abc60d4bf8208c1e95926f0e",
+          "stratum/dependencies.py": "da8b19a55913c34e28a4a5130ba82b54c9642bac6a26979c21de203322b9d7e3",
+          "stratum/lease.py": "33b7d268a44741a861af83c260d18a29c10cf31c243e679959be3f049b68ba74",
+          "stratum/model.py": "c92675460bb7cd0b14ed34761a47d5bca86d87d03effcd87bb9e389d4a4e10e8",
+          "stratum/semantic.py": "7d5e33d3f9c83077a0668d398f59269c8e3c38513975f9939165e41ac0f13eda",
+          "stratum/session.py": "d145115e6d4f5df694ac53f889f632790804a637be6305a17bd0808ea1558be1",
+          "stratum/signals.py": "5818ac480be2a3e737e8b3ade4ab31a160c3921a5b30a31221f7e598934dcb87",
+          "stratum/store.py": "8c9c8f6c1f1aac4757fe2b42dff5685baa3f422d3bba0ab0e9ef85cebf515596",
+          "stratum/workflow.py": "85e187d1ac8992e8e5db792ee030e026823b2b8ba7b98c608692804d05a04824",
+          "evals/native_context.py": "b70541e98927a679ba9cb692160965bbc6d9af5396e63aab410ea2174bc48875",
+          "evals/native_pi_worker.mjs": "53e37a0cc7baafecf893529db27115652b9021f079436f9b638e085dcbadbb53"
+        },
+        "limitations": [
+          "Actual native Pi SDK/read/provider path, but model decisions are scripted, not live reasoning.",
+          "Wire JSON cl100k units are not provider-billed input tokens; request framing is included.",
+          "Client RSS excludes the shared loopback model/measurement server, as remote model service memory would be excluded.",
+          "Peak process RSS and sampled process-tree RSS are separate; sampling can miss short-lived peaks.",
+          "Independent lookup questions in one native session; Stratum retains source/audit storage but compiles each objective separately.",
+          "Read-only SDK configuration with discovery disabled and default system prompt; not native interactive CLI defaults.",
+          "Only Pi compared here; does not establish superiority over all harnesses or coding quality."
+        ]
+      }
+    },
+    {
+      "run": "native-context-after-path-v1",
+      "report": {
+        "suite": "native_runtime_scripted_lookup_trace",
+        "turns": 12,
+        "remote_model_calls": 0,
+        "requests": [
+          {
+            "arm": "pi_full",
+            "wire_bytes": 3068,
+            "wire_cl100k_units": 746,
+            "request_hash": "1ab0845c90e7a53e0ff8b007bca82792433fded9edf6bb9df73aba4c6b95d19b",
+            "messages": 2
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 17422,
+            "wire_cl100k_units": 3512,
+            "request_hash": "7bfc0582bf58d6b1069feee559385c33477e5b257740bb5a314e536999a383b3",
+            "messages": 4
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 17599,
+            "wire_cl100k_units": 3555,
+            "request_hash": "6846104773046afef1b3c55672dcea0f6c29087d964d329d035808e5d49e8e1c",
+            "messages": 6
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 31953,
+            "wire_cl100k_units": 6321,
+            "request_hash": "5a65293f9b158b9742a7c8de64f44217ba15d5be84687587cd748a78b1a91f1c",
+            "messages": 8
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 32130,
+            "wire_cl100k_units": 6364,
+            "request_hash": "ee6b907dee38aaa81d3ff9e03975d8c505ae150b1bd08c2f9129ce6e3f047580",
+            "messages": 10
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 46484,
+            "wire_cl100k_units": 9130,
+            "request_hash": "0ed7496b6a07fa3fc4b2a490c575534d7baa20581c4e9fc815f24ec757f5ffa3",
+            "messages": 12
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 46661,
+            "wire_cl100k_units": 9173,
+            "request_hash": "45948f04e52bce5c797ae11086e997418821bb8054d94587ef9619e98c0dcc95",
+            "messages": 14
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 61015,
+            "wire_cl100k_units": 11939,
+            "request_hash": "443293a4d7cf45443b4be12c0050e22f057d59519661287995d787126c898f0c",
+            "messages": 16
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 61192,
+            "wire_cl100k_units": 11982,
+            "request_hash": "8955c6fc976daa3e58c505f577555a5121ebb8823e28e7b4d6d13fbe6754d489",
+            "messages": 18
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 75546,
+            "wire_cl100k_units": 14748,
+            "request_hash": "d9523ccd94bc51a498a6d2af195f555f897e285020db4f273f5e025538369f21",
+            "messages": 20
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 75723,
+            "wire_cl100k_units": 14791,
+            "request_hash": "1785a1cd5830bc060c62e9adbb48de50a06860c732471fd8478749373ef299ed",
+            "messages": 22
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 90079,
+            "wire_cl100k_units": 17557,
+            "request_hash": "964cef597ef1b7e763e1562abd41f978de61addd9e0286c245e01215dc66c91f",
+            "messages": 24
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 90256,
+            "wire_cl100k_units": 17600,
+            "request_hash": "c2438ed7520d2fd24b4babf21c205a1b05ee372b01818ba958d4188abeeab703",
+            "messages": 26
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 104612,
+            "wire_cl100k_units": 20366,
+            "request_hash": "0697d1f3ee9585dd1c68684cb2c5c9d9f91bdf32d24f99dffd30b9b3c10a2ba8",
+            "messages": 28
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 104789,
+            "wire_cl100k_units": 20409,
+            "request_hash": "ca56468e59dc4af0f483996f24a54600f1323767d1358205a1bfa95de3e96b31",
+            "messages": 30
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 119145,
+            "wire_cl100k_units": 23175,
+            "request_hash": "9c43ef0f71d67313fabd8f6e3a83ef0752f75e19e90c0c7842b3a598084ae3fb",
+            "messages": 32
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 119322,
+            "wire_cl100k_units": 23218,
+            "request_hash": "cdf0d0965ad2cc9500ec2ac0741464f07c86ce878e8e91acf03b47e922aba410",
+            "messages": 34
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 133678,
+            "wire_cl100k_units": 25984,
+            "request_hash": "116a2ad5a5f8fd01bf261d0a2c0ed734515e241b474402d074f27258e358d493",
+            "messages": 36
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 133855,
+            "wire_cl100k_units": 26027,
+            "request_hash": "6a95439e9a44408c69c0f14dd2a472d1c6d53193dccad6c2d9dff84877ef6724",
+            "messages": 38
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 148211,
+            "wire_cl100k_units": 28793,
+            "request_hash": "3d743320fe13df3c47ce434181eba61ffc3739b4fe1fe4ee96573b827e952fad",
+            "messages": 40
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 148388,
+            "wire_cl100k_units": 28836,
+            "request_hash": "d5873d963b9d649a06d2e6389be9c08cdbbb302fd5d62e4e82c60545f11b9da7",
+            "messages": 42
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 162744,
+            "wire_cl100k_units": 31602,
+            "request_hash": "1ac201dc750de1782c3fbaba4ed48077432b7b1a5303fcdc37b1f036551a9dd8",
+            "messages": 44
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 162921,
+            "wire_cl100k_units": 31645,
+            "request_hash": "74a288e60881bae702f6da33134464b88ab94fbec3cb653d8562d9f673ec29e2",
+            "messages": 46
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 177277,
+            "wire_cl100k_units": 34411,
+            "request_hash": "60ee8c33920575acb569816d53c19c9f71fa44e8926778d5ea7f0658f2b4ac76",
+            "messages": 48
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 8412,
+            "wire_cl100k_units": 1949,
+            "request_hash": "ff7d1d33d662b7895ea3c954b3a92e012cd7568d7d6548875735496686823801",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 8409,
+            "wire_cl100k_units": 1944,
+            "request_hash": "06aab0f14ea9d23b185c81e21a4943cca6fb7c1b14806c1b836c5644d0b3de8d",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 8413,
+            "wire_cl100k_units": 1938,
+            "request_hash": "21b8f8bcbc2f048e09c1762625137e9d2ef8ba2836a47a465104820c2738a123",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 8409,
+            "wire_cl100k_units": 1957,
+            "request_hash": "f7db46f300fa2e8fae65cfbd8452fbb64256793c6b16b60773b9c95143fcfc56",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 8420,
+            "wire_cl100k_units": 1938,
+            "request_hash": "f1697b5597b9263bcb96ed2be6972491ee9203920cf1d3dd1edc442f6137ad66",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 8413,
+            "wire_cl100k_units": 1940,
+            "request_hash": "6bfdd4a34c330c673a5becec339079c46e4ed64fb823d6b1f06caac082c19b76",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 8412,
+            "wire_cl100k_units": 1929,
+            "request_hash": "20e6cfc4488b8cdc3a7f59c69bf892d02dda562ce39d4377ca754bdd9f122bcb",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 8409,
+            "wire_cl100k_units": 1909,
+            "request_hash": "4440c917a37fa0ba1c0e832a023bf3ede215bff02f48962d41c54b7019895062",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 8412,
+            "wire_cl100k_units": 1929,
+            "request_hash": "144fa6159943352f48e5ae5ab10528faa966a0c0bbe7b437eb548c2bcfc3b7cc",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 8412,
+            "wire_cl100k_units": 1909,
+            "request_hash": "3d1ab805bad6e136065e219bcf6fc654ed8abd39fbb83685e2e669268c537020",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 8409,
+            "wire_cl100k_units": 1922,
+            "request_hash": "adb817d7f9cd103883ffc6544cbc1d88570358843be7c69bfb88810d84470bb4",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 8410,
+            "wire_cl100k_units": 1940,
+            "request_hash": "d22591b9ea8b705e450633786a381c1ebbd993556545c6542f2d01d9fb30f144",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3068,
+            "wire_cl100k_units": 746,
+            "request_hash": "1ab0845c90e7a53e0ff8b007bca82792433fded9edf6bb9df73aba4c6b95d19b",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3392,
+            "wire_cl100k_units": 835,
+            "request_hash": "764114859370c79cc118662d6384e1b3fcf14e4c39126f987e1b42b0d5e93596",
+            "messages": 4
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3569,
+            "wire_cl100k_units": 878,
+            "request_hash": "b533278d21502dcf256504b477d158fcc88e1757cecc22fe81d45fd8aa2d4931",
+            "messages": 6
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3893,
+            "wire_cl100k_units": 967,
+            "request_hash": "cb2707ce8b9bf2b5ab230f84d154b916d0fc5b7ecafbd233136103198b5d3ba9",
+            "messages": 8
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 4070,
+            "wire_cl100k_units": 1010,
+            "request_hash": "4f80abc815c8686bcf68e7462ca292b41f911266c600f0cf225b63503fd19332",
+            "messages": 10
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 4394,
+            "wire_cl100k_units": 1099,
+            "request_hash": "01e45a068317d822f714b85d8c6e9c7c5c2a3290e6033828d782debbedb1b1a3",
+            "messages": 12
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 4571,
+            "wire_cl100k_units": 1142,
+            "request_hash": "90caa55a622bf39b90dc86b6aa53f23411141064ef4b9040f9f74dcd5e9f7c97",
+            "messages": 14
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 4895,
+            "wire_cl100k_units": 1231,
+            "request_hash": "54a5b6f3aba9165c6c8a4156af1464c4964ba419bed34a2e23cf1e437b47dcf4",
+            "messages": 16
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 5072,
+            "wire_cl100k_units": 1274,
+            "request_hash": "b1a2372cbe875f8941e231d2ed1fb3b69465e83b0d7d8ede8f314b735469d971",
+            "messages": 18
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 5396,
+            "wire_cl100k_units": 1363,
+            "request_hash": "27185daa7e234906e201b99b361ce12b024e9ed03d7291ce43d7317e654d0ca6",
+            "messages": 20
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 5573,
+            "wire_cl100k_units": 1406,
+            "request_hash": "14873e4e217860a2ef138ec0ac4cf5b7d52537af64f4e893cebfb1058b8be21e",
+            "messages": 22
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 5897,
+            "wire_cl100k_units": 1495,
+            "request_hash": "8cc312ae14eb576814f07180dd6bdaf7d27923aff3d2ab2760808654c74634b0",
+            "messages": 24
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 6074,
+            "wire_cl100k_units": 1538,
+            "request_hash": "35873d79364a2ae918d8e36135c6da5d340d3df3e7477e54ef73439325ce1c93",
+            "messages": 26
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 6398,
+            "wire_cl100k_units": 1627,
+            "request_hash": "b6130d2da89bec8aca1095bfbfff25170ce349f3c45e336fe566056fee9062b5",
+            "messages": 28
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 6575,
+            "wire_cl100k_units": 1670,
+            "request_hash": "4c1837c21ef5e8d4c9364c6c97bad4115dc0b6235d27eb304cd12eb7dc873283",
+            "messages": 30
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 6899,
+            "wire_cl100k_units": 1759,
+            "request_hash": "bec96ace1015f048036dcf72ac68c19156a0832771f646a7f59ba3264f789832",
+            "messages": 32
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 7076,
+            "wire_cl100k_units": 1802,
+            "request_hash": "5fa01eda53f908ffc18d5e7858fb747f873a0e355ae28891f987393cc4017c14",
+            "messages": 34
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 7400,
+            "wire_cl100k_units": 1891,
+            "request_hash": "1f5f1b9a1b00bb60d01cc1e98aac28dcc1f73231b0d0a05ea617006295b03be9",
+            "messages": 36
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 7577,
+            "wire_cl100k_units": 1934,
+            "request_hash": "ceda4f78fffed223045b8255b19e64282bcd76a7442b6f65602d361b95746c57",
+            "messages": 38
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 7901,
+            "wire_cl100k_units": 2023,
+            "request_hash": "e07c416f3342a3b900245648b9da6bde39702065db39be86e5ec4d98f1faae5d",
+            "messages": 40
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 8078,
+            "wire_cl100k_units": 2066,
+            "request_hash": "6be841c902c0d50e2de748e317f77b1e8ddcbdef1a84e460e2e064cf90aae8be",
+            "messages": 42
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 8402,
+            "wire_cl100k_units": 2155,
+            "request_hash": "675f234767c4e01f4c7cc6a96fc08375ac4c66e4a1e2c1b0b21c716283432f41",
+            "messages": 44
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 8579,
+            "wire_cl100k_units": 2198,
+            "request_hash": "851fe790706ffd2059909a72c4bda884c2297d177556fc456f50f84978265ab0",
+            "messages": 46
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 8903,
+            "wire_cl100k_units": 2287,
+            "request_hash": "e791f6b8e6bf543af55c653cc636a5103acc00ed84c8b3f5b6fd93afd48922b1",
+            "messages": 48
+          }
+        ],
+        "results": [
+          {
+            "harness": "pi",
+            "version": "0.86.1",
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001",
+              "APPROVED_002",
+              "APPROVED_003",
+              "APPROVED_004",
+              "APPROVED_005",
+              "APPROVED_006",
+              "APPROVED_007",
+              "APPROVED_008",
+              "APPROVED_009",
+              "APPROVED_010",
+              "APPROVED_011"
+            ],
+            "peak_rss_bytes": 162496512,
+            "runtime": "v26.3.0",
+            "transport": "stock_openai_completions_to_loopback_fixture",
+            "compaction_enabled": true,
+            "tools": [
+              "read"
+            ],
+            "arm": "pi_full",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 160677888,
+            "rss_samples": 15,
+            "seconds": 0.68,
+            "model_http_requests": 24,
+            "wire_cl100k_units": 421884,
+            "wire_bytes": 2164070
+          },
+          {
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001",
+              "APPROVED_002",
+              "APPROVED_003",
+              "APPROVED_004",
+              "APPROVED_005",
+              "APPROVED_006",
+              "APPROVED_007",
+              "APPROVED_008",
+              "APPROVED_009",
+              "APPROVED_010",
+              "APPROVED_011"
+            ],
+            "harness": "stratum",
+            "peak_rss_bytes": 37322752,
+            "runtime": "3.14.7",
+            "transport": "stdlib_http_to_loopback_fixture",
+            "version": "working-tree",
+            "arm": "stratum",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 67338240,
+            "rss_samples": 42,
+            "seconds": 1.908,
+            "model_http_requests": 12,
+            "wire_cl100k_units": 23204,
+            "wire_bytes": 100940
+          },
+          {
+            "harness": "pi",
+            "version": "0.86.1",
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001",
+              "APPROVED_002",
+              "APPROVED_003",
+              "APPROVED_004",
+              "APPROVED_005",
+              "APPROVED_006",
+              "APPROVED_007",
+              "APPROVED_008",
+              "APPROVED_009",
+              "APPROVED_010",
+              "APPROVED_011"
+            ],
+            "peak_rss_bytes": 160350208,
+            "runtime": "v26.3.0",
+            "transport": "stock_openai_completions_to_loopback_fixture",
+            "compaction_enabled": true,
+            "tools": [
+              "read"
+            ],
+            "arm": "pi_targeted",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 158892032,
+            "rss_samples": 12,
+            "seconds": 0.546,
+            "model_http_requests": 24,
+            "wire_cl100k_units": 36396,
+            "wire_bytes": 143652
+          }
+        ],
+        "server_errors": [],
+        "source_hashes": {
+          "stratum/__init__.py": "0833ce3b1ffb04d361c03229971651952abb8fbe0089968b97882af90ef36b96",
+          "stratum/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+          "stratum/accounting.py": "99dcfa23a971e2f2330f80edc71a2c7eb97939ed6623adac11618958626d979d",
+          "stratum/cli.py": "6903e6234df5816e0a9bf78b8673118ad58428273f5e22fac6fbbd86efba68d8",
+          "stratum/codex_adapter.py": "d3439e33f892a28caa4ec1590d8b90473fe1e7955391599072d4ea1a89b7da32",
+          "stratum/coding.py": "250c1c9c5ff97051827a4be1c8f2184e4f688c0bfc7ae5cfcd2ddce0e6e51e17",
+          "stratum/compiler.py": "b8afc17f5fc2dba497b17b817d487ac873ccab2b13fbcfd4379d875203d928fe",
+          "stratum/core.py": "797f6ce971f5a9b67f5a9e2d828f63e89b279e77abc60d4bf8208c1e95926f0e",
+          "stratum/dependencies.py": "da8b19a55913c34e28a4a5130ba82b54c9642bac6a26979c21de203322b9d7e3",
+          "stratum/lease.py": "33b7d268a44741a861af83c260d18a29c10cf31c243e679959be3f049b68ba74",
+          "stratum/model.py": "c92675460bb7cd0b14ed34761a47d5bca86d87d03effcd87bb9e389d4a4e10e8",
+          "stratum/semantic.py": "7d5e33d3f9c83077a0668d398f59269c8e3c38513975f9939165e41ac0f13eda",
+          "stratum/session.py": "d145115e6d4f5df694ac53f889f632790804a637be6305a17bd0808ea1558be1",
+          "stratum/signals.py": "5818ac480be2a3e737e8b3ade4ab31a160c3921a5b30a31221f7e598934dcb87",
+          "stratum/store.py": "8c9c8f6c1f1aac4757fe2b42dff5685baa3f422d3bba0ab0e9ef85cebf515596",
+          "stratum/workflow.py": "85e187d1ac8992e8e5db792ee030e026823b2b8ba7b98c608692804d05a04824",
+          "evals/native_context.py": "b70541e98927a679ba9cb692160965bbc6d9af5396e63aab410ea2174bc48875",
+          "evals/native_pi_worker.mjs": "53e37a0cc7baafecf893529db27115652b9021f079436f9b638e085dcbadbb53"
+        },
+        "limitations": [
+          "Actual native Pi SDK/read/provider path, but model decisions are scripted, not live reasoning.",
+          "Wire JSON cl100k units are not provider-billed input tokens; request framing is included.",
+          "Client RSS excludes the shared loopback model/measurement server, as remote model service memory would be excluded.",
+          "Peak process RSS and sampled process-tree RSS are separate; sampling can miss short-lived peaks.",
+          "Independent lookup questions in one native session; Stratum retains source/audit storage but compiles each objective separately.",
+          "Read-only SDK configuration with discovery disabled and default system prompt; not native interactive CLI defaults.",
+          "Only Pi compared here; does not establish superiority over all harnesses or coding quality."
+        ]
+      }
+    },
+    {
+      "run": "native-context-path-multiplier-v1",
+      "report": {
+        "suite": "native_runtime_scripted_lookup_trace",
+        "turns": 12,
+        "remote_model_calls": 0,
+        "requests": [
+          {
+            "arm": "pi_full",
+            "wire_bytes": 3073,
+            "wire_cl100k_units": 747,
+            "request_hash": "d54d91b9454998ba82884148edad6f86d59ad4789b354733ade461967e4aafe0",
+            "messages": 2
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 17427,
+            "wire_cl100k_units": 3513,
+            "request_hash": "f026eee27ce7a1ad3f5b83f57c3c74551dc0c0601e10d2384200d2ee0a2883fd",
+            "messages": 4
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 17604,
+            "wire_cl100k_units": 3556,
+            "request_hash": "1984c9de96712b3c400af275731bdfb01fa4d63ae4647059fd647a9bdc0de0d2",
+            "messages": 6
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 31958,
+            "wire_cl100k_units": 6322,
+            "request_hash": "a687187a39bcc1700cbe84268c2fd65b1e32dcef6226e2b96591634368f1f149",
+            "messages": 8
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 32135,
+            "wire_cl100k_units": 6365,
+            "request_hash": "ec26acc5c85cfadf83ec4ca4106814a6b2f57745019b65bb5c5566b0079682d7",
+            "messages": 10
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 46489,
+            "wire_cl100k_units": 9131,
+            "request_hash": "72282a7fa5a2ce3e1ca828e036024418113b46c24534fd60aecd9a32db24c2cf",
+            "messages": 12
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 46666,
+            "wire_cl100k_units": 9174,
+            "request_hash": "470e0b3cb55c34927e065df244804ba059ad5cf4175bb59c6a5da4568a6d8097",
+            "messages": 14
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 61020,
+            "wire_cl100k_units": 11940,
+            "request_hash": "87e53441b97fedc94c4ef9187b54a62ae9d0cb8a2b685b8616ea81e9bec4d997",
+            "messages": 16
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 61197,
+            "wire_cl100k_units": 11983,
+            "request_hash": "7c716096365f5e961543d55db57c1d7983506a3d41e86e51bc2818ec30fc66c5",
+            "messages": 18
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 75551,
+            "wire_cl100k_units": 14749,
+            "request_hash": "885082afe95117af4e88924c3472aa812f3c623ccdd9ab7190a02f41a6d57bc4",
+            "messages": 20
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 75728,
+            "wire_cl100k_units": 14792,
+            "request_hash": "2dadfc6881f4e0cd874b5b20f1273cfed46f99d28a373ac78718b3a1131dea10",
+            "messages": 22
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 90084,
+            "wire_cl100k_units": 17558,
+            "request_hash": "ef33c12889bbc82c193a88b5ade1ee641195c6d49ac7b5a9f012ffbee078bc90",
+            "messages": 24
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 90261,
+            "wire_cl100k_units": 17601,
+            "request_hash": "e5765a4590bfec6443d8e5af27b874c570431131093fd62dd1a821c257a97fe9",
+            "messages": 26
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 104617,
+            "wire_cl100k_units": 20367,
+            "request_hash": "56e2af57c27c6bb2454091d086dba0e9a5c2a6c67c7c1ec6b009cd3f6280e04d",
+            "messages": 28
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 104794,
+            "wire_cl100k_units": 20410,
+            "request_hash": "942f95d9e69f4dba8db0934a078503f3acdc697dc3f9c6d7c25c04e3524306b5",
+            "messages": 30
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 119150,
+            "wire_cl100k_units": 23176,
+            "request_hash": "e9afc4e7e246528ae666768c5c60dd9c6b52c458f66ce4d7d4ff280164957020",
+            "messages": 32
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 119327,
+            "wire_cl100k_units": 23219,
+            "request_hash": "2eda4b03817ec5f56884fb70511c9d4c937d610ef02ba879c1fff06816636b1b",
+            "messages": 34
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 133683,
+            "wire_cl100k_units": 25985,
+            "request_hash": "8869ea6a6727ec9372e5b3ab4636cc4baeec23084135c5d01c0337108a52ab88",
+            "messages": 36
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 133860,
+            "wire_cl100k_units": 26028,
+            "request_hash": "fc9c786d6c20b1c069b474f59f6016d3283249d0ec32b048e8afc7f8c2df71aa",
+            "messages": 38
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 148216,
+            "wire_cl100k_units": 28794,
+            "request_hash": "ae0222e76356048152c84df8737193ded149911e2cdcc4e891804867ab23d893",
+            "messages": 40
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 148393,
+            "wire_cl100k_units": 28837,
+            "request_hash": "b0ff06e979b12253636afe3f805ff4e7c774364bb752f17ed853669fcb5a298a",
+            "messages": 42
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 162749,
+            "wire_cl100k_units": 31603,
+            "request_hash": "dc773e0fbf8ceaafe2ac6f055a4b8515438f5a0ceb17ab6240332931646802ef",
+            "messages": 44
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 162926,
+            "wire_cl100k_units": 31646,
+            "request_hash": "9444d94effa3622b4d14b764b0adfa70e79aea8ed56be7919a8f6d47b28155d6",
+            "messages": 46
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 177282,
+            "wire_cl100k_units": 34412,
+            "request_hash": "35de6640499c4d870083e67a40d7b890ee355730095b06fb0e0032a486fba44d",
+            "messages": 48
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1031,
+            "request_hash": "53b0c5eb664e4c11b854c060b86a1af434741928c74b73ec1a6e3a2b2a7869d7",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1028,
+            "request_hash": "9bb6ddb34417adec3d41b81bbf5c71103f3755b137bc2ec600ad35a8c1b10bfb",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1027,
+            "request_hash": "3d74b933c8b0b7065d488573b11fa920ac1ba59d166b472cda6cf120d9e13a1a",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1030,
+            "request_hash": "28292d35330fceed03379d5b36b5423b78c0e566a8efde29394f5934a970f145",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1023,
+            "request_hash": "859883e921d345d3190e294a6bd6f0e849e26d50df98190a64b8191d0b1a57f8",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1029,
+            "request_hash": "efe3142728a49ef22d1ac79c0e7b0b0b5bdf86a799228edbb4497e977684ce55",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1023,
+            "request_hash": "f4d0372eade6a80dadce80c1dcfc8690ed963735b3cc205b33836c439400d189",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1023,
+            "request_hash": "e4e468a12462c80ef6cef30c20414b96fef5c32d5b45a1e6846637fb343e3902",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1025,
+            "request_hash": "1c2e169ebefe761a88bcf4539ad272953cc1641731ce429d5a76f73911067d69",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1019,
+            "request_hash": "e6ba7c8cf8ca3046f5ccdccda43a560ba34e0a3925a52e8487e3138b01bd2f74",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1024,
+            "request_hash": "2b3e810f682d7706139f96a5bd037b0419a314f1c65fb1a2d85733d578a387e7",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1034,
+            "request_hash": "8f4612edfa0c350d062dcdc8e9e44f05b09235b21882a4127b83d831cd30fe65",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3073,
+            "wire_cl100k_units": 747,
+            "request_hash": "d54d91b9454998ba82884148edad6f86d59ad4789b354733ade461967e4aafe0",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3397,
+            "wire_cl100k_units": 836,
+            "request_hash": "b3ca18a343c1ab8f701cbd55a0c0b81f686b09358e1b2fd4d8f114873f5e03aa",
+            "messages": 4
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3574,
+            "wire_cl100k_units": 879,
+            "request_hash": "0b6b8e499519d81a02630e9ebde47535b060b944cbcbb3d0685e993732e9aced",
+            "messages": 6
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3898,
+            "wire_cl100k_units": 968,
+            "request_hash": "05205d8180a134c67b55e558b10060545dfb7ff4b0bcb10da20a5ad667782649",
+            "messages": 8
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 4075,
+            "wire_cl100k_units": 1011,
+            "request_hash": "e8165b8227963eb33df5afe5c60f9cecde4f2149e10804b33589757471db9c6e",
+            "messages": 10
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 4399,
+            "wire_cl100k_units": 1100,
+            "request_hash": "540ebad72cf49e642e80d3da4516cae155d561276bcf6444963cbc1716694328",
+            "messages": 12
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 4576,
+            "wire_cl100k_units": 1143,
+            "request_hash": "7bfda1294d3c7541a189e158646a81a72b12f280c842daf1be6634b73a2e3d17",
+            "messages": 14
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 4900,
+            "wire_cl100k_units": 1232,
+            "request_hash": "11b669ed022e03ea2f9de13461c1a20e375dbf369838b24d848d0231ddb0c45a",
+            "messages": 16
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 5077,
+            "wire_cl100k_units": 1275,
+            "request_hash": "5fecfd088a7768acab11ae1e2d6ed0f894f07f2357341965e8582e9edfcf19d3",
+            "messages": 18
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 5401,
+            "wire_cl100k_units": 1364,
+            "request_hash": "af107eebdf8877be07543b9696eaa5fa9e62a1f2edf09d0fdd142379f3a8399d",
+            "messages": 20
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 5578,
+            "wire_cl100k_units": 1407,
+            "request_hash": "873901aeaaf86d5e6b4d2b4b4aa6085955f54356e89fb8a8df78795a1457c44c",
+            "messages": 22
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 5902,
+            "wire_cl100k_units": 1496,
+            "request_hash": "cc3036e979ea7212947898cf3a08ea40f2df892360722daeeba3e0cc9d6605f6",
+            "messages": 24
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 6079,
+            "wire_cl100k_units": 1539,
+            "request_hash": "e067d7aa1424b0820f4aced5b12eb47d99c20747b924368b39ac1e207a992ece",
+            "messages": 26
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 6403,
+            "wire_cl100k_units": 1628,
+            "request_hash": "17fa47ab733f59b18bb6120976c5a89640b4156ff414d236967e9588bea1c21c",
+            "messages": 28
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 6580,
+            "wire_cl100k_units": 1671,
+            "request_hash": "63adb0d02e9e519665d090a025b217ec3df5031010f00ebe9f46a75946fb03b0",
+            "messages": 30
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 6904,
+            "wire_cl100k_units": 1760,
+            "request_hash": "e5e1e20fbc9c698d332da00e8795b80d7294b605cc4d28d920cd5bc566c8e90f",
+            "messages": 32
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 7081,
+            "wire_cl100k_units": 1803,
+            "request_hash": "9c9068bb13de747e0a5430341f64728adf1e179c41d3fe816141bf53360e2bac",
+            "messages": 34
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 7405,
+            "wire_cl100k_units": 1892,
+            "request_hash": "8cf9877e7c1e90e7e89c4681d9632b1c6968991ec1d2d482bdfa8dfee21bc056",
+            "messages": 36
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 7582,
+            "wire_cl100k_units": 1935,
+            "request_hash": "d507b179de805cc8ad6708a2e2ea89470ce763e89ab97475f19c1827e837d176",
+            "messages": 38
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 7906,
+            "wire_cl100k_units": 2024,
+            "request_hash": "109c6c514db3fda13ac7316010a419aa5b150b81273e0464f536499b942564ef",
+            "messages": 40
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 8083,
+            "wire_cl100k_units": 2067,
+            "request_hash": "ea196110106efdc9af28ad53a83efc65c4d29c5a9db80431cb2ea5aa836b3a15",
+            "messages": 42
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 8407,
+            "wire_cl100k_units": 2156,
+            "request_hash": "a35c3592342f2eadf2dcc62424b7c1c9e464392884a69b1adea1123b99cfdd99",
+            "messages": 44
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 8584,
+            "wire_cl100k_units": 2199,
+            "request_hash": "2719b08e280cd3e2fc8177098b79f62232d37ebcb50a6ce30a268fa70c2b3c29",
+            "messages": 46
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 8908,
+            "wire_cl100k_units": 2288,
+            "request_hash": "c01de8f01425a57e4a74bdcd3725eb8a9ee230dbba55cd43f1c2bc63523e3a7a",
+            "messages": 48
+          }
+        ],
+        "results": [
+          {
+            "harness": "pi",
+            "version": "0.86.1",
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001",
+              "APPROVED_002",
+              "APPROVED_003",
+              "APPROVED_004",
+              "APPROVED_005",
+              "APPROVED_006",
+              "APPROVED_007",
+              "APPROVED_008",
+              "APPROVED_009",
+              "APPROVED_010",
+              "APPROVED_011"
+            ],
+            "peak_rss_bytes": 161529856,
+            "runtime": "v26.3.0",
+            "transport": "stock_openai_completions_to_loopback_fixture",
+            "compaction_enabled": true,
+            "tools": [
+              "read"
+            ],
+            "arm": "pi_full",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 161415168,
+            "rss_samples": 14,
+            "seconds": 0.635,
+            "model_http_requests": 24,
+            "wire_cl100k_units": 421908,
+            "wire_bytes": 2164190
+          },
+          {
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001",
+              "APPROVED_002",
+              "APPROVED_003",
+              "APPROVED_004",
+              "APPROVED_005",
+              "APPROVED_006",
+              "APPROVED_007",
+              "APPROVED_008",
+              "APPROVED_009",
+              "APPROVED_010",
+              "APPROVED_011"
+            ],
+            "harness": "stratum",
+            "peak_rss_bytes": 36388864,
+            "runtime": "3.14.7",
+            "transport": "stdlib_http_to_loopback_fixture",
+            "version": "working-tree",
+            "arm": "stratum",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 64274432,
+            "rss_samples": 29,
+            "seconds": 1.31,
+            "model_http_requests": 12,
+            "wire_cl100k_units": 12316,
+            "wire_bytes": 56676
+          },
+          {
+            "harness": "pi",
+            "version": "0.86.1",
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001",
+              "APPROVED_002",
+              "APPROVED_003",
+              "APPROVED_004",
+              "APPROVED_005",
+              "APPROVED_006",
+              "APPROVED_007",
+              "APPROVED_008",
+              "APPROVED_009",
+              "APPROVED_010",
+              "APPROVED_011"
+            ],
+            "peak_rss_bytes": 158367744,
+            "runtime": "v26.3.0",
+            "transport": "stock_openai_completions_to_loopback_fixture",
+            "compaction_enabled": true,
+            "tools": [
+              "read"
+            ],
+            "arm": "pi_targeted",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 158334976,
+            "rss_samples": 11,
+            "seconds": 0.496,
+            "model_http_requests": 24,
+            "wire_cl100k_units": 36420,
+            "wire_bytes": 143772
+          }
+        ],
+        "server_errors": [],
+        "source_hashes": {
+          "stratum/__init__.py": "0833ce3b1ffb04d361c03229971651952abb8fbe0089968b97882af90ef36b96",
+          "stratum/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+          "stratum/accounting.py": "99dcfa23a971e2f2330f80edc71a2c7eb97939ed6623adac11618958626d979d",
+          "stratum/cli.py": "6903e6234df5816e0a9bf78b8673118ad58428273f5e22fac6fbbd86efba68d8",
+          "stratum/codex_adapter.py": "d3439e33f892a28caa4ec1590d8b90473fe1e7955391599072d4ea1a89b7da32",
+          "stratum/coding.py": "250c1c9c5ff97051827a4be1c8f2184e4f688c0bfc7ae5cfcd2ddce0e6e51e17",
+          "stratum/compiler.py": "91d4fe129a43e1ed3c2777b8381832c1450d1185a0aa5d8cb6674bcff9fcc4e5",
+          "stratum/core.py": "797f6ce971f5a9b67f5a9e2d828f63e89b279e77abc60d4bf8208c1e95926f0e",
+          "stratum/dependencies.py": "da8b19a55913c34e28a4a5130ba82b54c9642bac6a26979c21de203322b9d7e3",
+          "stratum/lease.py": "33b7d268a44741a861af83c260d18a29c10cf31c243e679959be3f049b68ba74",
+          "stratum/model.py": "c92675460bb7cd0b14ed34761a47d5bca86d87d03effcd87bb9e389d4a4e10e8",
+          "stratum/semantic.py": "7d5e33d3f9c83077a0668d398f59269c8e3c38513975f9939165e41ac0f13eda",
+          "stratum/session.py": "d145115e6d4f5df694ac53f889f632790804a637be6305a17bd0808ea1558be1",
+          "stratum/signals.py": "5818ac480be2a3e737e8b3ade4ab31a160c3921a5b30a31221f7e598934dcb87",
+          "stratum/store.py": "8c9c8f6c1f1aac4757fe2b42dff5685baa3f422d3bba0ab0e9ef85cebf515596",
+          "stratum/workflow.py": "85e187d1ac8992e8e5db792ee030e026823b2b8ba7b98c608692804d05a04824",
+          "evals/native_context.py": "b70541e98927a679ba9cb692160965bbc6d9af5396e63aab410ea2174bc48875",
+          "evals/native_pi_worker.mjs": "53e37a0cc7baafecf893529db27115652b9021f079436f9b638e085dcbadbb53"
+        },
+        "limitations": [
+          "Actual native Pi SDK/read/provider path, but model decisions are scripted, not live reasoning.",
+          "Wire JSON cl100k units are not provider-billed input tokens; request framing is included.",
+          "Client RSS excludes the shared loopback model/measurement server, as remote model service memory would be excluded.",
+          "Peak process RSS and sampled process-tree RSS are separate; sampling can miss short-lived peaks.",
+          "Independent lookup questions in one native session; Stratum retains source/audit storage but compiles each objective separately.",
+          "Read-only SDK configuration with discovery disabled and default system prompt; not native interactive CLI defaults.",
+          "Only Pi compared here; does not establish superiority over all harnesses or coding quality."
+        ]
+      }
+    },
+    {
+      "run": "native-context-path-multiplier-pilot-v1",
+      "report": {
+        "suite": "native_runtime_scripted_lookup_trace",
+        "turns": 2,
+        "remote_model_calls": 0,
+        "requests": [
+          {
+            "arm": "pi_full",
+            "wire_bytes": 3079,
+            "wire_cl100k_units": 749,
+            "request_hash": "545464a89c06d05e375588834256d304de1d335abd171bb07c5deb8c7d66b2b7",
+            "messages": 2
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 17433,
+            "wire_cl100k_units": 3515,
+            "request_hash": "299b79864455ea7493a56ccd04fe65aae84a77709e49f0d30b6198f2004a3262",
+            "messages": 4
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 17610,
+            "wire_cl100k_units": 3558,
+            "request_hash": "c00dfeebc65301ba0c63e99760e0928a2a378a9659ebbce300f4e421f4d78691",
+            "messages": 6
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 31964,
+            "wire_cl100k_units": 6324,
+            "request_hash": "8ce4dcf68217ddd8a4a621f757cafacdf355e4f55704c41edf65f54fbb9e9938",
+            "messages": 8
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1031,
+            "request_hash": "53b0c5eb664e4c11b854c060b86a1af434741928c74b73ec1a6e3a2b2a7869d7",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1028,
+            "request_hash": "9bb6ddb34417adec3d41b81bbf5c71103f3755b137bc2ec600ad35a8c1b10bfb",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3079,
+            "wire_cl100k_units": 749,
+            "request_hash": "545464a89c06d05e375588834256d304de1d335abd171bb07c5deb8c7d66b2b7",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3401,
+            "wire_cl100k_units": 838,
+            "request_hash": "9971cfcf5c3857e70ee4b1e56af24368c3a23df94f93dcf4cb05a397c10825d6",
+            "messages": 4
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3578,
+            "wire_cl100k_units": 881,
+            "request_hash": "ccb482b6385a41b004f910d41e672d723f5e5b5d9729d5107bd95b5466ba1e1d",
+            "messages": 6
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3900,
+            "wire_cl100k_units": 970,
+            "request_hash": "ae495e1b51cb46584c97a281500129930997f1a5143ce9f718a07350f7ee7a51",
+            "messages": 8
+          }
+        ],
+        "results": [
+          {
+            "harness": "pi",
+            "version": "0.86.1",
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001"
+            ],
+            "peak_rss_bytes": 148078592,
+            "runtime": "v26.3.0",
+            "transport": "stock_openai_completions_to_loopback_fixture",
+            "compaction_enabled": true,
+            "tools": [
+              "read"
+            ],
+            "arm": "pi_full",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 147914752,
+            "rss_samples": 10,
+            "seconds": 0.445,
+            "model_http_requests": 4,
+            "wire_cl100k_units": 14146,
+            "wire_bytes": 70086
+          },
+          {
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001"
+            ],
+            "harness": "stratum",
+            "peak_rss_bytes": 30523392,
+            "runtime": "3.14.7",
+            "transport": "stdlib_http_to_loopback_fixture",
+            "version": "working-tree",
+            "arm": "stratum",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 55623680,
+            "rss_samples": 6,
+            "seconds": 0.274,
+            "model_http_requests": 2,
+            "wire_cl100k_units": 2059,
+            "wire_bytes": 9446
+          },
+          {
+            "harness": "pi",
+            "version": "0.86.1",
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001"
+            ],
+            "peak_rss_bytes": 148455424,
+            "runtime": "v26.3.0",
+            "transport": "stock_openai_completions_to_loopback_fixture",
+            "compaction_enabled": true,
+            "tools": [
+              "read"
+            ],
+            "arm": "pi_targeted",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 149913600,
+            "rss_samples": 10,
+            "seconds": 0.465,
+            "model_http_requests": 4,
+            "wire_cl100k_units": 3438,
+            "wire_bytes": 13958
+          }
+        ],
+        "server_errors": [],
+        "source_hashes": {
+          "stratum/__init__.py": "0833ce3b1ffb04d361c03229971651952abb8fbe0089968b97882af90ef36b96",
+          "stratum/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+          "stratum/accounting.py": "99dcfa23a971e2f2330f80edc71a2c7eb97939ed6623adac11618958626d979d",
+          "stratum/cli.py": "6903e6234df5816e0a9bf78b8673118ad58428273f5e22fac6fbbd86efba68d8",
+          "stratum/codex_adapter.py": "d3439e33f892a28caa4ec1590d8b90473fe1e7955391599072d4ea1a89b7da32",
+          "stratum/coding.py": "250c1c9c5ff97051827a4be1c8f2184e4f688c0bfc7ae5cfcd2ddce0e6e51e17",
+          "stratum/compiler.py": "91d4fe129a43e1ed3c2777b8381832c1450d1185a0aa5d8cb6674bcff9fcc4e5",
+          "stratum/core.py": "797f6ce971f5a9b67f5a9e2d828f63e89b279e77abc60d4bf8208c1e95926f0e",
+          "stratum/dependencies.py": "da8b19a55913c34e28a4a5130ba82b54c9642bac6a26979c21de203322b9d7e3",
+          "stratum/lease.py": "33b7d268a44741a861af83c260d18a29c10cf31c243e679959be3f049b68ba74",
+          "stratum/model.py": "c92675460bb7cd0b14ed34761a47d5bca86d87d03effcd87bb9e389d4a4e10e8",
+          "stratum/semantic.py": "7d5e33d3f9c83077a0668d398f59269c8e3c38513975f9939165e41ac0f13eda",
+          "stratum/session.py": "d145115e6d4f5df694ac53f889f632790804a637be6305a17bd0808ea1558be1",
+          "stratum/signals.py": "5818ac480be2a3e737e8b3ade4ab31a160c3921a5b30a31221f7e598934dcb87",
+          "stratum/store.py": "8c9c8f6c1f1aac4757fe2b42dff5685baa3f422d3bba0ab0e9ef85cebf515596",
+          "stratum/workflow.py": "85e187d1ac8992e8e5db792ee030e026823b2b8ba7b98c608692804d05a04824",
+          "evals/native_context.py": "b70541e98927a679ba9cb692160965bbc6d9af5396e63aab410ea2174bc48875",
+          "evals/native_pi_worker.mjs": "53e37a0cc7baafecf893529db27115652b9021f079436f9b638e085dcbadbb53"
+        },
+        "limitations": [
+          "Actual native Pi SDK/read/provider path, but model decisions are scripted, not live reasoning.",
+          "Wire JSON cl100k units are not provider-billed input tokens; request framing is included.",
+          "Client RSS excludes the shared loopback model/measurement server, as remote model service memory would be excluded.",
+          "Peak process RSS and sampled process-tree RSS are separate; sampling can miss short-lived peaks.",
+          "Independent lookup questions in one native session; Stratum retains source/audit storage but compiles each objective separately.",
+          "Read-only SDK configuration with discovery disabled and default system prompt; not native interactive CLI defaults.",
+          "Only Pi compared here; does not establish superiority over all harnesses or coding quality."
+        ]
+      }
+    },
+    {
+      "run": "native-context-fresh-baseline-v1",
+      "report": {
+        "suite": "native_runtime_scripted_lookup_trace",
+        "turns": 12,
+        "remote_model_calls": 0,
+        "requests": [
+          {
+            "arm": "pi_full",
+            "wire_bytes": 3072,
+            "wire_cl100k_units": 748,
+            "request_hash": "ec403817bac373d7929ddff71359c90e6e756bce482f607c74bdeff7335909a7",
+            "messages": 2
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 17426,
+            "wire_cl100k_units": 3514,
+            "request_hash": "6d11e162ab694bb2638e7709e69f37171ba8d95a9cd89f3e02bd4ad17eb1f5c6",
+            "messages": 4
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 17603,
+            "wire_cl100k_units": 3557,
+            "request_hash": "3dfdd571234c5558352809b5c890614c1641676fe6afff06ee13e89871542a14",
+            "messages": 6
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 31957,
+            "wire_cl100k_units": 6323,
+            "request_hash": "a2769ae1432964d7e8047bb126b95256bbba130c185f061700e0c4ccf94a5a31",
+            "messages": 8
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 32134,
+            "wire_cl100k_units": 6366,
+            "request_hash": "37f5f0d9b64bceb8f152d508881ff03d9f892bee55512dbe9621cc9057a36919",
+            "messages": 10
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 46488,
+            "wire_cl100k_units": 9132,
+            "request_hash": "f268dbb7a7a3cb555c1a76d716b8f78606ca6ed3d8f244fc0bdb0bcd7776a9ef",
+            "messages": 12
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 46665,
+            "wire_cl100k_units": 9175,
+            "request_hash": "bf2b09b5b41c49f9b2d5de5cb32eec516a209ca7d436862a89212397ff1944ac",
+            "messages": 14
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 61019,
+            "wire_cl100k_units": 11941,
+            "request_hash": "764cbd6c34358d460b432ce352cda60c827ef493840895b1c807ff8f3127f8cc",
+            "messages": 16
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 61196,
+            "wire_cl100k_units": 11984,
+            "request_hash": "3b2ea9a6797d918bcf6e5968ffe2b604c561ee58fda031ab6f5b26536e7d396c",
+            "messages": 18
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 75550,
+            "wire_cl100k_units": 14750,
+            "request_hash": "66a309c631e711d398041da693bb6c6d48d0f53c4d434a993cfb5bb0a06c1519",
+            "messages": 20
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 75727,
+            "wire_cl100k_units": 14793,
+            "request_hash": "2919946009a11bec870f845ecfeb83b07b1b128386224adb8ab62386268f5276",
+            "messages": 22
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 90083,
+            "wire_cl100k_units": 17559,
+            "request_hash": "a9a0326bbad239144e66c946ca22573a80a268912e9db7a1a14d073a63bea5b7",
+            "messages": 24
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 90260,
+            "wire_cl100k_units": 17602,
+            "request_hash": "5c9cf4cc3a80be387e31ff33dc56db180390c21a9f6671cb71e6a36f6717cc4d",
+            "messages": 26
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 104616,
+            "wire_cl100k_units": 20368,
+            "request_hash": "18c530a7e350e36143ee8fb4ca75d5196b577677eac91e26b356e60086ae048a",
+            "messages": 28
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 104793,
+            "wire_cl100k_units": 20411,
+            "request_hash": "3ed46284446dd329c299f6c4d808252b6622ff7525dc58256ccaca03c581eb0a",
+            "messages": 30
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 119149,
+            "wire_cl100k_units": 23177,
+            "request_hash": "49115d757e34f828ab4c408fc3ab7438abe9784214eb2a20089dfb052b9117df",
+            "messages": 32
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 119326,
+            "wire_cl100k_units": 23220,
+            "request_hash": "acd56f0ceefdd81d48b82eef0cc429a62d17e3950c07d0381eda4243a689867b",
+            "messages": 34
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 133682,
+            "wire_cl100k_units": 25986,
+            "request_hash": "a867ab71e9fd0fdb49da38ffd5c4f0f4a6c55c92a4890a6c82181421ac970ca3",
+            "messages": 36
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 133859,
+            "wire_cl100k_units": 26029,
+            "request_hash": "52d2e9509d4748e0ea4feb7673c116eaa4d3556de35a750256c62b61695d60a9",
+            "messages": 38
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 148215,
+            "wire_cl100k_units": 28795,
+            "request_hash": "8793c733fa3487c9bb397feb582a9682218e6377da17dc3e563adebe119f9c41",
+            "messages": 40
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 148392,
+            "wire_cl100k_units": 28838,
+            "request_hash": "70ce2a9c775a24c1d56197f29714244c42cec06df732b27aa3cb03bd3be65c00",
+            "messages": 42
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 162748,
+            "wire_cl100k_units": 31604,
+            "request_hash": "a6743fe34e938f01e3bd4c54fb84f0a02bfa9beeb080c73c3b56c6ef7b8f3d5b",
+            "messages": 44
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 162925,
+            "wire_cl100k_units": 31647,
+            "request_hash": "4e9584513e6a03781f03a08b8c9cf478979d787c635a3bae2c967c291f4dfa0e",
+            "messages": 46
+          },
+          {
+            "arm": "pi_full",
+            "wire_bytes": 177281,
+            "wire_cl100k_units": 34413,
+            "request_hash": "a71c56bddc1b911211a0f5f4263a424b49dff126b873f9fff6f281e9bb2480d5",
+            "messages": 48
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1031,
+            "request_hash": "53b0c5eb664e4c11b854c060b86a1af434741928c74b73ec1a6e3a2b2a7869d7",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1028,
+            "request_hash": "9bb6ddb34417adec3d41b81bbf5c71103f3755b137bc2ec600ad35a8c1b10bfb",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1027,
+            "request_hash": "3d74b933c8b0b7065d488573b11fa920ac1ba59d166b472cda6cf120d9e13a1a",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1030,
+            "request_hash": "28292d35330fceed03379d5b36b5423b78c0e566a8efde29394f5934a970f145",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1023,
+            "request_hash": "859883e921d345d3190e294a6bd6f0e849e26d50df98190a64b8191d0b1a57f8",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1029,
+            "request_hash": "efe3142728a49ef22d1ac79c0e7b0b0b5bdf86a799228edbb4497e977684ce55",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1023,
+            "request_hash": "f4d0372eade6a80dadce80c1dcfc8690ed963735b3cc205b33836c439400d189",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1023,
+            "request_hash": "e4e468a12462c80ef6cef30c20414b96fef5c32d5b45a1e6846637fb343e3902",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1025,
+            "request_hash": "1c2e169ebefe761a88bcf4539ad272953cc1641731ce429d5a76f73911067d69",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1019,
+            "request_hash": "e6ba7c8cf8ca3046f5ccdccda43a560ba34e0a3925a52e8487e3138b01bd2f74",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1024,
+            "request_hash": "2b3e810f682d7706139f96a5bd037b0419a314f1c65fb1a2d85733d578a387e7",
+            "messages": 2
+          },
+          {
+            "arm": "stratum",
+            "wire_bytes": 4723,
+            "wire_cl100k_units": 1034,
+            "request_hash": "8f4612edfa0c350d062dcdc8e9e44f05b09235b21882a4127b83d831cd30fe65",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3072,
+            "wire_cl100k_units": 748,
+            "request_hash": "ec403817bac373d7929ddff71359c90e6e756bce482f607c74bdeff7335909a7",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3396,
+            "wire_cl100k_units": 837,
+            "request_hash": "a0aa9eb4ef9c4c28db6678bf3b06a05773219c64cde833cf97cba2c5a4775b8f",
+            "messages": 4
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3573,
+            "wire_cl100k_units": 880,
+            "request_hash": "6b8e50f28aa663ca1e7348ac439b165cd7809b555800e21ea335ee03ab0f468b",
+            "messages": 6
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 3897,
+            "wire_cl100k_units": 969,
+            "request_hash": "d736949e00149f4554425892336d30dca3e64f490b0f2027b2d9b9c5024e8347",
+            "messages": 8
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 4074,
+            "wire_cl100k_units": 1012,
+            "request_hash": "1e4975f4db0b3b1b299e5eaab4411741829aacffe987835ddc470a17cfd4bcd7",
+            "messages": 10
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 4398,
+            "wire_cl100k_units": 1101,
+            "request_hash": "fb6953262f58459899c73a34f4e6afba1902d1beabd6710a5c4d87725b02aee9",
+            "messages": 12
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 4575,
+            "wire_cl100k_units": 1144,
+            "request_hash": "bd35c5d7298b91586fc93b582feee0c5f229dc62cecbac195d533de6c9808c61",
+            "messages": 14
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 4899,
+            "wire_cl100k_units": 1233,
+            "request_hash": "90459571afc30d366855713cf6d4d711ec5ff48debbfa252853f8a282357fcf0",
+            "messages": 16
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 5076,
+            "wire_cl100k_units": 1276,
+            "request_hash": "88c75020e55d06476aac6bb7c9edfb508ddd3c9c23493e51ce8d5f75edb928de",
+            "messages": 18
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 5400,
+            "wire_cl100k_units": 1365,
+            "request_hash": "70c12f81193129440c80aab024a0e588822ccb6bf2e73e190110522bad95cc2d",
+            "messages": 20
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 5577,
+            "wire_cl100k_units": 1408,
+            "request_hash": "ba88f827d0174c474f7334eea5165855c95d169e39f3fabec9f122a14c70e472",
+            "messages": 22
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 5901,
+            "wire_cl100k_units": 1497,
+            "request_hash": "1c6ef274acb72c9be703d56bd719303fbdd16d7b18e5bb26c981c42d6540fa08",
+            "messages": 24
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 6078,
+            "wire_cl100k_units": 1540,
+            "request_hash": "a60e6817b9e9cc5259fd896986ba482117dde59b104c0520b8d3c9dd5f9c5d20",
+            "messages": 26
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 6402,
+            "wire_cl100k_units": 1629,
+            "request_hash": "63828e2709ea93c3a6e179f858209c9ccce2bd7fa81569f5eb184cdeccf8e066",
+            "messages": 28
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 6579,
+            "wire_cl100k_units": 1672,
+            "request_hash": "9d56265ca727d917e53a1003b60043e73e84a573ad47a1a8a7020ec0af8fc40a",
+            "messages": 30
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 6903,
+            "wire_cl100k_units": 1761,
+            "request_hash": "d98cd88ad552c5148394d0f21336559f9c4c33bd6fa48a45f8e52c5b5b13e80b",
+            "messages": 32
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 7080,
+            "wire_cl100k_units": 1804,
+            "request_hash": "9f03c786bb7996e1247967b872e670b94c55ebfb8439a880d515b683fa37919e",
+            "messages": 34
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 7404,
+            "wire_cl100k_units": 1893,
+            "request_hash": "ef3130db9b4a50fca639e04412d0f3eff833d2447f3a415b993105b1b3b64db2",
+            "messages": 36
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 7581,
+            "wire_cl100k_units": 1936,
+            "request_hash": "ca2600d711907001f21ec3ce4fb7f937c4e91ff2b26771a03dae3d9fab6da0b4",
+            "messages": 38
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 7905,
+            "wire_cl100k_units": 2025,
+            "request_hash": "4b2d73cac1b8524bb47a7ba8fc0376c9a286e3d5c061ac919ccc2c44a1baf555",
+            "messages": 40
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 8082,
+            "wire_cl100k_units": 2068,
+            "request_hash": "78e0b82f295cc2cf124c56228bb22d79d3910d23e1efedb29d75e0b65edf48f5",
+            "messages": 42
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 8406,
+            "wire_cl100k_units": 2157,
+            "request_hash": "6b2e69d2d331d110998a9644d869b4222f571da7fcdc891c725b64f327253158",
+            "messages": 44
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 8583,
+            "wire_cl100k_units": 2200,
+            "request_hash": "3ea11422b03d7872c0d0848c528b8c382df8b80ba383131699f94ff1cda60005",
+            "messages": 46
+          },
+          {
+            "arm": "pi_targeted",
+            "wire_bytes": 8907,
+            "wire_cl100k_units": 2289,
+            "request_hash": "39757941207ada00804351b0554b82db9d738688a3b49f82e75ee1f7a28dc5aa",
+            "messages": 48
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3072,
+            "wire_cl100k_units": 748,
+            "request_hash": "ec403817bac373d7929ddff71359c90e6e756bce482f607c74bdeff7335909a7",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3396,
+            "wire_cl100k_units": 837,
+            "request_hash": "c2f44b88df220c571520e2b8719e39355750e517f5c16f53478c78461335b71c",
+            "messages": 4
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3072,
+            "wire_cl100k_units": 748,
+            "request_hash": "dee2982c2ed484c1dda36c0d57021a6cdd36ce9c9bed9e53560dd7cd601d0b45",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3396,
+            "wire_cl100k_units": 837,
+            "request_hash": "ceb868edbb3d2f4a4821a9615e949fdd60b16117367aca6e50ac69730471c35b",
+            "messages": 4
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3072,
+            "wire_cl100k_units": 748,
+            "request_hash": "b6668d3d36866e7c1b30a0bee3f0c4141d510ca2cbcfab614dcf6ebec0fe049d",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3396,
+            "wire_cl100k_units": 837,
+            "request_hash": "478d405ab28e2d6403a660d2509845bdc8fa99cbbca92bb14560415a1e8f9559",
+            "messages": 4
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3072,
+            "wire_cl100k_units": 748,
+            "request_hash": "28a39982f19440f8d2286d2cba0a9c8dfb1dc7b959c25f2045dff519f61c0918",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3396,
+            "wire_cl100k_units": 837,
+            "request_hash": "d9428c719a130375c5d8ed118b282935478ef80cf67eb1b5f3671819bc463218",
+            "messages": 4
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3072,
+            "wire_cl100k_units": 748,
+            "request_hash": "0ba95bf37bda33af3ced89955a5e319afd582440bfac3a2305de89beb60a8337",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3396,
+            "wire_cl100k_units": 837,
+            "request_hash": "0b27225d90a5fea687038c611bfcf943571a6f83e93a92c73079c3b8ad345278",
+            "messages": 4
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3072,
+            "wire_cl100k_units": 748,
+            "request_hash": "db90fdf66f781eb3b64475af1c5503060f5da48e2882fdfc085e08a3420ea1b7",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3396,
+            "wire_cl100k_units": 837,
+            "request_hash": "7ab88841f3577cfd6b345f8a8a0badec705d83904bd7e6ab74f95b210870f46b",
+            "messages": 4
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3072,
+            "wire_cl100k_units": 748,
+            "request_hash": "a75c5c083c9fac89da2f58828c8fd00858ed3e34a528a78928708a6c2ef8fde2",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3396,
+            "wire_cl100k_units": 837,
+            "request_hash": "0afb50f2efa17928ceefbeab125d0b1459c353a70990299840a4d61726fdf1a1",
+            "messages": 4
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3072,
+            "wire_cl100k_units": 748,
+            "request_hash": "a8ac5586b39ed1d56eb9dc4945368887ff52f10b9b8b33afcf0b3d742fd0af81",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3396,
+            "wire_cl100k_units": 837,
+            "request_hash": "4d70cafab0f5b4ae2b71ce74e2be3bcadc3bb15c233015d4cabede1057c0623d",
+            "messages": 4
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3072,
+            "wire_cl100k_units": 748,
+            "request_hash": "5ee2bbe2e9b6e8fcfa0ccbe4b11d9e9e2350e55aae73bf12ef9d50f2b36d698e",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3396,
+            "wire_cl100k_units": 837,
+            "request_hash": "1e3748e19da2d52afa2257584206196003b7bdf875acca850703b5a364bd573c",
+            "messages": 4
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3072,
+            "wire_cl100k_units": 748,
+            "request_hash": "cf59208831933062c24378e88e5af6fb51b7d1de7bdea3258224a0032a64b00a",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3396,
+            "wire_cl100k_units": 837,
+            "request_hash": "4769d08d3f3aa4c0fa68a3c63356405ead5b59c05f5d71c21a82b9ed45759d67",
+            "messages": 4
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3072,
+            "wire_cl100k_units": 748,
+            "request_hash": "a6e38d20374bb477e8f7fcac13c30ef333d8544c5e094de159bcd7508ffdd990",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3396,
+            "wire_cl100k_units": 837,
+            "request_hash": "3f3429d0edec34844f2996171d3da83f0084a736cd84e72a3cf100b4e0bb7f4d",
+            "messages": 4
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3072,
+            "wire_cl100k_units": 748,
+            "request_hash": "9b32a889843e0369e62fd70014e582534aaf26a92d392302ab2e7fefe7720baa",
+            "messages": 2
+          },
+          {
+            "arm": "pi_targeted_fresh",
+            "wire_bytes": 3396,
+            "wire_cl100k_units": 837,
+            "request_hash": "3ac1ef7c69c58d69343566288ba861865b64b58ab09e463a7e6ae308f9ac52d5",
+            "messages": 4
+          }
+        ],
+        "results": [
+          {
+            "harness": "pi",
+            "version": "0.86.1",
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001",
+              "APPROVED_002",
+              "APPROVED_003",
+              "APPROVED_004",
+              "APPROVED_005",
+              "APPROVED_006",
+              "APPROVED_007",
+              "APPROVED_008",
+              "APPROVED_009",
+              "APPROVED_010",
+              "APPROVED_011"
+            ],
+            "peak_rss_bytes": 162643968,
+            "runtime": "v26.3.0",
+            "transport": "stock_openai_completions_to_loopback_fixture",
+            "compaction_enabled": true,
+            "history": "persistent",
+            "tools": [
+              "read"
+            ],
+            "arm": "pi_full",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 161693696,
+            "rss_samples": 14,
+            "seconds": 0.643,
+            "model_http_requests": 24,
+            "wire_cl100k_units": 421932,
+            "wire_bytes": 2164166
+          },
+          {
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001",
+              "APPROVED_002",
+              "APPROVED_003",
+              "APPROVED_004",
+              "APPROVED_005",
+              "APPROVED_006",
+              "APPROVED_007",
+              "APPROVED_008",
+              "APPROVED_009",
+              "APPROVED_010",
+              "APPROVED_011"
+            ],
+            "harness": "stratum",
+            "peak_rss_bytes": 37683200,
+            "runtime": "3.14.7",
+            "transport": "stdlib_http_to_loopback_fixture",
+            "version": "working-tree",
+            "arm": "stratum",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 65339392,
+            "rss_samples": 33,
+            "seconds": 1.501,
+            "model_http_requests": 12,
+            "wire_cl100k_units": 12316,
+            "wire_bytes": 56676
+          },
+          {
+            "harness": "pi",
+            "version": "0.86.1",
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001",
+              "APPROVED_002",
+              "APPROVED_003",
+              "APPROVED_004",
+              "APPROVED_005",
+              "APPROVED_006",
+              "APPROVED_007",
+              "APPROVED_008",
+              "APPROVED_009",
+              "APPROVED_010",
+              "APPROVED_011"
+            ],
+            "peak_rss_bytes": 157925376,
+            "runtime": "v26.3.0",
+            "transport": "stock_openai_completions_to_loopback_fixture",
+            "compaction_enabled": true,
+            "history": "persistent",
+            "tools": [
+              "read"
+            ],
+            "arm": "pi_targeted",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 157925376,
+            "rss_samples": 11,
+            "seconds": 0.506,
+            "model_http_requests": 24,
+            "wire_cl100k_units": 36444,
+            "wire_bytes": 143748
+          },
+          {
+            "harness": "pi",
+            "version": "0.86.1",
+            "answers": [
+              "APPROVED_000",
+              "APPROVED_001",
+              "APPROVED_002",
+              "APPROVED_003",
+              "APPROVED_004",
+              "APPROVED_005",
+              "APPROVED_006",
+              "APPROVED_007",
+              "APPROVED_008",
+              "APPROVED_009",
+              "APPROVED_010",
+              "APPROVED_011"
+            ],
+            "peak_rss_bytes": 156270592,
+            "runtime": "v26.3.0",
+            "transport": "stock_openai_completions_to_loopback_fixture",
+            "compaction_enabled": true,
+            "history": "fresh_per_question",
+            "tools": [
+              "read"
+            ],
+            "arm": "pi_targeted_fresh",
+            "answers_correct": true,
+            "sampled_tree_peak_rss_bytes": 154451968,
+            "rss_samples": 10,
+            "seconds": 0.469,
+            "model_http_requests": 24,
+            "wire_cl100k_units": 19020,
+            "wire_bytes": 77616
+          }
+        ],
+        "server_errors": [],
+        "source_hashes": {
+          "stratum/__init__.py": "0833ce3b1ffb04d361c03229971651952abb8fbe0089968b97882af90ef36b96",
+          "stratum/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+          "stratum/accounting.py": "99dcfa23a971e2f2330f80edc71a2c7eb97939ed6623adac11618958626d979d",
+          "stratum/cli.py": "6903e6234df5816e0a9bf78b8673118ad58428273f5e22fac6fbbd86efba68d8",
+          "stratum/codex_adapter.py": "d3439e33f892a28caa4ec1590d8b90473fe1e7955391599072d4ea1a89b7da32",
+          "stratum/coding.py": "250c1c9c5ff97051827a4be1c8f2184e4f688c0bfc7ae5cfcd2ddce0e6e51e17",
+          "stratum/compiler.py": "91d4fe129a43e1ed3c2777b8381832c1450d1185a0aa5d8cb6674bcff9fcc4e5",
+          "stratum/core.py": "797f6ce971f5a9b67f5a9e2d828f63e89b279e77abc60d4bf8208c1e95926f0e",
+          "stratum/dependencies.py": "da8b19a55913c34e28a4a5130ba82b54c9642bac6a26979c21de203322b9d7e3",
+          "stratum/lease.py": "33b7d268a44741a861af83c260d18a29c10cf31c243e679959be3f049b68ba74",
+          "stratum/model.py": "c92675460bb7cd0b14ed34761a47d5bca86d87d03effcd87bb9e389d4a4e10e8",
+          "stratum/semantic.py": "7d5e33d3f9c83077a0668d398f59269c8e3c38513975f9939165e41ac0f13eda",
+          "stratum/session.py": "d145115e6d4f5df694ac53f889f632790804a637be6305a17bd0808ea1558be1",
+          "stratum/signals.py": "5818ac480be2a3e737e8b3ade4ab31a160c3921a5b30a31221f7e598934dcb87",
+          "stratum/store.py": "8c9c8f6c1f1aac4757fe2b42dff5685baa3f422d3bba0ab0e9ef85cebf515596",
+          "stratum/workflow.py": "85e187d1ac8992e8e5db792ee030e026823b2b8ba7b98c608692804d05a04824",
+          "evals/native_context.py": "1fbe834807366d8e8137ffa77a834e48f9df56b570c7ea42507530a6e8409cdb",
+          "evals/native_pi_worker.mjs": "2a6e2e8de01a0f8f9dc39572a27f5c60ccae4d2ecac32e922147e33419b8bea6"
+        },
+        "limitations": [
+          "Actual native Pi SDK/read/provider path, but model decisions are scripted, not live reasoning.",
+          "Wire JSON cl100k units are not provider-billed input tokens; request framing is included.",
+          "Client RSS excludes the shared loopback model/measurement server, as remote model service memory would be excluded.",
+          "Peak process RSS and sampled process-tree RSS are separate; sampling can miss short-lived peaks.",
+          "Independent lookup questions in one native session; Stratum retains source/audit storage but compiles each objective separately.",
+          "pi_targeted_fresh resets native Pi session state per independent question; runtime/provider setup is reused.",
+          "Read-only SDK configuration with discovery disabled and default system prompt; not native interactive CLI defaults.",
+          "Only Pi compared here; does not establish superiority over all harnesses or coding quality."
+        ]
+      }
+    }
+  ]
+}

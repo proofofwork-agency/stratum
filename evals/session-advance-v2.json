@@ -1,0 +1,768 @@
+{
+  "suite": "scripted_cross_file_protocol_ablation",
+  "meter": "cl100k_base",
+  "remote_model_calls": 0,
+  "all_correct": true,
+  "totals": {
+    "separate": {
+      "calls": 39,
+      "owned_input_units": 22435,
+      "output_bytes": 6334
+    },
+    "advance": {
+      "calls": 22,
+      "owned_input_units": 13652,
+      "output_bytes": 6266
+    }
+  },
+  "runs": [
+    {
+      "arm": "separate",
+      "chain_length": 1,
+      "corpus_hashes": {
+        "record_00.txt": "2e19f6dcec3e8238b8cc8ff3cbd900f89e752017a234363ea8e9a14da0fa7b77"
+      },
+      "expected": {
+        "record_00.txt": "VALUE_913048"
+      },
+      "correct": true,
+      "status": "answered_unverified",
+      "error": null,
+      "adapter_invocations": 1,
+      "owned_input_units": 383,
+      "output_bytes": 155,
+      "packets": [
+        {
+          "request_hash": "2eee9fdfb2d661fd35469735d7e4e4b123a673b8766adbd1ff14b5f655c092b8",
+          "input_units": 383,
+          "decisions": 0,
+          "evidence_paths": [
+            "record_00.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "advance",
+      "chain_length": 1,
+      "corpus_hashes": {
+        "record_00.txt": "2e19f6dcec3e8238b8cc8ff3cbd900f89e752017a234363ea8e9a14da0fa7b77"
+      },
+      "expected": {
+        "record_00.txt": "VALUE_913048"
+      },
+      "correct": true,
+      "status": "answered_unverified",
+      "error": null,
+      "adapter_invocations": 1,
+      "owned_input_units": 452,
+      "output_bytes": 155,
+      "packets": [
+        {
+          "request_hash": "73503c418540ae703fb52b10de2ebbdecfb33ffa3933c03b228e374ef3e47935",
+          "input_units": 452,
+          "decisions": 0,
+          "evidence_paths": [
+            "record_00.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "separate",
+      "chain_length": 2,
+      "corpus_hashes": {
+        "record_00.txt": "c4d2f6c4ecd8c356bf76fe5831697dc1c07b937bb5ce1c263708fecf3ef11bcf",
+        "record_01.txt": "4919c5dbb7c326fe97a837deb6ce00a3d8746ca88499ae7fdfd74c4c792857b2"
+      },
+      "expected": {
+        "record_00.txt": "VALUE_253482",
+        "record_01.txt": "VALUE_038544"
+      },
+      "correct": true,
+      "status": "answered_unverified",
+      "error": null,
+      "adapter_invocations": 3,
+      "owned_input_units": 1251,
+      "output_bytes": 482,
+      "packets": [
+        {
+          "request_hash": "dfdf045bd49619898c4db92439629ba215a12aaa3f1e5cb43b5aacfc7825cf7d",
+          "input_units": 380,
+          "decisions": 0,
+          "evidence_paths": [
+            "record_00.txt"
+          ]
+        },
+        {
+          "request_hash": "e6531126889badf5abfc2fe35a73fb551268172c778c282f30faf051cda0b8fb",
+          "input_units": 443,
+          "decisions": 1,
+          "evidence_paths": [
+            "record_00.txt"
+          ]
+        },
+        {
+          "request_hash": "c199a4c21babe1b7da58f6b0529a92d2fd3cd300075e9fb323fe0a291e43f1f1",
+          "input_units": 428,
+          "decisions": 1,
+          "evidence_paths": [
+            "record_01.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "advance",
+      "chain_length": 2,
+      "corpus_hashes": {
+        "record_00.txt": "c4d2f6c4ecd8c356bf76fe5831697dc1c07b937bb5ce1c263708fecf3ef11bcf",
+        "record_01.txt": "4919c5dbb7c326fe97a837deb6ce00a3d8746ca88499ae7fdfd74c4c792857b2"
+      },
+      "expected": {
+        "record_00.txt": "VALUE_253482",
+        "record_01.txt": "VALUE_038544"
+      },
+      "correct": true,
+      "status": "answered_unverified",
+      "error": null,
+      "adapter_invocations": 2,
+      "owned_input_units": 946,
+      "output_bytes": 478,
+      "packets": [
+        {
+          "request_hash": "791036f9724bc58c71be79d15abd33b5f0d8d6b1ef42faca973ea62577adb9d8",
+          "input_units": 449,
+          "decisions": 0,
+          "evidence_paths": [
+            "record_00.txt"
+          ]
+        },
+        {
+          "request_hash": "6f01236e3b5ecdefe49b08692878f48369bb44b8349b35462e34e074790045f3",
+          "input_units": 497,
+          "decisions": 1,
+          "evidence_paths": [
+            "record_01.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "separate",
+      "chain_length": 3,
+      "corpus_hashes": {
+        "record_00.txt": "abfe0d6090f3d617876c16be6c712ad582b0b123a6265be0f0fb3ad004324653",
+        "record_01.txt": "7f4c06e13f7ffb8fb5244dda2baeb7f5630ec4a6614ff74256f27280277b9a65",
+        "record_02.txt": "4bf125e025e21bc65acc576c86640a11704f24b473d297964eee6076d99120cc"
+      },
+      "expected": {
+        "record_00.txt": "VALUE_199696",
+        "record_01.txt": "VALUE_081557",
+        "record_02.txt": "VALUE_867712"
+      },
+      "correct": true,
+      "status": "answered_unverified",
+      "error": null,
+      "adapter_invocations": 5,
+      "owned_input_units": 2219,
+      "output_bytes": 809,
+      "packets": [
+        {
+          "request_hash": "2fb566963ad06ed49e4b84f5fe4f19ddc2aec405d734f652dcddc774f1937b66",
+          "input_units": 378,
+          "decisions": 0,
+          "evidence_paths": [
+            "record_00.txt"
+          ]
+        },
+        {
+          "request_hash": "fe4937ae8f5aff6b5d031620b75278caf6de4f76ced139b9deed7c35cf714857",
+          "input_units": 441,
+          "decisions": 1,
+          "evidence_paths": [
+            "record_00.txt"
+          ]
+        },
+        {
+          "request_hash": "531438bd12b3eb024a234d2ba5bf815aae68e734d40f6a00ce1b1958c9bbef5a",
+          "input_units": 428,
+          "decisions": 1,
+          "evidence_paths": [
+            "record_01.txt"
+          ]
+        },
+        {
+          "request_hash": "3b9effb1d935d61a5f6dc1b1799aaba414f13e07d9d85c936a2fc872cced749a",
+          "input_units": 488,
+          "decisions": 2,
+          "evidence_paths": [
+            "record_01.txt"
+          ]
+        },
+        {
+          "request_hash": "840c1022c6f2c3aea77ddc1480a23a1482a7340396bc92f5c0cef05f33e6c1a4",
+          "input_units": 484,
+          "decisions": 2,
+          "evidence_paths": [
+            "record_02.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "advance",
+      "chain_length": 3,
+      "corpus_hashes": {
+        "record_00.txt": "abfe0d6090f3d617876c16be6c712ad582b0b123a6265be0f0fb3ad004324653",
+        "record_01.txt": "7f4c06e13f7ffb8fb5244dda2baeb7f5630ec4a6614ff74256f27280277b9a65",
+        "record_02.txt": "4bf125e025e21bc65acc576c86640a11704f24b473d297964eee6076d99120cc"
+      },
+      "expected": {
+        "record_00.txt": "VALUE_199696",
+        "record_01.txt": "VALUE_081557",
+        "record_02.txt": "VALUE_867712"
+      },
+      "correct": true,
+      "status": "answered_unverified",
+      "error": null,
+      "adapter_invocations": 3,
+      "owned_input_units": 1497,
+      "output_bytes": 801,
+      "packets": [
+        {
+          "request_hash": "efa42aaed4b109baaa43273a09a8cdf85f3c12fcee49193e3eea6f2824f6d066",
+          "input_units": 447,
+          "decisions": 0,
+          "evidence_paths": [
+            "record_00.txt"
+          ]
+        },
+        {
+          "request_hash": "976c9d98817f32b0d5811771748177a64c989b2eef558f9b955833d27f573ad7",
+          "input_units": 497,
+          "decisions": 1,
+          "evidence_paths": [
+            "record_01.txt"
+          ]
+        },
+        {
+          "request_hash": "395d75cc325fa96290763cc5f09013b54274ef5a0bc5f1c202826a9befd2028f",
+          "input_units": 553,
+          "decisions": 2,
+          "evidence_paths": [
+            "record_02.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "separate",
+      "chain_length": 6,
+      "corpus_hashes": {
+        "record_00.txt": "091c68d481e319b032b8a3ff7016b3833ff10c20cb9e5b7c268bda98dbb8a9d3",
+        "record_01.txt": "4caad62d537abfe5d0726360e04cbe9c04bca851f3babdd026c2bddb2b803478",
+        "record_02.txt": "e57545655189e49c6ef958cd026351fd3a3805b2840f51cc60b2f6d4287e4462",
+        "record_03.txt": "f6d75c169f215641074ef8dbc1274ba132c655929193ff09c68ac1735ef36941",
+        "record_04.txt": "848e778ca799ae7d11051a0ab926992e29ddd74a0d945b34c65beb632b40f54c",
+        "record_05.txt": "12ead554d41bfa5e5e9fc6d712db044a00b0ac76b393ac959f83833e1a63adc6"
+      },
+      "expected": {
+        "record_00.txt": "VALUE_047685",
+        "record_01.txt": "VALUE_909951",
+        "record_02.txt": "VALUE_752451",
+        "record_03.txt": "VALUE_165149",
+        "record_04.txt": "VALUE_397515",
+        "record_05.txt": "VALUE_365796"
+      },
+      "correct": true,
+      "status": "answered_unverified",
+      "error": null,
+      "adapter_invocations": 11,
+      "owned_input_units": 5907,
+      "output_bytes": 1790,
+      "packets": [
+        {
+          "request_hash": "728e1aa5aaa2b0dc07b94ea44bbceab8999f60485107b91ee8ae4b96f4c2efe6",
+          "input_units": 379,
+          "decisions": 0,
+          "evidence_paths": [
+            "record_00.txt"
+          ]
+        },
+        {
+          "request_hash": "43d0b798b5cbc83cc81fc68fa4493433211ed8dc64a8080b9eba9830dc8fbb53",
+          "input_units": 675,
+          "decisions": 5,
+          "evidence_paths": [
+            "record_04.txt"
+          ]
+        },
+        {
+          "request_hash": "c2fa83a47b8cb9f8f2588bd51a204b190f7f8fa7a1858788e27a3476405ec80b",
+          "input_units": 676,
+          "decisions": 5,
+          "evidence_paths": [
+            "record_05.txt"
+          ]
+        },
+        {
+          "request_hash": "3004e9df593e6484506c068fe63e6acbca614b8a6a4eac67a2c9927e8f222247",
+          "input_units": 438,
+          "decisions": 1,
+          "evidence_paths": [
+            "record_00.txt"
+          ]
+        },
+        {
+          "request_hash": "1142dd3cf65ed360109b577e0fc5d9c7fad244a1ad88c13f42a8de63b30e2288",
+          "input_units": 424,
+          "decisions": 1,
+          "evidence_paths": [
+            "record_01.txt"
+          ]
+        },
+        {
+          "request_hash": "92690f668687a212ca7f25e6388c7b904f6411fce6035af209f8e4f535a3ea8f",
+          "input_units": 486,
+          "decisions": 2,
+          "evidence_paths": [
+            "record_01.txt"
+          ]
+        },
+        {
+          "request_hash": "f9542c4d0de8972bdf2067e874e54e21791121a52c4c9eee4e3070b2c0c9101c",
+          "input_units": 492,
+          "decisions": 2,
+          "evidence_paths": [
+            "record_02.txt"
+          ]
+        },
+        {
+          "request_hash": "039f1e6439174b4bbc75b5d4d0ed1f5e7ac1eeab782c411a54ece40dd49d5b5b",
+          "input_units": 560,
+          "decisions": 3,
+          "evidence_paths": [
+            "record_02.txt"
+          ]
+        },
+        {
+          "request_hash": "c407bf8ba2f03ef65e421476fc421ebea6ece7e9502925b2a057fe8e27b0814e",
+          "input_units": 550,
+          "decisions": 3,
+          "evidence_paths": [
+            "record_03.txt"
+          ]
+        },
+        {
+          "request_hash": "bc478e4aef1015754a607e60b1b885890ff68c871bc942bcbc3f17e679c6c419",
+          "input_units": 613,
+          "decisions": 4,
+          "evidence_paths": [
+            "record_03.txt"
+          ]
+        },
+        {
+          "request_hash": "6d31d72a0990945abce645ba30e32f46cbed6db37f8e7a58281fc0dc23b342a0",
+          "input_units": 614,
+          "decisions": 4,
+          "evidence_paths": [
+            "record_04.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "advance",
+      "chain_length": 6,
+      "corpus_hashes": {
+        "record_00.txt": "091c68d481e319b032b8a3ff7016b3833ff10c20cb9e5b7c268bda98dbb8a9d3",
+        "record_01.txt": "4caad62d537abfe5d0726360e04cbe9c04bca851f3babdd026c2bddb2b803478",
+        "record_02.txt": "e57545655189e49c6ef958cd026351fd3a3805b2840f51cc60b2f6d4287e4462",
+        "record_03.txt": "f6d75c169f215641074ef8dbc1274ba132c655929193ff09c68ac1735ef36941",
+        "record_04.txt": "848e778ca799ae7d11051a0ab926992e29ddd74a0d945b34c65beb632b40f54c",
+        "record_05.txt": "12ead554d41bfa5e5e9fc6d712db044a00b0ac76b393ac959f83833e1a63adc6"
+      },
+      "expected": {
+        "record_00.txt": "VALUE_047685",
+        "record_01.txt": "VALUE_909951",
+        "record_02.txt": "VALUE_752451",
+        "record_03.txt": "VALUE_165149",
+        "record_04.txt": "VALUE_397515",
+        "record_05.txt": "VALUE_365796"
+      },
+      "correct": true,
+      "status": "answered_unverified",
+      "error": null,
+      "adapter_invocations": 6,
+      "owned_input_units": 3549,
+      "output_bytes": 1770,
+      "packets": [
+        {
+          "request_hash": "d46c731ad880a48f679f55c276af0a8cee5b68542bed4ba0c7c02fcbf2ec4969",
+          "input_units": 448,
+          "decisions": 0,
+          "evidence_paths": [
+            "record_00.txt"
+          ]
+        },
+        {
+          "request_hash": "2b09a22c3209d53df5f7d64f46b93246db458499bcf257c78e521418cee8dfa6",
+          "input_units": 493,
+          "decisions": 1,
+          "evidence_paths": [
+            "record_01.txt"
+          ]
+        },
+        {
+          "request_hash": "da69e53a884795adc86e21e0f24c902987408eb941c72a99c6bd73d6a6e016a4",
+          "input_units": 561,
+          "decisions": 2,
+          "evidence_paths": [
+            "record_02.txt"
+          ]
+        },
+        {
+          "request_hash": "5f6381269f0edb3ddc440daecd01949990440a7d3657e6d37e62816791fdb060",
+          "input_units": 619,
+          "decisions": 3,
+          "evidence_paths": [
+            "record_03.txt"
+          ]
+        },
+        {
+          "request_hash": "1d6fa549dc00f53a10d17c51e46493d8c7f9edfcb634f6cdda69acdce3a414f0",
+          "input_units": 683,
+          "decisions": 4,
+          "evidence_paths": [
+            "record_04.txt"
+          ]
+        },
+        {
+          "request_hash": "e1a2d1eafae33a142debb8e113992af47c28b793f27b9e78cf70b92ad66ee101",
+          "input_units": 745,
+          "decisions": 5,
+          "evidence_paths": [
+            "record_05.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "separate",
+      "chain_length": 10,
+      "corpus_hashes": {
+        "record_00.txt": "56cf19b439ad4384ba87e9a7e920d063c3e883b5b8c27bae61eb9baf45885567",
+        "record_01.txt": "3598eb3a0d5798971659b1cf496286d2d1819e1ce6c454ea50059b9a08fe29b9",
+        "record_02.txt": "0fcdbbd849ae719599d8e72ed91650c6161029d8d92595099dc979bcd1576789",
+        "record_03.txt": "68b4f5cdc286589d699d9fc3c31b7bf33ca64617359da88baa99af3372c8368e",
+        "record_04.txt": "f5a7cf9608ec0385cfa9cdec09ac66ab2b3d303a8523b941e98895c782635b3f",
+        "record_05.txt": "a5c993d13fd81161531038ad99e754bf2c14bb023833623a99aa4af8d2be3a65",
+        "record_06.txt": "a4cc40038da66d02417aea7c1f0e0afb67e93dcc683f91e1b53eeb82b0cdcbec",
+        "record_07.txt": "4037f5647bf1f40bafd2f56207ffa9a7ca5f1d5b6d40ec4a6d6e5341df9847b9",
+        "record_08.txt": "db0e25b441d7a9413c9175d98f3e265a66363ae0317f1388637bddb44b9e8e13",
+        "record_09.txt": "3f17df24b4b635a3c41f61f7514fa36d82aded06873c516478f80d89617adbc7"
+      },
+      "expected": {
+        "record_00.txt": "VALUE_197211",
+        "record_01.txt": "VALUE_755634",
+        "record_02.txt": "VALUE_346736",
+        "record_03.txt": "VALUE_342949",
+        "record_04.txt": "VALUE_073840",
+        "record_05.txt": "VALUE_375156",
+        "record_06.txt": "VALUE_948504",
+        "record_07.txt": "VALUE_300730",
+        "record_08.txt": "VALUE_735866",
+        "record_09.txt": "VALUE_072822"
+      },
+      "correct": true,
+      "status": "answered_unverified",
+      "error": null,
+      "adapter_invocations": 19,
+      "owned_input_units": 12675,
+      "output_bytes": 3098,
+      "packets": [
+        {
+          "request_hash": "c4a4b3c4f67369c1bd74d33bae2b3d46fcd1a2207e81b9b7f3b191f96bbaeef9",
+          "input_units": 380,
+          "decisions": 0,
+          "evidence_paths": [
+            "record_00.txt"
+          ]
+        },
+        {
+          "request_hash": "a7aa695f02a745f638a2f206ed53d8c4f4c7b8883630d284a5d79e86fd9243de",
+          "input_units": 683,
+          "decisions": 5,
+          "evidence_paths": [
+            "record_04.txt"
+          ]
+        },
+        {
+          "request_hash": "8b0137851555cd65aee7149f3500dea35a82e7a2b4069d1ba3fd93ea744158fc",
+          "input_units": 681,
+          "decisions": 5,
+          "evidence_paths": [
+            "record_05.txt"
+          ]
+        },
+        {
+          "request_hash": "2627fd1db7645c386d895782b52d21a51a910d258fa335632b1df4b89070b677",
+          "input_units": 747,
+          "decisions": 6,
+          "evidence_paths": [
+            "record_05.txt"
+          ]
+        },
+        {
+          "request_hash": "19e7c7b4f19b756ae98b8fb5fe27b894e956736b9329866d527569022026c15a",
+          "input_units": 750,
+          "decisions": 6,
+          "evidence_paths": [
+            "record_06.txt"
+          ]
+        },
+        {
+          "request_hash": "830450eb36a2b28563a9df193698218056fce17cb1594aa8c6d404b145216fde",
+          "input_units": 816,
+          "decisions": 7,
+          "evidence_paths": [
+            "record_06.txt"
+          ]
+        },
+        {
+          "request_hash": "9820c4ab5a40fce2ff005d52745aa0997eaa20166bd1b2811e225e199ad7555a",
+          "input_units": 818,
+          "decisions": 7,
+          "evidence_paths": [
+            "record_07.txt"
+          ]
+        },
+        {
+          "request_hash": "7af1a62a56491b58ccea8b0b99b64c8f8ede633a78b5cd3913f054f89ef5773d",
+          "input_units": 881,
+          "decisions": 8,
+          "evidence_paths": [
+            "record_07.txt"
+          ]
+        },
+        {
+          "request_hash": "eeb19c5e750c65f0bb6430be00734910c74ab88fab7ea06b0d094d9eff12238d",
+          "input_units": 877,
+          "decisions": 8,
+          "evidence_paths": [
+            "record_08.txt"
+          ]
+        },
+        {
+          "request_hash": "abbc9783849dd40c5f91c2ffaf9fd7f344b542f0c9f9fcdadf9adc06cdd53a79",
+          "input_units": 940,
+          "decisions": 9,
+          "evidence_paths": [
+            "record_08.txt"
+          ]
+        },
+        {
+          "request_hash": "b48cc68f52d6a5970692eeb61aae59e4859cc86609ac2c41a453cafbcc2d74d6",
+          "input_units": 932,
+          "decisions": 9,
+          "evidence_paths": [
+            "record_09.txt"
+          ]
+        },
+        {
+          "request_hash": "d2676e3b2178f8b7e7f4a8af20ee22e104895adcb0596f22550fe329aceff53d",
+          "input_units": 443,
+          "decisions": 1,
+          "evidence_paths": [
+            "record_00.txt"
+          ]
+        },
+        {
+          "request_hash": "e464992286c9b97e47bb3dfc199d5e921f143291436d9a45506c22c2f43d911d",
+          "input_units": 428,
+          "decisions": 1,
+          "evidence_paths": [
+            "record_01.txt"
+          ]
+        },
+        {
+          "request_hash": "9906640bbcceff373a1c3e63a48da89f9e0d05ac974dfff7040d3a22ad9916bc",
+          "input_units": 488,
+          "decisions": 2,
+          "evidence_paths": [
+            "record_01.txt"
+          ]
+        },
+        {
+          "request_hash": "eeef8a5ee89c3b8b321301e99a485a756d9adc9dbdb210c0517fb2428c57484c",
+          "input_units": 483,
+          "decisions": 2,
+          "evidence_paths": [
+            "record_02.txt"
+          ]
+        },
+        {
+          "request_hash": "ad0cd812d8114043e13059f129c41bca991cf624854b932ce7d4b3a56e8e748d",
+          "input_units": 545,
+          "decisions": 3,
+          "evidence_paths": [
+            "record_02.txt"
+          ]
+        },
+        {
+          "request_hash": "4d6214b149bc4836eafc660d0db2f9f98902a4ad2bd3f949205b148e11100053",
+          "input_units": 551,
+          "decisions": 3,
+          "evidence_paths": [
+            "record_03.txt"
+          ]
+        },
+        {
+          "request_hash": "e3b1eb0434e02dda11c78876f872e12e20ca502ceec4518f0fc344591dfe88fd",
+          "input_units": 614,
+          "decisions": 4,
+          "evidence_paths": [
+            "record_03.txt"
+          ]
+        },
+        {
+          "request_hash": "b7fbefd2cf3fd9752a3172d4eeff0dc552738714f6e7fec7949e6171e0178235",
+          "input_units": 618,
+          "decisions": 4,
+          "evidence_paths": [
+            "record_04.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "advance",
+      "chain_length": 10,
+      "corpus_hashes": {
+        "record_00.txt": "56cf19b439ad4384ba87e9a7e920d063c3e883b5b8c27bae61eb9baf45885567",
+        "record_01.txt": "3598eb3a0d5798971659b1cf496286d2d1819e1ce6c454ea50059b9a08fe29b9",
+        "record_02.txt": "0fcdbbd849ae719599d8e72ed91650c6161029d8d92595099dc979bcd1576789",
+        "record_03.txt": "68b4f5cdc286589d699d9fc3c31b7bf33ca64617359da88baa99af3372c8368e",
+        "record_04.txt": "f5a7cf9608ec0385cfa9cdec09ac66ab2b3d303a8523b941e98895c782635b3f",
+        "record_05.txt": "a5c993d13fd81161531038ad99e754bf2c14bb023833623a99aa4af8d2be3a65",
+        "record_06.txt": "a4cc40038da66d02417aea7c1f0e0afb67e93dcc683f91e1b53eeb82b0cdcbec",
+        "record_07.txt": "4037f5647bf1f40bafd2f56207ffa9a7ca5f1d5b6d40ec4a6d6e5341df9847b9",
+        "record_08.txt": "db0e25b441d7a9413c9175d98f3e265a66363ae0317f1388637bddb44b9e8e13",
+        "record_09.txt": "3f17df24b4b635a3c41f61f7514fa36d82aded06873c516478f80d89617adbc7"
+      },
+      "expected": {
+        "record_00.txt": "VALUE_197211",
+        "record_01.txt": "VALUE_755634",
+        "record_02.txt": "VALUE_346736",
+        "record_03.txt": "VALUE_342949",
+        "record_04.txt": "VALUE_073840",
+        "record_05.txt": "VALUE_375156",
+        "record_06.txt": "VALUE_948504",
+        "record_07.txt": "VALUE_300730",
+        "record_08.txt": "VALUE_735866",
+        "record_09.txt": "VALUE_072822"
+      },
+      "correct": true,
+      "status": "answered_unverified",
+      "error": null,
+      "adapter_invocations": 10,
+      "owned_input_units": 7208,
+      "output_bytes": 3062,
+      "packets": [
+        {
+          "request_hash": "74a4a0cc5c492f1344dd6c265461642931ad7e0302485273a990a8808753c4c1",
+          "input_units": 449,
+          "decisions": 0,
+          "evidence_paths": [
+            "record_00.txt"
+          ]
+        },
+        {
+          "request_hash": "eb1db4bd0f2ff9589b56d824b691ba68e85ea39d29f42afb13e39733cb833d0a",
+          "input_units": 1001,
+          "decisions": 9,
+          "evidence_paths": [
+            "record_09.txt"
+          ]
+        },
+        {
+          "request_hash": "b77581cbb1b0850b44caefeae66bdc21c915afae8dc8dee2717f1f264a37d756",
+          "input_units": 497,
+          "decisions": 1,
+          "evidence_paths": [
+            "record_01.txt"
+          ]
+        },
+        {
+          "request_hash": "7b1d55e547cdc303ca5d1e0dca37763f139d6c68604d5d0441a2141f88f9f7fa",
+          "input_units": 552,
+          "decisions": 2,
+          "evidence_paths": [
+            "record_02.txt"
+          ]
+        },
+        {
+          "request_hash": "d33718d9150d808f5d4b68dbbf084a87a3331c7ea2c268f5ed6d20aef19fefb5",
+          "input_units": 620,
+          "decisions": 3,
+          "evidence_paths": [
+            "record_03.txt"
+          ]
+        },
+        {
+          "request_hash": "3e331952e857a0b6d37905e9c354b81524d22341c751f8261de9641f517632c4",
+          "input_units": 687,
+          "decisions": 4,
+          "evidence_paths": [
+            "record_04.txt"
+          ]
+        },
+        {
+          "request_hash": "2d2b1ba7c25d19aae36c7ae7a85b967cf4e01b9214ec4b24b3fe62306607993f",
+          "input_units": 750,
+          "decisions": 5,
+          "evidence_paths": [
+            "record_05.txt"
+          ]
+        },
+        {
+          "request_hash": "44c334ad9b4911e7ecfc80e7fad666ebc46cfe3f032c5b57f580122881a7a2a8",
+          "input_units": 819,
+          "decisions": 6,
+          "evidence_paths": [
+            "record_06.txt"
+          ]
+        },
+        {
+          "request_hash": "b28cc4922a2e1f60975eb6c148345aba9ea56a559dd094cc1c2ae23553936a39",
+          "input_units": 887,
+          "decisions": 7,
+          "evidence_paths": [
+            "record_07.txt"
+          ]
+        },
+        {
+          "request_hash": "1a0a4091363377440b9b9995ec1704f7fbbad64f062fb4d83c3479f27664c785",
+          "input_units": 946,
+          "decisions": 8,
+          "evidence_paths": [
+            "record_08.txt"
+          ]
+        }
+      ]
+    }
+  ],
+  "source_hashes": {
+    "stratum/session.py": "1cdd1635d295129f02a86c855d786b9831112a36524045bdbbbce5dccf24f3e4",
+    "stratum/compiler.py": "e2bcba40eb87536b57f52e0a3a5d651e3b0c8f56ba94535c89ffb2437090f914",
+    "stratum/store.py": "8c9c8f6c1f1aac4757fe2b42dff5685baa3f422d3bba0ab0e9ef85cebf515596",
+    "evals/session_advance.py": "cdedf56089b6b8cf5e1a0d4b80cc0fb16eb50605a64a8e4ed69f027a82382575"
+  },
+  "limitations": [
+    "Scripted action selection; not live model reasoning, correctness or billed tokens.",
+    "Both arms use current freshness/scoping and citation carry-forward; not a frozen old-engine comparison.",
+    "Includes one-step control to expose additional protocol overhead where advance is unused.",
+    "Synthetic linked records are not representative coding tasks or independent held-out validation."
+  ]
+}

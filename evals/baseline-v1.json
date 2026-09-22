@@ -1,0 +1,390 @@
+{
+  "schema": 1,
+  "kind": "development_retrieval_not_end_to_end",
+  "meter": "cl100k_base",
+  "cases_hash": "c290aaf3040d2eb4fecb0aed494fcf58dd522adf1c1a97cf3dc3d62ba7dc4ba6",
+  "cases": [
+    {
+      "id": "pi-projection",
+      "scope": "pi",
+      "path_hit": true,
+      "required_span_hit": true,
+      "compiled_tokens": 2980,
+      "oracle_file_tokens": 8643,
+      "reduction": 0.6552,
+      "selected": 8,
+      "paths": [
+        "packages/agent/README.md",
+        "packages/agent/src/agent-loop.ts",
+        "packages/agent/src/agent.ts",
+        "packages/agent/src/harness/execution/assistant.ts",
+        "packages/agent/src/types.ts",
+        "packages/agent/test/agent-loop.test.ts",
+        "packages/coding-agent/src/core/compaction/branch-summarization.ts",
+        "packages/coding-agent/src/core/sdk.ts"
+      ],
+      "request_hash": "1d4b1168d00fdef211938d2df1f178004ece35e4bfd6fd3413d5b92a80355408",
+      "latency_ms": 492.18
+    },
+    {
+      "id": "pi-compaction",
+      "scope": "pi",
+      "path_hit": true,
+      "required_span_hit": true,
+      "compiled_tokens": 2895,
+      "oracle_file_tokens": 10455,
+      "reduction": 0.7231,
+      "selected": 7,
+      "paths": [
+        "packages/agent/src/harness/compaction/compaction.ts",
+        "packages/agent/test/harness/compaction.test.ts",
+        "packages/coding-agent/docs/compaction.md",
+        "packages/coding-agent/src/core/compaction/compaction.ts",
+        "packages/coding-agent/test/compaction.test.ts",
+        "packages/coding-agent/test/suite/agent-session-compaction-model-overrides.test.ts",
+        "packages/coding-agent/test/suite/agent-session-compaction.test.ts"
+      ],
+      "request_hash": "d6d495200da12f27b8981e316c7e0794b6719a59b48b75173ca8db5c9c5ec7ba",
+      "latency_ms": 487.81
+    },
+    {
+      "id": "pi-extension",
+      "scope": "pi",
+      "path_hit": true,
+      "required_span_hit": false,
+      "compiled_tokens": 2980,
+      "oracle_file_tokens": 17861,
+      "reduction": 0.8332,
+      "selected": 5,
+      "paths": [
+        "packages/coding-agent/CHANGELOG.md",
+        "packages/coding-agent/docs/extensions.md",
+        "packages/coding-agent/src/core/extensions/runner.ts",
+        "packages/coding-agent/src/core/extensions/types.ts",
+        "packages/coding-agent/test/suite/regressions/9789-context-handler-system-messages.test.ts"
+      ],
+      "request_hash": "212fb845a7a4f112af47d4515887ea0f842db95b5942f0e14f079778ddc0f693",
+      "latency_ms": 618.12
+    },
+    {
+      "id": "omp-summary",
+      "scope": "omp",
+      "path_hit": true,
+      "required_span_hit": true,
+      "compiled_tokens": 2997,
+      "oracle_file_tokens": 1547,
+      "reduction": -0.9373,
+      "selected": 7,
+      "paths": [
+        "Cargo.toml",
+        "THIRD-PARTY-NOTICES.txt",
+        "crates/pi-ast/Cargo.toml",
+        "crates/pi-ast/src/block.rs",
+        "crates/pi-ast/src/parse_cache.rs",
+        "packages/coding-agent/bench/rendering.ts",
+        "packages/coding-agent/src/tools/read-summary.ts"
+      ],
+      "request_hash": "b375227eff0d99b43cfe702617791ed7c24ee6fa5ff9d357cf280e5c181479c7",
+      "latency_ms": 512.49
+    },
+    {
+      "id": "omp-fresh-read",
+      "scope": "omp",
+      "path_hit": true,
+      "required_span_hit": true,
+      "compiled_tokens": 3000,
+      "oracle_file_tokens": 1546,
+      "reduction": -0.9405,
+      "selected": 6,
+      "paths": [
+        ".github/actions/bazel-cache/action.yml",
+        "packages/coding-agent/bench/rendering.ts",
+        "packages/coding-agent/src/lsp/client.ts",
+        "packages/coding-agent/src/tools/acp-bridge.ts",
+        "packages/coding-agent/src/tools/read-summary.ts",
+        "packages/coding-agent/src/tools/read.ts"
+      ],
+      "request_hash": "cfc6afa08233739b311bacb8e839afb259ed5f7d46ca21f8254576b4d1c723be",
+      "latency_ms": 744.73
+    },
+    {
+      "id": "dsh-limit",
+      "scope": "dsh",
+      "path_hit": true,
+      "required_span_hit": true,
+      "compiled_tokens": 2975,
+      "oracle_file_tokens": 4669,
+      "reduction": 0.3628,
+      "selected": 7,
+      "paths": [
+        "packages/client/ui-conversation/tests/system-prompt.client.spec.ts",
+        "packages/compaction/compaction-basic/README.md",
+        "packages/compaction/compaction/README.md",
+        "packages/core/system-prompt/tests/system-prompt.spec.ts",
+        "packages/experimental/computer-use-cua-driver-native/README.md",
+        "packages/preset/persona/src/index.ts",
+        "packages/shell/tool-bash/tests/tools.spec.ts"
+      ],
+      "request_hash": "b122cae93cff8e10376308ccadbc2b14643de3093e12a7f7abea4ea7b30d71b5",
+      "latency_ms": 695.96
+    },
+    {
+      "id": "dsh-prune",
+      "scope": "dsh",
+      "path_hit": true,
+      "required_span_hit": false,
+      "compiled_tokens": 2973,
+      "oracle_file_tokens": 4669,
+      "reduction": 0.3632,
+      "selected": 7,
+      "paths": [
+        ".agents/notes/implemented/architecture/2026-07-10-after-call-compaction-pressure-and-overflow-recovery.md",
+        "packages/compaction/README.md",
+        "packages/compaction/compaction-basic/README.md",
+        "packages/compaction/compaction-basic/tests/compaction-basic.spec.ts",
+        "packages/compaction/compaction-tool-result-pruner/README.md",
+        "packages/compaction/compaction/README.md",
+        "scripts/gen-doc-graphs.ts"
+      ],
+      "request_hash": "dea4cc48ac7afd9abbb472dfab8082b16939baeb0e4a3f326d4f72a384b1d5c2",
+      "latency_ms": 559.22
+    },
+    {
+      "id": "reporecall-expansion",
+      "scope": "reporecall",
+      "path_hit": true,
+      "required_span_hit": true,
+      "compiled_tokens": 2920,
+      "oracle_file_tokens": 2413,
+      "reduction": -0.2101,
+      "selected": 8,
+      "paths": [
+        "src/cli/explain.ts",
+        "src/daemon/server-runtime.ts",
+        "src/hooks/prompt-context-finalization.ts",
+        "src/hooks/prompt-context-orchestrator.ts",
+        "src/search/capability-evidence.ts",
+        "src/search/context-assembler.ts",
+        "src/search/evidence-compressor.ts",
+        "src/search/pipeline-core.ts"
+      ],
+      "request_hash": "2b1794191650ef7ac4f5058fce2f3ef1e5e80e525b38e0ce38fe2b85aaf4e8d4",
+      "latency_ms": 561.97
+    },
+    {
+      "id": "relay-strict",
+      "scope": "relay",
+      "path_hit": true,
+      "required_span_hit": false,
+      "compiled_tokens": 2997,
+      "oracle_file_tokens": 3191,
+      "reduction": 0.0608,
+      "selected": 8,
+      "paths": [
+        "src/claude-adapter.ts",
+        "src/cli/headless.ts",
+        "src/daemon.ts",
+        "src/session/ledger.ts",
+        "src/unit-test/codex-mcp.test.ts",
+        "src/unit-test/usage-control.test.ts",
+        "src/usage-control.ts",
+        "src/viewer-model.ts"
+      ],
+      "request_hash": "f820b5a62112b66e677f39afc81ecac6198818608330fb065f629ebac022f9d4",
+      "latency_ms": 571.02
+    },
+    {
+      "id": "refinery-frozen",
+      "scope": "refinery",
+      "path_hit": true,
+      "required_span_hit": false,
+      "compiled_tokens": 2902,
+      "oracle_file_tokens": 67110,
+      "reduction": 0.9568,
+      "selected": 6,
+      "paths": [
+        ".claude/agents/test-author.md",
+        ".claude/workflows/README.md",
+        ".claude/workflows/check-tests.test.mjs",
+        ".claude/workflows/design-description-flow.test.mjs",
+        ".claude/workflows/flow.test.mjs",
+        ".claude/workflows/implement-batch-plus.js"
+      ],
+      "request_hash": "7b48ecb4064a82ef43b74e4abb6579582f9c2b7885e9c5bb0bcddf33c63b5ee9",
+      "latency_ms": 365.98
+    },
+    {
+      "id": "pfs-deadline",
+      "scope": "pfs",
+      "path_hit": true,
+      "required_span_hit": false,
+      "compiled_tokens": 2931,
+      "oracle_file_tokens": 37586,
+      "reduction": 0.922,
+      "selected": 4,
+      "paths": [
+        ".claude/agents/qa_plus.md",
+        ".claude/docs/gotchas.md",
+        ".claude/workflows/implement-batch-plus.js",
+        ".claude/workflows/implement-batch.js"
+      ],
+      "request_hash": "8be48b1974a484638aa66cf7835da002a7e7a656c8bed9f8ae152637f45a143e",
+      "latency_ms": 308.74
+    },
+    {
+      "id": "borderly-scheduling",
+      "scope": "borderly",
+      "path_hit": true,
+      "required_span_hit": true,
+      "compiled_tokens": 2964,
+      "oracle_file_tokens": 14206,
+      "reduction": 0.7914,
+      "selected": 8,
+      "paths": [
+        ".claude/agents/architect.md",
+        ".claude/agents/developer.md",
+        ".claude/agents/mcp-expert.md",
+        ".claude/skills/dependency-scan/SKILL.md",
+        ".claude/skills/refinement/SKILL.md",
+        ".claude/skills/security-scan/SKILL.md",
+        ".claude/skills/test/SKILL.md",
+        ".claude/workflows/implement-batch.js"
+      ],
+      "request_hash": "5a8b45fb44bb48b14fb4442319effe55f57f5cfc69c869c398f8ab207cbe7699",
+      "latency_ms": 439.97
+    }
+  ],
+  "inventory": {
+    "pi": {
+      "scope": "pi",
+      "files": 1791,
+      "changed": 0,
+      "removed": 0,
+      "bytes_read": 16849594,
+      "skipped": 45,
+      "coverage": "eligible text files visible to rg; not a complete semantic graph",
+      "head": "7f06f9cf1626504cde95683f1c81a72a7bc7a0cb",
+      "include": [],
+      "snapshot": "47fd675ed403a915c4566b5a247ff5f5173eff0fa1516f830cdf3b6670c060f6",
+      "index_seconds": 0.18
+    },
+    "omp": {
+      "scope": "omp",
+      "files": 6907,
+      "changed": 0,
+      "removed": 0,
+      "bytes_read": 81742356,
+      "skipped": 486,
+      "coverage": "eligible text files visible to rg; not a complete semantic graph",
+      "head": "97f945c130d9dc1cb026932adb415359217a2fad",
+      "include": [],
+      "snapshot": "b8d5380aa4cd243c19d2a2ed69ce3bb70a8c485eb4d74a23893f450a517df4a9",
+      "index_seconds": 0.65
+    },
+    "dsh": {
+      "scope": "dsh",
+      "files": 9509,
+      "changed": 9509,
+      "removed": 0,
+      "bytes_read": 82064803,
+      "skipped": 570,
+      "coverage": "eligible text files visible to rg; not a complete semantic graph",
+      "head": "ddefc45fbc7f8e46dd73185e68295696d1297887",
+      "include": [],
+      "snapshot": "b45d5d15c5c99bfc8e853c925ce34c6c6c734728e43ebd20b3bdc94f2fbdc355",
+      "index_seconds": 9.97
+    },
+    "reporecall": {
+      "scope": "reporecall",
+      "files": 142,
+      "changed": 142,
+      "removed": 0,
+      "bytes_read": 1451006,
+      "skipped": 0,
+      "coverage": "eligible text files visible to rg; not a complete semantic graph",
+      "head": "b5655736d22c0be09c3fb4eb060eaf3e10b0557c",
+      "include": [
+        "src"
+      ],
+      "snapshot": "47c24dc8e182649df6bea1cb1d14e7a92d4d32faacff1c8ee44101d10781a916",
+      "index_seconds": 0.25
+    },
+    "relay": {
+      "scope": "relay",
+      "files": 277,
+      "changed": 277,
+      "removed": 0,
+      "bytes_read": 3023207,
+      "skipped": 0,
+      "coverage": "eligible text files visible to rg; not a complete semantic graph",
+      "head": "ac5c43a06d70788c75992b9a9cdd1cd7dbb3d475",
+      "include": [
+        "src"
+      ],
+      "snapshot": "a18de11a9a42b27d06cd04cecaca3a34f842b2848f6bdf797ea253838621f1b2",
+      "index_seconds": 0.5
+    },
+    "refinery": {
+      "scope": "refinery",
+      "files": 67,
+      "changed": 67,
+      "removed": 0,
+      "bytes_read": 710316,
+      "skipped": 1,
+      "coverage": "eligible text files visible to rg; not a complete semantic graph",
+      "head": "85acdbfb44bd075ffb2b15058778c85e89327985",
+      "include": [
+        ".claude"
+      ],
+      "snapshot": "68acbdf1a9e3ba0220e4ad5244d1e884b292fd2d5080f68335930ca8627e473f",
+      "index_seconds": 0.12
+    },
+    "pfs": {
+      "scope": "pfs",
+      "files": 42,
+      "changed": 42,
+      "removed": 0,
+      "bytes_read": 639936,
+      "skipped": 0,
+      "coverage": "eligible text files visible to rg; not a complete semantic graph",
+      "head": "0a336d317269a2e01ac8878edec836b7bc75abc2",
+      "include": [
+        ".claude"
+      ],
+      "snapshot": "e923959f3b8cdec32569000d475b2eb1d98fa6c5bbbd3767b38ac279e6ec0b18",
+      "index_seconds": 0.15
+    },
+    "borderly": {
+      "scope": "borderly",
+      "files": 35,
+      "changed": 35,
+      "removed": 0,
+      "bytes_read": 289436,
+      "skipped": 1,
+      "coverage": "eligible text files visible to rg; not a complete semantic graph",
+      "head": "7ad39a26b29dada3a71086e915960cbcf87aa53d",
+      "include": [
+        ".claude"
+      ],
+      "snapshot": "bea49f38228dd0c13f1d0ce651fb041babc7da342f3be826214d8a111d23e717",
+      "index_seconds": 0.12
+    }
+  },
+  "summary": {
+    "path_hits": 12,
+    "span_hits": 7,
+    "total": 12,
+    "median_context_reduction": 0.5092,
+    "model_calls": 0,
+    "provider_billed_tokens": null,
+    "task_correctness": null
+  },
+  "limitations": [
+    "Known-symbol development queries authored after repository inspection; not held-out.",
+    "One annotated required span per case is not complete evidence recall.",
+    "Oracle whole-file baseline; current harnesses can already select smaller excerpts.",
+    "Token counts use cl100k_base on owned JSON, not provider framing or billing.",
+    "Local refresh hashing cost is separate from warm query latency.",
+    "No model answers or implementation outcomes evaluated."
+  ]
+}

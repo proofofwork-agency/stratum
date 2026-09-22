@@ -1,0 +1,390 @@
+{
+  "suite": "strict_edit_protocol_offline",
+  "meter": "cl100k_base",
+  "remote_model_calls": 0,
+  "cases": [
+    {
+      "case": "small-control.py",
+      "before": "def add(a, b):\n    return a - b\n",
+      "after": "def add(a, b):\n    return a + b\n",
+      "arms": [
+        {
+          "format": "substring",
+          "correct": true,
+          "response_units": 63,
+          "protocol_units": 130,
+          "response": {
+            "action": "edit",
+            "edits": [
+              {
+                "path": "small-control.py",
+                "version": "e1a894022d1a082987b87adecb623438c9e386d86b2b621cff4a5fe7fdf7edc8",
+                "find": "-",
+                "replace": "+"
+              }
+            ]
+          }
+        },
+        {
+          "format": "unified",
+          "correct": true,
+          "response_units": 92,
+          "protocol_units": 188,
+          "response": {
+            "action": "edit",
+            "edits": [
+              {
+                "path": "small-control.py",
+                "version": "e1a894022d1a082987b87adecb623438c9e386d86b2b621cff4a5fe7fdf7edc8",
+                "diff": "@@ -1,2 +1,2 @@\n def add(a, b):\n-    return a - b\n+    return a + b\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "distant-10.py",
+      "before": "def first(a,b):\n    return a-b\n# stable specification detail 0\n# stable specification detail 1\n# stable specification detail 2\n# stable specification detail 3\n# stable specification detail 4\n# stable specification detail 5\n# stable specification detail 6\n# stable specification detail 7\n# stable specification detail 8\n# stable specification detail 9\ndef last(a,b):\n    return a-b\n",
+      "after": "def first(a,b):\n    return a+b\n# stable specification detail 0\n# stable specification detail 1\n# stable specification detail 2\n# stable specification detail 3\n# stable specification detail 4\n# stable specification detail 5\n# stable specification detail 6\n# stable specification detail 7\n# stable specification detail 8\n# stable specification detail 9\ndef last(a,b):\n    return a+b\n",
+      "arms": [
+        {
+          "format": "substring",
+          "correct": true,
+          "response_units": 229,
+          "protocol_units": 130,
+          "response": {
+            "action": "edit",
+            "edits": [
+              {
+                "path": "distant-10.py",
+                "version": "eaebd41aec37d9d4a139c86f20f9362c028d5b42194981be542030f3b38d5ab7",
+                "find": "-b\n# stable specification detail 0\n# stable specification detail 1\n# stable specification detail 2\n# stable specification detail 3\n# stable specification detail 4\n# stable specification detail 5\n# stable specification detail 6\n# stable specification detail 7\n# stable specification detail 8\n# stable specification detail 9\ndef last(a,b):\n    return a-",
+                "replace": "+b\n# stable specification detail 0\n# stable specification detail 1\n# stable specification detail 2\n# stable specification detail 3\n# stable specification detail 4\n# stable specification detail 5\n# stable specification detail 6\n# stable specification detail 7\n# stable specification detail 8\n# stable specification detail 9\ndef last(a,b):\n    return a+"
+              }
+            ]
+          }
+        },
+        {
+          "format": "unified",
+          "correct": true,
+          "response_units": 128,
+          "protocol_units": 188,
+          "response": {
+            "action": "edit",
+            "edits": [
+              {
+                "path": "distant-10.py",
+                "version": "eaebd41aec37d9d4a139c86f20f9362c028d5b42194981be542030f3b38d5ab7",
+                "diff": "@@ -1,3 +1,3 @@\n def first(a,b):\n-    return a-b\n+    return a+b\n # stable specification detail 0\n@@ -13,2 +13,2 @@\n def last(a,b):\n-    return a-b\n+    return a+b\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "distant-40.py",
+      "before": "def first(a,b):\n    return a-b\n# stable specification detail 0\n# stable specification detail 1\n# stable specification detail 2\n# stable specification detail 3\n# stable specification detail 4\n# stable specification detail 5\n# stable specification detail 6\n# stable specification detail 7\n# stable specification detail 8\n# stable specification detail 9\n# stable specification detail 10\n# stable specification detail 11\n# stable specification detail 12\n# stable specification detail 13\n# stable specification detail 14\n# stable specification detail 15\n# stable specification detail 16\n# stable specification detail 17\n# stable specification detail 18\n# stable specification detail 19\n# stable specification detail 20\n# stable specification detail 21\n# stable specification detail 22\n# stable specification detail 23\n# stable specification detail 24\n# stable specification detail 25\n# stable specification detail 26\n# stable specification detail 27\n# stable specification detail 28\n# stable specification detail 29\n# stable specification detail 30\n# stable specification detail 31\n# stable specification detail 32\n# stable specification detail 33\n# stable specification detail 34\n# stable specification detail 35\n# stable specification detail 36\n# stable specification detail 37\n# stable specification detail 38\n# stable specification detail 39\ndef last(a,b):\n    return a-b\n",
+      "after": "def first(a,b):\n    return a+b\n# stable specification detail 0\n# stable specification detail 1\n# stable specification detail 2\n# stable specification detail 3\n# stable specification detail 4\n# stable specification detail 5\n# stable specification detail 6\n# stable specification detail 7\n# stable specification detail 8\n# stable specification detail 9\n# stable specification detail 10\n# stable specification detail 11\n# stable specification detail 12\n# stable specification detail 13\n# stable specification detail 14\n# stable specification detail 15\n# stable specification detail 16\n# stable specification detail 17\n# stable specification detail 18\n# stable specification detail 19\n# stable specification detail 20\n# stable specification detail 21\n# stable specification detail 22\n# stable specification detail 23\n# stable specification detail 24\n# stable specification detail 25\n# stable specification detail 26\n# stable specification detail 27\n# stable specification detail 28\n# stable specification detail 29\n# stable specification detail 30\n# stable specification detail 31\n# stable specification detail 32\n# stable specification detail 33\n# stable specification detail 34\n# stable specification detail 35\n# stable specification detail 36\n# stable specification detail 37\n# stable specification detail 38\n# stable specification detail 39\ndef last(a,b):\n    return a+b\n",
+      "arms": [
+        {
+          "format": "substring",
+          "correct": true,
+          "response_units": 647,
+          "protocol_units": 130,
+          "response": {
+            "action": "edit",
+            "edits": [
+              {
+                "path": "distant-40.py",
+                "version": "2040429d7917b8462ff1f3b5bd9878f84f8631ba059dad3d2411240e3a794907",
+                "find": "-b\n# stable specification detail 0\n# stable specification detail 1\n# stable specification detail 2\n# stable specification detail 3\n# stable specification detail 4\n# stable specification detail 5\n# stable specification detail 6\n# stable specification detail 7\n# stable specification detail 8\n# stable specification detail 9\n# stable specification detail 10\n# stable specification detail 11\n# stable specification detail 12\n# stable specification detail 13\n# stable specification detail 14\n# stable specification detail 15\n# stable specification detail 16\n# stable specification detail 17\n# stable specification detail 18\n# stable specification detail 19\n# stable specification detail 20\n# stable specification detail 21\n# stable specification detail 22\n# stable specification detail 23\n# stable specification detail 24\n# stable specification detail 25\n# stable specification detail 26\n# stable specification detail 27\n# stable specification detail 28\n# stable specification detail 29\n# stable specification detail 30\n# stable specification detail 31\n# stable specification detail 32\n# stable specification detail 33\n# stable specification detail 34\n# stable specification detail 35\n# stable specification detail 36\n# stable specification detail 37\n# stable specification detail 38\n# stable specification detail 39\ndef last(a,b):\n    return a-",
+                "replace": "+b\n# stable specification detail 0\n# stable specification detail 1\n# stable specification detail 2\n# stable specification detail 3\n# stable specification detail 4\n# stable specification detail 5\n# stable specification detail 6\n# stable specification detail 7\n# stable specification detail 8\n# stable specification detail 9\n# stable specification detail 10\n# stable specification detail 11\n# stable specification detail 12\n# stable specification detail 13\n# stable specification detail 14\n# stable specification detail 15\n# stable specification detail 16\n# stable specification detail 17\n# stable specification detail 18\n# stable specification detail 19\n# stable specification detail 20\n# stable specification detail 21\n# stable specification detail 22\n# stable specification detail 23\n# stable specification detail 24\n# stable specification detail 25\n# stable specification detail 26\n# stable specification detail 27\n# stable specification detail 28\n# stable specification detail 29\n# stable specification detail 30\n# stable specification detail 31\n# stable specification detail 32\n# stable specification detail 33\n# stable specification detail 34\n# stable specification detail 35\n# stable specification detail 36\n# stable specification detail 37\n# stable specification detail 38\n# stable specification detail 39\ndef last(a,b):\n    return a+"
+              }
+            ]
+          }
+        },
+        {
+          "format": "unified",
+          "correct": true,
+          "response_units": 126,
+          "protocol_units": 188,
+          "response": {
+            "action": "edit",
+            "edits": [
+              {
+                "path": "distant-40.py",
+                "version": "2040429d7917b8462ff1f3b5bd9878f84f8631ba059dad3d2411240e3a794907",
+                "diff": "@@ -1,3 +1,3 @@\n def first(a,b):\n-    return a-b\n+    return a+b\n # stable specification detail 0\n@@ -43,2 +43,2 @@\n def last(a,b):\n-    return a-b\n+    return a+b\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "distant-120.py",
+      "before": "def first(a,b):\n    return a-b\n# stable specification detail 0\n# stable specification detail 1\n# stable specification detail 2\n# stable specification detail 3\n# stable specification detail 4\n# stable specification detail 5\n# stable specification detail 6\n# stable specification detail 7\n# stable specification detail 8\n# stable specification detail 9\n# stable specification detail 10\n# stable specification detail 11\n# stable specification detail 12\n# stable specification detail 13\n# stable specification detail 14\n# stable specification detail 15\n# stable specification detail 16\n# stable specification detail 17\n# stable specification detail 18\n# stable specification detail 19\n# stable specification detail 20\n# stable specification detail 21\n# stable specification detail 22\n# stable specification detail 23\n# stable specification detail 24\n# stable specification detail 25\n# stable specification detail 26\n# stable specification detail 27\n# stable specification detail 28\n# stable specification detail 29\n# stable specification detail 30\n# stable specification detail 31\n# stable specification detail 32\n# stable specification detail 33\n# stable specification detail 34\n# stable specification detail 35\n# stable specification detail 36\n# stable specification detail 37\n# stable specification detail 38\n# stable specification detail 39\n# stable specification detail 40\n# stable specification detail 41\n# stable specification detail 42\n# stable specification detail 43\n# stable specification detail 44\n# stable specification detail 45\n# stable specification detail 46\n# stable specification detail 47\n# stable specification detail 48\n# stable specification detail 49\n# stable specification detail 50\n# stable specification detail 51\n# stable specification detail 52\n# stable specification detail 53\n# stable specification detail 54\n# stable specification detail 55\n# stable specification detail 56\n# stable specification detail 57\n# stable specification detail 58\n# stable specification detail 59\n# stable specification detail 60\n# stable specification detail 61\n# stable specification detail 62\n# stable specification detail 63\n# stable specification detail 64\n# stable specification detail 65\n# stable specification detail 66\n# stable specification detail 67\n# stable specification detail 68\n# stable specification detail 69\n# stable specification detail 70\n# stable specification detail 71\n# stable specification detail 72\n# stable specification detail 73\n# stable specification detail 74\n# stable specification detail 75\n# stable specification detail 76\n# stable specification detail 77\n# stable specification detail 78\n# stable specification detail 79\n# stable specification detail 80\n# stable specification detail 81\n# stable specification detail 82\n# stable specification detail 83\n# stable specification detail 84\n# stable specification detail 85\n# stable specification detail 86\n# stable specification detail 87\n# stable specification detail 88\n# stable specification detail 89\n# stable specification detail 90\n# stable specification detail 91\n# stable specification detail 92\n# stable specification detail 93\n# stable specification detail 94\n# stable specification detail 95\n# stable specification detail 96\n# stable specification detail 97\n# stable specification detail 98\n# stable specification detail 99\n# stable specification detail 100\n# stable specification detail 101\n# stable specification detail 102\n# stable specification detail 103\n# stable specification detail 104\n# stable specification detail 105\n# stable specification detail 106\n# stable specification detail 107\n# stable specification detail 108\n# stable specification detail 109\n# stable specification detail 110\n# stable specification detail 111\n# stable specification detail 112\n# stable specification detail 113\n# stable specification detail 114\n# stable specification detail 115\n# stable specification detail 116\n# stable specification detail 117\n# stable specification detail 118\n# stable specification detail 119\ndef last(a,b):\n    return a-b\n",
+      "after": "def first(a,b):\n    return a+b\n# stable specification detail 0\n# stable specification detail 1\n# stable specification detail 2\n# stable specification detail 3\n# stable specification detail 4\n# stable specification detail 5\n# stable specification detail 6\n# stable specification detail 7\n# stable specification detail 8\n# stable specification detail 9\n# stable specification detail 10\n# stable specification detail 11\n# stable specification detail 12\n# stable specification detail 13\n# stable specification detail 14\n# stable specification detail 15\n# stable specification detail 16\n# stable specification detail 17\n# stable specification detail 18\n# stable specification detail 19\n# stable specification detail 20\n# stable specification detail 21\n# stable specification detail 22\n# stable specification detail 23\n# stable specification detail 24\n# stable specification detail 25\n# stable specification detail 26\n# stable specification detail 27\n# stable specification detail 28\n# stable specification detail 29\n# stable specification detail 30\n# stable specification detail 31\n# stable specification detail 32\n# stable specification detail 33\n# stable specification detail 34\n# stable specification detail 35\n# stable specification detail 36\n# stable specification detail 37\n# stable specification detail 38\n# stable specification detail 39\n# stable specification detail 40\n# stable specification detail 41\n# stable specification detail 42\n# stable specification detail 43\n# stable specification detail 44\n# stable specification detail 45\n# stable specification detail 46\n# stable specification detail 47\n# stable specification detail 48\n# stable specification detail 49\n# stable specification detail 50\n# stable specification detail 51\n# stable specification detail 52\n# stable specification detail 53\n# stable specification detail 54\n# stable specification detail 55\n# stable specification detail 56\n# stable specification detail 57\n# stable specification detail 58\n# stable specification detail 59\n# stable specification detail 60\n# stable specification detail 61\n# stable specification detail 62\n# stable specification detail 63\n# stable specification detail 64\n# stable specification detail 65\n# stable specification detail 66\n# stable specification detail 67\n# stable specification detail 68\n# stable specification detail 69\n# stable specification detail 70\n# stable specification detail 71\n# stable specification detail 72\n# stable specification detail 73\n# stable specification detail 74\n# stable specification detail 75\n# stable specification detail 76\n# stable specification detail 77\n# stable specification detail 78\n# stable specification detail 79\n# stable specification detail 80\n# stable specification detail 81\n# stable specification detail 82\n# stable specification detail 83\n# stable specification detail 84\n# stable specification detail 85\n# stable specification detail 86\n# stable specification detail 87\n# stable specification detail 88\n# stable specification detail 89\n# stable specification detail 90\n# stable specification detail 91\n# stable specification detail 92\n# stable specification detail 93\n# stable specification detail 94\n# stable specification detail 95\n# stable specification detail 96\n# stable specification detail 97\n# stable specification detail 98\n# stable specification detail 99\n# stable specification detail 100\n# stable specification detail 101\n# stable specification detail 102\n# stable specification detail 103\n# stable specification detail 104\n# stable specification detail 105\n# stable specification detail 106\n# stable specification detail 107\n# stable specification detail 108\n# stable specification detail 109\n# stable specification detail 110\n# stable specification detail 111\n# stable specification detail 112\n# stable specification detail 113\n# stable specification detail 114\n# stable specification detail 115\n# stable specification detail 116\n# stable specification detail 117\n# stable specification detail 118\n# stable specification detail 119\ndef last(a,b):\n    return a+b\n",
+      "arms": [
+        {
+          "format": "substring",
+          "correct": true,
+          "response_units": 1764,
+          "protocol_units": 130,
+          "response": {
+            "action": "edit",
+            "edits": [
+              {
+                "path": "distant-120.py",
+                "version": "0ded479794b82a1157796185c3df6c09630642cd4c16bd55267a6060f55879ca",
+                "find": "-b\n# stable specification detail 0\n# stable specification detail 1\n# stable specification detail 2\n# stable specification detail 3\n# stable specification detail 4\n# stable specification detail 5\n# stable specification detail 6\n# stable specification detail 7\n# stable specification detail 8\n# stable specification detail 9\n# stable specification detail 10\n# stable specification detail 11\n# stable specification detail 12\n# stable specification detail 13\n# stable specification detail 14\n# stable specification detail 15\n# stable specification detail 16\n# stable specification detail 17\n# stable specification detail 18\n# stable specification detail 19\n# stable specification detail 20\n# stable specification detail 21\n# stable specification detail 22\n# stable specification detail 23\n# stable specification detail 24\n# stable specification detail 25\n# stable specification detail 26\n# stable specification detail 27\n# stable specification detail 28\n# stable specification detail 29\n# stable specification detail 30\n# stable specification detail 31\n# stable specification detail 32\n# stable specification detail 33\n# stable specification detail 34\n# stable specification detail 35\n# stable specification detail 36\n# stable specification detail 37\n# stable specification detail 38\n# stable specification detail 39\n# stable specification detail 40\n# stable specification detail 41\n# stable specification detail 42\n# stable specification detail 43\n# stable specification detail 44\n# stable specification detail 45\n# stable specification detail 46\n# stable specification detail 47\n# stable specification detail 48\n# stable specification detail 49\n# stable specification detail 50\n# stable specification detail 51\n# stable specification detail 52\n# stable specification detail 53\n# stable specification detail 54\n# stable specification detail 55\n# stable specification detail 56\n# stable specification detail 57\n# stable specification detail 58\n# stable specification detail 59\n# stable specification detail 60\n# stable specification detail 61\n# stable specification detail 62\n# stable specification detail 63\n# stable specification detail 64\n# stable specification detail 65\n# stable specification detail 66\n# stable specification detail 67\n# stable specification detail 68\n# stable specification detail 69\n# stable specification detail 70\n# stable specification detail 71\n# stable specification detail 72\n# stable specification detail 73\n# stable specification detail 74\n# stable specification detail 75\n# stable specification detail 76\n# stable specification detail 77\n# stable specification detail 78\n# stable specification detail 79\n# stable specification detail 80\n# stable specification detail 81\n# stable specification detail 82\n# stable specification detail 83\n# stable specification detail 84\n# stable specification detail 85\n# stable specification detail 86\n# stable specification detail 87\n# stable specification detail 88\n# stable specification detail 89\n# stable specification detail 90\n# stable specification detail 91\n# stable specification detail 92\n# stable specification detail 93\n# stable specification detail 94\n# stable specification detail 95\n# stable specification detail 96\n# stable specification detail 97\n# stable specification detail 98\n# stable specification detail 99\n# stable specification detail 100\n# stable specification detail 101\n# stable specification detail 102\n# stable specification detail 103\n# stable specification detail 104\n# stable specification detail 105\n# stable specification detail 106\n# stable specification detail 107\n# stable specification detail 108\n# stable specification detail 109\n# stable specification detail 110\n# stable specification detail 111\n# stable specification detail 112\n# stable specification detail 113\n# stable specification detail 114\n# stable specification detail 115\n# stable specification detail 116\n# stable specification detail 117\n# stable specification detail 118\n# stable specification detail 119\ndef last(a,b):\n    return a-",
+                "replace": "+b\n# stable specification detail 0\n# stable specification detail 1\n# stable specification detail 2\n# stable specification detail 3\n# stable specification detail 4\n# stable specification detail 5\n# stable specification detail 6\n# stable specification detail 7\n# stable specification detail 8\n# stable specification detail 9\n# stable specification detail 10\n# stable specification detail 11\n# stable specification detail 12\n# stable specification detail 13\n# stable specification detail 14\n# stable specification detail 15\n# stable specification detail 16\n# stable specification detail 17\n# stable specification detail 18\n# stable specification detail 19\n# stable specification detail 20\n# stable specification detail 21\n# stable specification detail 22\n# stable specification detail 23\n# stable specification detail 24\n# stable specification detail 25\n# stable specification detail 26\n# stable specification detail 27\n# stable specification detail 28\n# stable specification detail 29\n# stable specification detail 30\n# stable specification detail 31\n# stable specification detail 32\n# stable specification detail 33\n# stable specification detail 34\n# stable specification detail 35\n# stable specification detail 36\n# stable specification detail 37\n# stable specification detail 38\n# stable specification detail 39\n# stable specification detail 40\n# stable specification detail 41\n# stable specification detail 42\n# stable specification detail 43\n# stable specification detail 44\n# stable specification detail 45\n# stable specification detail 46\n# stable specification detail 47\n# stable specification detail 48\n# stable specification detail 49\n# stable specification detail 50\n# stable specification detail 51\n# stable specification detail 52\n# stable specification detail 53\n# stable specification detail 54\n# stable specification detail 55\n# stable specification detail 56\n# stable specification detail 57\n# stable specification detail 58\n# stable specification detail 59\n# stable specification detail 60\n# stable specification detail 61\n# stable specification detail 62\n# stable specification detail 63\n# stable specification detail 64\n# stable specification detail 65\n# stable specification detail 66\n# stable specification detail 67\n# stable specification detail 68\n# stable specification detail 69\n# stable specification detail 70\n# stable specification detail 71\n# stable specification detail 72\n# stable specification detail 73\n# stable specification detail 74\n# stable specification detail 75\n# stable specification detail 76\n# stable specification detail 77\n# stable specification detail 78\n# stable specification detail 79\n# stable specification detail 80\n# stable specification detail 81\n# stable specification detail 82\n# stable specification detail 83\n# stable specification detail 84\n# stable specification detail 85\n# stable specification detail 86\n# stable specification detail 87\n# stable specification detail 88\n# stable specification detail 89\n# stable specification detail 90\n# stable specification detail 91\n# stable specification detail 92\n# stable specification detail 93\n# stable specification detail 94\n# stable specification detail 95\n# stable specification detail 96\n# stable specification detail 97\n# stable specification detail 98\n# stable specification detail 99\n# stable specification detail 100\n# stable specification detail 101\n# stable specification detail 102\n# stable specification detail 103\n# stable specification detail 104\n# stable specification detail 105\n# stable specification detail 106\n# stable specification detail 107\n# stable specification detail 108\n# stable specification detail 109\n# stable specification detail 110\n# stable specification detail 111\n# stable specification detail 112\n# stable specification detail 113\n# stable specification detail 114\n# stable specification detail 115\n# stable specification detail 116\n# stable specification detail 117\n# stable specification detail 118\n# stable specification detail 119\ndef last(a,b):\n    return a+"
+              }
+            ]
+          }
+        },
+        {
+          "format": "unified",
+          "correct": true,
+          "response_units": 123,
+          "protocol_units": 188,
+          "response": {
+            "action": "edit",
+            "edits": [
+              {
+                "path": "distant-120.py",
+                "version": "0ded479794b82a1157796185c3df6c09630642cd4c16bd55267a6060f55879ca",
+                "diff": "@@ -1,3 +1,3 @@\n def first(a,b):\n-    return a-b\n+    return a+b\n # stable specification detail 0\n@@ -123,2 +123,2 @@\n def last(a,b):\n-    return a-b\n+    return a+b\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "repeated.py",
+      "before": "def a():\n    return 0\ndef b():\n    return 0\n",
+      "after": "def a():\n    return 0\ndef b():\n    return 1\n",
+      "arms": [
+        {
+          "format": "substring",
+          "correct": true,
+          "response_units": 78,
+          "protocol_units": 130,
+          "response": {
+            "action": "edit",
+            "edits": [
+              {
+                "path": "repeated.py",
+                "version": "193cf350b63825f4dc2242e02f4ef9f48979d44a843a4acd9237f22df79ba4fa",
+                "find": "b():\n    return 0\n",
+                "replace": "b():\n    return 1\n"
+              }
+            ]
+          }
+        },
+        {
+          "format": "unified",
+          "correct": true,
+          "response_units": 86,
+          "protocol_units": 188,
+          "response": {
+            "action": "edit",
+            "edits": [
+              {
+                "path": "repeated.py",
+                "version": "193cf350b63825f4dc2242e02f4ef9f48979d44a843a4acd9237f22df79ba4fa",
+                "diff": "@@ -3,2 +3,2 @@\n def b():\n-    return 0\n+    return 1\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "format.ts",
+      "before": "export const plus = (a: number, b: number) => a - b;\nexport const minus = (a: number, b: number) => a + b;\n",
+      "after": "export const plus = (a: number, b: number) => a + b;\nexport const minus = (a: number, b: number) => a - b;\n",
+      "arms": [
+        {
+          "format": "substring",
+          "correct": true,
+          "response_units": 100,
+          "protocol_units": 130,
+          "response": {
+            "action": "edit",
+            "edits": [
+              {
+                "path": "format.ts",
+                "version": "3cab91a46b1b7966309992b0468d7d2153bf6e1fc14771f14387b4f807cc3a38",
+                "find": "- b;\nexport const minus = (a: number, b: number) => a +",
+                "replace": "+ b;\nexport const minus = (a: number, b: number) => a -"
+              }
+            ]
+          }
+        },
+        {
+          "format": "unified",
+          "correct": true,
+          "response_units": 148,
+          "protocol_units": 188,
+          "response": {
+            "action": "edit",
+            "edits": [
+              {
+                "path": "format.ts",
+                "version": "3cab91a46b1b7966309992b0468d7d2153bf6e1fc14771f14387b4f807cc3a38",
+                "diff": "@@ -1,2 +1,2 @@\n-export const plus = (a: number, b: number) => a - b;\n-export const minus = (a: number, b: number) => a + b;\n+export const plus = (a: number, b: number) => a + b;\n+export const minus = (a: number, b: number) => a - b;\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "crlf.py",
+      "before": "def a():\r\n    return 1\r\n",
+      "after": "def a():\r\n    return 2\r\n",
+      "arms": [
+        {
+          "format": "substring",
+          "correct": true,
+          "response_units": 64,
+          "protocol_units": 130,
+          "response": {
+            "action": "edit",
+            "edits": [
+              {
+                "path": "crlf.py",
+                "version": "192f889de994f167d47f09fecae3675f9c7e79f0acd5ff0f99add199f1cbb21b",
+                "find": "1",
+                "replace": "2"
+              }
+            ]
+          }
+        },
+        {
+          "format": "unified",
+          "correct": true,
+          "response_units": 91,
+          "protocol_units": 188,
+          "response": {
+            "action": "edit",
+            "edits": [
+              {
+                "path": "crlf.py",
+                "version": "192f889de994f167d47f09fecae3675f9c7e79f0acd5ff0f99add199f1cbb21b",
+                "diff": "@@ -1,2 +1,2 @@\n def a():\r\n-    return 1\r\n+    return 2\r\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "eof.py",
+      "before": "answer = 1",
+      "after": "answer = 2",
+      "arms": [
+        {
+          "format": "substring",
+          "correct": true,
+          "response_units": 60,
+          "protocol_units": 130,
+          "response": {
+            "action": "edit",
+            "edits": [
+              {
+                "path": "eof.py",
+                "version": "5466a45cd93680949b26a748db54ed1922a1f820d91d0b96d069422bb63be30c",
+                "find": "1",
+                "replace": "2"
+              }
+            ]
+          }
+        },
+        {
+          "format": "unified",
+          "correct": true,
+          "response_units": 90,
+          "protocol_units": 188,
+          "response": {
+            "action": "edit",
+            "edits": [
+              {
+                "path": "eof.py",
+                "version": "5466a45cd93680949b26a748db54ed1922a1f820d91d0b96d069422bb63be30c",
+                "diff": "@@ -1 +1 @@\n-answer = 1\n\\ No newline at end of file\n+answer = 2\n\\ No newline at end of file\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "new.py",
+      "before": null,
+      "after": "answer = 42\n",
+      "arms": [
+        {
+          "format": "substring",
+          "correct": true,
+          "response_units": 28,
+          "protocol_units": 130,
+          "response": {
+            "action": "edit",
+            "edits": [
+              {
+                "path": "new.py",
+                "version": null,
+                "find": "",
+                "replace": "answer = 42\n"
+              }
+            ]
+          }
+        },
+        {
+          "format": "unified",
+          "correct": true,
+          "response_units": 37,
+          "protocol_units": 188,
+          "response": {
+            "action": "edit",
+            "edits": [
+              {
+                "path": "new.py",
+                "version": null,
+                "diff": "@@ -0,0 +1 @@\n+answer = 42\n"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "all_correct": true,
+  "totals": {
+    "substring": {
+      "response_units": 3033,
+      "protocol_units": 1170
+    },
+    "unified": {
+      "response_units": 921,
+      "protocol_units": 1692
+    }
+  },
+  "limitations": [
+    "Authored development fixtures, not independent coding tasks.",
+    "Known target patches: no live patch-generation accuracy or repair-round comparison.",
+    "Measures response JSON and protocol only, not full input, line-number display, provider framing or billing.",
+    "Substring baseline preserves common prefix/suffix and widens for uniqueness; not a proof of optimal encoding.",
+    "One diff context line; more context changes size. All failures are retained."
+  ],
+  "source_hashes": {
+    "stratum/patches.py": "859591702cc08b588b188d619a7285d5adc5343d196fcb751464eb92b6e62ebe",
+    "stratum/coding.py": "345d22828317465c4ab733f866cad2fa51760cec9e52e631829087822143f8f9",
+    "evals/edit_protocol.py": "06c6834d13c33d77498f2615f3d0b8ebc78554c95cd08a8eebfb9d821efe89e6"
+  }
+}

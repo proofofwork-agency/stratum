@@ -1,0 +1,592 @@
+{
+  "suite": "live_compact_identifier_development",
+  "notes": [
+    "The research session hit its three-call budget while rechecking recorded claims; all returned structured citations decoded but no final answer was delivered.",
+    "The coding smoke completed one edit round, passed three visible tests, and left the original source unchanged.",
+    "An earlier coding-smoke launcher failed at constructor invocation before inference; its frozen protocol is retained at .stratum/compact-code-live-v1/protocol.json. The constructor call was corrected before the recorded coding run.",
+    "One previously used elementary coding task, no held-out checks or live control arm. Default CLI model unpinned. No claim of live cost or task-level superiority.",
+    "Additional malformed-input guards were unit-tested after these live runs; their source hashes describe the code actually used at each run."
+  ],
+  "runs": [
+    {
+      "run": "session-compact-ids-v1",
+      "report": {
+        "suite": "live_cross_file_state_smoke",
+        "spec": {
+          "objective": "Read record_00.txt STATUS. Follow NEXT links until END. Return every visited filename and STATUS as a JSON map encoded in the answer string. Cite every source.",
+          "scopes": [
+            "chain"
+          ],
+          "adapter": [
+            "/Users/danillofelanso/projects/proofofworks/ds/stratum/.venv/bin/python",
+            "-m",
+            "stratum.codex_adapter",
+            "--timeout",
+            "90",
+            "--compact-ids"
+          ],
+          "budget": 3500,
+          "total_input_budget": 10500,
+          "max_calls": 3,
+          "timeout": 100,
+          "deadline": 300
+        },
+        "expected": {
+          "record_00.txt": "AMBER_731",
+          "ledger_17.txt": "VIOLET_284"
+        },
+        "decision_witnesses": false,
+        "compact_ids": true,
+        "source_hashes": {
+          "stratum/session.py": "da7b6ef42a3d23a93ff77137143ede8a3f1777c1f79109574c415362753eee2c",
+          "stratum/compiler.py": "a1672e231810c1e4c4f5ee11594564b82490bc1958ab02780e4d6c621fcb7dd5",
+          "stratum/witness.py": "deb6f7edd5942f520faba19feb65d67b37e2393616d9bfdf577447a753abd3b3",
+          "stratum/compact.py": "6e7d22423ead9183f96ff7f4bf6e1088986c251455db704317d6c95d11599038",
+          "stratum/codex_adapter.py": "25f262892dfefe7af835626361c31a5ef530acd0c0a0e3cbfdb71b151b15442f",
+          "evals/session_live_smoke.py": "0ccb9462a047d55c61aee3504cf12831a6fde558377c5537e6ce26de416d393b"
+        },
+        "corpus_hashes": {
+          "record_00.txt": "93638be4e1233a4b1f74796dfc00a8d1d0af01ef8f2a3e6ecc08abc70672dd2c",
+          "ledger_17.txt": "37f3195b8b66dc71dc1378a7915a50fac2b5ec31e9120845764fd1c83445e421"
+        },
+        "model": "existing CLI default, not explicitly pinned",
+        "reasoning_effort": "medium",
+        "limitations": [
+          "One synthetic live smoke task, not a matched performance benchmark.",
+          "CLI-reported usage includes transport instructions; provider billing remains unknown.",
+          "Current source evidence is the only permitted model input; tool use fails the adapter."
+        ],
+        "result": {
+          "session": "live-state-smoke",
+          "status": "call_budget_exhausted",
+          "focus": "Provide ledger_17.txt lines containing STATUS and NEXT in scope chain to verify whether STATUS is VIOLET_284 and NEXT is END.",
+          "adapter_invocations": 3,
+          "input_units": 1683,
+          "meter": "cl100k_base",
+          "attempts": [
+            {
+              "call": 1,
+              "request_hash": "42d3e018107bed008ccdd4fbd1c72c448244339b50cd05829f950dd5dec95c0b",
+              "input_units": 476,
+              "snapshot": "72b2c9377e52a179cda0586bd82de9bec82ef2f816d8e699972a03354388179c",
+              "response_log_hash": "9470eb34f8828a09e309b92007695b037c5a57178a8e3fd2622ab0fa7ab44698",
+              "latency_ms": 7598.3,
+              "action": "advance"
+            },
+            {
+              "call": 2,
+              "request_hash": "965a7dac871d0fb9b44924ed0e84cd9ef8d91fd6d517cb4a8a1f96b2f91ea9cf",
+              "input_units": 551,
+              "snapshot": "72b2c9377e52a179cda0586bd82de9bec82ef2f816d8e699972a03354388179c",
+              "response_log_hash": "0edc61d40a2f1971b15842573bfc26ef0474a1ac880adcebe1c7e76ca94cb7b4",
+              "latency_ms": 11100,
+              "action": "advance"
+            },
+            {
+              "call": 3,
+              "request_hash": "b85e4f16e516cb3039e3c64ac1ad47d749c02013720996a1fbbfc20fb591d723",
+              "input_units": 656,
+              "snapshot": "72b2c9377e52a179cda0586bd82de9bec82ef2f816d8e699972a03354388179c",
+              "response_log_hash": "ccf4786f2ab0c8f3c485e4cbde897923be9d63fe508b02e3dda3be1d5f098e13",
+              "latency_ms": 8564.56,
+              "action": "advance"
+            }
+          ],
+          "searches": [
+            "3fbaf77711bb4724f2840ea47d25bf6971a418eaa73553c7f6e9c464b8616d8c",
+            "e07af9e206e495b1baa773d56c1ebac6db0dff15e4208c06dd82eb47a465bf3d",
+            "a0b71e9399aea3aac6fa8749cd34d776f029c8fba2c245acb951d916bc19ec69"
+          ],
+          "started_at": 1790012482.994179,
+          "verified_outcome": null,
+          "provider_usage": [
+            {
+              "billed_cost_usd": null,
+              "cli_turns": 1,
+              "includes_cli_overhead": true,
+              "latency_ms": 7530.83,
+              "provider_requests": null,
+              "raw": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 9088,
+                "input_tokens": 13510,
+                "output_tokens": 100,
+                "reasoning_output_tokens": 0
+              },
+              "reasoning_effort": "medium",
+              "requested_model": null,
+              "source": "codex_cli_reported",
+              "transport": {
+                "active": true,
+                "codec": "request_local_ids_v1",
+                "original_bytes": 2052,
+                "ref_ids": 1,
+                "sent_bytes": 2103,
+                "sent_request_hash": "f05e02f1285f6fa9aaad0a1f61d13d298e311c8eba7d82493f6b1f3d0b97ebc1",
+                "version_ids": 1
+              }
+            },
+            {
+              "billed_cost_usd": null,
+              "cli_turns": 1,
+              "includes_cli_overhead": true,
+              "latency_ms": 10998.81,
+              "provider_requests": null,
+              "raw": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 11136,
+                "input_tokens": 13573,
+                "output_tokens": 233,
+                "reasoning_output_tokens": 122
+              },
+              "reasoning_effort": "medium",
+              "requested_model": null,
+              "source": "codex_cli_reported",
+              "transport": {
+                "active": true,
+                "codec": "request_local_ids_v1",
+                "original_bytes": 2267,
+                "ref_ids": 2,
+                "sent_bytes": 2273,
+                "sent_request_hash": "73b75c01ddad8a49d44fad919494fed403de8aa91dc8a3a81c5d52a801401840",
+                "version_ids": 1
+              }
+            },
+            {
+              "billed_cost_usd": null,
+              "cli_turns": 1,
+              "includes_cli_overhead": true,
+              "latency_ms": 8470.23,
+              "provider_requests": null,
+              "raw": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 9088,
+                "input_tokens": 13649,
+                "output_tokens": 120,
+                "reasoning_output_tokens": 0
+              },
+              "reasoning_effort": "medium",
+              "requested_model": null,
+              "source": "codex_cli_reported",
+              "transport": {
+                "active": true,
+                "codec": "request_local_ids_v1",
+                "original_bytes": 2593,
+                "ref_ids": 2,
+                "sent_bytes": 2554,
+                "sent_request_hash": "6f9c080e566508611ba9ffff5f4c957ee2ace8513e3ec06d62e2af2a11fb80e2",
+                "version_ids": 1
+              }
+            }
+          ]
+        },
+        "answer_correct": false,
+        "all_sources_cited": false,
+        "sources_unchanged": true,
+        "actions": [
+          "advance",
+          "advance",
+          "advance"
+        ],
+        "used_advance": true,
+        "passed": false
+      },
+      "adapter_replies": [
+        {
+          "uri": "live-state-smoke/1/response",
+          "reply": {
+            "action": "advance",
+            "observations": [
+              {
+                "citations": [
+                  "0dc15575477ad4d165ba205d41c8e514fed92a7921c129553bdb8fd9cd6da374"
+                ],
+                "name": "record_00.txt status and next link",
+                "value": "Observed in scope chain, record_00.txt, lines 1–2: STATUS is AMBER_731; NEXT is ledger_17.txt."
+              }
+            ],
+            "query": "Provide ledger_17.txt STATUS and NEXT or END, with source reference and line numbers, to continue the chain.",
+            "usage": {
+              "billed_cost_usd": null,
+              "cli_turns": 1,
+              "includes_cli_overhead": true,
+              "latency_ms": 7530.83,
+              "provider_requests": null,
+              "raw": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 9088,
+                "input_tokens": 13510,
+                "output_tokens": 100,
+                "reasoning_output_tokens": 0
+              },
+              "reasoning_effort": "medium",
+              "requested_model": null,
+              "source": "codex_cli_reported",
+              "transport": {
+                "active": true,
+                "codec": "request_local_ids_v1",
+                "original_bytes": 2052,
+                "ref_ids": 1,
+                "sent_bytes": 2103,
+                "sent_request_hash": "f05e02f1285f6fa9aaad0a1f61d13d298e311c8eba7d82493f6b1f3d0b97ebc1",
+                "version_ids": 1
+              }
+            }
+          }
+        },
+        {
+          "uri": "live-state-smoke/2/response",
+          "reply": {
+            "action": "advance",
+            "observations": [
+              {
+                "citations": [
+                  "5f924fe04640292291683be493ef4a6a46b78862d3aca74c4c22ace14e88c4d2"
+                ],
+                "name": "ledger_17.txt status and chain termination",
+                "value": "Observed in scope chain, ledger_17.txt, lines 1–2: STATUS is VIOLET_284; NEXT is END."
+              }
+            ],
+            "query": "Provide record_00.txt lines containing STATUS and NEXT in scope chain to verify the recorded claim that STATUS is AMBER_731 and NEXT is ledger_17.txt.",
+            "usage": {
+              "billed_cost_usd": null,
+              "cli_turns": 1,
+              "includes_cli_overhead": true,
+              "latency_ms": 10998.81,
+              "provider_requests": null,
+              "raw": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 11136,
+                "input_tokens": 13573,
+                "output_tokens": 233,
+                "reasoning_output_tokens": 122
+              },
+              "reasoning_effort": "medium",
+              "requested_model": null,
+              "source": "codex_cli_reported",
+              "transport": {
+                "active": true,
+                "codec": "request_local_ids_v1",
+                "original_bytes": 2267,
+                "ref_ids": 2,
+                "sent_bytes": 2273,
+                "sent_request_hash": "73b75c01ddad8a49d44fad919494fed403de8aa91dc8a3a81c5d52a801401840",
+                "version_ids": 1
+              }
+            }
+          }
+        },
+        {
+          "uri": "live-state-smoke/3/response",
+          "reply": {
+            "action": "advance",
+            "observations": [
+              {
+                "citations": [
+                  "0dc15575477ad4d165ba205d41c8e514fed92a7921c129553bdb8fd9cd6da374"
+                ],
+                "name": "Verified record_00.txt STATUS and NEXT",
+                "value": "Observed in scope chain, record_00.txt, lines 1–2: STATUS is AMBER_731; NEXT is ledger_17.txt. The ledger_17.txt status and termination remain unverified recorded claims."
+              }
+            ],
+            "query": "Provide ledger_17.txt lines containing STATUS and NEXT in scope chain to verify whether STATUS is VIOLET_284 and NEXT is END.",
+            "usage": {
+              "billed_cost_usd": null,
+              "cli_turns": 1,
+              "includes_cli_overhead": true,
+              "latency_ms": 8470.23,
+              "provider_requests": null,
+              "raw": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 9088,
+                "input_tokens": 13649,
+                "output_tokens": 120,
+                "reasoning_output_tokens": 0
+              },
+              "reasoning_effort": "medium",
+              "requested_model": null,
+              "source": "codex_cli_reported",
+              "transport": {
+                "active": true,
+                "codec": "request_local_ids_v1",
+                "original_bytes": 2593,
+                "ref_ids": 2,
+                "sent_bytes": 2554,
+                "sent_request_hash": "6f9c080e566508611ba9ffff5f4c957ee2ace8513e3ec06d62e2af2a11fb80e2",
+                "version_ids": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "compact-code-live-v2",
+      "report": {
+        "suite": "live_compact_edit_contract_smoke",
+        "spec": {
+          "objective": "Fix add(a, b) in arithmetic.py to return the sum, including negative and zero inputs.",
+          "writable": [
+            "arithmetic.py"
+          ],
+          "adapter": [
+            "/Users/danillofelanso/projects/proofofworks/ds/stratum/.venv/bin/python",
+            "-m",
+            "stratum.codex_adapter",
+            "--timeout",
+            "90",
+            "--compact-ids"
+          ],
+          "verifier": [
+            "/Users/danillofelanso/projects/proofofworks/ds/stratum/.venv/bin/python",
+            "verify.py",
+            "{report}"
+          ],
+          "requirements": [
+            "Keep the public function signature and acceptance tests unchanged."
+          ],
+          "max_rounds": 1,
+          "budget": 3500,
+          "timeout": 100,
+          "deadline": 150
+        },
+        "baseline": {
+          "arithmetic.py": "e1a894022d1a082987b87adecb623438c9e386d86b2b621cff4a5fe7fdf7edc8",
+          "verify.py": "671dcd2b7b0e3fdcd072c46a904acb6d689217fc2eb72ed21457a25e2b11ef4e"
+        },
+        "source_hashes": {
+          "stratum/compact.py": "6e7d22423ead9183f96ff7f4bf6e1088986c251455db704317d6c95d11599038",
+          "stratum/codex_adapter.py": "25f262892dfefe7af835626361c31a5ef530acd0c0a0e3cbfdb71b151b15442f",
+          "stratum/coding.py": "250c1c9c5ff97051827a4be1c8f2184e4f688c0bfc7ae5cfcd2ddce0e6e51e17",
+          "evals/compact_coding_live.py": "3a5d49aaf0625a6d3924005c1a4155336f2100a447cfe1fe972e32d427b9ccf8"
+        },
+        "limitations": [
+          "One previously used elementary coding fixture, three visible acceptance checks, no held-out checks.",
+          "CLI default model unpinned; no control arm or performance claim.",
+          "Candidate copy and verifiers are not an OS sandbox. No source promotion."
+        ],
+        "result": {
+          "run": "compact-code-smoke",
+          "status": "verified_candidate",
+          "root": "/Users/danillofelanso/projects/proofofworks/ds/stratum/examples/coding-demo",
+          "candidate": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/compact-code-live-v2/coding-runs/c9432aad5beb030b4a41c64501e4bcef5878a9d945049c0356312c2e8a4c8cb8/workspace",
+          "baseline": {
+            "arithmetic.py": "e1a894022d1a082987b87adecb623438c9e386d86b2b621cff4a5fe7fdf7edc8",
+            "verify.py": "671dcd2b7b0e3fdcd072c46a904acb6d689217fc2eb72ed21457a25e2b11ef4e"
+          },
+          "baseline_permissions": {
+            "arithmetic.py": 420,
+            "verify.py": 420
+          },
+          "writable": [
+            "arithmetic.py"
+          ],
+          "receipts": [
+            {
+              "passed": false,
+              "exit_code": 1,
+              "counts": {
+                "tests": 3,
+                "failures": 2,
+                "errors": 0,
+                "skipped": 0
+              },
+              "snapshot": "d61ec4e4aebef758a06acaab399226b0cd110cb977981b0d8f86d3dc6ab5a0b0",
+              "inputs_unchanged": true,
+              "permissions_unchanged": true,
+              "report_hash": "8d2c5490ef627a67f36bcbcd627bd873f1830d274e2ce02dc10c6bde62c45e9c",
+              "log": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/compact-code-live-v2/coding-runs/c9432aad5beb030b4a41c64501e4bcef5878a9d945049c0356312c2e8a4c8cb8/verify-0.json",
+              "log_hash": "cf7475b04ad3505279cc1d16b08b79ee9a3ea7659134b465193662db05aa44cf",
+              "latency_ms": 75.87,
+              "diagnostics": {
+                "source": "junit_failures",
+                "failures": [
+                  {
+                    "test": "::add(3,2)",
+                    "kind": "failure",
+                    "detail": "Expected 5, got 1"
+                  },
+                  {
+                    "test": "::add(-1,1)",
+                    "kind": "failure",
+                    "detail": "Expected 0, got -2"
+                  }
+                ],
+                "omitted_failures": 0
+              }
+            },
+            {
+              "passed": true,
+              "exit_code": 0,
+              "counts": {
+                "tests": 3,
+                "failures": 0,
+                "errors": 0,
+                "skipped": 0
+              },
+              "snapshot": "d8d01c5a3bf833ed7e26fa6acd767a2900c7fcde882be04fe891cbf7bbc73e56",
+              "inputs_unchanged": true,
+              "permissions_unchanged": true,
+              "report_hash": "2def3c29d85620176eb277e00285f7ffe08931134ba56d114ed6a2a40619233b",
+              "log": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/compact-code-live-v2/coding-runs/c9432aad5beb030b4a41c64501e4bcef5878a9d945049c0356312c2e8a4c8cb8/verify-1.json",
+              "log_hash": "b912a742cab11709cfa99c26ab1f3d5d089752a8bcf52b284638d1f2604c9814",
+              "latency_ms": 40.12,
+              "diagnostics": {
+                "source": "process_output",
+                "text": "\n"
+              }
+            }
+          ],
+          "rounds": [
+            {
+              "iteration": 1,
+              "request_hash": "af6a2a25cb40ec601e13d6bc6e87f458c26dc9d5e60e25700c2bebe6b752af4a",
+              "input_units": 590,
+              "context_stats": {
+                "budget": 3500,
+                "units": 590,
+                "meter": "cl100k_base",
+                "candidates": 2,
+                "selected": 1,
+                "relevance_filtered": 1,
+                "omitted_candidates": 1,
+                "stale_rejections": 0,
+                "decision_witnesses": 0,
+                "decision_witness_units": 0,
+                "retrieval_model_calls": 0,
+                "retrieval": {
+                  "backend": "lexical",
+                  "remote_model_calls": 0
+                },
+                "local_bytes_read": 742,
+                "refresh_bytes_read": 646,
+                "latency_ms": 17.96,
+                "provider_tokens": null,
+                "billed_cost": null,
+                "dependency_planning": {
+                  "backend": "static_python_imports",
+                  "sources_inspected": 1,
+                  "resolved_edges": 0,
+                  "unresolved_edges": 0,
+                  "ambiguous_edges": 0,
+                  "truncated": false,
+                  "runtime_resolution_verified": false,
+                  "candidate_chunks": 0
+                }
+              },
+              "usage": {
+                "billed_cost_usd": null,
+                "cli_turns": 1,
+                "includes_cli_overhead": true,
+                "latency_ms": 24959.98,
+                "provider_requests": null,
+                "raw": {
+                  "cache_write_input_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "input_tokens": 13603,
+                  "output_tokens": 169,
+                  "reasoning_output_tokens": 0
+                },
+                "reasoning_effort": "medium",
+                "requested_model": null,
+                "source": "codex_cli_reported",
+                "transport": {
+                  "active": true,
+                  "codec": "request_local_ids_v1",
+                  "original_bytes": 2170,
+                  "ref_ids": 1,
+                  "sent_bytes": 2178,
+                  "sent_request_hash": "aa6daba336e5f58d71cd85d668f7eccfd5c1380d2bcaf65bd04cdd3519452fd1",
+                  "version_ids": 1
+                }
+              }
+            }
+          ],
+          "input_units": 590,
+          "meter": "cl100k_base",
+          "started_at": 1790012548.829665,
+          "verified_outcome": true,
+          "limits": {
+            "budget": 3500,
+            "max_rounds": 1,
+            "timeout": 100,
+            "deadline": 150,
+            "min_tests": 1,
+            "total_input_budget": 3500,
+            "max_response_bytes": 64000,
+            "dependency_depth": 1
+          },
+          "verified_manifest": {
+            "arithmetic.py": "ba1a531f581d2e6094e978ed6f7aca7a8d92eeb62c6e7ad73ee692f7f18bc772",
+            "verify.py": "671dcd2b7b0e3fdcd072c46a904acb6d689217fc2eb72ed21457a25e2b11ef4e"
+          },
+          "verified_permissions": {
+            "arithmetic.py": 420,
+            "verify.py": 420
+          },
+          "patch": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/compact-code-live-v2/coding-runs/c9432aad5beb030b4a41c64501e4bcef5878a9d945049c0356312c2e8a4c8cb8/candidate.patch"
+        },
+        "accounting": {
+          "run": "compact-code-smoke",
+          "status": "verified_candidate",
+          "historical_record": true,
+          "verification": "historical_receipt_not_revalidated",
+          "verified_outcome": true,
+          "adapter_invocations": 1,
+          "owned_input_units": 590,
+          "owned_input_meter": "cl100k_base",
+          "limits": {
+            "budget": 3500,
+            "max_rounds": 1,
+            "timeout": 100,
+            "deadline": 150,
+            "min_tests": 1,
+            "total_input_budget": 3500,
+            "max_response_bytes": 64000,
+            "dependency_depth": 1
+          },
+          "reported_usage": {
+            "input_tokens": {
+              "total": 13603,
+              "known_subtotal": 13603,
+              "unknown_attempts": 0
+            },
+            "cached_input_tokens": {
+              "total": 0,
+              "known_subtotal": 0,
+              "unknown_attempts": 0
+            },
+            "output_tokens": {
+              "total": 169,
+              "known_subtotal": 169,
+              "unknown_attempts": 0
+            },
+            "provider_calls": {
+              "total": null,
+              "known_subtotal": 0,
+              "unknown_attempts": 1
+            },
+            "estimated_cost_usd": {
+              "total": null,
+              "known_subtotal": 0,
+              "unknown_attempts": 1
+            }
+          },
+          "input_plus_output_tokens": 13772,
+          "billed_cost_usd": null,
+          "index_and_retrieval_bytes": 742,
+          "verification_executions": 2,
+          "verifier_latency_ms": 115.99,
+          "notes": [
+            "Owned units exclude transport/provider framing.",
+            "CLI totals include its instruction overhead; internal provider request count may be unknown.",
+            "Price-based estimates are not invoices; missing usage is not zero.",
+            "Local byte metric excludes workspace copying, full verification manifests and OS/internal model I/O."
+          ]
+        },
+        "original_unchanged": true,
+        "passed": true
+      }
+    }
+  ]
+}

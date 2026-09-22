@@ -1,0 +1,356 @@
+{
+  "suite": "live_three_source_memory_ablation",
+  "spec": {
+    "objective": "Read record_00.txt STATUS. Follow NEXT links until END. Return every visited filename and STATUS as a JSON map encoded in the answer string. Cite every source.",
+    "scopes": [
+      "chain"
+    ],
+    "adapter": [
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/.venv/bin/python",
+      "-m",
+      "stratum.codex_adapter",
+      "--timeout",
+      "90"
+    ],
+    "max_calls": 4,
+    "budget": 3500,
+    "total_input_budget": 14000,
+    "timeout": 100,
+    "deadline": 400
+  },
+  "expected": {
+    "record_00.txt": "PENDING_593",
+    "entry_28.txt": "REJECTED_861",
+    "archive_04.txt": "APPROVED_247"
+  },
+  "sources": {
+    "record_00.txt": "STATUS: PENDING_593\nNEXT: entry_28.txt\n",
+    "entry_28.txt": "STATUS: REJECTED_861\nNEXT: archive_04.txt\n",
+    "archive_04.txt": "STATUS: APPROVED_247\nNEXT: END\n"
+  },
+  "arms": [
+    "source_quotes",
+    "claim_only"
+  ],
+  "responses": {
+    "claim_only": {
+      "format": "Return one JSON object with action; no Markdown.",
+      "actions": {
+        "research": {
+          "query": "specific next evidence question"
+        },
+        "advance": {
+          "query": "next evidence question",
+          "observations": [
+            {
+              "name": "key",
+              "value": "finding",
+              "citations": [
+                "received evidence ref"
+              ]
+            }
+          ]
+        },
+        "remember": {
+          "name": "key",
+          "value": "finding",
+          "citations": [
+            "evidence ref"
+          ]
+        },
+        "answer": {
+          "answer": "cited answer",
+          "citations": [
+            "evidence ref"
+          ]
+        },
+        "abstain": {
+          "reason": "missing evidence"
+        }
+      },
+      "rules": "Do not repeat an unchanged search. Prefer advance to save 1..4 findings and change focus in one reply. Each name <=80 characters, value <=1000. Citations must be exact unmodified ref strings from evidence or supplied decisions: no paths, line numbers or annotations inside citation IDs. Recorded decisions are claims, not verified truth. Use abstain when evidence is insufficient."
+    },
+    "source_quotes": {
+      "format": "Return one JSON object with action; no Markdown.",
+      "actions": {
+        "research": {
+          "query": "specific next evidence question"
+        },
+        "advance": {
+          "query": "next evidence question",
+          "observations": [
+            {
+              "name": "key",
+              "value": "finding",
+              "citations": [
+                "received evidence ref"
+              ]
+            }
+          ]
+        },
+        "remember": {
+          "name": "key",
+          "value": "finding",
+          "citations": [
+            "evidence ref"
+          ]
+        },
+        "answer": {
+          "answer": "cited answer",
+          "citations": [
+            "evidence ref"
+          ]
+        },
+        "abstain": {
+          "reason": "missing evidence"
+        }
+      },
+      "rules": "Advance saves 1..4 findings and changes focus. Names <=80 chars; values <=1000. For observations copy complete source lines, including qualifiers. current_source_excerpt/current_structured_projection is source data, not verified conclusions; other decisions are claims. Cite exact supplied ref IDs without annotations. Avoid unchanged searches; abstain if evidence is insufficient."
+    }
+  },
+  "source_hashes": {
+    "stratum/compiler.py": "c6f66d6ed0d001d6705a152a4621835f2d5b734580fa34c8ed28403fb9b06317",
+    "stratum/session.py": "edb110f100246b28604184c657512788e24f98a7557359327e11338e18aa259e",
+    "stratum/witness.py": "e27470591255335c4088130f5e4375e9b106e0b92069ff9f5fc3ca6ceef70b26",
+    "stratum/codex_adapter.py": "25f262892dfefe7af835626361c31a5ef530acd0c0a0e3cbfdb71b151b15442f",
+    "evals/source_memory_live.py": "5e08bf467db32082797994734f70192d681ab899638e8b4d94eb5cf4c872c95b"
+  },
+  "limitations": [
+    "One synthetic task per execution, authored during development; not independent or representative coding evidence.",
+    "Current engine in both arms: control changes only source classification and response rules, not a frozen old harness.",
+    "Existing CLI default model unpinned; cache/provider conditions uncontrolled.",
+    "Usage includes CLI overhead, not known billing. Invalid or unfinished answers fail the outcome check."
+  ],
+  "runs": [
+    {
+      "arm": "source_quotes",
+      "passed": true,
+      "answer_correct": true,
+      "all_sources_cited": true,
+      "original_unchanged": true,
+      "reported_usage": {
+        "input_tokens": 43408,
+        "cached_input_tokens": 27264,
+        "output_tokens": 409
+      },
+      "state": {
+        "session": "source_quotes",
+        "status": "answered_unverified",
+        "focus": "Provide archive_04.txt STATUS and NEXT lines (or END), with source ref, scope chain, path, and line numbers, to continue following the chain until END.",
+        "adapter_invocations": 3,
+        "input_units": 1687,
+        "meter": "cl100k_base",
+        "attempts": [
+          {
+            "call": 1,
+            "request_hash": "e059197df20965316aef365b7fd4bef8b8745b67b3f2d76b20c5a17f8024b5e6",
+            "input_units": 450,
+            "snapshot": "5966cf740b95af9cb8ce1ba19b734bab9b72c595979351fd6c380dcd20521ac8",
+            "response_log_hash": "34c1f48aac108b7739ba1d080fd60018c7bd4fb32b1b4c38ad315bdbfc840afb",
+            "latency_ms": 8879.37,
+            "action": "advance"
+          },
+          {
+            "call": 2,
+            "request_hash": "f6aa920b85711118b2bc320635abecd91233965dc5e91c898248f166d029b975",
+            "input_units": 560,
+            "snapshot": "5966cf740b95af9cb8ce1ba19b734bab9b72c595979351fd6c380dcd20521ac8",
+            "response_log_hash": "641c46287305a4e4c42a4b35e8b5841789be26cf638413ba2270e4476f0e1e1c",
+            "latency_ms": 8314.14,
+            "action": "advance"
+          },
+          {
+            "call": 3,
+            "request_hash": "912869130200c41d07d57db60c3dad07b02bf8d543cd7eea139d9a8353604d43",
+            "input_units": 677,
+            "snapshot": "5966cf740b95af9cb8ce1ba19b734bab9b72c595979351fd6c380dcd20521ac8",
+            "response_log_hash": "9a4e8f64fd7be2a22ecfe263669c57dc39e3f0f05785018d8ad60b7d04ee0f5e",
+            "latency_ms": 8692.07,
+            "action": "answer"
+          }
+        ],
+        "searches": [
+          "440c685c914128ef3dbe573c2a018deb664f52d5ee837b62ef541df972a7303a",
+          "f727674e9470e10edcf869227f416899ac925968d3cd4d7ab63eabe3008105ed",
+          "41c94d9b337018e35bd8c3ce95e6c7e2b27c3f1ec9f6d450a6c3bf64c38fdc92"
+        ],
+        "started_at": 1790013077.279888,
+        "verified_outcome": null,
+        "provider_usage": [
+          {
+            "billed_cost_usd": null,
+            "cli_turns": 1,
+            "includes_cli_overhead": true,
+            "latency_ms": 8773.6,
+            "provider_requests": null,
+            "raw": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 9088,
+              "input_tokens": 16038,
+              "output_tokens": 122,
+              "reasoning_output_tokens": 0
+            },
+            "reasoning_effort": "medium",
+            "requested_model": null,
+            "source": "codex_cli_reported"
+          },
+          {
+            "billed_cost_usd": null,
+            "cli_turns": 1,
+            "includes_cli_overhead": true,
+            "latency_ms": 8216.05,
+            "provider_requests": null,
+            "raw": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 9088,
+              "input_tokens": 13625,
+              "output_tokens": 123,
+              "reasoning_output_tokens": 0
+            },
+            "reasoning_effort": "medium",
+            "requested_model": null,
+            "source": "codex_cli_reported"
+          },
+          {
+            "billed_cost_usd": null,
+            "cli_turns": 1,
+            "includes_cli_overhead": true,
+            "latency_ms": 8608.15,
+            "provider_requests": null,
+            "raw": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 9088,
+              "input_tokens": 13745,
+              "output_tokens": 164,
+              "reasoning_output_tokens": 0
+            },
+            "reasoning_effort": "medium",
+            "requested_model": null,
+            "source": "codex_cli_reported"
+          }
+        ],
+        "answer": "{\"record_00.txt\":\"PENDING_593\",\"entry_28.txt\":\"REJECTED_861\",\"archive_04.txt\":\"APPROVED_247\"}",
+        "citations": [
+          "529eb960cbe87ccc0a3eee45a4ade6ff4bdb02d834fbe7a6fb48d12d0f5e662b",
+          "ef1e19ca2f4ca2278520c7756eb9424afe4f5f22a999943d8f938517eba40fac",
+          "1d2507ec82254d1e75eac4e007e201591a0d2ac639998155e864a1b01b1474bc"
+        ]
+      }
+    },
+    {
+      "arm": "claim_only",
+      "passed": true,
+      "answer_correct": true,
+      "all_sources_cited": true,
+      "original_unchanged": true,
+      "reported_usage": {
+        "input_tokens": 40813,
+        "cached_input_tokens": 27264,
+        "output_tokens": 551
+      },
+      "state": {
+        "session": "claim_only",
+        "status": "answered_unverified",
+        "focus": "Provide archive_04.txt STATUS and NEXT or END in scope chain, with source reference, path, and line numbers.",
+        "adapter_invocations": 3,
+        "input_units": 1622,
+        "meter": "cl100k_base",
+        "attempts": [
+          {
+            "call": 1,
+            "request_hash": "7a8e0ddb5436bb78bad8eea65d2f6c4ee70e26bda47f748277ced1518b3b1c64",
+            "input_units": 456,
+            "snapshot": "5966cf740b95af9cb8ce1ba19b734bab9b72c595979351fd6c380dcd20521ac8",
+            "response_log_hash": "d07663fc6ca042ff0fdccbd3b7747602f5a4f9490a8b7c382f2758482d8c9b78",
+            "latency_ms": 8000.39,
+            "action": "advance"
+          },
+          {
+            "call": 2,
+            "request_hash": "6f4563239ccc2c758a71c301b3711902033eaf0d0ae6ce69eb66231ad31e2510",
+            "input_units": 536,
+            "snapshot": "5966cf740b95af9cb8ce1ba19b734bab9b72c595979351fd6c380dcd20521ac8",
+            "response_log_hash": "409d9c5c5799dca9fb24ddf338513a185614426512629769d2fe417cc03c3e02",
+            "latency_ms": 7360.31,
+            "action": "advance"
+          },
+          {
+            "call": 3,
+            "request_hash": "d9add7e53b3f3f4cf96327e4a25fe2f3f2341f7379caf9bb64f2a7ab303cdd62",
+            "input_units": 630,
+            "snapshot": "5966cf740b95af9cb8ce1ba19b734bab9b72c595979351fd6c380dcd20521ac8",
+            "response_log_hash": "ea7a0f0f0d4888c282132732da036354fe6d266608e23b9083b33fc72d89a0d3",
+            "latency_ms": 12929.08,
+            "action": "answer"
+          }
+        ],
+        "searches": [
+          "440c685c914128ef3dbe573c2a018deb664f52d5ee837b62ef541df972a7303a",
+          "ad74c40572d570eaada4aa5a168b8e7f1c1dbf2bcc2289b99d6d51c549b1fc8a",
+          "b6c073efb15c3486fdbb0e3bfc1427366ca6337151546357a7c53926c1153421"
+        ],
+        "started_at": 1790013103.249392,
+        "verified_outcome": null,
+        "provider_usage": [
+          {
+            "billed_cost_usd": null,
+            "cli_turns": 1,
+            "includes_cli_overhead": true,
+            "latency_ms": 7929.38,
+            "provider_requests": null,
+            "raw": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 9088,
+              "input_tokens": 13516,
+              "output_tokens": 123,
+              "reasoning_output_tokens": 0
+            },
+            "reasoning_effort": "medium",
+            "requested_model": null,
+            "source": "codex_cli_reported"
+          },
+          {
+            "billed_cost_usd": null,
+            "cli_turns": 1,
+            "includes_cli_overhead": true,
+            "latency_ms": 7293.39,
+            "provider_requests": null,
+            "raw": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 9088,
+              "input_tokens": 13602,
+              "output_tokens": 123,
+              "reasoning_output_tokens": 0
+            },
+            "reasoning_effort": "medium",
+            "requested_model": null,
+            "source": "codex_cli_reported"
+          },
+          {
+            "billed_cost_usd": null,
+            "cli_turns": 1,
+            "includes_cli_overhead": true,
+            "latency_ms": 12810.36,
+            "provider_requests": null,
+            "raw": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 9088,
+              "input_tokens": 13695,
+              "output_tokens": 305,
+              "reasoning_output_tokens": 139
+            },
+            "reasoning_effort": "medium",
+            "requested_model": null,
+            "source": "codex_cli_reported"
+          }
+        ],
+        "answer": "{\"record_00.txt\":\"PENDING_593\",\"entry_28.txt\":\"REJECTED_861\",\"archive_04.txt\":\"APPROVED_247\"}",
+        "citations": [
+          "529eb960cbe87ccc0a3eee45a4ade6ff4bdb02d834fbe7a6fb48d12d0f5e662b",
+          "ef1e19ca2f4ca2278520c7756eb9424afe4f5f22a999943d8f938517eba40fac",
+          "1d2507ec82254d1e75eac4e007e201591a0d2ac639998155e864a1b01b1474bc"
+        ]
+      }
+    }
+  ]
+}

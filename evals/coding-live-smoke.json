@@ -1,0 +1,84 @@
+{
+  "kind": "live_cli_coding_smoke",
+  "run": "demo-live-001",
+  "status": "verified_candidate",
+  "model": "gpt-6-astra",
+  "meter": "cl100k_base",
+  "owned_input_units": 892,
+  "rounds": [
+    {
+      "input_units": 892,
+      "iteration": 1,
+      "request_hash": "e5d94052c6adaa9cea78b15c46ce6385adffa5d9eed425f0f8a0659637fa3f55",
+      "usage": {
+        "billed_cost_usd": null,
+        "cli_turns": 1,
+        "includes_cli_overhead": true,
+        "latency_ms": 10619.53,
+        "provider_requests": null,
+        "raw": {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 9088,
+          "input_tokens": 13956,
+          "output_tokens": 188,
+          "reasoning_output_tokens": 0
+        },
+        "reasoning_effort": "medium",
+        "requested_model": "gpt-6-astra",
+        "source": "codex_cli_reported"
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "counts": {
+        "errors": 0,
+        "failures": 2,
+        "skipped": 0,
+        "tests": 3
+      },
+      "diagnostics": "Expected 5, got 1\nExpected 0, got -2\n\n",
+      "exit_code": 1,
+      "inputs_unchanged": true,
+      "latency_ms": 40.87,
+      "log": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/coding-runs/2391fc4b0f45d61df0cf7088b77cacaeae5223284bea9d56abc6a8c6ef5ad01b/verify-0.json",
+      "log_hash": "d2fb30725e87933477c1a8ed96838867f7a0502090894e24c51cdb6b21a011f2",
+      "passed": false,
+      "permissions_unchanged": true,
+      "report_hash": "8d2c5490ef627a67f36bcbcd627bd873f1830d274e2ce02dc10c6bde62c45e9c",
+      "snapshot": "d61ec4e4aebef758a06acaab399226b0cd110cb977981b0d8f86d3dc6ab5a0b0"
+    },
+    {
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 3
+      },
+      "diagnostics": "\n",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "latency_ms": 40.65,
+      "log": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/coding-runs/2391fc4b0f45d61df0cf7088b77cacaeae5223284bea9d56abc6a8c6ef5ad01b/verify-1.json",
+      "log_hash": "e0d27ae48f5f60d5bbd25e4c7adcf2da21416f75a391005e3a07317aeb87645c",
+      "passed": true,
+      "permissions_unchanged": true,
+      "report_hash": "2def3c29d85620176eb277e00285f7ffe08931134ba56d114ed6a2a40619233b",
+      "snapshot": "d8d01c5a3bf833ed7e26fa6acd767a2900c7fcde882be04fe891cbf7bbc73e56"
+    }
+  ],
+  "baseline": {
+    "arithmetic.py": "e1a894022d1a082987b87adecb623438c9e386d86b2b621cff4a5fe7fdf7edc8",
+    "verify.py": "671dcd2b7b0e3fdcd072c46a904acb6d689217fc2eb72ed21457a25e2b11ef4e"
+  },
+  "verified_manifest": {
+    "arithmetic.py": "ba1a531f581d2e6094e978ed6f7aca7a8d92eeb62c6e7ad73ee692f7f18bc772",
+    "verify.py": "671dcd2b7b0e3fdcd072c46a904acb6d689217fc2eb72ed21457a25e2b11ef4e"
+  },
+  "original_modified": false,
+  "notes": [
+    "Real model proposal through stratum fix; not the deterministic demo adapter.",
+    "Acceptance checks execute three assertions; this is a smoke test, not independent real-world validation.",
+    "Candidate was not applied to the source tree."
+  ]
+}

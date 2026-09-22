@@ -1,0 +1,338 @@
+{
+  "schema": 1,
+  "kind": "development_retrieval_not_end_to_end",
+  "meter": "cl100k_base",
+  "cases_hash": "c290aaf3040d2eb4fecb0aed494fcf58dd522adf1c1a97cf3dc3d62ba7dc4ba6",
+  "cases": [
+    {
+      "id": "pi-projection",
+      "scope": "pi",
+      "path_hit": true,
+      "required_span_hit": true,
+      "compiled_tokens": 2911,
+      "oracle_file_tokens": 8643,
+      "reduction": 0.6632,
+      "selected": 6,
+      "paths": [
+        "packages/agent/README.md",
+        "packages/agent/src/agent-loop.ts",
+        "packages/agent/src/agent.ts",
+        "packages/agent/test/agent-loop.test.ts"
+      ],
+      "request_hash": "a6bad0c4caf4caa50b2e90776166094da8c762534a65cf11a2f45717894ae1f2",
+      "latency_ms": 319.21
+    },
+    {
+      "id": "pi-compaction",
+      "scope": "pi",
+      "path_hit": true,
+      "required_span_hit": true,
+      "compiled_tokens": 2909,
+      "oracle_file_tokens": 10455,
+      "reduction": 0.7218,
+      "selected": 6,
+      "paths": [
+        "packages/agent/src/harness/compaction/compaction.ts",
+        "packages/agent/test/harness/compaction.test.ts",
+        "packages/coding-agent/src/core/compaction/compaction.ts",
+        "packages/coding-agent/test/compaction.test.ts"
+      ],
+      "request_hash": "52ad66a82874eb9b51257094bab4d44e40433c9182bc431238014fe1ae6ed76e",
+      "latency_ms": 204.85
+    },
+    {
+      "id": "pi-extension",
+      "scope": "pi",
+      "path_hit": true,
+      "required_span_hit": true,
+      "compiled_tokens": 2900,
+      "oracle_file_tokens": 17861,
+      "reduction": 0.8376,
+      "selected": 5,
+      "paths": [
+        "packages/coding-agent/docs/extensions.md",
+        "packages/coding-agent/src/core/extensions/runner.ts",
+        "packages/coding-agent/src/core/extensions/types.ts",
+        "packages/coding-agent/test/suite/regressions/9789-context-handler-system-messages.test.ts"
+      ],
+      "request_hash": "6418d3eb194c2f0bdda7abc218862e4dd7e81d95f822055331f26ab22960dc2d",
+      "latency_ms": 269.04
+    },
+    {
+      "id": "omp-summary",
+      "scope": "omp",
+      "path_hit": true,
+      "required_span_hit": true,
+      "compiled_tokens": 780,
+      "oracle_file_tokens": 1547,
+      "reduction": 0.4958,
+      "selected": 1,
+      "paths": [
+        "packages/coding-agent/src/tools/read-summary.ts"
+      ],
+      "request_hash": "8d5c736d8f72bc13b0355a0c9d60356751a4c1941d7349f4571b8ed5e96493f6",
+      "latency_ms": 125.03
+    },
+    {
+      "id": "omp-fresh-read",
+      "scope": "omp",
+      "path_hit": true,
+      "required_span_hit": true,
+      "compiled_tokens": 1841,
+      "oracle_file_tokens": 1546,
+      "reduction": -0.1908,
+      "selected": 3,
+      "paths": [
+        "packages/coding-agent/src/tools/read-summary.ts",
+        "packages/coding-agent/src/tools/write.ts"
+      ],
+      "request_hash": "5628e6c29fea2b203eeb31cad0a43e4283bdd097089565f41335a9e95bb8f1f1",
+      "latency_ms": 337.75
+    },
+    {
+      "id": "dsh-limit",
+      "scope": "dsh",
+      "path_hit": true,
+      "required_span_hit": true,
+      "compiled_tokens": 2874,
+      "oracle_file_tokens": 4669,
+      "reduction": 0.3845,
+      "selected": 5,
+      "paths": [
+        "packages/client/ui-conversation/tests/system-prompt.client.spec.ts",
+        "packages/compaction/compaction-basic/README.md",
+        "packages/compaction/compaction/README.md",
+        "packages/preset/persona/src/index.ts"
+      ],
+      "request_hash": "971b25c050adaae463b8210423b0d61993200c3824f53e53e62e92be41f01867",
+      "latency_ms": 303.82
+    },
+    {
+      "id": "dsh-prune",
+      "scope": "dsh",
+      "path_hit": true,
+      "required_span_hit": false,
+      "compiled_tokens": 2995,
+      "oracle_file_tokens": 4669,
+      "reduction": 0.3585,
+      "selected": 5,
+      "paths": [
+        "packages/compaction/README.md",
+        "packages/compaction/compaction-basic/README.md",
+        "packages/compaction/compaction-tool-result-pruner/README.md"
+      ],
+      "request_hash": "9e7c16b41e75c2884760d241e9382f7aa7cd716dc88bbb17d245ee89883a398c",
+      "latency_ms": 185.49
+    },
+    {
+      "id": "reporecall-expansion",
+      "scope": "reporecall",
+      "path_hit": true,
+      "required_span_hit": true,
+      "compiled_tokens": 1518,
+      "oracle_file_tokens": 2413,
+      "reduction": 0.3709,
+      "selected": 3,
+      "paths": [
+        "src/search/evidence-compressor.ts"
+      ],
+      "request_hash": "4ddcc24f399d752fc068c11a126e26dce8e79fc39f2ddce7755d96f94ce55b32",
+      "latency_ms": 246.9
+    },
+    {
+      "id": "relay-strict",
+      "scope": "relay",
+      "path_hit": true,
+      "required_span_hit": true,
+      "compiled_tokens": 2419,
+      "oracle_file_tokens": 3191,
+      "reduction": 0.2419,
+      "selected": 5,
+      "paths": [
+        "src/unit-test/usage-control.test.ts",
+        "src/usage-control.ts"
+      ],
+      "request_hash": "65e2d2b2bf5e02a7de24e9edceb564c3ea7e8fcc4ca586a43cd03e887214f381",
+      "latency_ms": 233.39
+    },
+    {
+      "id": "refinery-frozen",
+      "scope": "refinery",
+      "path_hit": true,
+      "required_span_hit": false,
+      "compiled_tokens": 2945,
+      "oracle_file_tokens": 67110,
+      "reduction": 0.9561,
+      "selected": 5,
+      "paths": [
+        ".claude/workflows/README.md",
+        ".claude/workflows/implement-batch-plus.js"
+      ],
+      "request_hash": "7cfd24b1e01cffb61c0fc54b802873f518f92cffb09de214cf6cf26f51eae52a",
+      "latency_ms": 154.45
+    },
+    {
+      "id": "pfs-deadline",
+      "scope": "pfs",
+      "path_hit": true,
+      "required_span_hit": false,
+      "compiled_tokens": 2770,
+      "oracle_file_tokens": 37586,
+      "reduction": 0.9263,
+      "selected": 4,
+      "paths": [
+        ".claude/workflows/implement-batch-plus.js"
+      ],
+      "request_hash": "add48d97630420bcb9c4e0f8c930f6474c1fb45ef5b6a5ba6f0c278183f0dc7b",
+      "latency_ms": 34.88
+    },
+    {
+      "id": "borderly-scheduling",
+      "scope": "borderly",
+      "path_hit": true,
+      "required_span_hit": true,
+      "compiled_tokens": 2457,
+      "oracle_file_tokens": 14206,
+      "reduction": 0.827,
+      "selected": 4,
+      "paths": [
+        ".claude/workflows/implement-batch.js"
+      ],
+      "request_hash": "2604cc4ce8f73217f4af87f4758d6357dab6a959ab368e8f17721f579c83b164",
+      "latency_ms": 187.01
+    }
+  ],
+  "inventory": {
+    "pi": {
+      "scope": "pi",
+      "files": 1791,
+      "changed": 0,
+      "removed": 0,
+      "bytes_read": 16849594,
+      "skipped": 45,
+      "coverage": "eligible text files visible to rg; not a complete semantic graph",
+      "head": "7f06f9cf1626504cde95683f1c81a72a7bc7a0cb",
+      "include": [],
+      "snapshot": "47fd675ed403a915c4566b5a247ff5f5173eff0fa1516f830cdf3b6670c060f6",
+      "index_seconds": 0.16
+    },
+    "omp": {
+      "scope": "omp",
+      "files": 6907,
+      "changed": 0,
+      "removed": 0,
+      "bytes_read": 81742356,
+      "skipped": 486,
+      "coverage": "eligible text files visible to rg; not a complete semantic graph",
+      "head": "97f945c130d9dc1cb026932adb415359217a2fad",
+      "include": [],
+      "snapshot": "b8d5380aa4cd243c19d2a2ed69ce3bb70a8c485eb4d74a23893f450a517df4a9",
+      "index_seconds": 0.65
+    },
+    "dsh": {
+      "scope": "dsh",
+      "files": 9509,
+      "changed": 0,
+      "removed": 0,
+      "bytes_read": 82064803,
+      "skipped": 570,
+      "coverage": "eligible text files visible to rg; not a complete semantic graph",
+      "head": "ddefc45fbc7f8e46dd73185e68295696d1297887",
+      "include": [],
+      "snapshot": "b45d5d15c5c99bfc8e853c925ce34c6c6c734728e43ebd20b3bdc94f2fbdc355",
+      "index_seconds": 0.86
+    },
+    "reporecall": {
+      "scope": "reporecall",
+      "files": 142,
+      "changed": 0,
+      "removed": 0,
+      "bytes_read": 1451006,
+      "skipped": 0,
+      "coverage": "eligible text files visible to rg; not a complete semantic graph",
+      "head": "b5655736d22c0be09c3fb4eb060eaf3e10b0557c",
+      "include": [
+        "src"
+      ],
+      "snapshot": "47c24dc8e182649df6bea1cb1d14e7a92d4d32faacff1c8ee44101d10781a916",
+      "index_seconds": 0.03
+    },
+    "relay": {
+      "scope": "relay",
+      "files": 277,
+      "changed": 0,
+      "removed": 0,
+      "bytes_read": 3023207,
+      "skipped": 0,
+      "coverage": "eligible text files visible to rg; not a complete semantic graph",
+      "head": "ac5c43a06d70788c75992b9a9cdd1cd7dbb3d475",
+      "include": [
+        "src"
+      ],
+      "snapshot": "a18de11a9a42b27d06cd04cecaca3a34f842b2848f6bdf797ea253838621f1b2",
+      "index_seconds": 0.04
+    },
+    "refinery": {
+      "scope": "refinery",
+      "files": 67,
+      "changed": 0,
+      "removed": 0,
+      "bytes_read": 710316,
+      "skipped": 1,
+      "coverage": "eligible text files visible to rg; not a complete semantic graph",
+      "head": "85acdbfb44bd075ffb2b15058778c85e89327985",
+      "include": [
+        ".claude"
+      ],
+      "snapshot": "68acbdf1a9e3ba0220e4ad5244d1e884b292fd2d5080f68335930ca8627e473f",
+      "index_seconds": 0.02
+    },
+    "pfs": {
+      "scope": "pfs",
+      "files": 42,
+      "changed": 0,
+      "removed": 0,
+      "bytes_read": 639936,
+      "skipped": 0,
+      "coverage": "eligible text files visible to rg; not a complete semantic graph",
+      "head": "0a336d317269a2e01ac8878edec836b7bc75abc2",
+      "include": [
+        ".claude"
+      ],
+      "snapshot": "e923959f3b8cdec32569000d475b2eb1d98fa6c5bbbd3767b38ac279e6ec0b18",
+      "index_seconds": 0.07
+    },
+    "borderly": {
+      "scope": "borderly",
+      "files": 35,
+      "changed": 0,
+      "removed": 0,
+      "bytes_read": 289436,
+      "skipped": 1,
+      "coverage": "eligible text files visible to rg; not a complete semantic graph",
+      "head": "7ad39a26b29dada3a71086e915960cbcf87aa53d",
+      "include": [
+        ".claude"
+      ],
+      "snapshot": "bea49f38228dd0c13f1d0ce651fb041babc7da342f3be826214d8a111d23e717",
+      "index_seconds": 0.08
+    }
+  },
+  "summary": {
+    "path_hits": 12,
+    "span_hits": 9,
+    "total": 12,
+    "median_context_reduction": 0.5795,
+    "model_calls": 0,
+    "provider_billed_tokens": null,
+    "task_correctness": null
+  },
+  "limitations": [
+    "Known-symbol development queries authored after repository inspection; not held-out.",
+    "One annotated required span per case is not complete evidence recall.",
+    "Oracle whole-file baseline; current harnesses can already select smaller excerpts.",
+    "Token counts use cl100k_base on owned JSON, not provider framing or billing.",
+    "Local refresh hashing cost is separate from warm query latency.",
+    "No model answers or implementation outcomes evaluated."
+  ]
+}

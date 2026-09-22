@@ -1,0 +1,347 @@
+{
+  "protocol_hash": "14e6c4a929489138b27b9dfed585af20ebe4cd9b686dd6d602bdf6e071ff9ea6",
+  "elapsed_seconds": 89.4,
+  "runs": [
+    {
+      "task": "batch-boundaries",
+      "arm": "full_workspace_replay",
+      "status": "verified_candidate",
+      "success": true,
+      "hidden_passed": true,
+      "original_unchanged": true,
+      "adapter_invocations": 1,
+      "owned_input_units": 6851,
+      "cli_usage": {
+        "input_tokens": 19903,
+        "cached_input_tokens": 9088,
+        "output_tokens": 226
+      },
+      "usage_complete": true,
+      "billed_cost_usd": null,
+      "candidate": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/live-coding-v1/batch-boundaries-full_workspace_replay/coding-runs/13cf77b8bbfdce96d0f5f2828bdf13c26250515c0c823a00ad7dfb140bc55281/workspace",
+      "error": null,
+      "raw_rounds": [
+        {
+          "iteration": 1,
+          "request_hash": "422c8286ee0670908018d61faeb45971fd0e90576018b805149182c277c184cc",
+          "input_units": 6851,
+          "usage": {
+            "billed_cost_usd": null,
+            "cli_turns": 1,
+            "includes_cli_overhead": true,
+            "latency_ms": 10813.33,
+            "provider_requests": null,
+            "raw": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 9088,
+              "input_tokens": 19903,
+              "output_tokens": 226,
+              "reasoning_output_tokens": 0
+            },
+            "reasoning_effort": "medium",
+            "requested_model": "gpt-6-astra",
+            "source": "codex_cli_reported"
+          }
+        }
+      ]
+    },
+    {
+      "task": "batch-boundaries",
+      "arm": "stratum_compiled",
+      "status": "verified_candidate",
+      "success": true,
+      "hidden_passed": true,
+      "original_unchanged": true,
+      "adapter_invocations": 1,
+      "owned_input_units": 749,
+      "cli_usage": {
+        "input_tokens": 13797,
+        "cached_input_tokens": 0,
+        "output_tokens": 256
+      },
+      "usage_complete": true,
+      "billed_cost_usd": null,
+      "candidate": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/live-coding-v1/batch-boundaries-stratum_compiled/coding-runs/0313af0844f38d95fabd698aca059ec6751fa5760126f2ad2fc33e2f484714d0/workspace",
+      "error": null,
+      "raw_rounds": [
+        {
+          "iteration": 1,
+          "request_hash": "2f8bd7767c607e7ae40c1e9bfb4ab8ebda473ec73dd9ef60d93a34f13196fb70",
+          "input_units": 749,
+          "usage": {
+            "billed_cost_usd": null,
+            "cli_turns": 1,
+            "includes_cli_overhead": true,
+            "latency_ms": 15869.91,
+            "provider_requests": null,
+            "raw": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 0,
+              "input_tokens": 13797,
+              "output_tokens": 256,
+              "reasoning_output_tokens": 0
+            },
+            "reasoning_effort": "medium",
+            "requested_model": "gpt-6-astra",
+            "source": "codex_cli_reported"
+          }
+        }
+      ]
+    },
+    {
+      "task": "header-values",
+      "arm": "stratum_compiled",
+      "status": "verified_candidate",
+      "success": true,
+      "hidden_passed": true,
+      "original_unchanged": true,
+      "adapter_invocations": 1,
+      "owned_input_units": 818,
+      "cli_usage": {
+        "input_tokens": 13848,
+        "cached_input_tokens": 9088,
+        "output_tokens": 303
+      },
+      "usage_complete": true,
+      "billed_cost_usd": null,
+      "candidate": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/live-coding-v1/header-values-stratum_compiled/coding-runs/7b662e94097dd78847a4e8b0adef7ec5f26f9559cd39b9646fde3b65c1d76169/workspace",
+      "error": null,
+      "raw_rounds": [
+        {
+          "iteration": 1,
+          "request_hash": "101f3103b70c6b7d0e450bb877c1764f01a054cf2a213d389d97f9724a2aa620",
+          "input_units": 818,
+          "usage": {
+            "billed_cost_usd": null,
+            "cli_turns": 1,
+            "includes_cli_overhead": true,
+            "latency_ms": 13655.05,
+            "provider_requests": null,
+            "raw": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 9088,
+              "input_tokens": 13848,
+              "output_tokens": 303,
+              "reasoning_output_tokens": 0
+            },
+            "reasoning_effort": "medium",
+            "requested_model": "gpt-6-astra",
+            "source": "codex_cli_reported"
+          }
+        }
+      ]
+    },
+    {
+      "task": "header-values",
+      "arm": "full_workspace_replay",
+      "status": "verified_candidate",
+      "success": true,
+      "hidden_passed": true,
+      "original_unchanged": true,
+      "adapter_invocations": 1,
+      "owned_input_units": 6922,
+      "cli_usage": {
+        "input_tokens": 19962,
+        "cached_input_tokens": 9088,
+        "output_tokens": 258
+      },
+      "usage_complete": true,
+      "billed_cost_usd": null,
+      "candidate": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/live-coding-v1/header-values-full_workspace_replay/coding-runs/5e6d4df58b4303fa93c43b1cdbab8a26d1f4ccd0d51a96480294858bd2e48fc9/workspace",
+      "error": null,
+      "raw_rounds": [
+        {
+          "iteration": 1,
+          "request_hash": "9663f467c44f2ce76b904efb2b01c1561b754fc16cf3ed8af34445b396ed635d",
+          "input_units": 6922,
+          "usage": {
+            "billed_cost_usd": null,
+            "cli_turns": 1,
+            "includes_cli_overhead": true,
+            "latency_ms": 14752.56,
+            "provider_requests": null,
+            "raw": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 9088,
+              "input_tokens": 19962,
+              "output_tokens": 258,
+              "reasoning_output_tokens": 0
+            },
+            "reasoning_effort": "medium",
+            "requested_model": "gpt-6-astra",
+            "source": "codex_cli_reported"
+          }
+        }
+      ]
+    },
+    {
+      "task": "cache-accounting",
+      "arm": "full_workspace_replay",
+      "status": "verified_candidate",
+      "success": true,
+      "hidden_passed": true,
+      "original_unchanged": true,
+      "adapter_invocations": 1,
+      "owned_input_units": 6902,
+      "cli_usage": {
+        "input_tokens": 19950,
+        "cached_input_tokens": 9088,
+        "output_tokens": 417
+      },
+      "usage_complete": true,
+      "billed_cost_usd": null,
+      "candidate": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/live-coding-v1/cache-accounting-full_workspace_replay/coding-runs/6d605a9a75b7d7894ff85159311f672fa498c187ce0dc0b5e6df04bf8203e777/workspace",
+      "error": null,
+      "raw_rounds": [
+        {
+          "iteration": 1,
+          "request_hash": "15d411e0726cfa28869c0d2d2d2c126a69553015cbc11c5ff86c49499df575f5",
+          "input_units": 6902,
+          "usage": {
+            "billed_cost_usd": null,
+            "cli_turns": 1,
+            "includes_cli_overhead": true,
+            "latency_ms": 19552.36,
+            "provider_requests": null,
+            "raw": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 9088,
+              "input_tokens": 19950,
+              "output_tokens": 417,
+              "reasoning_output_tokens": 99
+            },
+            "reasoning_effort": "medium",
+            "requested_model": "gpt-6-astra",
+            "source": "codex_cli_reported"
+          }
+        }
+      ]
+    },
+    {
+      "task": "cache-accounting",
+      "arm": "stratum_compiled",
+      "status": "verified_candidate",
+      "success": true,
+      "hidden_passed": true,
+      "original_unchanged": true,
+      "adapter_invocations": 1,
+      "owned_input_units": 1099,
+      "cli_usage": {
+        "input_tokens": 14146,
+        "cached_input_tokens": 9088,
+        "output_tokens": 314
+      },
+      "usage_complete": true,
+      "billed_cost_usd": null,
+      "candidate": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/live-coding-v1/cache-accounting-stratum_compiled/coding-runs/4023527c03c590b891e9676df21b51008e85fabc3212f527ae78b84f7385753a/workspace",
+      "error": null,
+      "raw_rounds": [
+        {
+          "iteration": 1,
+          "request_hash": "4ce1786f10f202b828bed079d8e029523ec414a887978eff1b701bb21ccedee7",
+          "input_units": 1099,
+          "usage": {
+            "billed_cost_usd": null,
+            "cli_turns": 1,
+            "includes_cli_overhead": true,
+            "latency_ms": 13114.96,
+            "provider_requests": null,
+            "raw": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 9088,
+              "input_tokens": 14146,
+              "output_tokens": 314,
+              "reasoning_output_tokens": 0
+            },
+            "reasoning_effort": "medium",
+            "requested_model": "gpt-6-astra",
+            "source": "codex_cli_reported"
+          }
+        }
+      ]
+    }
+  ],
+  "protocol": {
+    "version": 1,
+    "suite": "synthetic-development-not-independent-benchmark",
+    "tasks": [
+      {
+        "id": "batch-boundaries",
+        "file": "batching.py",
+        "objective": "Fix batches(items, size): preserve order, include the final partial batch, return [] for empty items, and raise ValueError for nonpositive size, even with empty items.",
+        "source": "def batches(items, size):\n    return [items[i:i+size] for i in range(0, len(items) - size, size)]\n",
+        "visible": "from batching import batches\nassert batches([1,2,3,4,5], 2) == [[1,2],[3,4],[5]]\nassert batches([], 3) == []\n",
+        "heldout": "from batching import batches\nfor n in range(12):\n    for size in range(1,8):\n        xs=list(range(n)); groups=batches(xs,size)\n        assert [x for group in groups for x in group] == xs\n        assert all(0 < len(group) <= size for group in groups)\n        assert all(len(group) == size for group in groups[:-1])\nfor size in [0,-1,-100]:\n    for xs in [[],[1,2]]:\n        try: batches(xs,size)\n        except ValueError: pass\n        else: raise AssertionError('nonpositive size accepted')\n"
+      },
+      {
+        "id": "header-values",
+        "file": "headers.py",
+        "objective": "Fix parse_headers(lines): split each header on its FIRST colon, trim names and values, lowercase names, preserve duplicate values in arrival order as lists, ignore blank lines, and raise ValueError for missing colon or an empty name.",
+        "source": "def parse_headers(lines):\n    out = {}\n    for line in lines:\n        name, value = line.split(':')\n        out[name] = value\n    return out\n",
+        "visible": "from headers import parse_headers\nassert parse_headers([' X-ID : a ', 'x-id: b']) == {'x-id':['a','b']}\nassert parse_headers(['Location: https://a:b', '  ']) == {'location':['https://a:b']}\n",
+        "heldout": "from headers import parse_headers\nassert parse_headers([]) == {}\nassert parse_headers(['A:', 'a: :v:', '\\t', ' B : z ']) == {'a':['',':v:'],'b':['z']}\nfor line in ['bad', ':value', '  : x']:\n    try: parse_headers([line])\n    except ValueError: pass\n    else: raise AssertionError('invalid header accepted')\n"
+      },
+      {
+        "id": "cache-accounting",
+        "file": "usage.py",
+        "objective": "Fix uncached_input(usage): input_tokens includes cached_input_tokens, so subtract cached tokens exactly once. Missing cached_input_tokens means zero. Both counts must be nonnegative integers (booleans are invalid), cached must not exceed input, and invalid data raises ValueError. Require input_tokens.",
+        "source": "def uncached_input(usage):\n    return usage.get('input_tokens', 0) + usage.get('cached_input_tokens', 0)\n",
+        "visible": "from usage import uncached_input\nassert uncached_input({'input_tokens':100,'cached_input_tokens':40}) == 60\nassert uncached_input({'input_tokens':7}) == 7\n",
+        "heldout": "from usage import uncached_input\nfor total in range(20):\n    for cached in range(total+1):\n        assert uncached_input({'input_tokens':total,'cached_input_tokens':cached}) == total-cached\nfor data in [{}, {'input_tokens':True}, {'input_tokens':-1}, {'input_tokens':1.5}, {'input_tokens':2,'cached_input_tokens':3}, {'input_tokens':2,'cached_input_tokens':False}, {'input_tokens':2,'cached_input_tokens':-1}]:\n    try: uncached_input(data)\n    except ValueError: pass\n    else: raise AssertionError('invalid counts accepted: '+repr(data))\n"
+      }
+    ],
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "cli_version": "codex-cli 0.155.1",
+    "python": "3.14.7",
+    "source_hashes": {
+      "stratum/coding.py": "45c42c31c8eb61be26bf6e1da607483e4f810275749f98d5b04dc591ee66bab0",
+      "stratum/compiler.py": "c2014c94cf915189bd2e3eadf409d979f4cf7e19d4eacd5167f54e5a4b52bbfb",
+      "stratum/codex_adapter.py": "e0f68f9e47def47e1f45e3e8e02a97f0ec13d43e512a89ddd2131d9ba3950179",
+      "evals/coding_live.py": "3d28c3143052ef8fe0e1cadb549c6b6d410f531625509ef07b590da08ddbcaf3"
+    },
+    "background_hash": "54f2e3f37ae7834e23acf99cd8fa3b527dc7f3fd455b56ad0239f7acbb29119d",
+    "arms": [
+      "full_workspace_replay",
+      "stratum_compiled"
+    ],
+    "max_rounds": 3,
+    "budget_cl100k_base": 16000,
+    "hidden_checks": "Not sent to model or visible verifier; evaluated only after candidate completion.",
+    "acceptance": "Candidate passes visible verifier AND held-out assertions; original remains unchanged.",
+    "cost": "CLI input/cached/output tokens; includes CLI overhead; not dollars or known raw provider call count.",
+    "ordering": "Baseline first on even task index, compiled first on odd task index. No reruns to select winners."
+  },
+  "totals": {
+    "full_workspace_replay": {
+      "successes": 3,
+      "tasks": 3,
+      "adapter_invocations": 3,
+      "owned_input_units": 20675,
+      "input_tokens": 59815,
+      "cached_input_tokens": 27264,
+      "output_tokens": 901,
+      "adapter_latency_ms": 45118.25,
+      "uncached_input_tokens": 32551
+    },
+    "stratum_compiled": {
+      "successes": 3,
+      "tasks": 3,
+      "adapter_invocations": 3,
+      "owned_input_units": 2666,
+      "input_tokens": 41791,
+      "cached_input_tokens": 18176,
+      "output_tokens": 873,
+      "adapter_latency_ms": 42639.92,
+      "uncached_input_tokens": 23615
+    }
+  },
+  "limitations": [
+    "Three small synthetic development tasks, not an independent real-world benchmark.",
+    "All tasks finished in one model turn; live long-history repair savings remain untested.",
+    "Controlled full-workspace baseline, not native Pi or OMP performance.",
+    "CLI instructions/framing included in reported tokens; unknown dollars and internal provider request counts.",
+    "Cache state was not controlled. Alternating execution order does not remove caching bias.",
+    "Pre-review implementation; kept to avoid selective reporting."
+  ]
+}

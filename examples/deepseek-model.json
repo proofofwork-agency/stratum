@@ -1,0 +1,8 @@
+{
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "model": "deepseek-flash",
+  "key_env": "DEEPSEEK_API_KEY",
+  "thinking": "disabled",
+  "max_output_tokens": 2000,
+  "timeout": 60
+}

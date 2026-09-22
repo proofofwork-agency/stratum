@@ -1,0 +1,439 @@
+{
+  "suite": "live_cross_file_protocol_development",
+  "notes": [
+    "Both runs retained; the first was rejected for annotated IDs rather than exact references.",
+    "The second passed in three calls, not the two used by the scripted adapter: the model re-read an unverified remembered claim.",
+    "Adapter receipts recover reported usage for the first run's rejected reply; the implementation now retains such usage directly.",
+    "No matched live baseline or live reduction claim; model selection used the existing CLI default."
+  ],
+  "runs": [
+    {
+      "run": "session-live-smoke-v1",
+      "report": {
+        "suite": "live_cross_file_state_smoke",
+        "spec": {
+          "objective": "Read record_00.txt STATUS. Follow NEXT links until END. Return every visited filename and STATUS as a JSON map encoded in the answer string. Cite every source.",
+          "scopes": [
+            "chain"
+          ],
+          "adapter": [
+            "/Users/danillofelanso/projects/proofofworks/ds/stratum/.venv/bin/python",
+            "-m",
+            "stratum.codex_adapter",
+            "--timeout",
+            "90"
+          ],
+          "budget": 3500,
+          "total_input_budget": 10500,
+          "max_calls": 3,
+          "timeout": 100,
+          "deadline": 300
+        },
+        "expected": {
+          "record_00.txt": "AMBER_731",
+          "ledger_17.txt": "VIOLET_284"
+        },
+        "source_hashes": {
+          "stratum/session.py": "639f791bbd81a20814219ac6ada8f37deccf479da0ed058aa198a2da29d62a94",
+          "stratum/compiler.py": "1b6c38d9a52f83cbdef422648a87c8bedf6b116d544944e5b2aa95df202f7027",
+          "stratum/codex_adapter.py": "d3439e33f892a28caa4ec1590d8b90473fe1e7955391599072d4ea1a89b7da32",
+          "evals/session_live_smoke.py": "edfb3b53af476cc915388bd52268384607dfc6f6be6e1b69832ef8515021da5d"
+        },
+        "corpus_hashes": {
+          "record_00.txt": "93638be4e1233a4b1f74796dfc00a8d1d0af01ef8f2a3e6ecc08abc70672dd2c",
+          "ledger_17.txt": "37f3195b8b66dc71dc1378a7915a50fac2b5ec31e9120845764fd1c83445e421"
+        },
+        "model": "existing CLI default, not explicitly pinned",
+        "reasoning_effort": "medium",
+        "limitations": [
+          "One synthetic live smoke task, not a matched performance benchmark.",
+          "CLI-reported usage includes transport instructions; provider billing remains unknown.",
+          "Current source evidence is the only permitted model input; tool use fails the adapter."
+        ],
+        "result": {
+          "session": "live-state-smoke",
+          "status": "failed",
+          "focus": "Provide STATUS and NEXT or END from chain/ledger_17.txt, with source reference and line numbers.",
+          "adapter_invocations": 2,
+          "input_units": 1117,
+          "meter": "cl100k_base",
+          "attempts": [
+            {
+              "call": 1,
+              "request_hash": "3bb61b247163b7f2fcd9bac8008517d05a42f19bab23a0a29defa2c00b3c138d",
+              "input_units": 458,
+              "snapshot": "72b2c9377e52a179cda0586bd82de9bec82ef2f816d8e699972a03354388179c",
+              "response_log_hash": "9ebbdd7d3aaf0323da6e8acdf3fea5cff2a2a27500a7bae726a70ed7fc17374c",
+              "latency_ms": 7739.6,
+              "action": "advance"
+            },
+            {
+              "call": 2,
+              "request_hash": "304a0499d711772870d9c00fb74191cd142a557a1012fab85f16367d0acf88b0",
+              "input_units": 659,
+              "snapshot": "72b2c9377e52a179cda0586bd82de9bec82ef2f816d8e699972a03354388179c",
+              "response_log_hash": "29a0176217da09309adfcee354fb504484686cb314c99efd18727e00a414bd41",
+              "latency_ms": 10984.8
+            }
+          ],
+          "searches": [
+            "3fbaf77711bb4724f2840ea47d25bf6971a418eaa73553c7f6e9c464b8616d8c",
+            "d68a7fc73163327a0893bac6a4ac370ee268ae35f085aa0eb4658cc54a17289e"
+          ],
+          "started_at": 1790011636.842936,
+          "verified_outcome": null,
+          "provider_usage": [
+            {
+              "billed_cost_usd": null,
+              "cli_turns": 1,
+              "includes_cli_overhead": true,
+              "latency_ms": 7675.62,
+              "provider_requests": null,
+              "raw": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 9088,
+                "input_tokens": 13516,
+                "output_tokens": 124,
+                "reasoning_output_tokens": 0
+              },
+              "reasoning_effort": "medium",
+              "requested_model": null,
+              "source": "codex_cli_reported"
+            }
+          ],
+          "error": "Answer/decision requires citations from current evidence or supplied decisions"
+        },
+        "answer_correct": false,
+        "all_sources_cited": false,
+        "sources_unchanged": true,
+        "actions": [
+          "advance",
+          null
+        ],
+        "used_advance": true,
+        "passed": false
+      },
+      "adapter_receipts": [
+        {
+          "uri": "live-state-smoke/1/response",
+          "reply": {
+            "action": "advance",
+            "observations": [
+              {
+                "citations": [
+                  "0dc15575477ad4d165ba205d41c8e514fed92a7921c129553bdb8fd9cd6da374"
+                ],
+                "name": "record_00.txt",
+                "value": "Observed in chain/record_00.txt, lines 1–2: STATUS is AMBER_731; NEXT is ledger_17.txt. The rest of the chain is unknown."
+              }
+            ],
+            "query": "Provide STATUS and NEXT or END from chain/ledger_17.txt, with source reference and line numbers.",
+            "usage": {
+              "billed_cost_usd": null,
+              "cli_turns": 1,
+              "includes_cli_overhead": true,
+              "latency_ms": 7675.62,
+              "provider_requests": null,
+              "raw": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 9088,
+                "input_tokens": 13516,
+                "output_tokens": 124,
+                "reasoning_output_tokens": 0
+              },
+              "reasoning_effort": "medium",
+              "requested_model": null,
+              "source": "codex_cli_reported"
+            }
+          },
+          "latency_ms": 7739.6
+        },
+        {
+          "uri": "live-state-smoke/2/response",
+          "reply": {
+            "action": "answer",
+            "answer": "{\"record_00.txt\":\"AMBER_731\",\"ledger_17.txt\":\"VIOLET_284\"}",
+            "citations": [
+              "0dc15575477ad4d165ba205d41c8e514fed92a7921c129553bdb8fd9cd6da374 (chain/record_00.txt, lines 1–2)",
+              "5f924fe04640292291683be493ef4a6a46b78862d3aca74c4c22ace14e88c4d2 (chain/ledger_17.txt, lines 1–2)"
+            ],
+            "usage": {
+              "billed_cost_usd": null,
+              "cli_turns": 1,
+              "includes_cli_overhead": true,
+              "latency_ms": 10910.15,
+              "provider_requests": null,
+              "raw": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 9088,
+                "input_tokens": 13723,
+                "output_tokens": 243,
+                "reasoning_output_tokens": 102
+              },
+              "reasoning_effort": "medium",
+              "requested_model": null,
+              "source": "codex_cli_reported"
+            }
+          },
+          "latency_ms": 10984.8
+        }
+      ]
+    },
+    {
+      "run": "session-live-smoke-v2",
+      "report": {
+        "suite": "live_cross_file_state_smoke",
+        "spec": {
+          "objective": "Read record_00.txt STATUS. Follow NEXT links until END. Return every visited filename and STATUS as a JSON map encoded in the answer string. Cite every source.",
+          "scopes": [
+            "chain"
+          ],
+          "adapter": [
+            "/Users/danillofelanso/projects/proofofworks/ds/stratum/.venv/bin/python",
+            "-m",
+            "stratum.codex_adapter",
+            "--timeout",
+            "90"
+          ],
+          "budget": 3500,
+          "total_input_budget": 10500,
+          "max_calls": 3,
+          "timeout": 100,
+          "deadline": 300
+        },
+        "expected": {
+          "record_00.txt": "AMBER_731",
+          "ledger_17.txt": "VIOLET_284"
+        },
+        "source_hashes": {
+          "stratum/session.py": "1cdd1635d295129f02a86c855d786b9831112a36524045bdbbbce5dccf24f3e4",
+          "stratum/compiler.py": "e2bcba40eb87536b57f52e0a3a5d651e3b0c8f56ba94535c89ffb2437090f914",
+          "stratum/codex_adapter.py": "d3439e33f892a28caa4ec1590d8b90473fe1e7955391599072d4ea1a89b7da32",
+          "evals/session_live_smoke.py": "edfb3b53af476cc915388bd52268384607dfc6f6be6e1b69832ef8515021da5d"
+        },
+        "corpus_hashes": {
+          "record_00.txt": "93638be4e1233a4b1f74796dfc00a8d1d0af01ef8f2a3e6ecc08abc70672dd2c",
+          "ledger_17.txt": "37f3195b8b66dc71dc1378a7915a50fac2b5ec31e9120845764fd1c83445e421"
+        },
+        "model": "existing CLI default, not explicitly pinned",
+        "reasoning_effort": "medium",
+        "limitations": [
+          "One synthetic live smoke task, not a matched performance benchmark.",
+          "CLI-reported usage includes transport instructions; provider billing remains unknown.",
+          "Current source evidence is the only permitted model input; tool use fails the adapter."
+        ],
+        "result": {
+          "session": "live-state-smoke",
+          "status": "answered_unverified",
+          "focus": "Provide verified source evidence for scope chain, path record_00.txt, lines containing STATUS and NEXT. The supplied recorded decision claims AMBER_731 and ledger_17.txt, but is not verified truth.",
+          "adapter_invocations": 3,
+          "input_units": 1805,
+          "meter": "cl100k_base",
+          "attempts": [
+            {
+              "call": 1,
+              "request_hash": "42d3e018107bed008ccdd4fbd1c72c448244339b50cd05829f950dd5dec95c0b",
+              "input_units": 476,
+              "snapshot": "72b2c9377e52a179cda0586bd82de9bec82ef2f816d8e699972a03354388179c",
+              "response_log_hash": "e7efcb88ba355736e51909b6cfbb530d8b841b015731a5ec776780672b5beb31",
+              "latency_ms": 7902.32,
+              "action": "advance"
+            },
+            {
+              "call": 2,
+              "request_hash": "b7f182ba8bcc853832296782b16029d9f7f80a219668ed6c4c4b39a6833efd0d",
+              "input_units": 547,
+              "snapshot": "72b2c9377e52a179cda0586bd82de9bec82ef2f816d8e699972a03354388179c",
+              "response_log_hash": "fcbf350ec69b2e4ae59d6ed34dfc2c1960be874d243e84cedde790f5eae6bec0",
+              "latency_ms": 10640.88,
+              "action": "advance"
+            },
+            {
+              "call": 3,
+              "request_hash": "afac14b07a52ad9fff804f4403f4c10908161ab5baa60073d6adc7c075c6f50a",
+              "input_units": 782,
+              "snapshot": "72b2c9377e52a179cda0586bd82de9bec82ef2f816d8e699972a03354388179c",
+              "response_log_hash": "0b83b18e20bec6cf627ffa12839aec0b2eb77ac8c5f2f26e92ccae1e22f0457d",
+              "latency_ms": 7262.77,
+              "action": "answer"
+            }
+          ],
+          "searches": [
+            "3fbaf77711bb4724f2840ea47d25bf6971a418eaa73553c7f6e9c464b8616d8c",
+            "9e5d8733a863054bb77a5e45eaae41cfcc2fd5f1f9042c3966e52e9d8c96bf4b",
+            "c34752cebfd5b5d45ac298e03f449c89702889d985ed1d1ecc1648f0ed1c80cb"
+          ],
+          "started_at": 1790011694.111001,
+          "verified_outcome": null,
+          "provider_usage": [
+            {
+              "billed_cost_usd": null,
+              "cli_turns": 1,
+              "includes_cli_overhead": true,
+              "latency_ms": 7834.43,
+              "provider_requests": null,
+              "raw": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 9088,
+                "input_tokens": 13531,
+                "output_tokens": 119,
+                "reasoning_output_tokens": 0
+              },
+              "reasoning_effort": "medium",
+              "requested_model": null,
+              "source": "codex_cli_reported"
+            },
+            {
+              "billed_cost_usd": null,
+              "cli_turns": 1,
+              "includes_cli_overhead": true,
+              "latency_ms": 10551.59,
+              "provider_requests": null,
+              "raw": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 9088,
+                "input_tokens": 13609,
+                "output_tokens": 189,
+                "reasoning_output_tokens": 46
+              },
+              "reasoning_effort": "medium",
+              "requested_model": null,
+              "source": "codex_cli_reported"
+            },
+            {
+              "billed_cost_usd": null,
+              "cli_turns": 1,
+              "includes_cli_overhead": true,
+              "latency_ms": 7202.16,
+              "provider_requests": null,
+              "raw": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 9088,
+                "input_tokens": 13848,
+                "output_tokens": 111,
+                "reasoning_output_tokens": 0
+              },
+              "reasoning_effort": "medium",
+              "requested_model": null,
+              "source": "codex_cli_reported"
+            }
+          ],
+          "answer": "{\"record_00.txt\":\"AMBER_731\",\"ledger_17.txt\":\"VIOLET_284\"}",
+          "citations": [
+            "0dc15575477ad4d165ba205d41c8e514fed92a7921c129553bdb8fd9cd6da374",
+            "5f924fe04640292291683be493ef4a6a46b78862d3aca74c4c22ace14e88c4d2"
+          ]
+        },
+        "answer_correct": true,
+        "all_sources_cited": true,
+        "sources_unchanged": true,
+        "actions": [
+          "advance",
+          "advance",
+          "answer"
+        ],
+        "used_advance": true,
+        "passed": true
+      },
+      "adapter_receipts": [
+        {
+          "uri": "live-state-smoke/1/response",
+          "reply": {
+            "action": "advance",
+            "observations": [
+              {
+                "citations": [
+                  "0dc15575477ad4d165ba205d41c8e514fed92a7921c129553bdb8fd9cd6da374"
+                ],
+                "name": "record_00.txt STATUS and NEXT",
+                "value": "Observed in chain/record_00.txt lines 1–2: STATUS is AMBER_731; NEXT is ledger_17.txt."
+              }
+            ],
+            "query": "Provide ledger_17.txt STATUS and NEXT or END, with source ref, scope, path, and lines.",
+            "usage": {
+              "billed_cost_usd": null,
+              "cli_turns": 1,
+              "includes_cli_overhead": true,
+              "latency_ms": 7834.43,
+              "provider_requests": null,
+              "raw": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 9088,
+                "input_tokens": 13531,
+                "output_tokens": 119,
+                "reasoning_output_tokens": 0
+              },
+              "reasoning_effort": "medium",
+              "requested_model": null,
+              "source": "codex_cli_reported"
+            }
+          },
+          "latency_ms": 7902.32
+        },
+        {
+          "uri": "live-state-smoke/2/response",
+          "reply": {
+            "action": "advance",
+            "observations": [
+              {
+                "citations": [
+                  "5f924fe04640292291683be493ef4a6a46b78862d3aca74c4c22ace14e88c4d2"
+                ],
+                "name": "ledger_17.txt STATUS and NEXT",
+                "value": "Observed in scope chain, path ledger_17.txt, lines 1–2: STATUS is VIOLET_284; NEXT is END."
+              }
+            ],
+            "query": "Provide verified source evidence for scope chain, path record_00.txt, lines containing STATUS and NEXT. The supplied recorded decision claims AMBER_731 and ledger_17.txt, but is not verified truth.",
+            "usage": {
+              "billed_cost_usd": null,
+              "cli_turns": 1,
+              "includes_cli_overhead": true,
+              "latency_ms": 10551.59,
+              "provider_requests": null,
+              "raw": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 9088,
+                "input_tokens": 13609,
+                "output_tokens": 189,
+                "reasoning_output_tokens": 46
+              },
+              "reasoning_effort": "medium",
+              "requested_model": null,
+              "source": "codex_cli_reported"
+            }
+          },
+          "latency_ms": 10640.88
+        },
+        {
+          "uri": "live-state-smoke/3/response",
+          "reply": {
+            "action": "answer",
+            "answer": "{\"record_00.txt\":\"AMBER_731\",\"ledger_17.txt\":\"VIOLET_284\"}",
+            "citations": [
+              "0dc15575477ad4d165ba205d41c8e514fed92a7921c129553bdb8fd9cd6da374",
+              "5f924fe04640292291683be493ef4a6a46b78862d3aca74c4c22ace14e88c4d2"
+            ],
+            "usage": {
+              "billed_cost_usd": null,
+              "cli_turns": 1,
+              "includes_cli_overhead": true,
+              "latency_ms": 7202.16,
+              "provider_requests": null,
+              "raw": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 9088,
+                "input_tokens": 13848,
+                "output_tokens": 111,
+                "reasoning_output_tokens": 0
+              },
+              "reasoning_effort": "medium",
+              "requested_model": null,
+              "source": "codex_cli_reported"
+            }
+          },
+          "latency_ms": 7262.77
+        }
+      ]
+    }
+  ]
+}

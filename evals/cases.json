@@ -1,0 +1,14 @@
+[
+  {"id":"pi-projection","scope":"pi","query":"transformContext convertToLlm streamAssistantResponse","expected_path":"packages/agent/src/agent-loop.ts","required_text":"config.transformContext"},
+  {"id":"pi-compaction","scope":"pi","query":"shouldCompact contextTokens reserveTokens","expected_path":"packages/coding-agent/src/core/compaction/compaction.ts","required_text":"contextWindow - settings.reserveTokens"},
+  {"id":"pi-extension","scope":"pi","query":"ContextWithSystemEvent context_with_system full transcript","expected_path":"packages/coding-agent/src/core/extensions/types.ts","required_text":"context_with_system"},
+  {"id":"omp-summary","scope":"omp","query":"SUMMARY_CACHE_MAX summaryParseCaches tree-sitter","expected_path":"packages/coding-agent/src/tools/read-summary.ts","required_text":"const SUMMARY_CACHE_MAX = 48"},
+  {"id":"omp-fresh-read","scope":"omp","query":"summary cache freshly-read content hash diskText readDisk","expected_path":"packages/coding-agent/src/tools/read-summary.ts","required_text":"Bun.hash(code)"},
+  {"id":"dsh-limit","scope":"dsh","query":"condensation cannot reduce system prompt tools session prefix","expected_path":"packages/compaction/compaction-basic/README.md","required_text":"cannot reduce the system prompt"},
+  {"id":"dsh-prune","scope":"dsh","query":"Trimming oversized tool outputs below-pressure pruner","expected_path":"packages/compaction/compaction-basic/README.md","required_text":"below-pressure conversation"},
+  {"id":"reporecall-expansion","scope":"reporecall","query":"compressEvidenceChunk omitted retrieve original chunkId","expected_path":"src/search/evidence-compressor.ts","required_text":"retrieve original with chunkId"},
+  {"id":"relay-strict","scope":"relay","query":"PROFILES strict entryContentChars headlessOutputChars","expected_path":"src/usage-control.ts","required_text":"headlessOutputChars: 1_500"},
+  {"id":"refinery-frozen","scope":"refinery","query":"implement-batch-plus tests authored frozen sha256 mutation","expected_path":".claude/workflows/implement-batch-plus.js","required_text":"BEFORE the implementer starts"},
+  {"id":"pfs-deadline","scope":"pfs","query":"DEADLINE DEFAULT_DEADLINE_MS bounded matrix lane","expected_path":".claude/workflows/implement-batch-plus.js","required_text":"const DEADLINE"},
+  {"id":"borderly-scheduling","scope":"borderly","query":"event-driven dependency scheduling intermediate state script vars","expected_path":".claude/workflows/implement-batch.js","required_text":"intermediate state stays in script vars"}
+]

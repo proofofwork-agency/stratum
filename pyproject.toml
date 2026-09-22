@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stratum-context-runtime"
+version = "0.1.0"
+description = "Local evidence compilation and durable workflows for bounded model calls"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+tokens = ["tiktoken>=0.9,<1"]
+semantic = ["fastembed==0.8.0"]
+
+[project.scripts]
+stratum = "stratum.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["stratum*"]
