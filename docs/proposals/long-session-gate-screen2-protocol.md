@@ -1,6 +1,6 @@
 # Long-Session Gate — confirmatory SCREEN 2 protocol (pre-registration draft)
 
-Status: DRAFT. Written before any screen-2 sequence was mined. It is hash-frozen before any sealed screen-2 bundle is opened, and changing anything after the freeze starts a new protocol version. Nothing here is a result.
+Status: FROZEN on 2026-09-24 at 01:09 CEST, before any sealed screen-2 bundle was opened. §1–§8 were written before any screen-2 sequence was mined. §9 and §10 were filled in after mining and before the freeze, and Codex reviewed them (final check: no blockers). Changing anything after the freeze starts a new protocol version. Nothing here is a result.
 
 ## 1. Question
 
@@ -83,13 +83,62 @@ Exact commands, all from `ds/stratum`, with `A=../.bench/config/arms`, `S=../.be
 
 ## 9. Sealed sequences (filled in after mining, before the freeze)
 
-_to be filled_
+From the miner's allowlisted final report (2026-09-24). The coordinator has read nothing else the miner wrote.
+
+| id | repository | language | issues | sha256 of `<id>/SHA256SUMS` |
+|---|---|---|---:|---|
+| seq2-openra-01 | x_OpenRA@54e80dd18752 | C# | 3 | `d8a98371980ef637c43fb0cce1e9b667ade8e28d240ea89a9cf38a3fddf9f56e` |
+| seq2-llm-01 | llm@bba5882a3669 | Python | 3 | `9869d57195f6285c37513de4ff145442e82fef7b17e6de4bf78899e421f8a616` |
+| seq2-pi-01 | ds_pi@7f06f9cf1626 | TypeScript | 3 | `265203ba8bd89bb268a709c63443a6fb848d0d6f55d4542101e811ac3662b08f` |
+| seq2-pi-02 | ds_pi@7f06f9cf1626 | TypeScript | 3 | `20b4b8721e3d0ce2ee5c94708a86afb70b7421bb08c1a73a3606a85f435b6f19` |
+| seq2-umwelt-01 | umwelt@23c36d92bb7d | Python | 3 | `ebd4e84426ee1b9a0f9a2cc84f048e7a6db17fadb7ecf667fe2c50f3d3b892ae` |
+| seq2-umwelt-02 | umwelt@23c36d92bb7d | Python | 3 | `7f271b2eeec48286ba0acbe84848af676e4076a453f279ece3591eba058cbf6c` |
+
+6 sequences from 4 repositories in 3 languages (C#, TypeScript, Python), so §4 is unchanged: 24 runs.
+
+**Mining counts** (a rejection is counted once per candidate per sequence walk, so a candidate rejected in two walks counts twice):
+
+| repository | commits scanned | candidates | sequences | rejections by category | unique rejected | skips of used commits | trials |
+|---|---:|---:|---|---|---:|---:|---:|
+| x_OpenRA@54e80dd18752 | 400 | 8 | 1 (exhausted) | revert-conflict 3, oracle-not-failing-at-S 2, ref-not-fixing-own-oracle 2 | 5 | 3 | 11 |
+| ds_pi@7f06f9cf1626 | 400 | 96 | 2 (target) | revert-conflict 55, oracle-not-failing-at-S 12, ref-not-fixing-own-oracle 5 | 54 | 5 | 78 |
+| llm@bba5882a3669 | 181 (full history) | 11 | 1 (exhausted) | oracle-not-failing-at-S 10, revert-conflict 6 | 8 | 3 | 12 |
+| umwelt@23c36d92bb7d (fallback) | 400 | 52 | 2 (target) | oracle-not-failing-at-S 22, revert-conflict 10, no-runnable-oracle 1 | 21 | 7 | 39 |
+
+The other categories (build-failure, ref-not-independent, not-passing-at-fix-base, cumulative-failure) had 0 rejections in every repository. headless, ds_unreal-agent and temp_grok-build were not reached. The miner reports that all six sequences passed every validity check in a fresh full verification, and that `check_bundles` passed on each after its cleanup move.
+
+**Tooling validation** (miner's report): DEV `seq-umwelt-02` rebuilt with the extended scripts with the same base commit and tree, the same reference-patch and oracle hashes, all 21 check outcomes identical, and the same accept decision in trial mode. The DEV C# fix behind `cs-openra-02` rebuilt with the same base tree, an equivalent reference patch, identical oracle fail and pass counts and base-suite result, inside the offline sandbox. That commit was excluded from selection. Both validations were re-run with the final script versions after mining (pass), plus a TypeScript result-parser check on synthetic runner outputs (pass).
+
+**Deviations and interpretations, disclosed before the freeze:**
+- **Substitution (§2 fallback):** x_OpenRA and llm each yielded 1 of 2 sequences before exhaustion; umwelt (Python) supplied both missing sequences. The language count stays at 3.
+- **Selection deviations.** These depart from the §2 rules. The coordinator does not know which sequences they changed.
+  - **Re-walk from the top.** §2 says the next sequence opens with the candidates that follow the last one added. The miner instead re-walked the candidate list from the top for every new sequence, so a candidate rejected for an earlier sequence could join a later one. The literal §2 rule could have produced different sequences.
+  - **Wider eligibility.** The TypeScript test-file pattern also recognises package-level test directories (monorepo layout), which widens which ds_pi commits count as changing tests. The new vitest and `node --test` parsers count a test file that fails to load as an error, not a failing test (as with pytest collection errors). That rule decides the "oracle fails at the base" check for such files.
+  - **Trial mode.** Trial mode runs the same checks, the new candidate first, and stops at the first failure. It gives the same accept or reject decision, but the logged rejection category is the first failing check.
+  Both the §2 rules and these deviations are mechanical. None of them looks at agent behaviour, and the miner never ran an agent.
+  They are frozen with this protocol as amendments to §2. The screen-2 result is therefore a result under this amended selection protocol, not under literal §2 compliance. The overnight schedule alone would not justify them; they are accepted because they are mechanical, disclosed before any sealed bundle is opened, and blind to arm behaviour.
+- **Other script extensions (tooling only):**
+  - A C# prepared layout: `repo/`, a `bin/dotnet` shim and a task-root NuGet.Config, with restores from the local package cache, offline.
+  - Relocatable work and prepared roots.
+  - No DEV-split or heaviness fields in the bundle script.
+- **Interpretations:**
+  - "400 scanned commits" means the 400 newest non-merge commits by committer date.
+  - Issue order is the order of addition, newest first.
+  - For C#, "builds" means a whole-solution Debug build at the base.
+  - A trial result was reused only for an identical pair of open sequence and candidate.
+- **Trial environments:** llm and umwelt trials used template virtual environments with identical pinned packages; the final builds used the full environment setup. A one-time re-run rule for trials whose deciding checks hit runner timeouts was added during mining, before ds_pi. It never triggered.
+- **Network:** pip downloads for the Python environments, including the DEV validation. npm and NuGet from local caches only. No other network.
+- **Cleanup:** under disk pressure, at times below 5 GB free, the miner deleted its own unmodified base clones of x_OpenRA, llm and ds_pi and the llm trial-environment template instead of moving them. The bench source clones under `ds/.bench/src/` are untouched. Everything else the miner authored, plus its six work clones, is in `tasks/sealed/_miner-seq2-leftovers/`. The DEV validation material stays in `work/_miner-seq2-validation/`, and the prepared checkouts in `prepared/seq2-*-i1`.
 
 ## 10. Freeze record (filled in at the freeze, before the unlock)
 
-- Freeze manifest `ds/.bench/manifests/freeze-s2.json` sha256: _to be filled_
-- `evals/gate_v1/screen2_report.py` sha256: _to be filled_ · `dev_batch.py`: _to be filled_ · `runner.py`: _to be filled_
-- Treatment hashes equal to screen 1 (`ctx/*.ts`, `stratum-v2.json`): _to be confirmed_
-- Harness smoke under `freeze-s2.json`: _to be filled_
+- Freeze manifest `ds/.bench/manifests/freeze-s2.json` sha256: `93071b0c625cf2a00d9c7fe800059cb4aa7f7deee80546313efc7bba00277894` (19 hashed files)
+- `evals/gate_v1/screen2_report.py` sha256: `6c154afbf6ab52dc41f0323d0a0a27e98e2d64f8d54adb55dc2d11b06de8a530` · `dev_batch.py`: `86a298f72ad3ec4909fad83de6290c907689a81ed908969343a626c5376a6ffb` · `runner.py`: `6d27c77d80d18693d1f21089f32daf9185e239d801bd737a589d81df2fa3cc53`
+- Treatment hashes equal to screen 1: confirmed. All 16 treatment and unchanged-harness files (`ctx/*.ts`, the vanilla and stratum-v2 arms, the price snapshot, `metrics.py`, `dev_batch.py`, `screen_report.py`) have the same sha256 as in `freeze-v1.json`. Only `runner.py` (its frozen-hash list) differs, and `screen2_report.py` is new.
+- Harness smoke under `freeze-s2.json` (`ds/.bench/runs/s2-smoke-rs-grok-build-01-vanilla-r0`): passed, 210,843 tokens, with no infrastructure errors.
 - Order seed: screen2-seq 5201 (fixed before any sealed run).
+- **Disk:** at 00:45 on 2026-09-24, 6.6 GiB was free against the runner's 6.0 GB per-run minimum. To free space, the screen-1 run `screen1-single-rs-grok-build-02-rtk-r0` had two byte-identical 1.2 GB patch files (`agent.patch` and `issue-00.patch`, both sha256 `8380396977434260235e95529ff0289b21f155d1665490422bbe58e9937a4875`). `issue-00.patch` was replaced by a hard link to `agent.patch`, so no content changed. That left 7.7 GiB free.
+- **Machine load (disclosure):** at 00:59, unrelated sessions of the user (other projects' test runs and dev servers, other agents) held the load average at about 70 on 12 CPUs, with 13.2 of 14.3 GB swap used. The coordinator does not stop other projects' processes, and runs nothing else during the screen. A minute-by-minute log of load average, swap and free disk (`ds/.bench/screen/machine-s2.log`) is reported as a descriptive covariate.
+  - **Effect on the metrics.** Load does not change how tokens are counted. It slows tools and test suites in both arms, which adds noise to wall time and can push oracle runs toward their caps. It can also interact with the treatment: slower suites cost more waiting and polling turns for an agent that runs full suites and polls them. Vanilla showed that pattern in screen 1, so load can widen the token and wall differences in stratum-v2's favour. The log documents this risk but does not remove it. Arm order is randomised per sequence, and the load log cannot change the outcome class.
+  - **Start rule (mechanical).** After the unlock, the batch starts at the first one-minute sample with a 5-minute load average ≤ 24 (twice the 12 CPUs), and at 03:00 CEST at the latest, whatever the load. The 03:00 deadline overrides the load threshold. The rule governs the single batch start: there are no discretionary pauses, restarts or reruns. The only re-executions are the driver's own §6 infrastructure retry and, if the chain process itself dies, one re-invocation of the same batch command, disclosed. The driver skips completed runs, keeps the plan, and never re-runs an incomplete run dir. There is no load rule between runs, because the batch driver is frozen. The start time and the load at the start are reported. The rule limits scheduling discretion; it does not remove a load bias that depends on the treatment.
 - Publication: the sha256 of this file and of `freeze-s2.json` go to the ContextRelay ledger and ntfy right after the freeze, before the unlock.
