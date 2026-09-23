@@ -24,12 +24,22 @@ def bench(tmp_path, monkeypatch):
             "variant": variant, "passed": all(finals), "grade": {"failure_class": None if all(finals) else "test_fail", "issues": issues},
             "metrics": {"total_tokens": tokens, "recomputed_cost_usd": cost if cost is not None else tokens / 1000, "wall_seconds": wall}}))
 
-    def report(dev=False):
+    def plan(seqs, repeats=2):
+        arms = {}
+        for v in ("vanilla", "stratum-v2"):
+            arms[v] = tmp_path / f"{v}.json"
+            arms[v].write_text(json.dumps({"name": v, "variant": v}))
+        (tmp_path / "batches" / "s2-plan.json").write_text(json.dumps(
+            [{"repeat": rep, "task": f"/x/tasks/{q}", "arm": str(arms[v])} for q in seqs for rep in range(repeats) for v in arms]))
+
+    def report(dev=False, with_plan=True):
+        if with_plan and not (tmp_path / "batches" / "s2-plan.json").exists():
+            plan(sorted({d.name.split("-")[1] for d in (tmp_path / "runs").iterdir()}))
         out = tmp_path / "r.json"
         S2.main(["s2", "--json", str(out), *(["--dev"] if dev else [])])
         return json.loads(out.read_text())
 
-    return {"mk": mk, "report": report, "tmp": tmp_path}
+    return {"mk": mk, "report": report, "plan": plan, "tmp": tmp_path}
 
 
 def six(bench, ratios, wall_v=100.0, wall_t=50.0, repeats=2):
@@ -93,3 +103,18 @@ def test_a_planned_run_without_a_result_blocks_classification(bench):
     (bench["tmp"] / "batches" / "s2-plan.json").write_text(json.dumps(plan))
     assert bench["report"]()["primary"]["outcome"] == "not classified: incomplete batch"
     assert bench["report"](dev=True)["primary"]["outcome"] == "confirms a ≥60% saving"
+
+
+def test_runs_outside_the_plan_are_never_scored(bench):
+    # Codex repro: 4 planned sequences plus 2 unplanned ones must stay "insufficient data".
+    six(bench, [0.3] * 6)
+    bench["plan"]([f"seq{k}" for k in range(4)])
+    rep = bench["report"]()
+    assert rep["primary"]["outcome"] == "not classified: insufficient data"
+    assert len(rep["unplanned_runs_not_scored"]) == 8
+
+
+def test_a_missing_plan_fails_closed(bench):
+    six(bench, [0.3] * 6)
+    assert bench["report"](with_plan=False)["primary"]["outcome"] == "not classified: no batch plan"
+    assert bench["report"](dev=True, with_plan=False)["primary"]["outcome"] == "confirms a ≥60% saving"

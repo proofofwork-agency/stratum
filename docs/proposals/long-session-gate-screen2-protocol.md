@@ -67,6 +67,13 @@ Exactly as screen-1 protocol §9: one retry in the same order position as `<run>
 3. Freeze manifest `freeze-s2.json`: the §3 treatment hashes plus the runner, metrics, batch driver and analysis script. The protocol and freeze-manifest sha256 go to the ContextRelay ledger and ntfy before the unlock.
 4. Unlock with this protocol and `freeze-s2.json`; build the screen-2 manifest; verify the sealed SHA256SUMS against §9; run the batch; produce the report without DEV flags; publish it whatever the outcome.
 
+Exact commands, all from `ds/stratum`, with `A=../.bench/config/arms`, `S=../.bench/tasks/sealed` and `CAPS=(--max-turns 120 --max-tokens 5000000 --max-cost-usd 0.75 --wall-cap-seconds 2400 --oracle-cap-seconds 600 --min-free-bytes 6000000000)`. `dev_batch` multiplies the per-run caps by the 3 issues of a sequence, which gives the §4 caps.
+- Freeze: `.venv/bin/python -m evals.gate_v1.runner freeze --task ../.bench/tasks/dev/rs-grok-build-01 --arm $A/vanilla.json --arm $A/stratum-v2.json --price ../.bench/config/price-snapshot-2026-09-23.json --order-seed 5200 --output ../.bench/manifests/freeze-s2.json`. Every `ctx/*.ts` and `stratum-v2.json` hash in it must equal `freeze-v1.json`'s. A one-run vanilla smoke on rs-grok-build-01 under this manifest checks the harness end to end.
+- Unlock: `.venv/bin/python -m evals.gate_v1.runner unlock --manifest ../.bench/manifests/freeze-s2.json --protocol docs/proposals/long-session-gate-screen2-protocol.md --output ../.bench/screen/unlock-s2.json`, then `export STRATUM_SCREEN_UNLOCK=<absolute path>`.
+- Screen manifest: `.venv/bin/python -m evals.gate_v1.runner freeze --sequence $S/<id>/sequence.json` (once per §9 id) `--arm $A/vanilla.json --arm $A/stratum-v2.json --price ../.bench/config/price-snapshot-2026-09-23.json --order-seed 5201 --output ../.bench/manifests/screen-s2.json`. Every file hash of `freeze-s2.json` that is neither a task bundle nor a `sequence.json` input must reappear unchanged in it. Those are the runner, metrics, batch driver, both analysis scripts, the `ctx` modules, the arms and the price snapshot.
+- Batch: `.venv/bin/python -m evals.gate_v1.dev_batch --screen --infra-retries 1 --manifest ../.bench/manifests/screen-s2.json --batch-id screen2-seq --repeats 2 --seed 5201 --sequence $S/<id>` (once per §9 id) `--arm $A/vanilla.json --arm $A/stratum-v2.json "${CAPS[@]}"`.
+- Report: `python3 -m evals.gate_v1.screen2_report screen2-seq --json ../.bench/screen/report-s2.json`, without `--dev`.
+
 ## 8. Known limitations
 
 - 6 sequences are a screen, not a population estimate. The repositories come from one developer's projects.
@@ -77,3 +84,12 @@ Exactly as screen-1 protocol §9: one retry in the same order position as `<run>
 ## 9. Sealed sequences (filled in after mining, before the freeze)
 
 _to be filled_
+
+## 10. Freeze record (filled in at the freeze, before the unlock)
+
+- Freeze manifest `ds/.bench/manifests/freeze-s2.json` sha256: _to be filled_
+- `evals/gate_v1/screen2_report.py` sha256: _to be filled_ · `dev_batch.py`: _to be filled_ · `runner.py`: _to be filled_
+- Treatment hashes equal to screen 1 (`ctx/*.ts`, `stratum-v2.json`): _to be confirmed_
+- Harness smoke under `freeze-s2.json`: _to be filled_
+- Order seed: screen2-seq 5201 (fixed before any sealed run).
+- Publication: the sha256 of this file and of `freeze-s2.json` go to the ContextRelay ledger and ntfy right after the freeze, before the unlock.

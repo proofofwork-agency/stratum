@@ -5,6 +5,9 @@ Usage: python -m evals.gate_v1.screen2_report <batch-id> [--json OUT] [--dev]
 
 Run loading, the §6 infrastructure rule (one retry, double failure drops the pair for both arms,
 cap hits are normal failures), plan-based completeness and pairing all come from screen_report.py.
+The batch plan is required (fail closed): only runs the plan lists, and their retries, are scored.
+Any other run dir under the prefix is disclosed as unplanned and never scored. `--dev` allows a
+missing plan for DEV analyses.
 
 §5, exactly:
   - Primary: R_tok = Σ total tokens (stratum-v2) / Σ (vanilla) over matched sequence × repeat pairs.
@@ -26,7 +29,7 @@ import sys
 from pathlib import Path
 
 from .metrics import paired_summary
-from .screen_report import BENCH, cells, cost, load_run, matched, planned_cells, ratio, secondary, tok, wall
+from .screen_report import BENCH, RUN_ID, cells, cost, load_run, matched, planned_cells, ratio, secondary, tok, wall
 
 BASE, TREAT = "vanilla", "stratum-v2"
 MIN_SEQUENCES = 5
@@ -76,16 +79,23 @@ def main(argv: list[str]) -> int:
     dev = "--dev" in argv
     prefixes = [a for a in argv if not a.startswith("--") and a != out_path]
     planned = planned_cells(prefixes)
-    runs = [load_run(rd, planned) for prefix in prefixes for rd in sorted((BENCH / "runs").glob(f"{prefix}*"))]
+    dirs = [rd for prefix in prefixes for rd in sorted((BENCH / "runs").glob(f"{prefix}*"))]
+    def in_plan(name: str) -> bool:
+        m = RUN_ID.match(name)
+        return bool(m) and f"{m.group('base')}-r{m.group('rep')}" in planned
+    unplanned = [rd.name for rd in dirs if planned and not in_plan(rd.name)]
+    runs = [load_run(rd, planned) for rd in dirs if not planned or in_plan(rd.name)]
     kept, dropped, deviations, missing, awaiting = cells(runs, planned)
     seqs = {u for (u, _, _), r in kept.items() if r["sequence"]}
     pairs = matched(kept, seqs, BASE, TREAT)
     primary = classify(pairs, bool(missing or awaiting), dev)
+    if not planned and not dev:
+        primary["outcome"] = "not classified: no batch plan"
     per_sequence = {}
     for u in sorted({u for u, _, _ in pairs}):
         mine = [(u, b, t) for uu, b, t in pairs if uu == u]
         per_sequence[u] = {"R_tok": ratio(mine, tok), "wall_ratio": ratio(mine, wall)}
-    report = {"prefixes": prefixes, "runs_found": len(runs), "planned_cells": len(planned),
+    report = {"prefixes": prefixes, "runs_found": len(runs), "planned_cells": len(planned), "unplanned_runs_not_scored": unplanned,
               "planned_cells_without_run": [f"{u} {v} r{rep}" for u, v, rep in missing],
               "cells_awaiting_retry": [f"{u} {v} r{rep}" for u, v, rep in awaiting],
               "dropped_pairs": {f"{u} r{rep}": why for (u, rep), why in sorted(dropped.items())},
@@ -112,7 +122,8 @@ def main(argv: list[str]) -> int:
     print("Per sequence: " + ", ".join(f"{u} R_tok {fmt(s['R_tok'])} wall {fmt(s['wall_ratio'])}" for u, s in per_sequence.items()))
     print(f"Planned cells without a run: {report['planned_cells_without_run'] or 'none'}; awaiting a retry: "
           f"{report['cells_awaiting_retry'] or 'none'}; dropped pairs: {report['dropped_pairs'] or 'none'}; "
-          f"protocol deviations: {deviations or 'none'}; regraded: {report['regraded_runs'] or 'none'}\n")
+          f"protocol deviations: {deviations or 'none'}; regraded: {report['regraded_runs'] or 'none'}; "
+          f"unplanned runs (not scored): {unplanned or 'none'}\n")
     print("| run | scored | pass | final issues | fail class | tokens | turns | wall s | ckpt |")
     print("|---|---|---|---|---|---|---|---|---|")
     for r in report["per_run"]:
