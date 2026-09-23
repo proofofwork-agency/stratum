@@ -1,0 +1,192 @@
+import { describe, expect, test } from "bun:test";
+import { applyWorkingSet, basePath, DEFAULT_CONFIG, type Msg, newState, validateState, type WorkingSetConfig } from "../working-set";
+
+const big = (label: string, n: number) => Array.from({ length: n }, (_, i) => `${i + 1}:${label} line ${i} ${"x".repeat(40)}`).join("\n");
+
+let seq = 0;
+function call(name: string, args: Record<string, unknown>, thinking = "thinking about it ".repeat(20)): { a: Msg; id: string } {
+	const id = `call_${++seq}`;
+	return { id, a: { role: "assistant", content: [{ type: "thinking", thinking }, { type: "toolCall", id, name, arguments: args }] } };
+}
+const result = (id: string, name: string, text: string): Msg => ({ role: "toolResult", toolCallId: id, toolName: name, isError: false, content: [{ type: "text", text }] });
+
+/** A session: read a.ts, edit a.ts with a large patch, re-read a.ts, grep, then several small steps. */
+function session(extraSteps = 8): Msg[] {
+	const msgs: Msg[] = [{ role: "user", content: "Fix the off-by-one in `window.clamp`" }];
+	const r1 = call("read", { path: "src/a.ts" });
+	msgs.push(r1.a, result(r1.id, "read", `[src/a.ts#1A2B]\n${big("a", 300)}`));
+	const e1 = call("edit", { input: `*** Begin Patch\n[src/a.ts#1A2B]\nPUT 3.=40:\n${"+new code line\n".repeat(120)}*** End Patch` });
+	msgs.push(e1.a, result(e1.id, "edit", "Applied 1 patch to src/a.ts"));
+	const r2 = call("read", { path: "src/a.ts" });
+	msgs.push(r2.a, result(r2.id, "read", `[src/a.ts#9F9F]\n${big("a2", 300)}`));
+	const g1 = call("grep", { pattern: "clamp", path: "src" });
+	msgs.push(g1.a, result(g1.id, "grep", big("grep", 120)));
+	for (let i = 0; i < extraSteps; i++) {
+		const s = call("bash", { command: `echo step ${i}` });
+		msgs.push(s.a, result(s.id, "bash", `step ${i}`));
+	}
+	return msgs;
+}
+
+function memArchive() {
+	const store = new Map<string, string>();
+	return {
+		store,
+		put: (t: string) => {
+			const path = `/arch/${store.size + 1}.txt`;
+			store.set(path, t);
+			return { path, lines: t.split("\n").length };
+		},
+	};
+}
+
+const EAGER: WorkingSetConfig = { ...DEFAULT_CONFIG, checkpointMinTokens: 100, checkpointMinFraction: 0, inputToCacheReadPriceRatio: 1, ageOutAfter: 0, protectRecentAssistant: 4 };
+
+describe("basePath", () => {
+	test("strips inline selectors", () => {
+		expect(basePath("src/a.ts:10-20")).toBe("src/a.ts");
+		expect(basePath("./src/a.ts:raw")).toBe("src/a.ts");
+		expect(basePath("src/a.ts:-60")).toBe("src/a.ts");
+		expect(basePath("src/a.ts")).toBe("src/a.ts");
+	});
+});
+
+describe("P1 reasoning replay control", () => {
+	test("keeps all reasoning by default (evidence: dropping it hurts multi-step tool use)", () => {
+		const msgs = session();
+		const out = applyWorkingSet(msgs, newState());
+		expect(out.stats.reasoningCharsDropped).toBe(0);
+		expect(JSON.stringify(out.messages)).toBe(JSON.stringify(msgs));
+	});
+
+	test("explicit keepReasoningLast:0 drops replayed reasoning deterministically, without mutating input", () => {
+		const msgs = session();
+		const state = newState();
+		const cfg = { ...DEFAULT_CONFIG, keepReasoningLast: 0 };
+		const a = applyWorkingSet(msgs, state, cfg);
+		const b = applyWorkingSet(msgs, state, cfg);
+		expect(JSON.stringify(a.messages)).not.toContain('"thinking"');
+		expect(a.stats.reasoningCharsDropped).toBeGreaterThan(0);
+		expect(JSON.stringify(a.messages)).toBe(JSON.stringify(b.messages));
+		expect(JSON.stringify(msgs)).toContain('"thinking"');
+	});
+
+	test("at a checkpoint, reasoning before the protected tail is cleared; sticky; tail untouched", () => {
+		const msgs = session(14);
+		const state = newState();
+		const first = applyWorkingSet(msgs, state, EAGER, memArchive());
+		expect(first.checkpointCommitted).toBe(true);
+		expect(state.reasoningCutoff).toBeGreaterThan(0);
+		const assistants = first.messages.filter(m => m.role === "assistant");
+		const withThinking = assistants.map(m => (m.content as { type: string }[]).some(b => b.type === "thinking"));
+		expect(withThinking.slice(0, state.reasoningCutoff!).every(x => !x)).toBe(true);
+		expect(withThinking.slice(-4).every(x => x)).toBe(true);
+		const again = applyWorkingSet(msgs, state, { ...EAGER, checkpointMinTokens: 1e9 }, memArchive());
+		expect(JSON.stringify(again.messages)).toBe(JSON.stringify(first.messages));
+	});
+
+	test("can keep the most recent reasoning", () => {
+		const out = applyWorkingSet(session(), newState(), { ...DEFAULT_CONFIG, keepReasoningLast: 1 });
+		const withThinking = out.messages.filter(m => Array.isArray(m.content) && m.content.some(b => b.type === "thinking"));
+		expect(withThinking.length).toBe(1);
+		expect(withThinking[0]).toBe(out.messages.filter(m => m.role === "assistant").at(-1)!);
+	});
+});
+
+describe("P2 checkpoint eviction", () => {
+	test("is disabled without an archiver (fail open)", () => {
+		const out = applyWorkingSet(session(), newState(), EAGER);
+		expect(out.checkpointCommitted).toBe(false);
+		expect(JSON.stringify(out.messages)).toContain("a line 299");
+	});
+
+	test("does not commit below the checkpoint threshold", () => {
+		const state = newState();
+		const out = applyWorkingSet(session(), state, { ...EAGER, checkpointMinTokens: 1e9 }, memArchive());
+		expect(out.checkpointCommitted).toBe(false);
+		expect(Object.keys(state.decisions).length).toBe(0);
+		expect(out.stats.newEvictableChars).toBeGreaterThan(0);
+	});
+
+	test("evicts a view only when the file was WRITTEN later; re-reads do not supersede", () => {
+		const arch = memArchive();
+		const out = applyWorkingSet(session(), newState(), EAGER, arch);
+		expect(out.checkpointCommitted).toBe(true);
+		const texts = out.messages.map(m => JSON.stringify(m.content));
+		expect(texts[2]).toContain("earlier view of read src/a.ts");
+		expect(texts[2]).toMatch(/read \/arch\/\d+\.txt:1-301/);
+		// The later full read stays intact (not written afterwards).
+		expect(texts[6]).toContain("a2 line 299");
+		// The archive holds the exact evicted text.
+		expect([...arch.store.values()].some(t => t.includes("a line 299") && t.startsWith("[src/a.ts#1A2B]"))).toBe(true);
+	});
+
+	test("archives old call arguments and points to them", () => {
+		const arch = memArchive();
+		const out = applyWorkingSet(session(), newState(), EAGER, arch);
+		const editCall = JSON.stringify(out.messages[3].content);
+		expect(editCall).toContain("argument elided after use");
+		expect(editCall).toMatch(/read \/arch\/\d+\.txt:1-\d+/);
+		expect([...arch.store.values()].some(t => t.includes("PUT 3.=40:") && t.includes("+new code line"))).toBe(true);
+		expect(out.messages.length).toBe(session().length);
+	});
+
+	test("an archive failure means no eviction for that item", () => {
+		const failing = { put: () => undefined };
+		const state = newState();
+		const out = applyWorkingSet(session(), state, { ...EAGER, stripReasoningAtCheckpoint: false }, failing);
+		expect(out.checkpointCommitted).toBe(false);
+		expect(Object.keys(state.decisions).length).toBe(0);
+		expect(out.stats.archiveFailures).toBeGreaterThan(0);
+		expect(JSON.stringify(out.messages)).toContain("a line 299");
+	});
+
+	test("never evicts results containing non-text blocks", () => {
+		const msgs = session();
+		msgs[2] = { ...msgs[2], content: [...(msgs[2].content as { type: string }[]), { type: "image", data: "AAAA", mimeType: "image/png" }] };
+		const out = applyWorkingSet(msgs, newState(), EAGER, memArchive());
+		expect(JSON.stringify(out.messages[2].content)).toContain("image/png");
+		expect(JSON.stringify(out.messages[2].content)).toContain("a line 299");
+	});
+
+	test("decisions are sticky: later calls re-apply identical stubs (cache-stable prefix)", () => {
+		const arch = memArchive();
+		const state = newState();
+		const msgs = session();
+		const first = applyWorkingSet(msgs, state, EAGER, arch);
+		const s = call("bash", { command: "echo later" });
+		const more = [...msgs, s.a, result(s.id, "bash", "later")];
+		const second = applyWorkingSet(more, state, { ...EAGER, checkpointMinTokens: 1e9 }, arch);
+		expect(JSON.stringify(second.messages.slice(0, first.messages.length))).toBe(JSON.stringify(first.messages));
+		expect(second.checkpointCommitted).toBe(false);
+	});
+
+	test("break-even over the affected suffix blocks unprofitable checkpoints", () => {
+		const out = applyWorkingSet(session(0), newState(), { ...EAGER, inputToCacheReadPriceRatio: 1e6 }, memArchive());
+		expect(out.checkpointCommitted).toBe(false);
+	});
+
+	test("aged bulky results are evicted after ageOutAfter steps", () => {
+		const out = applyWorkingSet(session(14), newState(), { ...EAGER, ageOutAfter: 10 }, memArchive());
+		expect(JSON.stringify(out.messages[8].content)).toContain("aged grep");
+	});
+
+	test("validateState drops decisions whose archive is missing", () => {
+		const arch = memArchive();
+		const state = newState();
+		applyWorkingSet(session(), state, EAGER, arch);
+		const keys = Object.keys(state.decisions);
+		expect(keys.length).toBeGreaterThan(0);
+		const firstPath = state.decisions[keys[0]].archive[0];
+		const v = validateState(state, p => p !== firstPath && arch.store.has(p));
+		expect(Object.keys(v.decisions).length).toBe(keys.length - 1);
+	});
+
+	test("unknown roles and plain messages pass through untouched", () => {
+		const msgs: Msg[] = [{ role: "user", content: "hi" }, { role: "custom", content: "x" }, { role: "assistant", content: [{ type: "text", text: "hello" }] }];
+		const out = applyWorkingSet(msgs, newState(), EAGER, memArchive());
+		expect(out.messages[0]).toBe(msgs[0]);
+		expect(out.messages[1]).toBe(msgs[1]);
+		expect(out.messages[2]).toBe(msgs[2]);
+	});
+});

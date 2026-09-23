@@ -4,6 +4,7 @@
 
 [Architecture and implementation map](docs/ARCHITECTURE.md) ·
 [Roadmap and validation gates](docs/ROADMAP.md) ·
+[Standalone product gate](docs/PRODUCT_GATE.md) ·
 [Coding and recovery guide](docs/CODING_HARNESS.md) ·
 [Research notes](docs/RESEARCH_NOTES.md) · [Tasks and pause handoff](docs/TASKS.md)
 
@@ -16,6 +17,22 @@ research, propose exact edits, run acceptance checks, repair failures, and produ
 a verified candidate for explicit application. A small live comparison achieved
 3/3 tasks in both arms with 30.1% fewer reported input tokens; this does not prove
 general savings or production readiness.
+
+> **Correction notice (2026-09-23).** A coordinator audit re-checked the headline numbers
+> against raw usage data: [claims integrity audit](docs/audits/2026-09-23-claims-integrity/REPORT.md).
+> Every percentage below comes from authored or synthetic, mostly TypeScript-only small tasks.
+> Some of these runs had answer-key verifier feedback in the Stratum arm only. None of them is
+> a heavy-coding or global claim. The multi-language held-out
+> [Heavy Coding Gate v1](docs/proposals/heavy-coding-gate-v1-draft.md) replaces them as the
+> only basis for new claims.
+>
+> **Heavy Coding Gate v1 held-out screen (2026-09-23): no reduction on single tasks.** On 5 sealed
+> tasks in 5 languages × 2 repeats (GLM-5.3-flash), stratum-v2 used 1.12× the tokens of vanilla
+> (95% interval −24% … +36%) at equal quality: pre-registered outcome "no reduction"; the 60–80%
+> target is not met. In the pre-registered secondary endpoint, 2 long three-issue sessions × 2
+> repeats, it used 0.48× the tokens and 0.32× the wall time, with 24/24 issues passed in both arms.
+> [Results](docs/proposals/heavy-coding-gate-v1-screen-results.md) ·
+> [frozen protocol](docs/proposals/heavy-coding-gate-v1-screen-protocol.md).
 
 ### Current work — 2026-09-22
 
@@ -31,15 +48,23 @@ settings in every arm and a fresh ephemeral thread for each call. This is **not*
 a direct-HTTP comparison, a native OpenCode agent-loop benchmark, or a dollar-
 savings result. Cache hits are recorded but not experimentally controlled.
 
-The experiment resumed on 2026-09-22 and stopped again when the ChatGPT plan hit
-its usage limit (provider retry 2026-09-27 04:17 local). 36 of 48 runs are
-recorded: 23 valid edit-format outcomes, and 13 retained transport failures
-with null token receipts, including one interrupted in-flight call reconciled
-by user decision; 12 runs remain. Substring remains the default; unified hunks
-and `failure_context` remain opt-in. The interim audit lives at
-[docs/audits/2026-09-22-v2-interim-audit.json](docs/audits/2026-09-22-v2-interim-audit.json);
-the resume procedure is registered in
-[docs/TASKS.md](docs/TASKS.md#resume-without-replaying-model-calls).
+The independent GPT-6 Sol study completed all 48 runs with complete reported
+usage and a frozen-source audit. Substring remains the default; unified hunks
+and `failure_context` remain opt-in. See the
+[final Sol audit](docs/audits/2026-09-23-factorial-sol-final.json) and
+[task register](docs/TASKS.md#frozen-study-handoff). The older Astra V2 study
+stopped at 36/48 and remains separate historical evidence; it will not be
+resumed under the current model constraint.
+
+A separate [synthetic verifier-forgery audit](docs/audits/2026-09-22-verifier-forgery.json)
+shows the former generic verifier limit: candidate code imported by a same-process
+verifier can fabricate passing JUnit cases and exit 0 while remaining incorrect.
+The historical frozen study code is unchanged; the audit is not an attack on its
+parent-owned heldout grader. The supported CLI now requires the Docker oracle.
+An independent [adapter-shadow audit](docs/audits/2026-09-23-adapter-shadow.json)
+reproduced candidate code executing on the host in the former `fix` path. The
+current CLI starts its adapter outside candidate module resolution and uses
+`python -I -m` for the installed adapter.
 
 ## What this is
 
@@ -97,6 +122,10 @@ candidate is supported by the configured checks, not proof of every requirement.
 - An edit/test/repair runner with isolated candidate copies, exact versioned edit
   preconditions, protected non-writable files, frozen test snapshots and explicit
   conflict-preserving application. No arbitrary model-generated shell commands.
+- A guarded OMP SDK coding mode with candidate-root read/search/edit tools,
+  retained model usage, the parent-owned Docker oracle and explicit promotion.
+  Its CLI verifier accepts JSON-callable Python catalogs or external Docker
+  command-case plans for other languages.
 - Opt-in strict multi-hunk edits using numbered evidence, and opt-in bounded
   failure-location retrieval. No delete/rename, fuzzy patches or atomic
   multi-file promotion.
@@ -119,11 +148,13 @@ evidence and valid retained findings; it does not erase the audit trail. A fresh
 provider thread is not proof of a cold cache. Pi/OMP history replacement and
 automatic host clearing are not implemented.
 
-**Execution safety:** a candidate copy is not an OS sandbox. Trusted verifier
-code may load candidate code on the host, and a parsed test report is not
-adversarial proof. Only run trusted projects in this configuration. Headless
-containment and UltraBrain-style oracle separation are research inputs, not
-installed protections.
+**Execution safety:** `stratum fix` requires an operator-owned Python catalog;
+`stratum code` accepts that catalog or an external command-case plan. Both run
+candidate code in a restricted Docker container. The adapter starts outside
+candidate module resolution, and the guarded SDK agent has no shell tool.
+Arbitrary host shell verifiers are not accepted by these CLI commands. A
+candidate copy alone is not an OS sandbox. Stratum installs and runs without
+Umwelt or any sibling project.
 
 ## Quick start
 
@@ -144,7 +175,8 @@ python3 -m venv .venv
 No-provider smoke demo (deliberately uses a deterministic proposal fixture):
 
 ```sh
-.venv/bin/stratum --db .stratum/demo.sqlite code examples/coding-demo.json --root examples/coding-demo --run my-demo-001
+.venv/bin/stratum --db .stratum/demo.sqlite code examples/coding-demo.json \
+  --root examples/coding-demo --catalog examples/add-cases.json --run my-demo-001
 ```
 
 Real inference using an already authenticated Codex CLI:
@@ -152,7 +184,7 @@ Real inference using an already authenticated Codex CLI:
 ```sh
 .venv/bin/stratum --meter cl100k_base fix 'Fix add(a, b) to return the sum.' \
   --root examples/coding-demo --write arithmetic.py --run my-live-demo-001 \
-  --budget 3000 --verify python3 verify.py '{report}'
+  --catalog examples/add-cases.json --model gpt-6-sol --budget 3000
 
 # Inspect the returned candidate and patch before applying.
 .venv/bin/stratum status my-live-demo-001
@@ -160,15 +192,77 @@ Real inference using an already authenticated Codex CLI:
 ```
 
 The live command consumes model usage. Repeat `--write` for each allowed file and
-`--requirement` for acceptance constraints. `--verify` must be the last option;
-its remaining arguments are trusted argv, not shell text. Use a fresh run ID for
+`--requirement` for acceptance constraints. Use a fresh run ID for
 a new execution. Reusing an ID returns its historical record, not fresh tests.
 Keep using the same `--db` if you select a nondefault database.
 
 For the configured HTTP provider instead, add
-`--model-config /absolute/path/to/model.json` before `--verify`. Neither path reads
+`--model-config /absolute/path/to/model.json`. Neither path reads
 another application's credential files. See the [coding guide](docs/CODING_HARNESS.md)
 for the full spec, safety boundary, recovery and evaluation details.
+
+### Isolated Python function verification
+
+For a pure Python function with JSON inputs and outputs, put operator-owned
+cases **outside** the source directory. Example catalog:
+
+```json
+{"module":"arithmetic","function":"add","cases":[
+  {"args":[3,2],"kwargs":{},"expected":5},
+  {"args":[-1,1],"kwargs":{},"expected":0},
+  {"args":[0,0],"kwargs":{},"expected":0}
+]}
+```
+
+With Docker running, prepare the local image with
+`docker pull python:3.12-slim` and run `stratum-doctor --require-docker`.
+The `stratum fix` command and its `stratum-oracle-fix` alias perform a Docker
+preflight before any model call, require the catalog outside the project, and
+use isolated Python module resolution for both the adapter and verifier:
+
+```sh
+.venv/bin/stratum-oracle-fix "Fix add(a, b) to return the sum" \
+  --root examples/coding-demo --write arithmetic.py \
+  --catalog /absolute/path/outside/source/add-cases.json \
+  --run isolated-demo-001
+```
+
+For other coding settings, `stratum code` accepts an operator spec outside the
+source tree. Use the installed Python path with `-I` for a model adapter; the CLI
+constructs the oracle verifier from `--catalog`:
+
+```json
+{
+  "objective": "Fix add(a, b) to return the sum.",
+  "writable": ["arithmetic.py"],
+  "adapter": ["/absolute/path/to/.venv/bin/python", "-I", "-m", "stratum.codex_adapter", "--model", "gpt-6-sol"],
+  "timeout": 90
+}
+```
+
+```sh
+.venv/bin/stratum code /absolute/path/outside/source/spec.json \
+  --root examples/coding-demo --catalog /absolute/path/outside/source/add-cases.json \
+  --run isolated-demo-001
+```
+
+The oracle withholds expected values from the container, mounts only the
+candidate directory read-only, denies networking, drops Linux capabilities and
+writes JUnit in the host parent process. It refuses a missing local image or
+Docker daemon. The known forged-JUnit candidate fails this path in a local
+end-to-end regression. This path covers JSON-callable Python functions.
+not arbitrary test suites or hostile code with access to the host Docker
+daemon. Use an immutable image digest for reproducible production runs. The
+ordinary verifier remains available for trusted projects; its false-acceptance
+bug is still a product gate until the default runtime is redesigned after the
+frozen study. The reproducible [boundary audit](docs/audits/2026-09-22-oracle-boundary.json)
+records old false acceptance, new forged-candidate rejection, correct-candidate
+acceptance and the Docker image ID; rerun with
+`.venv/bin/python -m evals.oracle_boundary_probe`.
+The [adapter-shadow audit](docs/audits/2026-09-23-adapter-shadow.json) proves
+why the isolated adapter invocation in the spec matters; no provider call was made.
+Keep the oracle's `--timeout` below the outer coding timeout so Docker cleanup
+can run before the outer process limit; the defaults are 60 and 180 seconds.
 
 Default database: `.stratum/state.sqlite`. Default budget unit: **UTF-8 bytes**,
 not tokens. `--meter cl100k_base` uses the named tokenizer on the whole JSON
@@ -220,6 +314,8 @@ export STRATUM_MAX_BUDGET=3000
 pi -e /absolute/path/to/stratum/integrations/pi.ts
 # or:
 omp -e /absolute/path/to/stratum/integrations/omp.ts
+# For source questions with a known indexed path, use early source prefetch:
+omp -e /absolute/path/to/stratum/integrations/omp-prefetch.ts
 ```
 
 The extension uses this checkout's `.venv/bin/python`; override using the absolute
@@ -234,9 +330,25 @@ cd integrations
 npm ci --ignore-scripts --no-audit --no-fund
 node smoke.mjs pi
 bun smoke.mjs omp /absolute/path/to/installed/@oh-my-pi/pi-coding-agent
+bun smoke.mjs omp /absolute/path/to/installed/@oh-my-pi/pi-coding-agent prefetch
 ```
 
-Verified here with Pi **0.86.1** and installed OMP **18.2.0**. The research checkout
+Verified here with Pi **0.86.1** and installed OMP **18.2.9**. The corrected OMP
+extension matches the native runtime's abort-signal argument order; the
+[five-pair live OMP result](docs/OMP_PLUGIN_EVAL.md#compact-tool-paired-result)
+records 28.4% fewer reported tokens on five authored source questions when
+OMP's compact tool mounting is enabled; this is not a general cost guarantee.
+On a separate frozen 16-question GLM-5.3-Flash source validation set, early
+prefetch preserved 16/16 answers and reduced OMP-reported total tokens by 73.2%.
+The [full token study](docs/TOKEN_REDUCTION_EVAL.md) also records coding and
+context trials where gains were smaller or negative. Editing prefetch is off by
+default because its coding trials did not establish a reliable token saving.
+For supported JSON-callable Python coding, `stratum code` can use the optional
+[restricted OMP SDK adapter](docs/CODING_HARNESS.md#commands-and-adapters) with
+parent-owned Docker verification. Its twelve-task development comparison used
+97.6% fewer reported model tokens at 12/12 hidden acceptance in both arms;
+this is an authored small-task result, not a general workload guarantee.
+The research checkout
 of OMP is **18.2.7**; its source API was inspected, not its native loader executed.
 MCP clients can start `.venv/bin/stratum --db /absolute/database.sqlite serve`.
 That interface trusts the client to select scopes; use separate databases for
@@ -330,7 +442,7 @@ Example spec (replace absolute paths and indexed scope):
   "objective": "Explain how token validation works, citing source evidence.",
   "scopes": ["project"],
   "requirements": ["Report missing evidence instead of guessing."],
-  "adapter": ["/absolute/stratum/.venv/bin/python", "-m", "stratum.model", "/absolute/stratum/examples/deepseek-model.json"],
+  "adapter": ["/absolute/stratum/.venv/bin/python", "-I", "-m", "stratum.model", "/absolute/stratum/examples/deepseek-model.json"],
   "max_calls": 4,
   "budget": 3000,
   "total_input_budget": 12000,
@@ -404,9 +516,9 @@ deterministic chat-model doubles/local HTTP. Live checks are reported separately
 
 ```sh
 # Prepare and verify fixtures without inference; requires Node with TS support.
-.venv/bin/python -m evals.factorial --output .stratum/my-factorial --model gpt-6-astra
+.venv/bin/python -m evals.factorial --output .stratum/my-factorial --model gpt-6-sol
 # Explicitly consume coding-plan usage; also requires Bun and the sibling delegate.
-.venv/bin/python -m evals.factorial --output .stratum/my-factorial --model gpt-6-astra --execute
+.venv/bin/python -m evals.factorial --output .stratum/my-factorial --model gpt-6-sol --execute
 ```
 
 The bridge expects `../opencode/packages/codex-delegator` relative to `ds/`.
@@ -414,16 +526,16 @@ It checks for ChatGPT-plan authentication and refuses an API-key/exec fallback.
 Do not change the frozen fixtures, runtime or transport between arms. Completed
 results are reused, not charged again; interrupted runs require reconciliation.
 
-Current local artifacts: `.stratum/factorial-live-v2/protocol.json` and
-`.stratum/factorial-live-v2/results.json`. The latter's `summary.complete` says
-whether all 48 runs finished; do not treat partial totals as a final comparison.
-The aborted V1 artifacts remain in `.stratum/factorial-live-v1/`.
+The completed Sol study is in `.stratum/factorial-live-v3-sol/`; its
+[48-row audit](docs/audits/2026-09-23-factorial-sol-final.json) includes all
+attempts and token receipts. The earlier V2 study remains incomplete and separate;
+V1 is also retained. Never pool models into one matched trial.
 
 Count **all** attempts, reported input plus output, calls, correct outcomes and
 whole-task time. A default candidate must lose no paired successes and improve
 tokens per success by at least 10%, with complete usage and no contaminated runs.
-No current result establishes that gate. The runner has stopped at a task boundary;
-see [the pause/resume handoff](docs/TASKS.md#resume-without-replaying-model-calls).
+The Sol study retains the `substring` default: no tested alternative meets the
+gate. See [the task register](docs/TASKS.md).
 Hidden fixture assertions are not an
 independent benchmark or a secure sandbox; TypeScript execution is not type checking.
 
@@ -605,6 +717,32 @@ comparison, not 90.8% end-to-end token or cost savings. Reproduce with
 
 ### Remaining outcome gates
 
+An experimental [test impact planner](stratum/impact/plan.py)
+applies Umwelt Impact's full-suite rule to Stratum's local `unittest` suite. From
+this checkout, run
+`.venv/bin/python -m stratum.impact.plan --changed stratum/coding.py`.
+It orders changed test files, then tests with a direct static import, and labels other tests
+`unknown`, and retains every discovered test. It does not execute or skip tests,
+use coverage, or change the frozen coding study. The full suite remains the
+verification oracle. `unittest` discovery imports test modules, so run the
+planner only on a trusted checkout; it is not an execution sandbox. The
+[CI workflow](.github/workflows/verify.yml) now runs
+that suite on Linux/macOS and Python 3.11/3.12/3.14; hosted results are still
+needed before claiming cross-platform support.
+
+For a measurable shadow run, save the plan with
+`.venv/bin/python -m stratum.impact.plan --changed stratum/coding.py --output impact-plan.json`,
+then run
+`.venv/bin/python -m stratum.impact.verify --plan impact-plan.json --output impact-receipt.json`.
+The second command runs prioritized tests first in a bounded byte copy of the
+repository and then the complete suite in its normal discovery order on the
+original checkout. Its receipt records
+timing, failures and source checks; an existing receipt is never replaced.
+Tests and discovery code still run without OS containment, so use a trusted
+checkout. External services, shared temporary paths and host processes can
+still carry effects between phases; the copy is not an OS isolation proof.
+This path has no provider calls and does not measure saved tokens.
+
 Immediate order: finish the frozen four-arm measurement; diagnose its actual
 edit/repair failures in a separate version; expand to independent tasks and a
 native targeted-read comparator; then improve language coverage, phase progress
@@ -623,6 +761,12 @@ claim merely because code exists.
 
 The target remains better cost per correctly completed task. Neither an 80%
 universal reduction nor superiority over all harnesses has been established.
+
+Run `stratum-doctor` after installation to test Python, SQLite FTS5 and `rg`.
+Use `stratum-doctor --json --require-tokens --require-bun` when using tokenizer
+budgets and the subscription delegate; add `--require-docker` when using the
+isolated Python oracle. This checks local prerequisites only; it does not test
+model access or certify containment.
 
 Earlier live coding used the installed CLI's supported existing login; the
 current four-arm study uses the sibling delegate's app-server path and existing

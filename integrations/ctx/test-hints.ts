@@ -1,0 +1,190 @@
+// Test hints: after an edit, name the edited file's package and the test files that
+// reference the edited module, so the agent can run targeted tests instead of slow full
+// suites. The work is local and language-agnostic (package manifests, file names and a
+// fixed-string ripgrep over test paths); no test is executed. The hint is appended to
+// the new edit result at admission time, which is cache-safe.
+
+import { spawnSync } from "node:child_process";
+import { readdirSync } from "node:fs";
+import { basename, dirname, extname, join } from "node:path";
+
+const TEST_PATH = /(^|\/)(tests?|__tests__|spec|specs|test_?utils?)(\/|$)|(^|[._-])(test|spec)[._-]|_test\.|\.test\.|\.spec\.|Tests?\.[a-z]+$|^test_/i;
+
+/** Module stem used to find referencing tests: `src/a/event-decoder.ts` → `event-decoder`. */
+export function moduleStem(path: string): string | undefined {
+	const stem = basename(path, extname(path));
+	if (!stem || stem.length < 3 || /^(index|mod|main|lib|__init__|init|utils?|types?)$/i.test(stem)) return undefined;
+	return stem;
+}
+
+function rgLines(cwd: string, args: string[], timeoutMs: number): string[] {
+	try {
+		const r = spawnSync("rg", args, { cwd, encoding: "utf8", timeout: timeoutMs, maxBuffer: 8 * 1024 * 1024 });
+		if (r.error || typeof r.stdout !== "string") return [];
+		return r.stdout.split("\n").map(f => f.replace(/^\.\//, "")).filter(Boolean);
+	} catch {
+		return [];
+	}
+}
+
+const EXCLUDE_GLOBS = ["-g", "!node_modules", "-g", "!target", "-g", "!.git", "-g", "!vendor", "-g", "!third_party"];
+
+/** Number of leading path segments shared by two relative paths. */
+export function proximity(a: string, b: string): number {
+	const x = a.split("/");
+	const y = b.split("/");
+	let n = 0;
+	while (n < x.length - 1 && n < y.length - 1 && x[n] === y[n]) n++;
+	return n;
+}
+
+// The repo's test-file list, cached briefly per workspace so a burst of edits costs one scan.
+const TEST_LIST_TTL_MS = 30_000;
+const testListCache = new Map<string, { at: number; files: string[] }>();
+
+function testFiles(cwd: string, timeoutMs: number): string[] {
+	const hit = testListCache.get(cwd);
+	if (hit && Date.now() - hit.at < TEST_LIST_TTL_MS) return hit.files;
+	const files = rgLines(cwd, ["--files", ...EXCLUDE_GLOBS], timeoutMs).filter(f => TEST_PATH.test(f));
+	testListCache.set(cwd, { at: Date.now(), files });
+	return files;
+}
+
+// Package manifests across ecosystems. The nearest one above an edited file marks its package.
+const MANIFESTS = new Set(["Cargo.toml", "package.json", "deno.json", "pyproject.toml", "setup.py", "setup.cfg", "go.mod", "pom.xml",
+	"build.gradle", "build.gradle.kts", "composer.json", "Gemfile", "mix.exs", "Package.swift", "CMakeLists.txt", "meson.build",
+	"BUILD", "BUILD.bazel", "dune-project", "stack.yaml", "pubspec.yaml"]);
+const MANIFEST_EXT = /\.(csproj|fsproj|vbproj|cabal|gemspec|nimble|sln)$/;
+
+/** Nearest ancestor directory (workspace-relative; "" is the workspace root) holding a package manifest. */
+export function packageRoot(cwd: string, relPath: string): { dir: string; manifest?: string } {
+	let dir = dirname(relPath);
+	for (let guard = 0; guard < 64; guard++) {
+		const rel = dir === "." ? "" : dir;
+		let names: string[] = [];
+		try {
+			names = readdirSync(rel ? join(cwd, rel) : cwd);
+		} catch {
+			names = [];
+		}
+		const manifest = names.find(n => MANIFESTS.has(n) || MANIFEST_EXT.test(n));
+		if (manifest) return { dir: rel, manifest };
+		if (!rel) break;
+		dir = dirname(rel);
+	}
+	return { dir: "" };
+}
+
+/** Lower-case word tokens of a file name: `EventDecoderTests.cs` → [event, decoder, tests, cs]. */
+export function nameTokens(name: string): string[] {
+	return name.replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+}
+
+function containsRun(hay: string[], needle: string[]): boolean {
+	if (!needle.length) return false;
+	for (let i = 0; i + needle.length <= hay.length; i++) if (needle.every((t, j) => hay[i + j] === t)) return true;
+	return false;
+}
+
+// Directory names too generic to signal a relationship between a test and a module.
+const GENERIC_DIR = /^(src|source|sources|lib|libs|test|tests|spec|specs|__tests__|unit|integration|e2e|pkg|internal|app|main|java|kotlin|scala|core|common|packages|crates|modules)$/i;
+
+/** Specific directory names two paths share anywhere (e.g. `src/x/state/a.py` and `tests/unit/state/t.py` share `state`). */
+export function sharedDirs(a: string, b: string): number {
+	const names = (p: string) => new Set(dirname(p).split("/").filter(d => d && d !== "." && !GENERIC_DIR.test(d)));
+	const x = names(a);
+	let n = 0;
+	for (const d of names(b)) if (x.has(d)) n++;
+	return n;
+}
+
+// Inline test markers across languages, for packages whose tests live inside source files.
+// (JS/TS tests live in separate test files; markers like `it("` also match `Split("`.)
+const INLINE_TEST_MARKERS = ["#[test]", "#[cfg(test)]", "@Test", "[Test]", "[Fact]", "[TestMethod]", "func Test", "def test_", "TEST("];
+
+/** Does a package directory hold tests, as test files or inline test markers? */
+function packageHasTests(cwd: string, dir: string, tests: string[], timeoutMs: number): boolean {
+	if (tests.some(f => f.startsWith(`${dir}/`))) return true;
+	return rgLines(cwd, ["-l", "--fixed-strings", "--no-messages", "--max-count", "1", "--max-filesize", "1M", ...EXCLUDE_GLOBS,
+		...INLINE_TEST_MARKERS.flatMap(m => ["-e", m]), dir], timeoutMs).length > 0;
+}
+
+export interface TestHintResult {
+	pkg?: { dir: string; manifest: string };
+	tests: string[];
+}
+
+/**
+ * Rank candidate test files for an edited file, evidence first: a test named after the
+ * module (whole-word match), then one that mentions the module qualified by its parent
+ * directory (`state.incremental`, `session-drivers/event-decoder`, `proto::frames`), then one
+ * that mentions the bare stem. Shared directory names and path proximity only order tests
+ * within a tier. Scope, narrowest first:
+ *   1. colocated tests (same directory) when one of them references the module;
+ *   2. in a multi-package repo, referencing tests inside the edited file's own package;
+ *      in a single-package repo, referencing tests anywhere;
+ *   3. referencing tests in other packages that also name this package (its consumers);
+ *   4. any test in the same directory.
+ * The package is reported only when it holds tests of its own.
+ */
+export function findReferencingTests(cwd: string, editedPath: string, limit = 5, timeoutMs = 1500): TestHintResult {
+	const pkgRoot = packageRoot(cwd, editedPath);
+	const allTests = testFiles(cwd, timeoutMs);
+	const pkg = pkgRoot.dir && pkgRoot.manifest && packageHasTests(cwd, pkgRoot.dir, allTests, timeoutMs)
+		? { dir: pkgRoot.dir, manifest: pkgRoot.manifest }
+		: undefined;
+	const inPkg = (f: string) => !pkgRoot.dir || f.startsWith(`${pkgRoot.dir}/`);
+	if (!allTests.length) return { pkg, tests: [] };
+	const stem = moduleStem(editedPath);
+	const grepTests = (patterns: string[]) => new Set(patterns.length
+		? rgLines(cwd, ["-l", "--fixed-strings", "--no-messages", "--max-filesize", "1M", ...EXCLUDE_GLOBS, ...patterns.flatMap(x => ["-e", x]), "."], timeoutMs).filter(f => TEST_PATH.test(f))
+		: []);
+	const mentions = grepTests(stem ? [stem] : []);
+	const parent = basename(dirname(editedPath));
+	const qualifiers = stem && parent && parent !== "." ? [`${parent}.${stem}`, `${parent}/${stem}`, `${parent}::${stem}`] : [];
+	const qualified = mentions.size ? grepTests(qualifiers) : new Set<string>();
+	const stemTokens = stem ? nameTokens(stem) : [];
+	const editedDir = dirname(editedPath);
+	const scored = allTests.map(f => {
+		const nameHit = containsRun(nameTokens(basename(f)), stemTokens);
+		const tier = nameHit ? 3 : qualified.has(f) ? 2 : mentions.has(f) ? 1 : 0;
+		return { f, tier, shared: sharedDirs(f, editedPath), prox: proximity(f, editedPath), sameDir: dirname(f) === editedDir, inside: inPkg(f) };
+	});
+	const rank = (xs: typeof scored) => xs
+		.sort((a, b) => b.tier - a.tier || b.shared - a.shared || b.prox - a.prox || a.f.length - b.f.length || a.f.localeCompare(b.f))
+		.slice(0, limit)
+		.map(x => x.f);
+	const colocated = scored.filter(x => x.sameDir);
+	if (colocated.some(x => x.tier > 0)) return { pkg, tests: rank(colocated) };
+	const inside = scored.filter(x => x.tier > 0 && x.inside);
+	if (inside.length) return { pkg, tests: rank(inside) };
+	if (pkgRoot.dir) {
+		// Outside the package, keep only referencing tests that also name the package (its consumers).
+		const name = basename(pkgRoot.dir);
+		const users = grepTests([...new Set([name, name.replace(/-/g, "_")])]);
+		const outside = scored.filter(x => x.tier > 0 && users.has(x.f));
+		if (outside.length) return { pkg, tests: rank(outside) };
+	}
+	return { pkg, tests: rank(colocated) };
+}
+
+/** Build the hint line for edited paths, or undefined when nothing relevant is found. */
+export function testHint(cwd: string, editedPaths: string[]): string | undefined {
+	const seen = new Set<string>();
+	const found: string[] = [];
+	const pkgs: string[] = [];
+	for (const p of editedPaths) {
+		if (TEST_PATH.test(p)) continue; // editing a test itself: no hint needed
+		if (seen.has(p)) continue;
+		seen.add(p);
+		const r = findReferencingTests(cwd, p);
+		if (r.pkg && !pkgs.includes(`${r.pkg.dir} (${r.pkg.manifest})`)) pkgs.push(`${r.pkg.dir} (${r.pkg.manifest})`);
+		for (const t of r.tests) if (!found.includes(t)) found.push(t);
+		if (found.length >= 5) break;
+	}
+	if (!found.length && !pkgs.length) return undefined;
+	const parts: string[] = [];
+	if (pkgs.length) parts.push(`edited file(s) are in package ${pkgs.slice(0, 3).join(", ")}; scope test runs to it, not the whole repo`);
+	if (found.length) parts.push(`likely-relevant test files: ${found.slice(0, 5).join(", ")}`);
+	return `[stratum test hint: ${parts.join("; ")} — targeted tests are much faster than a full suite]`;
+}
