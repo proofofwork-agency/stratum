@@ -1,329 +1,292 @@
 # Stratum
 
-[Business and technical overview, with diagrams and examples](BUSINESS_README.md)
+**A local context runtime for LLM coding agents.** Stratum is an extension for the oh-my-pi (OMP) coding agent. It tries to cut what the agent re-reads and re-sends to the model by doing work locally.
 
-[Architecture and implementation map](docs/ARCHITECTURE.md) ·
-[Roadmap and validation gates](docs/ROADMAP.md) ·
-[Standalone product gate](docs/PRODUCT_GATE.md) ·
-[Coding and recovery guide](docs/CODING_HARNESS.md) ·
-[Research notes](docs/RESEARCH_NOTES.md) · [Tasks and pause handoff](docs/TASKS.md)
-
-A standalone coding harness that keeps evidence, task state and mechanical work
-outside the model transcript, with optional Pi/Oh My Pi retrieval plugins.
-Independently implemented; not a fork of Pi or DeepSeek Harness.
-
-**Status: working experimental v1, not a solved global context problem.** It can
-research, propose exact edits, run acceptance checks, repair failures, and produce
-a verified candidate for explicit application. A small live comparison achieved
-3/3 tasks in both arms with 30.1% fewer reported input tokens; this does not prove
-general savings or production readiness.
-
-> **Correction notice (2026-09-23).** A coordinator audit re-checked the headline numbers
-> against raw usage data: [claims integrity audit](docs/audits/2026-09-23-claims-integrity/REPORT.md).
-> Every percentage below comes from authored or synthetic, mostly TypeScript-only small tasks.
-> Some of these runs had answer-key verifier feedback in the Stratum arm only. None of them is
-> a heavy-coding or global claim. The multi-language held-out
-> [Heavy Coding Gate v1](docs/proposals/heavy-coding-gate-v1-draft.md) replaces them as the
-> only basis for new claims.
+> **Status, 2026-09-23: experimental research software. The pre-registered held-out test found no token reduction on single tasks.**
 >
-> **Heavy Coding Gate v1 held-out screen (2026-09-23): no reduction on single tasks.** On 5 sealed
-> tasks in 5 languages × 2 repeats (GLM-5.3-flash), stratum-v2 used 1.12× the tokens of vanilla
-> (95% interval −24% … +36%) at equal quality: pre-registered outcome "no reduction"; the 60–80%
-> target is not met. In the pre-registered secondary endpoint, 2 long three-issue sessions × 2
-> repeats, it used 0.48× the tokens and 0.32× the wall time, with 24/24 issues passed in both arms.
-> [Results](docs/proposals/heavy-coding-gate-v1-screen-results.md) ·
-> [frozen protocol](docs/proposals/heavy-coding-gate-v1-screen-protocol.md).
+> - **Held-out single tasks (primary endpoint): no reduction.** In Heavy Coding Gate v1, screen 1 (5 sealed tasks in TypeScript, Python, Rust, C# and Go × 2 repeats, model GLM-5.3-flash), stratum-v2 used **1.121×** the total tokens of vanilla OMP. The task-cluster bootstrap 95% interval for the change runs from −23.9% to +36.1%. Quality was equal. The pre-registered outcome is **"no reduction"**, and the 60–80% target is not met.
+> - **Long sessions (pre-registered secondary endpoint): a large saving on 4 pairs.** Over 2 sealed three-issue sequences × 2 repeats, from 2 repositories, stratum-v2 used **0.477×** the tokens and **0.317×** the wall time, and every issue passed in both arms. This evidence is small and secondary, and it does not rescue the primary endpoint.
+> - **Screen 2 is in progress.** It tests the long-session effect on new sealed sequences. There are no results yet.
+>
+> Sources: [screen-1 results](docs/proposals/heavy-coding-gate-v1-screen-results.md) · [screen-1 protocol](docs/proposals/heavy-coding-gate-v1-screen-protocol.md) · [screen-2 protocol](docs/proposals/long-session-gate-screen2-protocol.md)
 
-### Current work — 2026-09-22
+## What Stratum is
 
-The next proof is a **frozen four-arm live experiment**, not another runtime
-feature: substring versus unified edits, each with failure locations off/on.
-Twelve authored Python/TypeScript tasks produce 48 planned runs; ten tasks are
-multi-file, two are short controls, and two include misleading legacy code.
-Acceptance cases are fixed before inference and withheld from model packets.
+Stratum is a local context runtime for LLM coding agents. Its current form, **stratum-v2**, is an OMP extension ([`integrations/ctx/`](integrations/ctx/)) that decides what the agent re-sends to the model on every call. It leaves recent history intact and replaces old, bulky tool output with short stubs that point to an exact copy on disk. It trims long command output when that output arrives, and it does small jobs locally, such as finding the test command or the tests that cover an edited file, so the model doesn't spend turns on them. The repository also holds the earlier Python harness ([`stratum/`](stratum/)): a local evidence index, retrieval plugins for Pi and OMP, and a verified edit/test runner.
 
-The user-selected transport is the local OpenCode **codex-delegator** library
-using an existing ChatGPT/Codex subscription, with the same requested model and
-settings in every arm and a fresh ephemeral thread for each call. This is **not**
-a direct-HTTP comparison, a native OpenCode agent-loop benchmark, or a dollar-
-savings result. Cache hits are recorded but not experimentally controlled.
+## Why "Stratum"
 
-The independent GPT-6 Sol study completed all 48 runs with complete reported
-usage and a frozen-source audit. Substring remains the default; unified hunks
-and `failure_context` remain opt-in. See the
-[final Sol audit](docs/audits/2026-09-23-factorial-sol-final.json) and
-[task register](docs/TASKS.md#frozen-study-handoff). The older Astra V2 study
-stopped at 36/48 and remains separate historical evidence; it will not be
-resumed under the current model constraint.
+The repository doesn't record why this name was chosen. No document or commit message explains it. The word comes from Latin (*stratum*, "something spread out or laid down"). In English a stratum is a layer, plural *strata*. The current design can be read as a set of layers, each with its own rule:
 
-A separate [synthetic verifier-forgery audit](docs/audits/2026-09-22-verifier-forgery.json)
-shows the former generic verifier limit: candidate code imported by a same-process
-verifier can fabricate passing JUnit cases and exit 0 while remaining incorrect.
-The historical frozen study code is unchanged; the audit is not an attack on its
-parent-owned heldout grader. The supported CLI now requires the Docker oracle.
-An independent [adapter-shadow audit](docs/audits/2026-09-23-adapter-shadow.json)
-reproduced candidate code executing on the host in the former `fix` path. The
-current CLI starts its adapter outside candidate module resolution and uses
-`python -I -m` for the installed adapter.
-
-## What this is
-
-A **harness** is the software around a language model: it supplies context,
-controls available actions, executes checks and records outcomes. Stratum is
-that surrounding software, not a new model or a replacement for model reasoning.
-Its aim is less total work per correctly completed task—not a smaller prompt
-that loses the information needed to finish.
-
-Use the standalone harness when Stratum should own the research/edit/test loop.
-Use its Pi/Oh My Pi plugins or MCP service when you only want its retrieval tools
-inside another host. That host still owns its conversation and execution policy.
-DeepSeek is a supported adapter target, not a required architectural dependency.
+| Layer | What it holds | Rule |
+|---|---|---|
+| Fixed prefix | System prompt, tool schemas and repo rules. They are re-sent on every call. | Only deterministic edits, so the prefix stays byte-identical and the provider's prompt cache stays valid. |
+| Working set | The recent history the model sees. | The last 10 assistant turns are never changed. Older bulky items become stubs only at a checkpoint that pays for itself. |
+| Exact archive | Copies of everything that was stubbed or trimmed, on local disk. | Every stub names a `read <path>:a-b` that returns the exact text. |
+| Local work | Manifests, file lists and ripgrep. The v1 plugins also use a SQLite FTS5 evidence index. | Computed locally. No test or build is run. |
 
 ## How it works
 
-1. Index an explicitly selected scope into a local, versioned evidence store.
-2. Compile the goal, requirements, relevant source passages and retained findings
-   into a fresh request with a whole-request budget.
-3. Ask the configured model for a structured proposal, not an unrestricted shell
-   command. Keep full requests, responses and logs locally for audit.
-4. Validate citations or edit preconditions against current source versions.
-   For coding, execute trusted acceptance checks in a separate candidate copy.
-5. Feed bounded failure information into another round if limits permit. Review
-   and explicitly apply the candidate when its checks pass.
+### Where the tokens go
+
+Every provider call re-sends the fixed prefix and the whole history so far. A message that enters history early is therefore paid for again on every later call (see "token physics" in the [v2 architecture draft](docs/proposals/context-runtime-v2-architecture-draft.md)). Measurements:
+
+- In real local OMP sessions (non-steelseed), 97.4–97.6% of total processed tokens is cached, re-sent context ([claims audit](docs/audits/2026-09-23-claims-integrity/REPORT.md)).
+- On 20–46-turn DEV sessions, the fixed prefix is about 41% of all processed tokens (offline estimate). History-side mechanisms alone therefore can't save more than about 59% unless the number of turns falls ([screen-1 protocol §7](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)).
+- In 6 vanilla DEV runs, history cost splits into file views 43.1%, replayed reasoning 16.4%, `grep` results 13.0%, edit arguments 8.5%, `bash` results 5.1%, `edit` results 3.7% and everything else 10.2%. Across 17 DEV runs, 79% of tokens are spent after the first edit, in edit, test and fix cycles ([v3 measurements](docs/proposals/v3-local-offload-measurements.md)).
 
 ```mermaid
 flowchart LR
-    A[Goal and requirements] --> C[Bounded context compiler]
-    B[Local evidence and task state] --> C
-    C --> D[Configured model]
-    D --> E[Validate proposal]
-    E -->|Coding edit| F[Candidate copy and tests]
-    F -->|Needs repair| B
-    F -->|Checks pass| G[Review and explicit application]
-    E -->|Research or retained finding| B
+    C["One provider call"] --> P["Fixed prefix: system prompt, tool schemas, repo rules"]
+    C --> H["History: earlier assistant turns and tool results"]
+    C --> N["Newest tool result"]
+    T1["Prefix slimming"] -.-> P
+    T2["P1 reasoning cutoff and P2 checkpoint eviction"] -.-> H
+    T3["P3 command-output projection and test hint"] -.-> N
+    T4["Fewer calls: repo card, test hints, batching nudge"] -.-> C
 ```
 
-For example, a failing test can trigger local retrieval of a function and its
-Python imports, one proposed edit, and another test execution. Old searches and
-long logs do not automatically become the next prompt. Necessary evidence and
-the original requirements still must fit; otherwise the run stops explicitly.
+Solid arrows show what every call contains. Dotted arrows show which technique acts on which part.
 
-Local version checks prove which bytes were observed, not that a model's claim
-is true. A research answer remains `answered_unverified`; a passing coding
-candidate is supported by the configured checks, not proof of every requirement.
+### Where it hooks into OMP
 
-## What runs today
+The extension registers handlers on four OMP extension events ([`integrations/ctx/index.ts`](integrations/ctx/index.ts)). Every handler fails open: after any error, the host's original data passes through unchanged.
 
-- Local indexing, lexical retrieval and optional local semantic retrieval for
-  files, documents and tool snapshots; typed field extraction for oversized JSON.
-- Bounded, self-contained requests with content-versioned evidence and citations.
-- Durable evidence-backed decisions; changed/deleted evidence invalidates them.
-- A session runner that recompiles each turn instead of replaying raw history.
-- An edit/test/repair runner with isolated candidate copies, exact versioned edit
-  preconditions, protected non-writable files, frozen test snapshots and explicit
-  conflict-preserving application. No arbitrary model-generated shell commands.
-- A guarded OMP SDK coding mode with candidate-root read/search/edit tools,
-  retained model usage, the parent-owned Docker oracle and explicit promotion.
-  Its CLI verifier accepts JSON-callable Python catalogs or external Docker
-  command-case plans for other languages.
-- Opt-in strict multi-hunk edits using numbered evidence, and opt-in bounded
-  failure-location retrieval. No delete/rename, fuzzy patches or atomic
-  multi-file promotion.
-- Deterministic workflow stages, subprocess deadlines, workspace leases and
-  test-result gates. Passing gates require an observed process result, executed
-  tests, and an unchanged **indexed** source snapshot.
-- Native Pi and Oh My Pi research/expand tools; a minimal MCP stdio surface.
-- An explicitly configured JSON chat adapter, initially targeting DeepSeek, with
-  provider-reported usage and no automatic retries.
-- An existing-login Codex CLI transport for JSON proposals, with tool-use
-  rejection and CLI-reported usage. This is not a raw model API.
+| OMP event | Handler | Switch | What it does |
+|---|---|---|---|
+| `before_agent_start` | Repo card, briefing, nudge | `STRATUM_CTX_CARD`, `STRATUM_CTX_BRIEFING`, `STRATUM_CTX_PARALLEL` | Once per session, adds a hidden (not displayed) message with the repo card, plus the lexical briefing if it is on. Appends the fixed batching nudge to the system prompt. Also collects task terms for P3. |
+| `context` | Working set (P1 + P2) | `STRATUM_CTX_MODE` = `p1`, `p1p2` or `full` | Before each provider call, rewrites the message list. Applies the sticky stub decisions and commits a new checkpoint only when it pays for itself. Skipped for append-only (Claude-family) models. |
+| `before_provider_request` | Prefix slimming | `STRATUM_CTX_SLIM` | Removes whole lines or sections that document capabilities absent from the session, from tool descriptions and plain-string system prompts. |
+| `before_provider_request` | Prefix telemetry | Always on | Logs where each request first differs from the previous one, to check prefix-cache stability. It changes nothing. |
+| `tool_result` (edit, write) | Test hint | `STRATUM_CTX_TESTHINT` | Appends one line naming the package and the likely-relevant test files. |
+| `tool_result` (bash) | P3 projection | `STRATUM_CTX_MODE=full` | Output longer than 6,000 characters is archived and cut down to failures, summaries, and the first and last lines. |
 
-The extensions add retrieval tools. They do **not** replace Pi/OMP's conversation
-management or automatically eliminate their history replay. The standalone
-session runner owns that separate request-compilation boundary.
+```mermaid
+sequenceDiagram
+    participant O as OMP agent loop
+    participant S as Stratum ctx extension
+    participant D as Archive on disk
+    participant M as Model provider
+    participant T as Tools
+    O->>S: before_agent_start (task prompt)
+    S-->>O: hidden repo card, batching nudge
+    loop every model call
+        O->>S: context (full message history)
+        S->>D: write exact copies (only when a checkpoint commits)
+        S-->>O: working set with sticky stubs
+        O->>S: before_provider_request (payload)
+        S-->>O: slimmed prefix, same bytes on every call
+        O->>M: request
+        M-->>O: tool calls
+        O->>T: run tool
+        T-->>O: result
+        O->>S: tool_result
+        S->>D: archive long bash output
+        S-->>O: projected output or test hint
+    end
+```
 
-**Compaction/autoclear:** the standalone runner already builds a fresh request
-instead of replaying a transcript. It preserves the goal, requirements, current
-evidence and valid retained findings; it does not erase the audit trail. A fresh
-provider thread is not proof of a cold cache. Pi/OMP history replacement and
-automatic host clearing are not implemented.
+## The techniques
 
-**Execution safety:** `stratum fix` requires an operator-owned Python catalog;
-`stratum code` accepts that catalog or an external command-case plan. Both run
-candidate code in a restricted Docker container. The adapter starts outside
-candidate module resolution, and the guarded SDK agent has no shell tool.
-Arbitrary host shell verifiers are not accepted by these CLI commands. A
-candidate copy alone is not an OS sandbox. Stratum installs and runs without
-Umwelt or any sibling project.
+Screen 1 tested these techniques as one bundle, so it doesn't show which component caused which effect ([results](docs/proposals/heavy-coding-gate-v1-screen-results.md)). Under **Evidence**, each entry lists what was measured for that component alone, if anything, and where. The parameter values come from the code.
 
-## Quick start
+### P1: reasoning handling ([`working-set.ts`](integrations/ctx/working-set.ts))
 
-Requires Python 3.11+, SQLite FTS5 and `rg` on PATH. Workflows currently require
-POSIX. Run from this directory:
+- **What:** replayed reasoning ("thinking" blocks) is kept on every call. Thinking blocks are removed only when a P2 checkpoint commits, and then only from assistant turns before the protected tail (the last 10 assistant turns). The cutoff stays in place afterwards.
+- **Why:** replayed reasoning is 16.4% of history cost in the vanilla DEV runs ([v3 measurements](docs/proposals/v3-local-offload-measurements.md)).
+- **Safety:** reasoning is never stripped on an ordinary call. The design cites external evidence that dropping it hurts multi-step tool use ([research synthesis](docs/proposals/stratum-v2-research-synthesis.md), decision D4). Clearing happens only where the cache is rebuilt anyway. Cleared reasoning isn't archived, so it can't be recovered.
+
+### P2: checkpoint eviction ([`working-set.ts`](integrations/ctx/working-set.ts), [`archive.ts`](integrations/ctx/archive.ts))
+
+- **What:** three kinds of old items can become stubs:
+  - **Written views:** a view (`read`, `grep`, `glob`, …) of a file that was written later.
+  - **Aged results:** text-only tool results of at least 1,200 characters that are 10 or more assistant turns old.
+  - **Old arguments:** string arguments of at least 600 characters in old tool calls, such as edit bodies.
+
+  The last 10 assistant turns, and everything after the oldest of them, are never touched. This is the "protect 10 / age-out 10" window chosen on DEV ([protocol §6](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)). Each stub states the item's size and why it was removed, and names `read <archive path>:1-<lines>` for the exact text.
+- **Why:** these are the largest history-cost categories: file views 43.1%, `grep` results 13.0% and edit arguments 8.5% ([v3 measurements](docs/proposals/v3-local-offload-measurements.md)).
+- **Safety:**
+  - Nothing is evicted unless its archive write succeeded.
+  - Results with images or other non-text blocks are never evicted.
+  - A view counts as outdated only if its file was written later. A re-read doesn't count, because a later read may be only a summary.
+  - Decisions are sticky and are taken only at checkpoints that pay for themselves (see [Memory management](#memory-management)).
+  - P2 is off for append-only models.
+- **Evidence (DEV only, offline):** replaying the real eviction code over 6 vanilla DEV transcripts saved 18.6% of total tokens with the frozen settings, with 4 checkpoints. That is an upper bound, because a replay can't see the re-reads that eviction would cause ([v3 measurements](docs/proposals/v3-local-offload-measurements.md)). In screen 1, stratum-v2 committed 8 checkpoints over its 10 single-task runs, and uncached input + output rose (ratio 1.503). That is the likely reason cost rose more than tokens ([results](docs/proposals/heavy-coding-gate-v1-screen-results.md)).
+
+### P3: command-output projection ([`project-log.ts`](integrations/ctx/project-log.ts), [`text.ts`](integrations/ctx/text.ts))
+
+- **What:** P3 applies to `bash` results longer than 6,000 characters (`STRATUM_CTX_LOG_BUDGET`). The output is first normalized: ANSI codes are removed, carriage-return progress rewrites collapsed and trailing whitespace trimmed. The normalized text is archived and then cut down to about the budget:
+  - The first 3 and last 12 lines are always kept.
+  - Next come the highest-scoring lines, each with a little context. Hard failures score highest (FAIL, ERROR, `panic`, `Traceback`, compiler error codes). Error words weigh more when the exit code is non-zero. Summary counts, warnings, `file:line` references into the workspace, and lines that match task or command terms also score.
+  - Progress and download noise, passing-test chatter, and near-duplicate runs of lines score low.
+
+  Each gap is marked with its `read <archive>:a-b` range, and a header gives the total and kept line counts.
+- **Why:** the result enters history already small, so it isn't re-sent in full on every later call. The change happens at admission, before the message is first sent, so it can't invalidate the prompt cache.
+- **Safety:** every omitted line can be recovered by line number from the archived text. If the archive write fails, the output passes through unchanged. Non-text blocks are kept. The archive holds the normalized output, not the raw bytes, and the header says so.
+- **Evidence:** `bash` results are 5.1% of history cost in the vanilla DEV runs ([v3 measurements](docs/proposals/v3-local-offload-measurements.md)). P3 hasn't been measured on its own.
+
+### Prefix slimming ([`slim.ts`](integrations/ctx/slim.ts), "P4" in the code)
+
+- **What:** removes only whole lines or sections that document capabilities the session doesn't have:
+  - internal URL schemes (`agent://`, `history://`, `local://`, `mcp://`, `issue://`, `pr://`, `omp://`, `memory://`, and `skill://` when there is no skills catalogue);
+  - Task/scout mentions when there is no task tool;
+  - read-tool documentation for non-source inputs (SQLite, archives, documents, URLs, ssh, video, images).
+
+  Tool parameter schemas and all rules, contracts and safety text stay verbatim. System-prompt pruning is limited to the internal-URL catalogue section.
+- **Why:** the fixed prefix is re-sent on every call.
+- **Safety:** slimming is deterministic, so the prefix is byte-identical on every call. System prompts given as block arrays pass through untouched. Every removal is a whole line, so a plain diff audits it.
+- **Evidence:** slimming hasn't been measured on its own in the results cited here.
+
+### Parallel-batching nudge ([`index.ts`](integrations/ctx/index.ts))
+
+- **What:** appends one fixed sentence to the system prompt, telling the model to batch independent `read`, `grep` and `glob` calls into one response.
+- **Why:** fewer round trips.
+- **Safety:** the sentence is constant, so the prefix stays byte-identical.
+- **Evidence:** GLM-5.3-flash rarely issues several tool calls in one turn. In DEV2b that happened in 0–4 turns per run, with or without the nudge ([protocol §7](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)). The nudge has no demonstrated effect on this model.
+
+### Repo card ([`repo-card.ts`](integrations/ctx/repo-card.ts))
+
+- **What:** before the first model call, the extension injects one hidden message of at most 1,400 characters. It lists build and test commands detected from manifest files:
+  - `package.json` scripts, run with bun, pnpm, yarn or npm;
+  - pytest configuration, run with `.venv/bin/python` when that exists;
+  - `Cargo.toml`, `go.mod`, `.sln`/`.csproj`, and Makefile targets.
+
+  It also shows the top-level layout with file counts and the tip "run only the tests relevant to your change first; full suites can be slow".
+- **Why:** it replaces the exploratory turns an agent spends finding test commands and layout.
+- **Safety:** nothing is executed, and the card says its commands are not verified. The directory walk is bounded and skips symlinks and dependency directories.
+- **Evidence:** see test hints. The two were ablated together.
+
+### Test hints ([`test-hints.ts`](integrations/ctx/test-hints.ts))
+
+- **What:** after a successful edit or write, the extension finds the edited file's package. That is the nearest directory with a manifest such as `Cargo.toml`, `package.json`, `go.mod`, `pyproject.toml` or `*.csproj`. It then ranks the test files that reference the edited module:
+  - tests named after the module;
+  - tests that mention it qualified by its parent directory, such as `state.incremental` or `proto::frames`;
+  - tests that mention the bare name.
+
+  Scope runs narrowest first: colocated tests, then tests inside the package, then consumers in other packages. The extension appends one line, `[stratum test hint: …]`, with at most 5 test files. [`ctx-next`](integrations/ctx-next/) also accepts separate test projects that mirror the package path, a layout common in C# and Java.
+- **Why:** it steers the agent to targeted tests instead of slow full suites.
+- **Safety:**
+  - Everything is local and language-agnostic: manifests, file names and fixed-string ripgrep with timeouts. Nothing is executed.
+  - The hint is appended to the newest result at admission, which is cache-safe.
+  - A file gets at most one hint per session. Editing a test file gives no hint.
+- **Evidence (DEV only):** in the DEV3 ablation on ts-headless-01, runs with the card and hints took 189 s of summed wall time against 965 s without them. Tokens were 370,077 against 974,903, and both arms passed 2/2 ([protocol §6](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)).
+
+```mermaid
+flowchart TD
+    E["edit or write succeeds"] --> Q1{"First hint for this file in the session?"}
+    Q1 -->|no| X["No hint"]
+    Q1 -->|yes| Q2{"Is the edited file itself a test?"}
+    Q2 -->|yes| X
+    Q2 -->|no| P["Package root: nearest manifest, e.g. Cargo.toml, package.json, go.mod, pyproject.toml, .csproj"]
+    P --> L["Test files of the repo from a ripgrep file list, cached 30 s"]
+    L --> R["Rank: named after the module, then qualified mention, then bare mention"]
+    R --> S["Scope: colocated, then own package, then consumers in other packages"]
+    S --> H["One-line hint appended to the edit result, none if nothing matched"]
+```
+
+### Lexical briefing ([`briefing.ts`](integrations/ctx/briefing.ts), [`relevance.ts`](integrations/ctx/relevance.ts)): off
+
+- **What:** searches with ripgrep for identifiers, quoted strings and file names from the task. It then ranks files by IDF and injects a short `path:line: text` list of at most 5 files, 3 lines each and 1,600 characters.
+- **Status:** off in screen 1, because it localized poorly on user-level issue texts ([protocol §6](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)). P3 also uses the term extraction in `relevance.ts`.
+
+## Memory management
+
+Stratum keeps three kinds of memory apart:
+
+1. **Working set (the prompt).** This is what the model receives on each call: the fixed prefix plus history. The last 10 assistant turns are always complete, and older bulky items may be stubs.
+2. **Exact archive (local disk).** Each stubbed or trimmed item is stored as a file named by the sha256 of its text. The files go under the session's artifacts directory (`stratum-ctx/`), or under `<cwd>/.stratum-ctx/`, which is added to `.git/info/exclude`. `STRATUM_CTX_ARCHIVE_DIR` overrides the location. Writes are idempotent, and `index.jsonl` records metadata. A stub names its archive path and line range, and the model reads the text back with OMP's own `read <path>:a-b`. No extra tool schema is added to the prefix.
+3. **Sticky decisions (state file).** The list of stubbed items is stored per session in `state-<session>.json`, written atomically. If the file can't be written, the checkpoint is rolled back. When the file is reloaded, any decision whose archive file is missing is dropped, and the full text returns.
+
+**Cache safety.** Providers cache the unchanged prefix of a request. Changing an earlier message makes everything after it uncached once. Stratum follows these rules:
+
+- Admission-time changes (P3, test hints) touch only the newest message, before it is first sent.
+- Slimming and the nudge are deterministic, so the prefix is identical on every call.
+- History changes only when a checkpoint commits. Because decisions are sticky, the prompt is append-only again after a checkpoint.
+- A checkpoint commits only if it pays for itself. Let E be the newly evictable tokens, including reasoning that would be cleared. Let B be the tokens from the first changed message to the end, which are re-sent uncached once. Let N be the expected number of future calls, taken as half the assistant turns so far and at least 1. Let r be the price of uncached input divided by the price of a cache read. r is 5 for GLM-5.3-Flash, at $0.15 against $0.03 per 1M tokens ([audit](docs/audits/2026-09-23-claims-integrity/REPORT.md)). The rule in [`working-set.ts`](integrations/ctx/working-set.ts) is:
+
+  `commit only if N × E > (B − E) × (r − 1), and E ≥ max(6,000 tokens, 15% of the current prompt)`
+
+  Token counts are estimated from characters (÷ 3.6) and scaled to the provider-reported prompt size of the latest call.
+- For each request, telemetry (`telemetry.jsonl` in the archive directory) logs the first message that differs from the previous request, so prefix stability can be checked.
+
+**Model-awareness.** Some models require append-only history: the model id or provider matches Anthropic or Claude-family names. For these models the `context` hook changes nothing, so there is no P1 cutoff and no P2. Admission-time shaping and slimming stay on. `STRATUM_CTX_ALLOW_REWRITE=1` overrides this. The research behind this rule is in the [research synthesis](docs/proposals/stratum-v2-research-synthesis.md) (§2, reported externally and not verified by this project).
+
+The life of a tool result:
+
+```mermaid
+stateDiagram-v2
+    state "Fresh result, possibly projected by P3" as Fresh
+    state "Protected, inside the last 10 assistant turns" as Protected
+    state "Evictable" as Evictable
+    state "Checkpoint commits" as Checkpoint
+    state "Archived stub in the prompt" as Stub
+    state "Exact text back in context as a new read result" as Recovered
+    [*] --> Fresh
+    Fresh --> Protected: enters history
+    Protected --> Evictable: outside the window, 1,200+ chars, file written later or 10+ turns old
+    Evictable --> Evictable: checkpoint would not pay back
+    Evictable --> Checkpoint: saving passes threshold and break-even
+    Checkpoint --> Stub: archive write succeeded
+    Checkpoint --> Evictable: archive write failed, kept in full
+    Stub --> Stub: identical stub on every later call
+    Stub --> Recovered: model reads the archive path
+    Stub --> Evictable: archive file missing on reload, full text returns
+```
+
+## Install and use
+
+### The context extension (stratum-v2)
+
+You need OMP and `rg` (ripgrep) on PATH. Without ripgrep, test hints silently don't appear. There is no build step: OMP loads the TypeScript file, which is how the Gate v1 runner loads it (`--extension`, the long form of `-e`, in OMP 18.2.9). This is the screen-1 configuration:
+
+```sh
+STRATUM_CTX_SLIM=1 STRATUM_CTX_PARALLEL=1 STRATUM_CTX_CARD=1 STRATUM_CTX_TESTHINT=1 \
+  omp -e /absolute/path/to/stratum/integrations/ctx/index.ts
+```
+
+| Variable | Meaning | Default |
+|---|---|---|
+| `STRATUM_CTX_MODE` | `off`, `p1` (no eviction), `p1p2` (no P3) or `full` | `full` |
+| `STRATUM_CTX_SLIM` | `1` = prefix slimming | off |
+| `STRATUM_CTX_PARALLEL` | `1` = batching nudge | off |
+| `STRATUM_CTX_CARD` | `1` = repo card | off |
+| `STRATUM_CTX_TESTHINT` | `1` = test hints | off |
+| `STRATUM_CTX_BRIEFING` | `1` = lexical briefing | off |
+| `STRATUM_CTX_ALLOW_REWRITE` | `1` = allow P1/P2 on append-only models | off |
+| `STRATUM_CTX_LOG_BUDGET` | characters kept per projected command output | 6000 |
+| `STRATUM_CTX_CONFIG` | JSON overrides of the working-set config | none |
+| `STRATUM_CTX_ARCHIVE_DIR` | directory for the archive, state and telemetry | `<session artifacts>/stratum-ctx`, else `<cwd>/.stratum-ctx` |
+
+Screen 1 ran `ctx_mode` full with SLIM, PARALLEL, CARD and TESTHINT on, the briefing off, and P2 at the defaults in `working-set.ts` ([protocol §6, §10](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)). The checked-in [`integrations/ctx/index.ts`](integrations/ctx/index.ts) matches the frozen sha256 `11450574…` recorded in protocol §10.
+
+### The Python package: v1 harness and retrieval plugins
+
+The package needs Python 3.11+, SQLite with FTS5, and `rg` on PATH. Workflows need POSIX. `stratum-doctor` checks the prerequisites without calling a provider.
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -e '.[tokens]'
+.venv/bin/stratum-doctor                                        # Python, SQLite FTS5, ripgrep
+.venv/bin/stratum-doctor --json --require-tokens --require-bun  # tokenizer budgets, Bun
+.venv/bin/stratum-doctor --require-docker                       # Docker oracle and python:3.12-slim image
+```
+
+Index a scope, then query it or give it to Pi or OMP as retrieval tools:
+
+```sh
 .venv/bin/stratum index project /absolute/path/to/project
 .venv/bin/stratum --meter cl100k_base research 'Where is token validation implemented?' --scope project --budget 3000
 .venv/bin/stratum expand EVIDENCE_REFERENCE --budget 8000
-.venv/bin/python -m unittest discover -s tests -v
-```
 
-### Run the coding harness
-
-No-provider smoke demo (deliberately uses a deterministic proposal fixture):
-
-```sh
-.venv/bin/stratum --db .stratum/demo.sqlite code examples/coding-demo.json \
-  --root examples/coding-demo --catalog examples/add-cases.json --run my-demo-001
-```
-
-Real inference using an already authenticated Codex CLI:
-
-```sh
-.venv/bin/stratum --meter cl100k_base fix 'Fix add(a, b) to return the sum.' \
-  --root examples/coding-demo --write arithmetic.py --run my-live-demo-001 \
-  --catalog examples/add-cases.json --model gpt-6-sol --budget 3000
-
-# Inspect the returned candidate and patch before applying.
-.venv/bin/stratum status my-live-demo-001
-.venv/bin/stratum apply-candidate my-live-demo-001
-```
-
-The live command consumes model usage. Repeat `--write` for each allowed file and
-`--requirement` for acceptance constraints. Use a fresh run ID for
-a new execution. Reusing an ID returns its historical record, not fresh tests.
-Keep using the same `--db` if you select a nondefault database.
-
-For the configured HTTP provider instead, add
-`--model-config /absolute/path/to/model.json`. Neither path reads
-another application's credential files. See the [coding guide](docs/CODING_HARNESS.md)
-for the full spec, safety boundary, recovery and evaluation details.
-
-### Isolated Python function verification
-
-For a pure Python function with JSON inputs and outputs, put operator-owned
-cases **outside** the source directory. Example catalog:
-
-```json
-{"module":"arithmetic","function":"add","cases":[
-  {"args":[3,2],"kwargs":{},"expected":5},
-  {"args":[-1,1],"kwargs":{},"expected":0},
-  {"args":[0,0],"kwargs":{},"expected":0}
-]}
-```
-
-With Docker running, prepare the local image with
-`docker pull python:3.12-slim` and run `stratum-doctor --require-docker`.
-The `stratum fix` command and its `stratum-oracle-fix` alias perform a Docker
-preflight before any model call, require the catalog outside the project, and
-use isolated Python module resolution for both the adapter and verifier:
-
-```sh
-.venv/bin/stratum-oracle-fix "Fix add(a, b) to return the sum" \
-  --root examples/coding-demo --write arithmetic.py \
-  --catalog /absolute/path/outside/source/add-cases.json \
-  --run isolated-demo-001
-```
-
-For other coding settings, `stratum code` accepts an operator spec outside the
-source tree. Use the installed Python path with `-I` for a model adapter; the CLI
-constructs the oracle verifier from `--catalog`:
-
-```json
-{
-  "objective": "Fix add(a, b) to return the sum.",
-  "writable": ["arithmetic.py"],
-  "adapter": ["/absolute/path/to/.venv/bin/python", "-I", "-m", "stratum.codex_adapter", "--model", "gpt-6-sol"],
-  "timeout": 90
-}
-```
-
-```sh
-.venv/bin/stratum code /absolute/path/outside/source/spec.json \
-  --root examples/coding-demo --catalog /absolute/path/outside/source/add-cases.json \
-  --run isolated-demo-001
-```
-
-The oracle withholds expected values from the container, mounts only the
-candidate directory read-only, denies networking, drops Linux capabilities and
-writes JUnit in the host parent process. It refuses a missing local image or
-Docker daemon. The known forged-JUnit candidate fails this path in a local
-end-to-end regression. This path covers JSON-callable Python functions.
-not arbitrary test suites or hostile code with access to the host Docker
-daemon. Use an immutable image digest for reproducible production runs. The
-ordinary verifier remains available for trusted projects; its false-acceptance
-bug is still a product gate until the default runtime is redesigned after the
-frozen study. The reproducible [boundary audit](docs/audits/2026-09-22-oracle-boundary.json)
-records old false acceptance, new forged-candidate rejection, correct-candidate
-acceptance and the Docker image ID; rerun with
-`.venv/bin/python -m evals.oracle_boundary_probe`.
-The [adapter-shadow audit](docs/audits/2026-09-23-adapter-shadow.json) proves
-why the isolated adapter invocation in the spec matters; no provider call was made.
-Keep the oracle's `--timeout` below the outer coding timeout so Docker cleanup
-can run before the outer process limit; the defaults are 60 and 180 seconds.
-
-Default database: `.stratum/state.sqlite`. Default budget unit: **UTF-8 bytes**,
-not tokens. `--meter cl100k_base` uses the named tokenizer on the whole JSON
-request Stratum owns. Provider message framing and tool definitions are additional.
-The first tokenizer use may fetch its encoding data.
-
-`index --include src --include docs` creates an immutable filtered scope. Refresh
-retains its filter. Use a new scope name for different roots/filters. Inventory
-respects ripgrep ignore rules, excludes common generated/dependency directories,
-environment files, binaries and files over 2 MB. This is **not a secret scanner**:
-inspect your scope before sending evidence to a remote model.
-
-`ingest support ticket:123 /path/to/ticket.txt` registers a non-code snapshot.
-It does not check whether the remote ticket has since changed.
-
-### Optional local semantic search
-
-```sh
-.venv/bin/python -m pip install -e '.[semantic,tokens]'
-# Explicit opt-in: downloads the embedding model, then encodes a small scope.
-.venv/bin/stratum embed --scope project --max-chunks 5000
-.venv/bin/stratum --semantic research 'Can I get money back after an accidental purchase?' --scope project
-```
-
-This uses FastEmbed 0.8.0 with `BAAI/bge-small-en-v1.5`, about 64 MiB of downloaded
-artifacts here, and CPU inference. No remote embedding inference is used. Query
-mode loads local artifacts only; preparation is the explicit download step.
-Vectors are keyed by source version and a fingerprint of the model/tokenizer
-artifacts. Repeated query vectors are cached. New/changed chunks fall back to
-lexical search until `embed` is run again; missing coverage is reported.
-
-This first backend uses an exact vector scan, limited to 20,000 scoped chunks,
-and preparation is capped at 5,000 new chunks per invocation. Use filtered scopes.
-Oversized chunks are skipped; the encoder itself has a finite input window.
-Similarity scores are not calibrated correctness probabilities. Model startup,
-artifact hashing and local inference are costs, not free work. A persistent
-`--semantic serve` process amortizes startup; the native subprocess adapters
-currently load the encoder per research invocation.
-
-## Pi and Oh My Pi
-
-First index a scope, then configure the extension's permitted database/scopes:
-
-```sh
 export STRATUM_DB=/absolute/path/to/stratum/.stratum/state.sqlite
 export STRATUM_SCOPES=project
 export STRATUM_METER=cl100k_base
 export STRATUM_MAX_BUDGET=3000
+omp -e /absolute/path/to/stratum/integrations/omp.ts             # or integrations/omp-prefetch.ts
 pi -e /absolute/path/to/stratum/integrations/pi.ts
-# or:
-omp -e /absolute/path/to/stratum/integrations/omp.ts
-# For source questions with a known indexed path, use early source prefetch:
-omp -e /absolute/path/to/stratum/integrations/omp-prefetch.ts
 ```
 
-The extension uses this checkout's `.venv/bin/python`; override using the absolute
-`STRATUM_PYTHON` path if necessary. The model cannot change the database, allowed
-scopes, interpreter or maximum tool budget. Nothing is added to global settings.
-Set `STRATUM_SEMANTIC=1` to use a previously prepared embedding index.
-
-Native loader/subprocess tests (no provider call):
+The plugins use this checkout's `.venv/bin/python`. To use a different interpreter, set `STRATUM_PYTHON` to its absolute path. Set `STRATUM_SEMANTIC=1` to use a prepared local embedding index. The model can't change the database, scopes, interpreter or maximum budget. To run the native-loader smoke tests, which make no provider call:
 
 ```sh
 cd integrations
@@ -333,445 +296,305 @@ bun smoke.mjs omp /absolute/path/to/installed/@oh-my-pi/pi-coding-agent
 bun smoke.mjs omp /absolute/path/to/installed/@oh-my-pi/pi-coding-agent prefetch
 ```
 
-Verified here with Pi **0.86.1** and installed OMP **18.2.9**. The corrected OMP
-extension matches the native runtime's abort-signal argument order; the
-[five-pair live OMP result](docs/OMP_PLUGIN_EVAL.md#compact-tool-paired-result)
-records 28.4% fewer reported tokens on five authored source questions when
-OMP's compact tool mounting is enabled; this is not a general cost guarantee.
-On a separate frozen 16-question GLM-5.3-Flash source validation set, early
-prefetch preserved 16/16 answers and reduced OMP-reported total tokens by 73.2%.
-The [full token study](docs/TOKEN_REDUCTION_EVAL.md) also records coding and
-context trials where gains were smaller or negative. Editing prefetch is off by
-default because its coding trials did not establish a reliable token saving.
-For supported JSON-callable Python coding, `stratum code` can use the optional
-[restricted OMP SDK adapter](docs/CODING_HARNESS.md#commands-and-adapters) with
-parent-owned Docker verification. Its twelve-task development comparison used
-97.6% fewer reported model tokens at 12/12 hidden acceptance in both arms;
-this is an authored small-task result, not a general workload guarantee.
-The research checkout
-of OMP is **18.2.7**; its source API was inspected, not its native loader executed.
-MCP clients can start `.venv/bin/stratum --db /absolute/database.sqlite serve`.
-That interface trusts the client to select scopes; use separate databases for
-different authorization domains. It is not a multi-tenant service.
+For the coding harness (`stratum code`, `stratum fix`, the Docker oracle), sessions and workflows, see the [coding guide](docs/CODING_HARNESS.md) and the [previous README](docs/README-history.md).
 
-## Stateless sessions
+## Repository map
 
-A session is a bounded reasoning/research loop. Every call receives the immutable
-objective, acceptance requirements, valid decisions and fresh selected evidence.
-Full requests/responses remain in the local `session-audit` scope, not the next
-prompt. Allowed model actions are research, remember, advance, answer and abstain. They
-cannot execute shell commands. The operator-configured adapter is trusted code.
+### `integrations/`
 
-`advance` records 1–4 cited findings and changes research focus in one reply,
-avoiding a separate memory-only model round. Each finding has a unique name
-(at most 80 characters), value (1,000 characters) and exact evidence IDs. The
-entire batch is validated before an atomic database commit. Fresh, scope-checked
-decisions can supply citation IDs in later turns without replaying old raw tool
-output. IDs must be copied exactly, without path/line annotations. Invalid or
-stale citations fail closed; stored claims are not independently verified truth.
+| Path | What it is | Status |
+|---|---|---|
+| [`ctx/`](integrations/ctx/) | The stratum-v2 OMP context extension described above: `index.ts`, `working-set.ts`, `archive.ts`, `project-log.ts`, `text.ts`, `relevance.ts`, `slim.ts`, `repo-card.ts`, `test-hints.ts`, `briefing.ts`, with Bun tests | Frozen screen-1 treatment |
+| [`ctx-next/`](integrations/ctx-next/) | Working copy for v3: `ctx` plus mirror-layout test hints and an opt-in separate window for search results (`searchProtectRecent`, `searchAgeOutAfter`, off by default) | DEV only, never screened |
+| [`ctx.prev/`](integrations/ctx.prev/) | Earlier `ctx` snapshot, without the repo card, test hints, model-awareness and prefix telemetry | Reference only |
+| [`omp.ts`](integrations/omp.ts) | OMP retrieval plugin: `stratum_research`, `stratum_expand` and `stratum_locate` over the Python evidence index | v1 plugin |
+| [`pi.ts`](integrations/pi.ts) | Pi retrieval plugin: `stratum_research` and `stratum_expand` | v1 plugin |
+| [`omp-prefetch.ts`](integrations/omp-prefetch.ts) | The `omp.ts` tools, plus a bounded source excerpt before the first turn when the prompt names one indexed file. Editing prefetch and guidance are opt-in (`STRATUM_EDIT_PREFETCH`, `STRATUM_EDIT_GUIDANCE`). | Optional variant; edit modes experimental |
+| [`omp-context-elide.ts`](integrations/omp-context-elide.ts) | Shortens old `read`/`grep`/`glob` results in the outgoing request | Experimental. Its pilot used 11.38% more tokens ([record](docs/TOKEN_REDUCTION_EVAL.md)), and it is not enabled |
+| [`omp-result-virtualize-dev.ts`](integrations/omp-result-virtualize-dev.ts) | Keeps large `read` results in process memory and adds a `stratum_result_expand` tool | Development prototype; not for persistent sessions |
+| [`omp-rtk-adapter.ts`](integrations/omp-rtk-adapter.ts) | Rewrites bash commands through pinned RTK v0.49.0 for the competitor arm, with an audit log | Benchmark tool; hard-coded bench paths |
+| [`bridge.mjs`](integrations/bridge.mjs) | Process boundary for the plugins. Validates operator configuration and runs `python -m stratum` with a timeout, an output cap and abort handling | Shared |
+| [`smoke.mjs`](integrations/smoke.mjs) | Native-loader smoke test for the Pi and OMP plugins, with a real Python subprocess and no provider call | Test tool |
+| [`check.py`](integrations/check.py) | Runs the Python unittest suite and writes a JSON receipt with counts and source hashes | Test tool |
+| [`check-business-docs.mjs`](integrations/check-business-docs.mjs) | Parses the mermaid blocks in `BUSINESS_README.md` and checks its local links | Docs tool |
 
-```json
-{
-  "action": "advance",
-  "query": "Read beta.txt STATUS",
-  "observations": [
-    {"name": "alpha-status", "value": "AMBER", "citations": ["COPY_EXACT_RECEIVED_REF"]}
-  ]
-}
+### `stratum/` (Python package `stratum-context-runtime` 0.1.0)
+
+The ctx extension doesn't use this package. It is the v1 standalone harness (experimental as a whole) and the backend of the retrieval plugins. Console scripts: `stratum`, `stratum-doctor`, `stratum-impact`, `stratum-impact-verify`, `stratum-oracle-verify`, `stratum-oracle-fix`.
+
+| Module | What it does | Status |
+|---|---|---|
+| `cli.py` | JSON CLI and a small MCP stdio server: `index`, `embed`, `research`, `expand`, `locate`, `prefetch`, `discover`, `bundle`, `ingest`, `workflow`, `session`, `code`, `fix`, `status`, `report`, `apply-candidate`, `serve` | v1 |
+| `store.py` | Versioned sources with a bounded SQLite FTS5 lexical index | v1 |
+| `compiler.py` | Compiles fresh, budgeted evidence into a self-contained request | v1 |
+| `session.py` | Bounded, stateless model turns with a local journal; no transcript replay | v1 |
+| `workflow.py` | Durable serial stage scheduler, bounded commands and JUnit gates | v1 |
+| `coding.py` | Candidate-copy edit/test/repair runner with explicit promotion (not an OS sandbox) | v1 |
+| `locate.py` | `locate`, `prefetch`, `discover` and `bundle` over fresh indexed files | v1 |
+| `dependencies.py`, `signals.py`, `locations.py` | Bounded Python import hints, JUnit failure evidence and failure-location hints | v1 |
+| `witness.py` | Contiguous source excerpts for retained claims (session `decision_evidence`) | v1, off by default |
+| `semantic.py` | Optional local embeddings (FastEmbed) with an exact vector scan | Optional `[semantic]` extra |
+| `patches.py` | Strict unified hunks, with no offset or fuzz | Experimental (`--edit-format unified`) |
+| `compact.py` | Request-local short IDs in place of hashes | Experimental, opt-in |
+| `exact_edits.py` | Applies explicit fenced old/new replacements without a model call | Narrow ([audit](docs/audits/2026-09-23-claims-integrity/REPORT.md), claim 3) |
+| `model.py` | Explicitly configured JSON chat HTTP adapter (DeepSeek target), one attempt | v1 |
+| `codex_adapter.py` | Existing-login Codex CLI transport; tool use rejected | For experiments |
+| `omp_adapter.py`, `agent_coding.py`, `omp_direct.mjs`, `omp_guarded.mjs`, `omp_duplicate_op.mjs` | Restricted OMP SDK coding routes and validation of their events | Experimental |
+| `omp_guarded_v21_dev.mjs`, `omp_guarded_v22_dev.mjs` | Development variants of the guarded agent | Experimental, DEV |
+| `accounting.py`, `lease.py`, `core.py` | Usage reports (unknown stays unknown), a POSIX workspace lease, and shared IDs and budgets | v1 |
+| `doctor/` | `stratum-doctor`, the local prerequisite probes | Tool |
+| `impact/` | Test ordering from changed paths, plus shadow verification with the full suite as oracle | Experimental |
+| `oracle/` | Parent-owned Docker verification for Python function catalogs and command cases; `stratum fix` | v1 |
+
+### `evals/` and `tests/`
+
+- [`evals/gate_v1/`](evals/gate_v1/) is the Gate v1 harness:
+  - `runner.py` freezes, unlocks, runs sandboxed OMP sessions and grades them with hidden oracles.
+  - `dev_batch.py` runs seeded, sequential batches with the §9 retry.
+  - `metrics.py` handles provider-event accounting, paired summaries and the cluster bootstrap.
+  - `screen_report.py` and `screen2_report.py` are the frozen analyses.
+  - `compare_pair.py` and `dev_summary.py` are DEV diagnostics, and `regrade.py` is the disclosed offline regrade.
+
+  The harness is macOS-specific (`sandbox-exec`) and expects the `ds/.bench` layout.
+- [`evals/replay/p2replay.ts`](evals/replay/p2replay.ts) replays P2 offline over DEV transcripts.
+- The other files in `evals/` are v1-era pilot scripts and receipts, summarized in [`docs/TOKEN_REDUCTION_EVAL.md`](docs/TOKEN_REDUCTION_EVAL.md).
+- `tests/` holds the Python tests. `integrations/ctx/test/` and `integrations/ctx-next/test/` hold the Bun tests.
+
+## How we test: Heavy Coding Gate v1
+
+New claims come only from the Heavy Coding Gate. It uses hidden oracles that no arm ever sees, the same feedback for all arms, a multi-language held-out set and a real competitor arm, RTK v0.49.0 ([audit, consequence 3](docs/audits/2026-09-23-claims-integrity/REPORT.md)). The screen-1 procedure was pre-registered and hash-frozen before any sealed task was opened ([protocol](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)).
+
+```mermaid
+flowchart TD
+    A["DEV rounds on DEV tasks only"] --> B["Ablation rule written down, then DEV3 runs"]
+    B --> C["Treatment config fixed from DEV evidence"]
+    C --> D["Freeze manifest: hashes of runner, batch driver, analysis script, ctx modules, arms, prices, RTK"]
+    D --> E["Protocol and manifest hashes published to the ledger and ntfy"]
+    E --> F["Unlock guard: sealed bundles open only while every bound hash still matches"]
+    F --> G["Sealed held-out screen: seeded order, strictly sequential, no concurrent load"]
+    G --> H["Frozen analysis script computes the outcome class"]
+    H --> I["Report published whatever the outcome"]
+    G -.->|infrastructure failure| J["One retry in the same order position, never for cap hits"]
 ```
 
-In the [scripted protocol ablation](evals/session-advance-v2.json), five linked-file
-tasks use **22 adapter calls instead of 39** and **13,652 owned input units instead
-of 22,435 (39.1% less)**. Both arms retain all required statuses and citations.
-The one-step control gets no call saving and costs 69 extra input units because
-the action schema is larger. Both arms use current citation/freshness checks;
-this is an action-protocol ablation, not a frozen old-engine or native-harness
-comparison. Scripted decisions do not establish live-model savings.
+1. **DEV rounds.** The treatment configuration is chosen on DEV tasks only.
+2. **Pre-registered ablation.** A rule written before DEV3 decided whether the repo card and test hints would stay. They would be kept only if, on a matched ablation with 2 repeats each, they didn't lower the pass count and didn't raise summed wall time by more than 10%.
+3. **Freeze.** A manifest hashes 21 files: the runner, metrics, batch driver and analysis script, the 10 `ctx/*.ts` modules, the three arms, the price snapshot, the RTK binary and adapter, and the RTK smoke task ([protocol §10](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)).
+4. **Publish.** The sha256 of the protocol and of the freeze manifest go to the ContextRelay ledger and the operator's ntfy topic before any sealed bundle is opened.
+5. **Unlock guard.** `runner unlock` writes a record that binds the protocol, the freeze manifest and every non-task file the manifest hashes. The runner refuses sealed inputs unless `STRATUM_SCREEN_UNLOCK` points to a record whose bound files all still match. Any later change closes the guard again ([`runner.py`](evals/gate_v1/runner.py), tested in [`tests/test_gate_unlock.py`](tests/test_gate_unlock.py)).
+6. **Sealed screen.** After the unlock, the bundles are checked against the SHA256SUMS hashes committed in protocol §1. The runs are strictly sequential, in a seeded order.
+7. **Frozen analysis.** [`screen_report.py`](evals/gate_v1/screen_report.py) was hashed before unblinding and matches its recorded sha256 `0b440e96…`. It applies the decision rules and the §9 infrastructure rule, and the report is published whatever the outcome.
 
-A [live cross-file smoke test](evals/session-live-state-v1.json) used `advance`,
-returned both expected statuses, cited both sources and left source files
-unchanged. It took three calls: the model re-read an unverified saved claim.
-Thus the scripted two-call result does not yet transfer to this live case. The
-first live run's citation-format failure and its usage receipts are retained too.
-Reported usage now survives proposal-validation failures; missing usage stays
-unknown.
+**Infrastructure rule (§9).** A run can die from the provider (HTTP 5xx or a connection error), the sandbox, the disk or the runner itself. Such a run is retried once, immediately, in the same order position. A cell is scored on its first valid attempt. If the retry also fails, the task × repeat pair is dropped for all arms and disclosed. Hitting a cap (turns, tokens, cost, wall) or producing a broken patch is a normal failure and is never retried. A regrade can fix a grader defect but can't turn a capped or errored run into a pass.
 
-Optional source excerpts are now implemented: set `"decision_evidence": true`
-in a session spec. They are **off by default**. The compiler derives complete
-contiguous source lines, up to 512 UTF-8 bytes per excerpt and eight references.
-Combined excerpt context is capped at 1,000 meter units or one quarter of the
-request budget, whichever is smaller, and must fit after current research.
-Oversized single lines are omitted, not cut into misleading quotes. Structural
-projections retain their locator and are never truncated. Quotes do not upgrade a
-recorded claim to verified truth: a false claim can have a contradictory source.
-All retained decision sources are rechecked at the compilation boundary, even
-when quotes are disabled or cannot fit. These are byte-version checks, not
-semantic entailment or external-world verification.
+**Screen-1 design** ([protocol §1–§5](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)):
 
-The [live control/quote pair](evals/session-witness-live-v1.json) both succeeded
-in two calls. Quotes increased owned input from 1,027 to 1,116 units and reported
-CLI input from 27,152 to 27,237 tokens. No saving was demonstrated, so automatic
-inclusion was not adopted. This is one unpinned-model task pair, not a statistical
-estimate. Excerpts can be useful for inspecting retained claims.
+| | |
+|---|---|
+| Tasks | 5 sealed single tasks (TypeScript, Python, Rust, C#, Go) and 2 sealed sequences of 3 issues each (Python, TypeScript). There is no JavaScript task, because mining found no valid one under the spec. |
+| Task methods | **A:** a real historical fix. The agent starts before the fix, and the fix's own tests are the hidden oracle. **B** (the Rust and Go tasks): a realistic mutation of real code. |
+| Arms | **vanilla:** OMP 18.2.9 defaults, tools read/write/edit/bash/grep/glob, `--no-skills`. **rtk:** RTK v0.49.0 through the OMP bash adapter. **stratum-v2:** the ctx extension at the frozen hash. |
+| Model | `zai/glm-5.3-flash`, thinking low, in every arm |
+| Runs | Single tasks: 5 × 3 arms × 2 repeats = 30. Sequences: 2 × {vanilla, stratum-v2} × 2 repeats. RTK compresses bash output and isn't a memory layer, so it wasn't run on sequences. |
+| Caps | Per single task: 120 turns, 5M tokens, $0.75, 2,400 s wall and 600 s for the oracle. Sequences get the same caps × the number of issues. |
+| Primary endpoint | R_tok = Σ total processed tokens (stratum-v2) / Σ (vanilla), cache reads included |
+| Target | All of: R_tok ≤ 0.40; no task where stratum-v2 passes fewer repeats on the hidden oracle; cost ratio ≤ 1.00; wall ratio < 1.00 |
+| Uncertainty | Task-cluster bootstrap (10k resamples, seed 84137). The protocol calls this "a screen, not a product proof": a general claim needs a confirmation set of at least 24 unseen tasks. |
+| Isolation | History-free workspace in a neutral root, scrubbed env, isolated HOME, deny-by-default home sandbox, and a warm-up in a separate session that is excluded from task metrics |
 
-Retained values that match complete contiguous source lines now receive a
-`current_source_excerpt` grade with their source location; exact complete JSON
-projections receive `current_structured_projection`. Substrings, paraphrases and
-inferences remain claims. This identifies source data, not truth or completeness.
-The value itself carries the quote, so optional witnesses do not duplicate it.
-Repeated references share one initial resolution within a compilation; final
-freshness checks remain, and nothing is reused across compilation calls.
+Tokens are provider-reported: `totalTokens = input + output + cacheRead + cacheWrite`. The audit found 0 mismatches, and GLM reports `cacheWrite = 0` ([audit](docs/audits/2026-09-23-claims-integrity/REPORT.md)). Cost is recomputed from a frozen price snapshot (protocol §2).
 
-Two three-file live comparisons retained in [v1](evals/source-memory-live-v1.json)
-and [v2](evals/source-memory-live-v2.json) passed in both arms, but **all four runs
-needed three calls** and quote memory increased input in both comparisons. V2
-shortened protocol wording and reversed arm order; it is a separate development
-experiment, not an identical replication. Neither establishes efficiency gains.
-The current [scripted protocol ablation](evals/session-advance-source-values-v1.json)
-still passes all five chains (39 → 22 calls; 21,811 → 13,168 owned units).
+### Unit and integration tests
 
-The compiler also suppresses fully covered line ranges from overlapping index
-chunks, even when their references differ. This is enabled by default; it removes
-duplicate returned lines, not unseen evidence. Regression tests cover clipped
-current evidence that shares a reference with distinct remembered lines.
+These counts were observed on 2026-09-23 (macOS, Bun 1.3.14, Python 3.14.7, pytest 9.0.2):
 
-Example spec (replace absolute paths and indexed scope):
+| Command | Result |
+|---|---|
+| `cd integrations/ctx && bun test` | 46 pass, 0 fail (7 files, 167 `expect()` calls) |
+| `cd integrations/ctx-next && bun test` | 47 pass, 0 fail (7 files, 169 `expect()` calls) |
+| `python3 -m pytest -q -p no:cacheprovider tests/test_gate_unlock.py tests/test_screen_report.py tests/test_screen2_report.py tests/test_dev_batch_retry.py tests/test_sequence_grade.py` | 42 passed |
 
-```json
-{
-  "objective": "Explain how token validation works, citing source evidence.",
-  "scopes": ["project"],
-  "requirements": ["Report missing evidence instead of guessing."],
-  "adapter": ["/absolute/stratum/.venv/bin/python", "-I", "-m", "stratum.model", "/absolute/stratum/examples/deepseek-model.json"],
-  "max_calls": 4,
-  "budget": 3000,
-  "total_input_budget": 12000,
-  "max_response_bytes": 16000,
-  "timeout": 90,
-  "deadline": 300
-}
-```
+The Bun tests cover:
+- P1 and P2: default reasoning kept, sticky stubs, break-even, archive failure and reload with a missing archive;
+- P3: pytest, cargo and jest logs, and staying lossless within budget;
+- slimming: parameters never touched, deterministic output;
+- the repo card, test hints across languages, the briefing, and model-awareness.
 
-```sh
-# Supply DEEPSEEK_API_KEY through your normal secret manager/environment.
-# This command makes paid requests when the configured credential is present.
-.venv/bin/stratum --meter cl100k_base session /path/to/spec.json --id research-001 --root /path/to/project
-```
+The Python tests cover the unlock guard, the frozen screen-1 and screen-2 reports (outcome classes and the §9 rule), the batch driver's retry rule, and sequence grading.
 
-Endpoint, model and key environment variable are explicit model configuration.
-The example's model name was checked against current DeepSeek documentation;
-availability and prices can change. No credentials are read from another agent's
-auth store. Missing credentials fail closed. Jev is researched but not called or
-required; a remote classifier must earn its extra cost in a routing ablation.
+Two other checks cover the v1 harness: the wider Python suite (`.venv/bin/python -m unittest discover -s tests`, or `integrations/check.py` for a JSON receipt) and the [CI workflow](.github/workflows/verify.yml). Neither was re-run for this README.
 
-The limits bound adapter invocations, owned input units and response bytes, **not
-an exact dollar ceiling**. A custom adapter could internally make multiple calls.
-The supplied HTTP adapter makes one attempt and sets a provider output-token cap.
-Failed/timed-out requests may still be billed. Optional model `prices` requires
-all three USD-per-million rates: `input_per_million`, `cached_input_per_million`,
-`output_per_million`. Missing usage or rates remain unknown, never zero.
+## Results so far
 
-An answer ends as `answered_unverified`: valid citation IDs do not prove semantic
-correctness. Use an independent verifier. Reopening a terminal session returns a
-clearly labeled historical record, not a fresh verification. An interrupted
-adapter call requires reconciliation; it is never blindly replayed.
+### Screen 1: held-out and pre-registered (the only basis for claims)
 
-## Workflow stages
+Source: [screen-1 results](docs/proposals/heavy-coding-gate-v1-screen-results.md).
 
-`stratum workflow /path/to/spec.json --root /path/to/project --run unique-run-id`
-executes a dependency-checked stage list. Actions are `research`, `command`,
-`model`, `gate`, and `remember`. Commands are trusted explicit argument arrays.
-The scheduler is currently **serial**; independent branches may continue after a
-failure, but do not run concurrently. A workspace-wide POSIX lease prevents two
-Stratum executions from racing in the same root.
+| Primary endpoint: 5 sealed single tasks × 2 repeats = 10 pairs | stratum-v2 vs vanilla |
+|---|---:|
+| R_tok (Σ total tokens, cache reads included) | **1.121** (target ≤ 0.40) |
+| Task-cluster bootstrap 95% interval, Δ tokens | −23.9% … +36.1% |
+| Recomputed cost ratio | 1.172 |
+| Wall-time ratio | 0.932 |
+| Tasks where stratum-v2 passed fewer repeats (hidden oracle) | none |
+| **Pre-registered outcome** | **no reduction** |
 
-For a command stage set `junit` to a new per-run report path inside the root. A
-gate must depend explicitly on that command and name it as `receipt`. A report
-that already exists is rejected. Zero tests, all-skipped tests, failures, process
-errors and source changes fail the gate. This does not prove tests are adequate,
-nor cover unindexed binaries/build inputs. No git writes, deployment or external
-ticket mutations are performed by the runtime itself.
+Per task (descriptive; the endpoint is the ratio of sums over all tasks):
 
-Experimental `--edit-format unified` (or `"edit_format": "unified"` in a coding
-spec) permits multiple exact context hunks per file, using version-checked,
-numbered evidence. It rejects unseen source ranges and never fuzzy-applies a
-patch. Substring edits remain the default: offline dispersed edits shrink, but
-short patches and protocol instructions grow. See the
-[edit contract and comparison](docs/CODING_HARNESS.md#experimental-multi-hunk-edits).
+| Task | Language | Vanilla tokens (2 runs) | stratum-v2 tokens (2 runs) | Ratio | Passes, vanilla / stratum-v2 |
+|---|---|---:|---:|---:|---|
+| cs-openra-01 | C# | 1,908,569 | 1,861,874 | 0.976 | 2 / 2 |
+| go-unrealagent-01 | Go | 202,894 | 112,561 | 0.555 | 2 / 2 |
+| py-llm-01 | Python | 1,588,882 | 1,350,200 | 0.850 | 2 / 2 |
+| rs-grok-build-02 | Rust | 624,741 | 447,352 | 0.716 | 2 / 2 |
+| ts-pi-01 | TypeScript | 3,248,992 | 4,721,082 | 1.453 | 0 / 0 |
 
-## Evidence so far
+All three arms failed ts-pi-01 on the hidden oracle, in all six runs. It is also the largest task, so it dominates the ratio of sums. One stratum-v2 run took 90 turns and 2.99M tokens, while the vanilla runs took 44–46 turns. The protocol allows no post-hoc exclusion, and none is made.
 
-The generated [local test report](evals/local-tests.json) records the suite count,
-failures, skips and source hashes. Refresh it with
-`.venv/bin/python integrations/check.py --output evals/local-tests.json`.
-Native Pi/OMP
-smoke checks pass, including pre-start and in-flight cancellation. These use
-deterministic chat-model doubles/local HTTP. Live checks are reported separately.
+Other pre-registered secondary results (single tasks):
 
-### Frozen edit-format / failure-location experiment
+| Secondary | Result |
+|---|---|
+| vs RTK (10 pairs): R_tok / cost ratio / wall ratio | 1.037 / 1.098 / 1.006 |
+| Mean prompt per call, stratum-v2 vs vanilla | 17,681 vs 21,050 tokens (ratio 0.840) |
+| Peak prompt ratio | 0.815 |
+| Uncached input + output ratio | 1.503. stratum-v2 committed 8 checkpoints over its 10 runs, and each checkpoint re-sends part of the prompt uncached |
+| Agent-session time ratio (provider / tools) | 0.927 (0.893 / 1.216); no background waits in either arm |
 
-[Runner](evals/factorial.py) · [task definitions](evals/factorial_cases.py) ·
-[parent-owned grader](evals/factorial_grader.py) ·
-[subscription delegate bridge](evals/delegate_adapter.ts).
+**Long sessions (secondary endpoint).** In each sequence, 3 issues were given back to back in one session with no reset.
 
-```sh
-# Prepare and verify fixtures without inference; requires Node with TS support.
-.venv/bin/python -m evals.factorial --output .stratum/my-factorial --model gpt-6-sol
-# Explicitly consume coding-plan usage; also requires Bun and the sibling delegate.
-.venv/bin/python -m evals.factorial --output .stratum/my-factorial --model gpt-6-sol --execute
-```
+| 2 sealed sequences × 2 repeats = 4 pairs, 2 repositories | stratum-v2 vs vanilla |
+|---|---:|
+| R_tok | **0.477** |
+| Cost ratio | 0.523 |
+| Wall-time ratio | 0.317 |
+| Agent-session time ratio | 0.284 |
+| Background-job wait | 0 s (vanilla: 1,254 s) |
+| Mean / peak prompt ratio | 0.743 / 0.730 |
+| Issues passed, snapshot and final grades | 3/3 in every run (12/12 per arm) |
 
-The bridge expects `../opencode/packages/codex-delegator` relative to `ds/`.
-It checks for ChatGPT-plan authentication and refuses an API-key/exec fallback.
-Do not change the frozen fixtures, runtime or transport between arms. Completed
-results are reused, not charged again; interrupted runs require reconciliation.
+The two sequences differed widely, with ratios of 0.275 and 0.716 ([screen-2 protocol §1](docs/proposals/long-session-gate-screen2-protocol.md)). The vanilla agent repeatedly pushed a full test suite into the background and waited for it, and stratum-v2 did not. Test hints are a plausible cause, but the screen tests the whole bundle and doesn't isolate one.
 
-The completed Sol study is in `.stratum/factorial-live-v3-sol/`; its
-[48-row audit](docs/audits/2026-09-23-factorial-sol-final.json) includes all
-attempts and token receipts. The earlier V2 study remains incomplete and separate;
-V1 is also retained. Never pool models into one matched trial.
+**What screen 1 supports** (from the results document):
 
-Count **all** attempts, reported input plus output, calls, correct outcomes and
-whole-task time. A default candidate must lose no paired successes and improve
-tokens per success by at least 10%, with complete usage and no contaminated runs.
-The Sol study retains the `substring` default: no tested alternative meets the
-gate. See [the task register](docs/TASKS.md).
-Hidden fixture assertions are not an
-independent benchmark or a secure sandbox; TypeScript execution is not type checking.
+- **Supported,** for the bundled treatment: a smaller mean and peak prompt (−16%, −19%) at equal quality. As a secondary endpoint, it also supports a large saving in long multi-issue sessions (−52% tokens, −68% wall).
+- **Not supported:** any single-task token reduction, the 60–80% target, or superiority over RTK.
+- **DEV didn't replicate.** DEV3 (one run per pair, 5 languages) showed R_tok 0.684, and the held-out tasks show 1.121. GLM's run-to-run variance is ±20–58% per pair, so 5 tasks × 2 repeats can't resolve an effect of this size, and one failing task can swing the sum.
 
-### Optional request-local identifier encoding
+**Integrity.** After the unlock, all 7 sealed bundles matched their committed hashes. There were 38 runs (30 single, 8 sequence) with no infrastructure failures, retries, missing cells, protocol deviations or regrades. The order was seeded (5101 for single tasks, 5102 for sequences). No other benchmark runs, builds or miners ran during the screen. Light offline analyses of DEV transcripts and read-only Codex reviews did run alongside it.
 
-The standalone HTTP model configuration accepts `"compact_ids": true`; the
-existing-login CLI adapter accepts `--compact-ids`. Both default to off. They
-replace full evidence/version hashes with short request-local IDs in typed
-metadata only. Source text, objective, requirements, saved claim text and edit
-bodies are unchanged. Structured citations and edit versions are restored to
-their full hashes before normal scope, freshness and exact-edit validation.
-Unknown IDs, wrong-type IDs and double encoding fail closed. A request-derived
-namespace helps catch accidental cross-request reuse; these IDs are not security
-or authorization tokens. The mapping stays local to the adapter call.
+### DEV3 ablation (DEV only; it decided the screen-1 configuration)
 
-Do not enable this for tasks that need to reason about literal digest values.
-The decoder only handles structured citations and edit-version fields; it does
-not rewrite IDs quoted inside free-form answer, query or observation text.
-This does not change Pi/Oh My Pi host prompts or their tool-reference protocols.
+The ablation ran on ts-headless-01, the slowest DEV task, with 2 repeats each ([protocol §6](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)):
 
-On [five captured harness requests plus a no-ID control](evals/compact-ids-v2.json),
-owned serialized input fell from **3,791 to 3,549 cl100k units (6.4%)**. All typed
-round trips matched and source/claim text was unchanged. This is an offline
-transport check, not billed-token or quality evidence. Added contract text can
-increase UTF-8 byte size even when tokenizer units decrease. Usage receipts
-record original/sent byte sizes and the sent-request hash separately; compiler
-input budgets still count the original pre-adapter request.
-
-The [live integration checks](evals/compact-live-v1.json) retain both outcomes:
-one coding edit passed three visible tests in one call with the original source
-untouched; the research task exhausted its three-call budget rechecking claims.
-There was no matched live control, and the CLI model was not pinned. The option
-is experimental, not evidence of improved end-to-end efficiency.
-
-### Bounded-memory search and native Pi overhead
-
-Semantic search now streams vectors in batches of 128, retains a bounded
-top-results heap and fetches full text only for the winning dense candidates.
-On the [8,000-vector algorithm ablation](evals/semantic-memory-v1.json), median
-fresh-process peak RSS fell **63.2%**, from 111.8 MB to 41.1 MB. Returned IDs and
-scores matched in all six trials. This compares our previous search algorithm,
-not another harness, and excludes real embedding-model initialization.
-The [real local-model regression](evals/synthetic-v4-streaming.json) still finds
-24/24 annotated facts; the [source retrieval checks](evals/retrieval-streaming-v1.json)
-retain 12/12 required passages. Neither is a live answer-quality benchmark.
-
-We also ran the actual Pi 0.86.1 SDK, built-in read tool and provider serializer
-against a loopback scripted model. Twelve independent lookups all returned the
-expected answer in every arm:
-
-This captured run predates the `advance` action schema; it is historical evidence,
-not a measurement of the latest session protocol's input size.
-
-| Configuration | HTTP calls | Input wire JSON, cl100k units | Sampled client process-tree peak | Elapsed |
-|---|---:|---:|---:|---:|
-| Pi full-file reads, persistent session | 24 | 421,932 | 161.7 MB | 0.643 s |
-| Pi one-line reads, persistent session | 24 | 36,444 | 157.9 MB | 0.506 s |
-| Pi one-line reads, fresh session per question | 24 | 19,020 | 154.5 MB | 0.469 s |
-| Stratum, fresh compiled objective | 12 | 12,316 | 65.3 MB | 1.501 s |
-
-Against the strongest input baseline, this is **35.2% less serialized input** and
-**57.7% less sampled process-tree RSS**, but **higher local latency**. Fresh Pi
-sessions reuse the loaded runtime. These are one-run measurements, not controlled
-latency estimates. RSS sampling can miss brief peaks. Native runtime choice and
-configuration contribute to memory differences; this does not isolate context
-compilation's effect. Wire JSON units include request framing and are **not billed
-tokens**. Independent lookup tasks do not test cross-question memory, coding
-ability, model reasoning or production defaults. No remote model was called.
-
-The [complete development series](evals/native-context-v1.json) retains all seven
-runs, including an initial two-question loss and a discarded additive filename
-ranking regression. Filename priority now multiplies relevance, preserving the
-distinction between useful and background chunks. Exact path and comparison
-cases have regression tests.
-
-Reproduce without provider credentials:
-
-```sh
-.venv/bin/python evals/semantic_memory.py --output .stratum/my-memory-report.json
-.venv/bin/python evals/native_context.py --turns 12 --output .stratum/my-native-trace
-```
-
-The native trace requires the Pi SDK installed under `integrations/node_modules`.
-Use a new output directory; previous native trace artifacts are not overwritten.
-
-### Live coding comparison
-
-Three newly authored Python repair tasks, each with additional acceptance checks
-withheld from model context, ran through the same edit/verifier protocol. Both
-arms used `gpt-6-astra`, medium reasoning, Codex CLI 0.155.1, three-call limits and
-identical source snapshots. The baseline sends the full workspace plus prior
-turns; Stratum sends freshly compiled evidence. All six runs needed one call.
-
-| Aggregate over 3 tasks | Full-workspace baseline | Stratum compiled |
+| | stratum-v2 | Without repo card and test hints |
 |---|---:|---:|
-| Visible + withheld checks passed | 3/3 | 3/3 |
-| Owned input, cl100k_base units | 20,762 | 2,753 |
-| CLI-reported input tokens, including CLI overhead | 59,900 | 41,880 |
-| Cached input tokens | 27,264 | 31,360 |
-| Output tokens | 791 | 933 |
-| Adapter latency total | 42.82 s | 44.25 s |
+| Pass count | 2/2 | 2/2 |
+| Summed wall time | 189 s | 965 s |
+| Tokens | 370,077 | 974,903 |
 
-**30.1% fewer reported input tokens**, but slightly more output and latency in
-this run. Cache state was not controlled; do not interpret the uncached-token
-split as an intrinsic caching improvement or turn tokens into a dollar claim.
-This is a small synthetic development comparison, not a native Pi/OMP benchmark,
-independent real-world validation, or a live long-history/multi-turn test.
+The wall-time ratio is 0.196 and the token ratio 0.380. Without the card and hints, both runs pushed the full suite into the background and waited 240 s for it. With them, neither did. Under the pre-written rule, the card and hints were kept. The broader DEV3 context is one run per pair, not a screen result: over 5 language pairs, R_tok 0.684, cost ratio 0.741 and wall ratio 0.822, with no quality regression. The DEV sequence seq-umwelt-02 had R_tok 0.877; vanilla failed it and stratum-v2 passed.
 
-The [first run](evals/coding-live-v1.json) and [post-review run](evals/coding-live-v2.json)
-are both retained, including frozen protocols, task definitions, source hashes,
-per-task outcomes and raw usage receipts. The final verification-race hardening
-was tested after the second comparison; see the coding guide. Reproduce with
-`.venv/bin/python evals/coding_live.py --output .stratum/my-live-eval --execute`.
-Omitting `--execute` only freezes the protocol and makes no model call.
+### v3 offline measurements (DEV transcripts only; replays are upper bounds)
 
-The 12 known-symbol development queries span eight source checkouts:
+Source: [v3 measurements](docs/proposals/v3-local-offload-measurements.md). These are replays, so they can't show how the model's behaviour would change.
 
-| Selector | Correct file | Required passage | Median reduction vs oracle full file |
-|---|---:|---:|---:|
-| First baseline | 12/12 | 7/12 | 50.9% |
-| Revised selection | 12/12 | 9/12 | 58.0% |
-| Identifier/declaration hints, current | 12/12 | 12/12 | 58.0% |
+| Candidate | Offline estimate | Verdict |
+|---|---|---|
+| Re-run the last test after each edit | 4 of 576 turns (0.7%) | Dropped |
+| Drop a file view once a later read covers it | 0.0% of tool-result history cost | Dropped |
+| Generate the exact test command locally | 17 of 117 test commands failed to run, mostly real build errors or false positives. The real waste (a wrong interpreter, 4 times) is already fixed by the repo card | Dropped |
+| Age out `grep`/`glob` results after 4 calls instead of 10 | +1.5 pp of total tokens (18.6% → 20.1%) | Built as an opt-in in `ctx-next`, off by default |
+| Mirror-layout test hints | The C# DEV run got no hint; the fix names the right test file | Built in `ctx-next`; to be tested live on DEV |
+| Prefetch the outline of the next file | At most 21 of 576 turns (3.6%), even with a perfect pick | Dropped unless a ranking beats chance by far |
+| Local file localizer for the orientation phase | At most part of the 21% orientation token share | Only after a new offline localization benchmark |
 
-See [baseline report](evals/baseline-v1.json) and
-[revised report](evals/retrieval-v2.json). The revised selector was developed after
-examining baseline failures: these are **development results, not held-out
-validation**. One annotated passage does not establish full evidence recall.
-The full-file comparator knows the correct file and is not a simulated Pi/OMP
-trajectory. One revised case still expands context versus that comparator.
-No task success rate, live provider cost or universal savings claim follows from
-these retrieval-only results.
-The [earlier report](evals/retrieval-current.json) includes implementation hashes
-and measured source bytes read, including freshness checks.
+P2 replay of the real eviction code over 6 vanilla DEV transcripts:
 
-New synthetic checks exposed failures hidden by known-symbol queries:
+| Configuration | Tokens saved | Checkpoints |
+|---|---:|---:|
+| No eviction (control) | 0.0% | 0 |
+| v2 as frozen (protect 10, age-out 10) | 18.6% | 4 |
+| v2 + search window 4/4 (`ctx-next` opt-in) | 20.1% | 4 |
+| v2 + search window 3/3 | 20.1% | 4 |
+| 6/6 (reference) | 23.0% | 4 |
 
-| Synthetic retrieval family | Lexical v1 | + JSON field extraction | + actual local embeddings |
-|---|---:|---:|---:|
-| Exact code symbols | 6/6 | 6/6 | 6/6 |
-| Corrected document snapshots | 6/6 | 6/6 | 6/6 |
-| Small fact inside oversized JSON | 0/6 | 6/6 | 6/6 |
-| Support-policy paraphrases | 0/6 | 0/6 | 6/6 |
+The document concludes that on these traces, history eviction tops out around 18–23% of total tokens. Reaching 60–80% would have to come from fewer turns, not from more eviction.
 
-Reports: [first stress run](evals/synthetic-v1.json),
-[structured extraction](evals/synthetic-v2-structural.json),
-[hybrid retrieval](evals/synthetic-v3-hybrid.json). These are small, newly authored
-synthetic regression cases, not independent held-out real-world validation.
-The paraphrase cases have very small corpora. Retrieved fact presence is not
-answer correctness, complete recall or prompt-injection resistance. The hybrid
-run used a real local embedding model, but no generative model answered the tasks.
+### Screen 2 (long sessions): in progress
 
-Rerun with `.venv/bin/python evals/run.py --output evals/local-run.json`.
-Cold indexing and refresh costs are distinct from warm query latency. The
-first indexer needlessly scanned the search table when inserting unseen files;
-that path was removed. The repaired DSH cold index took about 10 seconds here;
-this single-machine observation is not a portable performance guarantee.
+<!-- SCREEN-2 RESULTS: to be filled in by the coordinator from the frozen screen-2 report. -->
 
-## Next gates
+> **There is no screen-2 result yet. Results will be added here.**
 
-### Recent runtime improvements
+Screen 2 asks whether the **unchanged** stratum-v2 treatment reduces total tokens in long multi-issue sessions at equal quality, on **new** sealed sequences ([protocol](docs/proposals/long-session-gate-screen2-protocol.md)). The design is 6 sequences of 3 issues each, from at least 3 repositories in at least 3 languages, run as vanilla vs stratum-v2 × 2 repeats = 24 runs. The outcome classes are fixed in advance and checked in this order:
 
-The coding loop now follows static Python imports locally (`--dependency-depth`
-0/1/2, default 1), extracts bounded JUnit failure details, rejects no-op/cyclic
-edits, normalizes repeated research queries and supports `--total-input-budget`
-and `--max-response-bytes`. `stratum report RUN` summarizes historical outcomes
-and usage while preserving unknown values. None of these caps is a dollar cap.
+1. An incomplete batch or insufficient data.
+2. A quality regression.
+3. "confirms a ≥60% saving": the bootstrap upper bound U ≤ 0.40.
+4. "confirms a ≥30% saving": U ≤ 0.70.
+5. "confirms a saving": U < 1.00.
+6. "saving not confirmed".
 
-A [local feature ablation](evals/local-planning-v1.json), with no chat-model calls,
-found required dependency definitions in 0/12 cases without import following,
-8/12 with one hop and 12/12 with two. Total owned input increased from 2,902 to
-5,181 tokenizer units as the missing evidence was added; all requests stayed
-within budget. This measures synthetic evidence coverage, not model success.
+Classes 3–5 also require a wall ratio < 1.00. The protocol states up front that a ≥60% confirmation is unlikely even if the screen-1 estimate holds, because the two screen-1 sequences differed widely.
 
-On 12 noisy failure fixtures, the old 2,000-character log tail retained no target
-failure details; structured JUnit extraction retained all 12, using 2,198 bytes
-versus 24,000 bytes across the tails (90.8% lower). This is a local diagnostic
-comparison, not 90.8% end-to-end token or cost savings. Reproduce with
-`.venv/bin/python evals/planning.py --output evals/my-planning-run.json`.
+### Earlier results (before Gate v1): superseded
 
-### Remaining outcome gates
+Before Gate v1, the project reported large savings from small paired pilots ([token-reduction record](docs/TOKEN_REDUCTION_EVAL.md)). On 2026-09-23, a claims-integrity audit re-checked those numbers against raw per-call data ([audit](docs/audits/2026-09-23-claims-integrity/REPORT.md)). Its binding conclusions:
 
-An experimental [test impact planner](stratum/impact/plan.py)
-applies Umwelt Impact's full-suite rule to Stratum's local `unittest` suite. From
-this checkout, run
-`.venv/bin/python -m stratum.impact.plan --changed stratum/coding.py`.
-It orders changed test files, then tests with a direct static import, and labels other tests
-`unknown`, and retains every discovered test. It does not execute or skip tests,
-use coverage, or change the frozen coding study. The full suite remains the
-verification oracle. `unittest` discovery imports test modules, so run the
-planner only on a trusted checkout; it is not an execution sandbox. The
-[CI workflow](.github/workflows/verify.yml) now runs
-that suite on Linux/macOS and Python 3.11/3.12/3.14; hosted results are still
-needed before claiming cross-platform support.
+- **No existing result supports a global or heavy-coding token-reduction claim.** The audited pairs were one run per arm, one model and single-language fixtures, and the decision-driving evidence was TypeScript only. Some runs gave the Stratum arm answer-key verifier feedback that the baseline didn't have.
+- **Corrections:**
+  - The "8/8, −60.75%" structural result is 7/8 without answer-key feedback, and uncached input + output rose 63.2%.
+  - The "−72.39%" run used the v16 wheel with an answer-key verifier, and uncached input + output rose 42.9%.
+  - The census was 69% steelseed-derived and is withdrawn.
+  - The virtualize results (−63.31%, −51.66%) come from best-case synthetic fixtures.
+  - "48/48" Sol rows means rows completed; 25/48 tasks succeeded.
+- **A token win counts only if** uncached input + output doesn't rise, cost doesn't rise at catalog prices, mean context fill falls, and hidden-test quality holds.
 
-For a measurable shadow run, save the plan with
-`.venv/bin/python -m stratum.impact.plan --changed stratum/coding.py --output impact-plan.json`,
-then run
-`.venv/bin/python -m stratum.impact.verify --plan impact-plan.json --output impact-receipt.json`.
-The second command runs prioritized tests first in a bounded byte copy of the
-repository and then the complete suite in its normal discovery order on the
-original checkout. Its receipt records
-timing, failures and source checks; an existing receipt is never replaced.
-Tests and discovery code still run without OS containment, so use a trusted
-checkout. External services, shared temporary paths and host processes can
-still carry effects between phases; the copy is not an OS isolation proof.
-This path has no provider calls and does not measure saved tokens.
+## Limitations
 
-Immediate order: finish the frozen four-arm measurement; diagnose its actual
-edit/repair failures in a separate version; expand to independent tasks and a
-native targeted-read comparator; then improve language coverage, phase progress
-and execution/recovery boundaries as the evidence warrants. The
-[architecture task list](docs/ARCHITECTURE.md#upcoming-tasks-in-order) states the
-current sequence; the [roadmap](docs/ROADMAP.md) retains the wider acceptance gates.
-No routing, vector index, extra host or compaction factor is being added to the
-current study.
+- **No single-task reduction on held-out tasks,** and no advantage over RTK (R_tok 1.037 against RTK).
+- **The long-session saving rests on little evidence.** It comes from 4 pairs on 2 repositories, as a secondary endpoint, for the bundled treatment, and no component was isolated.
+- **Cost rose more than tokens** on single tasks (cost ratio 1.172, uncached input + output ratio 1.503). The likely reason is that checkpoints re-send part of the prompt uncached.
+- **One model and one host.** Every gate run used GLM-5.3-flash (thinking low) in OMP 18.2.9. On append-only (Claude-family) models, P1 and P2 are switched off by design, so the treatment there is a different bundle that hasn't been measured.
+- **High run-to-run variance.** In DEV, single pairs moved ±20–58% on tokens from model behaviour alone.
+- **Ceilings.** The fixed prefix is about 41% of processed tokens on DEV sessions. Eviction tops out around 18–23% in replays, and most turn-saving ideas are capped at ≤4% of turns. Large savings would need fewer turns.
+- **A failing task can loop.** ts-pi-01 took 90 turns in one stratum-v2 run.
+- **The task set:**
+  - There is no JavaScript task.
+  - The two Method-B tasks are mutations, not historical fixes.
+  - Sealing is by commitment.
+  - The model's bash has network egress, which is audited only after the fact.
+  - All repositories come from one developer's projects ([screen-2 protocol §8](docs/proposals/long-session-gate-screen2-protocol.md)).
+- **What can't be recovered.** Cleared reasoning isn't archived. P3 archives the normalized output, not the raw bytes.
+- **Portability.** The Gate harness and the RTK adapter assume macOS `sandbox-exec` and the `ds/.bench` layout on the development machine. The ctx extension has no such dependency.
 
-Request-local compact IDs currently have working-tree implementation, but this
-documentation does not establish their correctness or savings. They remain an
-opt-in experiment pending the roadmap's round-trip, stale-response and live-task
-gates. Optional decision excerpts also remain off by default after a live pair
-showed added input without fewer calls. Neither feature is a completed efficiency
-claim merely because code exists.
+## Roadmap
 
-The target remains better cost per correctly completed task. Neither an 80%
-universal reduction nor superiority over all harnesses has been established.
+- **Screen 2** (in progress) is the confirmatory long-session screen described [above](#screen-2-long-sessions-in-progress).
+- **v3, DEV first.** The costliest failure in screen 1 was a failing task that kept looping (ts-pi-01). Per the v3 measurements, the tokens are in the turns, so v3 aims at fewer turns rather than more eviction. The candidates built so far are in [`integrations/ctx-next/`](integrations/ctx-next/). A Codex review proposed a pre-registered DEV rule for v3: 3 paired repeats per task, no lost passes, ≥10% fewer tokens and no increase in median latency, counting local overhead and cache rebuilds ([v3 measurements](docs/proposals/v3-local-offload-measurements.md)).
+- **After that, a new held-out set.** A general 60–80% claim would need a confirmation set of at least 24 unseen tasks ([screen-1 protocol §5](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)).
 
-Run `stratum-doctor` after installation to test Python, SQLite FTS5 and `rg`.
-Use `stratum-doctor --json --require-tokens --require-bun` when using tokenizer
-budgets and the subscription delegate; add `--require-docker` when using the
-isolated Python oracle. This checks local prerequisites only; it does not test
-model access or certify containment.
+## Documents
 
-Earlier live coding used the installed CLI's supported existing login; the
-current four-arm study uses the sibling delegate's app-server path and existing
-subscription. No credential files or key values were needed. DeepSeek, GLM and
-optional remote routing have not been exercised in this study.
-
-[Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) ·
-[Research and prior art](docs/RESEARCH.md)
+- **Gate v1:**
+  - [screen-1 protocol (frozen)](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)
+  - [screen-1 results](docs/proposals/heavy-coding-gate-v1-screen-results.md)
+  - [screen-2 protocol](docs/proposals/long-session-gate-screen2-protocol.md)
+  - [task spec](docs/proposals/heavy-coding-task-spec-v1.md)
+  - [gate draft](docs/proposals/heavy-coding-gate-v1-draft.md)
+- **Design:**
+  - [v2 architecture draft](docs/proposals/context-runtime-v2-architecture-draft.md)
+  - [v2 research synthesis](docs/proposals/stratum-v2-research-synthesis.md)
+  - [v3 offline measurements](docs/proposals/v3-local-offload-measurements.md)
+- **Integrity:**
+  - [claims-integrity audit](docs/audits/2026-09-23-claims-integrity/REPORT.md)
+  - [token-reduction record](docs/TOKEN_REDUCTION_EVAL.md), which holds the older results and their correction notice
+- **v1 harness** (these predate Gate v1; read their claims together with the audit):
+  - [architecture](docs/ARCHITECTURE.md)
+  - [coding guide](docs/CODING_HARNESS.md)
+  - [roadmap](docs/ROADMAP.md)
+  - [product gate](docs/PRODUCT_GATE.md)
+  - [OMP plugin check](docs/OMP_PLUGIN_EVAL.md)
+  - [business overview](BUSINESS_README.md)
+- **Previous README:** [kept verbatim](docs/README-history.md)
