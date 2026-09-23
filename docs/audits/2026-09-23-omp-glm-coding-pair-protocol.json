@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "kind": "omp_glm_python_coding_pair_development",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "omp_version": "18.2.9",
+  "system_prompt": "Edit only files in task/ to meet the objective. Preserve run(x). Keep the final answer short.",
+  "tasks": [
+    {
+      "id": "py-clamp-control",
+      "language": "python",
+      "objective": "Clamp value to the inclusive [low, high] interval. Bounds are ordered finite numbers.",
+      "files": {
+        "api.py": "def run(x):\n    return min(x[\"low\"], max(x[\"high\"], x[\"value\"]))\n"
+      },
+      "writable": [
+        "api.py"
+      ]
+    },
+    {
+      "id": "py-invoice",
+      "language": "python",
+      "objective": "Invoice cents: round each nonnegative decimal unit price to cents, half up, then multiply by integer quantity and sum. Apply tax basis points to subtotal, rounded half up. Return subtotal and total as integer cents.",
+      "files": {
+        "money.py": "def cents(price):\n    return int(float(price) * 100)\n",
+        "api.py": "from money import cents\ndef run(x):\n    subtotal = sum(cents(i[\"price\"]) for i in x[\"items\"])\n    return {\"subtotal\": subtotal, \"total\": subtotal + subtotal * x[\"tax_bps\"] // 10000}\n"
+      },
+      "writable": [
+        "money.py",
+        "api.py"
+      ]
+    },
+    {
+      "id": "py-config-merge",
+      "language": "python",
+      "objective": "Recursively merge base and override dictionaries; lists and scalars replace rather than concatenate. Inputs must not mutate. Return merged plus the unchanged base. Parse merged enabled strings true/false case-insensitively, preserving actual booleans; absence defaults false.",
+      "files": {
+        "merge.py": "def merge(base, override):\n    base.update(override)\n    return base\n",
+        "api.py": "from merge import merge\ndef run(x):\n    out = merge(x[\"base\"], x[\"override\"])\n    out[\"enabled\"] = bool(out.get(\"enabled\", False))\n    return {\"merged\": out, \"base\": x[\"base\"]}\n"
+      },
+      "writable": [
+        "merge.py",
+        "api.py"
+      ]
+    },
+    {
+      "id": "py-window-decoy",
+      "language": "python",
+      "objective": "Fix the current event window: compare ISO timestamps as UTC instants (Z or explicit offset), include start and exclude end, preserve incoming order, return matching ids. The legacy event_window helper is not the production path.",
+      "files": {
+        "legacy.py": "# event window timestamp UTC start end filter event_window historical implementation\ndef event_window(events, start, end):\n    return [e for e in events if start <= e[\"at\"] <= end]\n",
+        "clock.py": "def instant(value):\n    return value\n",
+        "api.py": "from clock import instant\ndef run(x):\n    return [e[\"id\"] for e in x[\"events\"] if instant(x[\"start\"]) <= instant(e[\"at\"]) <= instant(x[\"end\"])]\n"
+      },
+      "writable": [
+        "clock.py",
+        "api.py"
+      ]
+    }
+  ],
+  "order": [
+    [
+      "py-clamp-control",
+      "off"
+    ],
+    [
+      "py-clamp-control",
+      "on"
+    ],
+    [
+      "py-invoice",
+      "on"
+    ],
+    [
+      "py-invoice",
+      "off"
+    ],
+    [
+      "py-config-merge",
+      "off"
+    ],
+    [
+      "py-config-merge",
+      "on"
+    ],
+    [
+      "py-window-decoy",
+      "on"
+    ],
+    [
+      "py-window-decoy",
+      "off"
+    ]
+  ],
+  "on": "OMP read/grep/edit plus Stratum tools and source prefetch",
+  "off": "OMP read/grep/edit only",
+  "plugin_sha256": "4d3140bc245b175f64bbf56a22b0c37fac3b1c42c756d94509bd50c93b0d3068",
+  "core_sha256": {
+    "integrations/bridge.mjs": "cb7846a0e63e078ae6bc4acf5b2049c9be58ae86cae3e8b54b77403074efa7f8",
+    "stratum/locate.py": "50f2d5cae9a454e75f435723cbc18adbe698af0917294217327e85e0a9ed4f4e",
+    "stratum/cli.py": "5859caa34f4b5b89785a09add20a0451cfb7a95c6b35619d077c4563eb126e73"
+  },
+  "grading": "Parent-owned heldout cases from evals/factorial_cases.py, exact unchanged-file gate, all attempts retained",
+  "primary": "Verified task success and all-attempt reported total tokens; also cost and wall time."
+}

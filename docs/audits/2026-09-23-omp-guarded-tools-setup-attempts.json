@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "kind": "guarded_sdk_setup_attempts",
+  "rows": [
+    {
+      "attempt": "guarded-sdk-smoke",
+      "task": "py-ranked-topk",
+      "heldout_passed": false,
+      "totalTokens": 5601,
+      "provider_turns": 7,
+      "tool_calls": [
+        "source_search",
+        "source_read",
+        "source_search",
+        "source_search",
+        "source_read",
+        "source_read",
+        "source_search"
+      ],
+      "raw": ".stratum/guarded-sdk-smoke/events.jsonl"
+    },
+    {
+      "attempt": "guarded-sdk-smoke-v2",
+      "task": "py-ranked-topk",
+      "heldout_passed": false,
+      "totalTokens": 10809,
+      "provider_turns": 11,
+      "tool_calls": [
+        "source_read",
+        "source_read",
+        "source_search",
+        "source_read",
+        "source_search",
+        "source_search",
+        "source_read",
+        "source_read",
+        "source_search",
+        "source_edit",
+        "source_read"
+      ],
+      "raw": ".stratum/guarded-sdk-smoke-v2/events.jsonl"
+    },
+    {
+      "attempt": "guarded-sdk-smoke-v3",
+      "task": "py-ranked-topk",
+      "heldout_passed": true,
+      "totalTokens": 2498,
+      "provider_turns": 3,
+      "tool_calls": [
+        "source_read",
+        "source_edit"
+      ],
+      "raw": ".stratum/guarded-sdk-smoke-v3/events.jsonl"
+    }
+  ],
+  "notes": [
+    "First two attempts used Zod tool schemas, which OMP converted to an intent-only wire shape. They are retained as failed attempts.",
+    "Third smoke switched to JSON Schema and passed; the later six-task development pilot includes a separate repeat of this task.",
+    "These setup attempts are separate from the frozen six-task pilot and must not be hidden or pooled into a clean first-try estimate."
+  ]
+}

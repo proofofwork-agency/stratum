@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "omp_external_two_file_transcript_repair",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "runner_sha256": "4ddc88c58b8d73e5a35b2fda54d13637d366bb7a19a79afa4f72de6d61ad9ea3",
+  "wheel_sha256": "12d5e44e26e0e0a53affed268b4613d67c36b7be96e4395bc9fe56d66672dd5a",
+  "initial_manifest": {
+    "smoke.ts": "9f58e3dd3b55459be89519ec19ae74113a2d1c9219cdac877fec69094e7e8ae6",
+    "jsonl.ts": "d89403b6f6f63e0fe0d33b39eb66de7889a02943a4341590ab0d28f0290b13ee",
+    "transcript-poll.ts": "4bce0b54bb5db0f3df2bd3da4e9e6f02ae54bcf740816e805f8c8ca7d9512008"
+  },
+  "public_plan_sha256": "a773f308cf87883d6b5b98385ae07aaa30abcce25aa3940e8ba7658bdeb13065",
+  "hidden_plan_sha256": "0d0b84cc83e190902ffaf4ee82f798ea2082defd02adda3df9e331f331bb7660",
+  "objective": "Repair incremental transcript polling in jsonl.ts and transcript-poll.ts. A partial JSONL line must be retained and prepended to the next chunk. A frame-level host error must stop polling and surface its message. A null reply remains retryable; complete lines and session-header filtering must keep working. Edit only jsonl.ts and transcript-poll.ts; preserve their exported APIs and leave smoke.ts unchanged. Public check: bun smoke.ts.",
+  "system_off": "Fix the stated source behavior. You may run bun smoke.ts. Change only jsonl.ts and transcript-poll.ts. Keep the final answer brief.",
+  "off": "OMP CLI 18.2.9, read/bash/edit/write, public smoke available",
+  "on": "Installed Stratum v6, exact writable paths, parent Docker public plan, two rounds",
+  "grading": "Parent-owned hidden Docker command cases after each arm plus exact protected-file manifest; hidden plan unavailable to model.",
+  "primary": "Both hidden-correct outcomes, all-attempt logical tokens, cache/input/output, estimated cost and wall time.",
+  "scope": "One externally sourced two-module behavior repair with two injected regressions; pilot, not a broad workload."
+}

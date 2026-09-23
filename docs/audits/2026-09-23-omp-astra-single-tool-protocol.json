@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "kind": "single_arm_tool_schema_probe",
+  "model": "openai-codex/gpt-6-astra",
+  "thinking": "high",
+  "omp_version": "18.2.9",
+  "task": "compiler-witness",
+  "prompt": "In stratum/compiler.py, what exact expression sets witness_cap in research? Reply with only that expression.",
+  "system_prompt": "Answer from source evidence using an available search tool. Keep the final answer short. Do not modify files.",
+  "tools": "stratum_research",
+  "goal": "Measure first-turn usage with expand excluded versus prior both-tool probe.",
+  "attempts": 1
+}

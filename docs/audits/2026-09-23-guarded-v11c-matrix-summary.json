@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "kind": "installed_guarded_v11c_six_platform_gate",
+  "wheel_sha256": "7fca04a47d5af5037a613cec9e89030809b2ada430dd2bc59f711c133cfcd9d9",
+  "code_file_count": 35,
+  "source_matches_wheel": true,
+  "platforms": [
+    {
+      "platform": "macos",
+      "python": "311",
+      "tests": 199,
+      "suite_passed": true,
+      "skipped": 0,
+      "wheel_passed": true,
+      "suite_receipt": "docs/audits/2026-09-23-guarded-v11c-suite-macos-py311.json",
+      "wheel_receipt": "docs/audits/2026-09-23-guarded-wheel-v11c-macos-py311.json"
+    },
+    {
+      "platform": "macos",
+      "python": "312",
+      "tests": 199,
+      "suite_passed": true,
+      "skipped": 0,
+      "wheel_passed": true,
+      "suite_receipt": "docs/audits/2026-09-23-guarded-v11c-suite-macos-py312.json",
+      "wheel_receipt": "docs/audits/2026-09-23-guarded-wheel-v11c-macos-py312.json"
+    },
+    {
+      "platform": "macos",
+      "python": "314",
+      "tests": 199,
+      "suite_passed": true,
+      "skipped": 0,
+      "wheel_passed": true,
+      "suite_receipt": "docs/audits/2026-09-23-guarded-v11c-suite-macos-py314.json",
+      "wheel_receipt": "docs/audits/2026-09-23-guarded-wheel-v11c-macos-py314.json"
+    },
+    {
+      "platform": "linux",
+      "python": "311",
+      "tests": 199,
+      "suite_passed": true,
+      "skipped": 0,
+      "wheel_passed": true,
+      "suite_receipt": "docs/audits/2026-09-23-guarded-v11c-suite-linux-py311.json",
+      "wheel_receipt": "docs/audits/2026-09-23-guarded-wheel-v11c-linux-py311.json"
+    },
+    {
+      "platform": "linux",
+      "python": "312",
+      "tests": 199,
+      "suite_passed": true,
+      "skipped": 0,
+      "wheel_passed": true,
+      "suite_receipt": "docs/audits/2026-09-23-guarded-v11c-suite-linux-py312.json",
+      "wheel_receipt": "docs/audits/2026-09-23-guarded-wheel-v11c-linux-py312.json"
+    },
+    {
+      "platform": "linux",
+      "python": "314",
+      "tests": 199,
+      "suite_passed": true,
+      "skipped": 0,
+      "wheel_passed": true,
+      "suite_receipt": "docs/audits/2026-09-23-guarded-v11c-suite-linux-py314.json",
+      "wheel_receipt": "docs/audits/2026-09-23-guarded-wheel-v11c-linux-py314.json"
+    }
+  ],
+  "tests_total": 1194,
+  "tests_passed": true,
+  "wheel_smokes_passed": true,
+  "model_smoke_passed": true,
+  "bun_duplicate_helper_tests": 3,
+  "passed": true
+}

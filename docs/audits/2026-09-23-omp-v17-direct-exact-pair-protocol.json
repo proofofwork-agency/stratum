@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "direct_exact_12kb_paired_experiment",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "archive_sha256": "50cff5a60072d57e3d4443bfe8b1281d6d7d6d37cffb7a263511a7d53c303644",
+  "task_manifest": [
+    {
+      "id": "multi-composite-multi-edit-010",
+      "source": "xai.ts",
+      "input_sha256": "60899c324dfc104d85fa775ba0798f188e6aa33335a3927ee689c94ae9b85b3e",
+      "expected_sha256": "2a66eeec176557be3d0c13766d78a10e5505b741584e521f2d2bfb83bf560748",
+      "input_bytes": 8063,
+      "prompt_sha256": "1f35febeeabee671badedd3de8b363ac5cbd72e07e42ca01c15576fc30b7fa1d"
+    },
+    {
+      "id": "multi-composite-multi-edit-004",
+      "source": "snake.ts",
+      "input_sha256": "0d73854c64e4c98ac0554c959832588a7d9eb56a95762221a6607b202f18e84d",
+      "expected_sha256": "6133b6fb3476c2230fc56a1ac916bc260de98c6b5d24325acca50db410b12247",
+      "input_bytes": 10111,
+      "prompt_sha256": "4d25da4c471c93fa2df38b93f8832c5634c217ef64214d0f0c961a25585381f1"
+    }
+  ],
+  "scripts_sha256": {
+    "v16": "46cd6d0bc124f6f76df85928c93a7db6c2208c9319744882eb8f8163325c5361",
+    "v17": "39328252a49dd97b9f08a0b9e25af0c97cd5a1a87bf09d0ab4c5e8a95258009b"
+  },
+  "order": [
+    [
+      "multi-composite-multi-edit-010",
+      "v16"
+    ],
+    [
+      "multi-composite-multi-edit-010",
+      "v17"
+    ],
+    [
+      "multi-composite-multi-edit-004",
+      "v17"
+    ],
+    [
+      "multi-composite-multi-edit-004",
+      "v16"
+    ]
+  ],
+  "grading": "Exact expected bytes for each independent fixture, no extra files, all attempts retained.",
+  "scope": "Two previously unused explicit old/new TypeScript edits on 8-12 KB files; development comparison, not global workload."
+}

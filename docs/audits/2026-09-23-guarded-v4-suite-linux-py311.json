@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "platform": "linux",
+  "image": "stratum-test-linux:py311-bun",
+  "wheel_sha256": "36a70d233a43d7d98dbb1605fcc4e86149c1e512f042ea521aa5bd004a239a9d",
+  "tests": 197,
+  "seconds": 28.654,
+  "skipped": 0,
+  "exit_code": 0,
+  "source_unchanged": true,
+  "passed": true,
+  "output_tail": "SUITE_START\n----------------------------------------------------------------------\nRan 197 tests in 28.654s\n\nOK\n\nSUITE_END\n"
+}

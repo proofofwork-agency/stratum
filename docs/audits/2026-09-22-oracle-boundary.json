@@ -1,0 +1,17 @@
+{
+  "schema": "stratum.oracle-boundary-audit/1",
+  "provider_calls": 0,
+  "default_generic_verifier_gate": "failed",
+  "opt_in_docker_oracle_gate": "passed",
+  "old_probe_sha256": "cdc378335589238c9694ff39836c17160741c9e1b0cef3709d4290ee855c33b8",
+  "oracle_source_sha256": "7d5ca4b616f84b7c7fac82d1c66aeeba01d809f6f903a8550435d38debdf9536",
+  "docker_image_id": "sha256:4f8d1afed6d58037c680221ca6dd9fb4737b7ecfa7d4809ca809fdc0c7d9b786",
+  "forged_candidate": {
+    "accepted": false,
+    "tests": 3,
+    "failures": 2,
+    "report_sha256": "a4a00e0410132de40eb2c362667c9c208d841064d4dcc48cfee2df04fa4decf8"
+  },
+  "correct_candidate_accepted": true,
+  "boundary": "Local Docker read-only candidate mount and parent-owned expected values/JUnit; no arbitrary verifier, Docker-daemon, host same-user or coverage certification."
+}

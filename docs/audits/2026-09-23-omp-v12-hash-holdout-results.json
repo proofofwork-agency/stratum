@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "protocol": "docs/audits/2026-09-23-omp-v12-hash-holdout-protocol.json",
+  "rows": [
+    {
+      "task": "bash-go-duplicate",
+      "arm": "off",
+      "success": true,
+      "exit_code": 0,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "bash.go": "fa91be069ef4892a7334e4180e377058cba3a889827ffae4234e6bd1b978f12d"
+        },
+        "expected_manifest": {
+          "bash.go": "fa91be069ef4892a7334e4180e377058cba3a889827ffae4234e6bd1b978f12d"
+        }
+      },
+      "usage": {
+        "input": 5151,
+        "output": 549,
+        "cacheRead": 27968,
+        "cacheWrite": 0,
+        "totalTokens": 33668,
+        "estimated_cost_usd": 0.0018861899999999998,
+        "provider_turns": 8
+      },
+      "tool_calls": [
+        "bash",
+        "read",
+        "bash",
+        "bash",
+        "edit",
+        "bash",
+        "bash"
+      ],
+      "elapsed_seconds": 31.949,
+      "raw": ".stratum/omp-v12-hash-holdout/bash-go-duplicate/off/events.jsonl"
+    },
+    {
+      "task": "bash-go-duplicate",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "bash.go": "fa91be069ef4892a7334e4180e377058cba3a889827ffae4234e6bd1b978f12d"
+        },
+        "expected_manifest": {
+          "bash.go": "fa91be069ef4892a7334e4180e377058cba3a889827ffae4234e6bd1b978f12d"
+        }
+      },
+      "usage": {
+        "input": 1965,
+        "output": 119,
+        "cacheRead": 896,
+        "cacheWrite": 0,
+        "totalTokens": 2980,
+        "estimated_cost_usd": 0.00038113000000000003,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "source_remove_duplicate"
+      ],
+      "elapsed_seconds": 10.03,
+      "raw": [
+        ".stratum/omp-v12-hash-holdout/bash-go-duplicate/on/coding-runs/69a95507477264aca7c973feed3c0dbd88cb522f1099de99ef6fc5a691f3d381/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-v12-hash-holdout/bash-go-duplicate/on/stdout.json"
+    },
+    {
+      "task": "inbox-go-duplicate",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "local.go": "8501b8b88b278c763237766495bc9dbbc9a702072a0cece571f0354f4637ea1e"
+        },
+        "expected_manifest": {
+          "local.go": "8501b8b88b278c763237766495bc9dbbc9a702072a0cece571f0354f4637ea1e"
+        }
+      },
+      "usage": {
+        "input": 635,
+        "output": 165,
+        "cacheRead": 2240,
+        "cacheWrite": 0,
+        "totalTokens": 3040,
+        "estimated_cost_usd": 0.00024494999999999996,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "source_remove_duplicate"
+      ],
+      "elapsed_seconds": 9.991,
+      "raw": [
+        ".stratum/omp-v12-hash-holdout/inbox-go-duplicate/on/coding-runs/9ebf9e6ec8676ee5d58778fd712ace13f9b1cfe455a24ecf58ca56b368908660/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-v12-hash-holdout/inbox-go-duplicate/on/stdout.json"
+    },
+    {
+      "task": "inbox-go-duplicate",
+      "arm": "off",
+      "success": true,
+      "exit_code": 0,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "local.go": "8501b8b88b278c763237766495bc9dbbc9a702072a0cece571f0354f4637ea1e"
+        },
+        "expected_manifest": {
+          "local.go": "8501b8b88b278c763237766495bc9dbbc9a702072a0cece571f0354f4637ea1e"
+        }
+      },
+      "usage": {
+        "input": 689,
+        "output": 151,
+        "cacheRead": 13120,
+        "cacheWrite": 0,
+        "totalTokens": 13960,
+        "estimated_cost_usd": 0.00057245,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "bash",
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 14.217,
+      "raw": ".stratum/omp-v12-hash-holdout/inbox-go-duplicate/off/events.jsonl"
+    },
+    {
+      "task": "link-ts-duplicate",
+      "arm": "off",
+      "success": true,
+      "exit_code": 0,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "link.ts": "05c734a30671dd46b5b85ba7114f0bedd22ceaf9f1ba75c5bf66d3aaf6f587b0"
+        },
+        "expected_manifest": {
+          "link.ts": "05c734a30671dd46b5b85ba7114f0bedd22ceaf9f1ba75c5bf66d3aaf6f587b0"
+        }
+      },
+      "usage": {
+        "input": 923,
+        "output": 173,
+        "cacheRead": 13312,
+        "cacheWrite": 0,
+        "totalTokens": 14408,
+        "estimated_cost_usd": 0.00062431,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "bash",
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 14.922,
+      "raw": ".stratum/omp-v12-hash-holdout/link-ts-duplicate/off/events.jsonl"
+    },
+    {
+      "task": "link-ts-duplicate",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "link.ts": "05c734a30671dd46b5b85ba7114f0bedd22ceaf9f1ba75c5bf66d3aaf6f587b0"
+        },
+        "expected_manifest": {
+          "link.ts": "05c734a30671dd46b5b85ba7114f0bedd22ceaf9f1ba75c5bf66d3aaf6f587b0"
+        }
+      },
+      "usage": {
+        "input": 627,
+        "output": 118,
+        "cacheRead": 2240,
+        "cacheWrite": 0,
+        "totalTokens": 2985,
+        "estimated_cost_usd": 0.00022024999999999996,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "source_remove_duplicate"
+      ],
+      "elapsed_seconds": 10.492,
+      "raw": [
+        ".stratum/omp-v12-hash-holdout/link-ts-duplicate/on/coding-runs/887081e6df947d37946d092f1133c438bb7c556a2ad0cf7f1018893604713921/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-v12-hash-holdout/link-ts-duplicate/on/stdout.json"
+    }
+  ]
+}

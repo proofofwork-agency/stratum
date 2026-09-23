@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "omp_external_multifile_utils_holdout",
+  "runner_sha256": "b59d01587de8d61cb821f64b51edfe177066e5dce8761da875325d0a9b033469",
+  "wheel_sha256": "b0cc0e03906495604c34661a5efb6cae4596e54114175aee1b90610b101f6464",
+  "external_source_sha256": {
+    "json.ts": "654a0f381c4a23e3beaf1fab6242597dbf4f9686385db6a1efb3aaf64dd90cb8",
+    "binary.ts": "418b7e4bf838a082285314f93e22d598f1c7607608654eda54ee4afd8a4bf043"
+  },
+  "initial_manifest": {
+    "json.ts": "c18ed9c4b4c4a2c29e091b213a89802cc94216ed77d31b6a6b37f394b674c79e",
+    "peek-file.ts": "88a1427de4c6e10871f4f0293ca1a259f6c662aec3cd249d04e12ffe15866341",
+    "public.test.ts": "8ac31f619e4867d620c8fb373ba89c1a4fe4022242677c519d87d78a3387c737",
+    "binary.ts": "85ab0d06362d7b92df4cef693f6d0e4c7d69ef36cae0a8377e4d9ccfbdf27d72"
+  },
+  "hidden_test_sha256": "d3d94d6afd8bec91bd24d1705e3879da3a353cf3dfb126fc717aa3bd565a4e00",
+  "public_plan_sha256": "ef87b4bb58fdea4e6e6dc32760ee7904d123393a1c6c2898cbaba302cb6055cb",
+  "objective": "Repair json.ts and binary.ts. stableStringifyJson must recursively sort object keys while preserving array order. isProbablyBinaryHeader must identify NUL-containing headers as binary and accept valid UTF-8 text. Preserve the exported APIs and other behavior. Edit only json.ts and binary.ts. Public check: bun test public.test.ts.",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "arms": [
+    "omp",
+    "stratum"
+  ],
+  "preflight": {
+    "broken_public": false,
+    "broken_hidden": false,
+    "original_public": true,
+    "original_hidden": true
+  },
+  "grading": "Public and hidden Bun suites plus exact protected manifest; all model attempts counted.",
+  "scope": "Two real OMP utility modules with injected regressions, independent of prior task sets."
+}

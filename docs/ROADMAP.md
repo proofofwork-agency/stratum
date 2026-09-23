@@ -5,9 +5,13 @@ integrations. It describes priorities and evidence required to close them, not
 release promises. See [the README](../README.md) for usage and
 [architecture](ARCHITECTURE.md) for mechanisms and boundaries.
 
-**Current handoff:** paused at the user's request. The immediate sequence is the
-frozen four-arm measurement before feature expansion; [TASKS.md](TASKS.md)
-contains the complete suggestion register and safe resume instructions.
+**Current state:** the independent `gpt-6-sol` four-arm study completed 48/48
+runs with full usage receipts and retained the `substring` default. The supported
+standalone CLI now requires the parent-owned Docker oracle for JSON-callable
+Python functions. Six local suites and six clean wheel smokes pass. The corrected
+[Oh My Pi paired comparison](OMP_PLUGIN_EVAL.md#compact-tool-paired-result)
+completed on five authored retrieval questions. [TASKS.md](TASKS.md) contains the full
+suggestion register and study history.
 [RESEARCH_NOTES.md](RESEARCH_NOTES.md) preserves the detailed sibling-project and
 Syntra research. Numbered areas below are broader gates, not permission to resume
 compact-ID tuning or add routing before the current experiment is audited.
@@ -26,7 +30,7 @@ over every other harness remain unproven goals, not product guarantees.
 |---|---|---|
 | Standalone research and coding loops | Implemented, experimental | Reliable outcomes on larger, independent tasks |
 | Pi/Oh My Pi plugins and MCP retrieval | Implemented; native plugin checks recorded | Matched end-to-end host workflows; plugins do not replace host history |
-| Budgets, source versions, overlap suppression and candidate verification | Implemented with regression coverage | Production isolation, broader failure recovery and sustained scale |
+| Budgets, source versions, overlap suppression and candidate verification | Supported CLI uses parent-owned Docker oracle and isolated adapter; six wheel smokes reject the known forgery | Broader task types, lower-level operator API safety, recovery and sustained scale |
 | Streaming semantic retrieval | Implemented; own-algorithm memory ablation recorded | Real-model and large-corpus end-to-end economics |
 | Combined `advance` action | Implemented; scripted savings and live smoke recorded | Repeated live quality/cost advantage, not just fewer scripted calls |
 | Optional decision excerpts | Implemented, off by default | Their added context must earn a quality or total-cost benefit |

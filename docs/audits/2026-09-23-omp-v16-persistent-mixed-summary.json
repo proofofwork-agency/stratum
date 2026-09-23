@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "v16_five_turn_persistent_session_summary",
+  "protocol": "2026-09-23-omp-v16-persistent-mixed-protocol.json",
+  "results": "2026-09-23-omp-v16-persistent-mixed-results.json",
+  "arms": {
+    "off": {
+      "turns": 5,
+      "passed": 5,
+      "cumulative_passed": true,
+      "usage": {
+        "input": 9472,
+        "output": 1574,
+        "cacheRead": 143488,
+        "cacheWrite": 0,
+        "totalTokens": 154534,
+        "estimated_cost_usd": 0.0065124399999999995,
+        "provider_turns": 27
+      },
+      "elapsed_seconds": 123.137,
+      "tool_calls": 24
+    },
+    "on": {
+      "turns": 5,
+      "passed": 5,
+      "cumulative_passed": true,
+      "usage": {
+        "input": 13627,
+        "output": 2158,
+        "cacheRead": 26880,
+        "cacheWrite": 0,
+        "totalTokens": 42665,
+        "estimated_cost_usd": 0.00392945,
+        "provider_turns": 21
+      },
+      "elapsed_seconds": 133.539,
+      "tool_calls": 18
+    }
+  },
+  "savings_percent": {
+    "logical_tokens": 72.39,
+    "cache_read_tokens": 81.27,
+    "uncached_input_output_tokens": -42.9,
+    "estimated_cost": 39.66,
+    "elapsed_time": -8.45
+  },
+  "limits": "Five previously unused easy/medium single-file fixture edits in one evolving repository. The Stratum arm uses a fresh context per turn and an exact-file parent Docker oracle; OMP uses one persistent RPC context with read/bash/edit/write. Logical token totals include cache reads. Negative savings denote an increase. This is not a representative project-wide workload."
+}

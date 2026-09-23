@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "v14_utils_development_reuse",
+  "reused_fixture": true,
+  "v14": {
+    "passed": true,
+    "tokens": 6777,
+    "seconds": 26.259,
+    "provider_turns": 2,
+    "tool_calls": [
+      "source_edit",
+      "source_edit"
+    ]
+  },
+  "paired_reference": {
+    "omp": {
+      "passed": true,
+      "tokens": 17832,
+      "seconds": 16.515
+    },
+    "stratum": {
+      "passed": true,
+      "tokens": 7427,
+      "seconds": 28.25
+    }
+  },
+  "scope": "Development replay after the paired holdout; not independent or pooled with the original comparison."
+}

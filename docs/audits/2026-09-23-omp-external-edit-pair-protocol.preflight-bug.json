@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "kind": "external_omp_edit_precision_paired",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "archive_sha256": "50cff5a60072d57e3d4443bfe8b1281d6d7d6d37cffb7a263511a7d53c303644",
+  "wheel_sha256": "36a70d233a43d7d98dbb1605fcc4e86149c1e512f042ea521aa5bd004a239a9d",
+  "product_script_sha256": "b38e875e16eab4af9cfe5aee3754725f402f3a1702dc7f6017f392522721f2e8",
+  "runner_sha256": "e60cc0d17f6ebb765c6058c5fb940ccd98b683109be504fcf6c9b15f31b369ed",
+  "system_off": "Edit the requested TypeScript source to satisfy the user's exact edit instructions. Inspect the file, make the complete change, and finish briefly. Change only the named source file.",
+  "task_ids": [
+    "identifier-identifier-multi-edit-003",
+    "identifier-identifier-multi-edit-008",
+    "structural-swap-if-else-003",
+    "structural-wrap-redundant-if-004",
+    "structural-move-distant-block-005",
+    "structural-remove-case-label-008",
+    "multi-composite-multi-edit-007",
+    "multi-composite-multi-edit-016"
+  ],
+  "order": [
+    [
+      "identifier-identifier-multi-edit-003",
+      "off"
+    ],
+    [
+      "identifier-identifier-multi-edit-003",
+      "on"
+    ],
+    [
+      "identifier-identifier-multi-edit-008",
+      "on"
+    ],
+    [
+      "identifier-identifier-multi-edit-008",
+      "off"
+    ],
+    [
+      "structural-swap-if-else-003",
+      "off"
+    ],
+    [
+      "structural-swap-if-else-003",
+      "on"
+    ],
+    [
+      "structural-wrap-redundant-if-004",
+      "on"
+    ],
+    [
+      "structural-wrap-redundant-if-004",
+      "off"
+    ],
+    [
+      "structural-move-distant-block-005",
+      "off"
+    ],
+    [
+      "structural-move-distant-block-005",
+      "on"
+    ],
+    [
+      "structural-remove-case-label-008",
+      "on"
+    ],
+    [
+      "structural-remove-case-label-008",
+      "off"
+    ],
+    [
+      "multi-composite-multi-edit-007",
+      "off"
+    ],
+    [
+      "multi-composite-multi-edit-007",
+      "on"
+    ],
+    [
+      "multi-composite-multi-edit-016",
+      "on"
+    ],
+    [
+      "multi-composite-multi-edit-016",
+      "off"
+    ]
+  ],
+  "task_manifest": [
+    {
+      "id": "identifier-identifier-multi-edit-003",
+      "difficulty": "hard",
+      "mutation": "identifier-multi-edit",
+      "source": "config.ts",
+      "input_sha256": "5a47b9d22927e009ed1b828f122aedf46672b508abb3248c83ca6e8eef5af78d",
+      "expected_sha256": "24d707d54b97e8e33d85e57a981604c8f252067f779dd022a6eba66e1444abfb",
+      "input_bytes": 20016,
+      "input_lines": 614,
+      "prompt_sha256": "7263d6cd73dc6711f11b5bf17938c531c874fd00f9815efcfb430c1d6d4aa91d"
+    },
+    {
+      "id": "identifier-identifier-multi-edit-008",
+      "difficulty": "nightmare",
+      "mutation": "identifier-multi-edit",
+      "source": "model-resolver.ts",
+      "input_sha256": "cc193088b075da0e6d3b52e837d4c37ac1ade309a126423d0197d57c3671fc09",
+      "expected_sha256": "5f44d35f9aa24d36283b33520495d1b1b09fe4d7f696d48dcfec24ec6031e695",
+      "input_bytes": 25757,
+      "input_lines": 770,
+      "prompt_sha256": "661e3ca95d7e96f44cacacec102969de07e6c0f187d7b56a6ec0705c09458cf9"
+    },
+    {
+      "id": "structural-swap-if-else-003",
+      "difficulty": "hard",
+      "mutation": "swap-if-else",
+      "source": "write.ts",
+      "input_sha256": "b2f9fc496d458280c4b36dcc9025ce68265bd8f85482f64e957d94b3030f22be",
+      "expected_sha256": "5d3f8d8aaf8ac2c84e4b1a64277448d53a7411967f98dc38d42e8b671a0426e7",
+      "input_bytes": 10251,
+      "input_lines": 290,
+      "prompt_sha256": "cdb595be7d400e11afa2eb69d0708671eec39eb6f75fda8ee90c33c58fde774a"
+    },
+    {
+      "id": "structural-wrap-redundant-if-004",
+      "difficulty": "nightmare",
+      "mutation": "wrap-redundant-if",
+      "source": "nodejs.ts",
+      "input_sha256": "1851eec1ed76323b5257c3a2d3fe0e2eff4257bfcc999c9dabe608ebf9e12300",
+      "expected_sha256": "9b278650c8d2d08f054080fdf8ed41d9517c5fbfb34bc74f3402384026036b7d",
+      "input_bytes": 22325,
+      "input_lines": 719,
+      "prompt_sha256": "fbebf52af7ad50fbc26ea8b019fbf8b74b70bdd7cee7b6bfed0423bb8dc170dd"
+    },
+    {
+      "id": "structural-move-distant-block-005",
+      "difficulty": "hard",
+      "mutation": "move-distant-block",
+      "source": "keybindings.ts",
+      "input_sha256": "b7da066f03891a0caf721034522603d6041d043c033b505674bc04385f63527d",
+      "expected_sha256": "d304326891d8b2b29fc4c33bc7a8930bce22f4de878bea67147edd421b7812ea",
+      "input_bytes": 11940,
+      "input_lines": 372,
+      "prompt_sha256": "f1c2c6176e7185dce6e1bd5b24ce07689f50019d5fb1dcfabaabadab1d8ab119"
+    },
+    {
+      "id": "structural-remove-case-label-008",
+      "difficulty": "nightmare",
+      "mutation": "remove-case-label",
+      "source": "session-materialized.ts",
+      "input_sha256": "791997abed779cefbb172b71c997dac0a07d19d528e8f09e5c1a09a1d77e301a",
+      "expected_sha256": "a038efb292a03b0974c08361b98d821865b7f7299f7dac5fe6d67de9151f5979",
+      "input_bytes": 11603,
+      "input_lines": 385,
+      "prompt_sha256": "1d417d10d5cbb1a3572105daf279b5d5bfe497bbb5067f35dfe233e841c0e50a"
+    },
+    {
+      "id": "multi-composite-multi-edit-007",
+      "difficulty": "hard",
+      "mutation": "composite-multi-edit",
+      "source": "index.ts",
+      "input_sha256": "6dc64b6ccd82e993ffdd353f787401e4f084759ff9f22853e6507d0c16248a74",
+      "expected_sha256": "d8921ec82f212fde33d0a33e98c549853e21a1df324e90b8d733104cd820cd30",
+      "input_bytes": 17796,
+      "input_lines": 497,
+      "prompt_sha256": "d0a9f52a4eacac38a4e80977a07aaa6576c9b38fb203609d0d97c377ae9a47e7"
+    },
+    {
+      "id": "multi-composite-multi-edit-016",
+      "difficulty": "nightmare",
+      "mutation": "composite-multi-edit",
+      "source": "terminal.ts",
+      "input_sha256": "87d68d63608cac3d83e3989ea6b0ac03ec4de77206280081f1a337156e167b2a",
+      "expected_sha256": "2d560253f0bd1a3cc2b1106f6d7c8660a0ecff2a7e0fc6ff3b835375481c9e49",
+      "input_bytes": 18522,
+      "input_lines": 541,
+      "prompt_sha256": "0650cb648dc4438dacd01d3c7abbea740634d8f7d89560c7c2e003ae83adb83b"
+    }
+  ],
+  "on": "Installed Stratum wheel guarded OMP SDK agent, external parent Docker exact-file oracle, at most two rounds",
+  "off": "Full OMP 18.2.9 CLI, read/bash/edit/write, same model and task prompt, 3-minute limit",
+  "grading": "Exact final file bytes match the external fixture expected output; no changed/extra files.",
+  "meter": "Sum all assistant message_end totalTokens including cache reads; also report input, output, cache, cost, provider turns and wall time.",
+  "scope": "Eight external OMP-authored single-file edit precision fixtures, 200+ lines; not representative long repository sessions."
+}

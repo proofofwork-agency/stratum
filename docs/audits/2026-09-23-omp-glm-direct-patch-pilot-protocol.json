@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "glm_direct_full_file_patch_development",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "omp_version": "18.2.9",
+  "ids": [
+    "py-clamp-control",
+    "py-invoice",
+    "py-config-merge",
+    "py-window-decoy",
+    "py-cursor",
+    "py-retry-policy",
+    "ts-headers",
+    "ts-route-match"
+  ],
+  "system": "You are a source patch generator. Do not use tools. Return one JSON object only: {\"files\":{\"relative_file_name\":\"complete replacement source\"}}. Include every file that must change and no unchanged files. Keep exports and run(x).",
+  "task_hashes": {
+    "py-clamp-control": "db4efe4cfa1daa2f982f51773afb0bff4ab4f77430be70ac9762b708f1071e3d",
+    "py-invoice": "40c861688da79d60b130eb2ad38403dbeeaf9ee7d680746183e3a5b448c459f8",
+    "py-config-merge": "67f95c64c4a457eda669948430490e378437ab9c711a0a406a4016d724f8bf82",
+    "py-window-decoy": "c3a5bec32d26b51131989f89df810978425d58722612af4d4046ac7a67d3f3f5",
+    "py-cursor": "55156e32abe1a140f1c3e7fa6e286250d3b97476be2772461325b56be3c20c77",
+    "py-retry-policy": "9d79ffebfefbde92b650a81a11c349ab75b41d3d7005344986612eb12363e735",
+    "ts-headers": "554034f3e32a74372c2bf778fcf79d9b11a5fde4128742657a2a9db8697308a5",
+    "ts-route-match": "3c71cc6960019477a95fbf4747c62c8682faaa15efe3cec0cabeb66fb47bc88e"
+  },
+  "prompt": "Objective and all original task files in JSON. No tool calls. Return complete replacements.",
+  "grading": "Parent-owned heldout cases, exact writable path check; no verifier feedback to model.",
+  "status": "Development pilot, not paired randomised validation."
+}

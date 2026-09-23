@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "reused_task_development",
+  "script_sha256": "268bc890620d49a99435fc7b2182ff9fb26dd33fe3c97eea18014beee08afcdf",
+  "helper_sha256": "55f87e6fc9d617124361296971a5604911b75c9c732916190024897ac943b930",
+  "rows": [
+    {
+      "task": "theme-duplicate",
+      "passed": true,
+      "tokens": 2892,
+      "cost": 0.00038329,
+      "seconds": 11.162,
+      "tools": [
+        "source_remove_duplicate"
+      ],
+      "model_valid": true,
+      "exit_code": 0
+    },
+    {
+      "task": "registry-go-duplicate",
+      "passed": true,
+      "tokens": 2909,
+      "cost": 0.00027622,
+      "seconds": 11.115,
+      "tools": [
+        "source_remove_duplicate"
+      ],
+      "model_valid": true,
+      "exit_code": 0
+    },
+    {
+      "task": "socket-ts-duplicate",
+      "passed": true,
+      "tokens": 2907,
+      "cost": 0.00021693,
+      "seconds": 10.778,
+      "tools": [
+        "source_remove_duplicate"
+      ],
+      "model_valid": true,
+      "exit_code": 0
+    }
+  ]
+}

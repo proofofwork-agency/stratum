@@ -1,0 +1,266 @@
+{
+ "off": {
+  "input": 9472,
+  "output": 1574,
+  "cacheRead": 143488,
+  "cacheWrite": 0,
+  "totalTokens": 154534,
+  "uncached_in_plus_out": 11046,
+  "cost": 0.006512,
+  "calls": 27,
+  "peak_ctx": 8574,
+  "mean_ctx": 5665.2,
+  "total_mismatch": 0,
+  "extra_usage_fields": [
+   "reasoningTokens"
+  ],
+  "passed_rows": 5,
+  "sum_elapsed": 123.137,
+  "row_tokens": 154534,
+  "row_tools": 24,
+  "cumulative_last": true
+ },
+ "on": {
+  "input": 13627,
+  "output": 2158,
+  "cacheRead": 26880,
+  "cacheWrite": 0,
+  "totalTokens": 42665,
+  "uncached_in_plus_out": 15785,
+  "cost": 0.003929,
+  "calls": 21,
+  "peak_ctx": 3567,
+  "mean_ctx": 1928.9,
+  "total_mismatch": 0,
+  "extra_usage_fields": [
+   "reasoningTokens"
+  ],
+  "passed_rows": 5,
+  "sum_elapsed": 133.539,
+  "row_tokens": 42665,
+  "row_tools": 18,
+  "cumulative_last": true
+ }
+}
+{
+ "off": [
+  {
+   "turn": 1,
+   "tokens": 13905,
+   "calls": 4,
+   "tools": [
+    "bash",
+    "read",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 3647
+  },
+  {
+   "turn": 2,
+   "tokens": 47639,
+   "calls": 10,
+   "tools": [
+    "bash",
+    "read",
+    "read",
+    "read",
+    "read",
+    "read",
+    "bash",
+    "bash",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 5622
+  },
+  {
+   "turn": 3,
+   "tokens": 24557,
+   "calls": 4,
+   "tools": [
+    "bash",
+    "read",
+    "edit",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 6426
+  },
+  {
+   "turn": 4,
+   "tokens": 35915,
+   "calls": 5,
+   "tools": [
+    "bash",
+    "read",
+    "read",
+    "edit",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 7550
+  },
+  {
+   "turn": 5,
+   "tokens": 32518,
+   "calls": 4,
+   "tools": [
+    "bash",
+    "read",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 8574
+  }
+ ],
+ "on": [
+  {
+   "turn": 1,
+   "tokens": 2894,
+   "calls": 2,
+   "event_files": 1,
+   "status": "verified_candidate",
+   "rounds": 1,
+   "round_usage_tokens": 2894,
+   "model_tokens_field": 2894,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 1465,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  },
+  {
+   "turn": 2,
+   "tokens": 14726,
+   "calls": 6,
+   "event_files": 1,
+   "status": "verified_candidate",
+   "rounds": 1,
+   "round_usage_tokens": 14726,
+   "model_tokens_field": 14726,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 3567,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  },
+  {
+   "turn": 3,
+   "tokens": 9721,
+   "calls": 5,
+   "event_files": 1,
+   "status": "verified_candidate",
+   "rounds": 1,
+   "round_usage_tokens": 9721,
+   "model_tokens_field": 9721,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 2303,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  },
+  {
+   "turn": 4,
+   "tokens": 10948,
+   "calls": 5,
+   "event_files": 1,
+   "status": "verified_candidate",
+   "rounds": 1,
+   "round_usage_tokens": 10948,
+   "model_tokens_field": 10948,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 2742,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  },
+  {
+   "turn": 5,
+   "tokens": 4376,
+   "calls": 3,
+   "event_files": 1,
+   "status": "verified_candidate",
+   "rounds": 1,
+   "round_usage_tokens": 4376,
+   "model_tokens_field": 4376,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 1572,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  }
+ ]
+}
+totalTokens 154534 42665 -72.39
+cost 0.006512 0.003929 -39.67
+sum_elapsed 123.137 133.539 8.45
+uncached_in_plus_out 11046 15785 42.9
+cacheRead 143488 26880 -81.27
+peak_ctx 8574 3567 -58.4
+mean_ctx 5665.2 1928.9 -65.95
+calls 27 21 -22.22
+per-turn time diffs on-off: [13.7, -3.8, 22.0, -8.7, -12.8] sign p 1.0 wilcoxon (0.8125, 9.0)
+per-turn token diffs on-off: [-11011, -32913, -14836, -24967, -28142] sign p 0.0625 wilcoxon (0.0625, 0)
+REGRADE final repo off /var/folders/86/ttb_ll0s2h7dvx62qjf758km0000gn/T/stratum-persistent-off-mmcqhqik 5 / 5 {'custom-footer.ts': True, 'chat-simple.ts': True, 'select-list.ts': True, 'server.ts': True, 'message-renderer.ts': True}
+REGRADE final repo on /var/folders/86/ttb_ll0s2h7dvx62qjf758km0000gn/T/stratum-persistent-on-a4l9m7pl 5 / 5 {'custom-footer.ts': True, 'chat-simple.ts': True, 'select-list.ts': True, 'server.ts': True, 'message-renderer.ts': True}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "guarded_sdk_tools_development",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "tasks": [
+    "py-ranked-topk",
+    "py-nested-redact",
+    "py-run-lengths",
+    "py-sliding-sums",
+    "py-ipv4-number",
+    "py-range-expression"
+  ],
+  "task_sha256": "4a8e0b1274855799d7821f748d1c762fce39d5b186acecaf9aa776ec36cf8778",
+  "transport_sha256": "04e33b38cd634daa3c678132eb3736d419b7b69c8056f3cbe993925d85f4b849",
+  "tools": [
+    "source_read",
+    "source_search",
+    "source_edit"
+  ],
+  "grading": "Parent-owned hidden cases and exact writable-file manifest; all attempts retained.",
+  "limits": "Previously used authored six-task development set. First task was smoked with this transport before protocol freeze; previous failed Zod attempts retained separately. Baseline is earlier full OMP run, not contemporaneous."
+}

@@ -1,0 +1,24 @@
+{
+  "kind": "reused_task_development",
+  "task": "structural-duplicate-block-003",
+  "script_sha256": "cf19f84b290cc78d08a77573c93ba7fc840429d3faf5f1e3da1a8d46d1912750",
+  "helper_sha256": "dd3190b82bd36cc34bcd2bdb51b092645d3704efee1e9f912a07cfdf0603e318",
+  "passed": true,
+  "usage": {
+    "input": 3030,
+    "output": 278,
+    "cacheRead": 4160,
+    "cacheWrite": 0,
+    "totalTokens": 7468,
+    "estimated_cost_usd": 0.0007183,
+    "provider_turns": 4
+  },
+  "tool_calls": [
+    "source_search",
+    "source_excerpt",
+    "source_remove_duplicate"
+  ],
+  "elapsed_seconds": 22.796,
+  "exit_code": 0,
+  "model_valid": true
+}

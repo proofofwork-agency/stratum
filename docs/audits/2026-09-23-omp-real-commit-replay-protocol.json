@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "kind": "real_omp_bugfix_commit_replay",
+  "runner_sha256": "a2ce0b3befba966c19811c8deb08f3b5a7d190b39bf087c151ee51f2b2d8d308",
+  "wheel_sha256": "b0cc0e03906495604c34661a5efb6cae4596e54114175aee1b90610b101f6464",
+  "product_script_sha256": "b11e1fd7142052f779ed0a7e44f6ca58f2a6f5a9a5a5a69cec9786c8041993f0",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "order": [
+    [
+      "find-read-only",
+      "omp"
+    ],
+    [
+      "find-read-only",
+      "stratum"
+    ],
+    [
+      "account-pool-bom",
+      "omp"
+    ],
+    [
+      "account-pool-bom",
+      "stratum"
+    ],
+    [
+      "session-tail-assistant",
+      "omp"
+    ],
+    [
+      "session-tail-assistant",
+      "stratum"
+    ],
+    [
+      "lsp-abort-and-local-stdin",
+      "omp"
+    ],
+    [
+      "lsp-abort-and-local-stdin",
+      "stratum"
+    ]
+  ],
+  "tasks": [
+    {
+      "id": "find-read-only",
+      "commit": "d716bcf60ab0a2e7ece1fdf382c0d143fef1f307",
+      "paths": [
+        "packages/coding-agent/src/task/read-only-policy.ts"
+      ],
+      "objective_sha256": "93639426e8d752d6e3120cd9097f2c0cc190ce1b8208d9edec742d18d40f9db9",
+      "initial_manifest": {
+        "packages/coding-agent/src/task/read-only-policy.ts": "bc8cb2dc27008bfcaba1c3f4cafed0e41dec5a451797c0084477260b0e90d8c3"
+      },
+      "expected_manifest": {
+        "packages/coding-agent/src/task/read-only-policy.ts": "cf9d9b49c24069b3601b5ca96848d90149a5534b874c1dde781abc0308502b29"
+      },
+      "plan_sha256": "36d9f06bd940407e55ee8e666aaaec8c210d66ad2db441d64966022106e48fed",
+      "preflight": {
+        "before": false,
+        "after": true
+      }
+    },
+    {
+      "id": "account-pool-bom",
+      "commit": "e705eb1aef3118073e8c43a18809f51fa9efaf81",
+      "paths": [
+        "packages/ai/src/auth-broker/discover.ts"
+      ],
+      "objective_sha256": "93a35ec552788950e37a6d524c94b81d487d280b38745fd1a6fb64ddbef45095",
+      "initial_manifest": {
+        "packages/ai/src/auth-broker/discover.ts": "74aaf8bb207abbb777c78deba5a012ea1147ad4245ac9e04d2f59e47fee04f41"
+      },
+      "expected_manifest": {
+        "packages/ai/src/auth-broker/discover.ts": "666f7daeff4b1e2c875d6681913f286e20efd5f9d6678bda35d6bf0a27ea39f4"
+      },
+      "plan_sha256": "16e4e413078129fe90d6308de2f94d106cf3f38c22c2dedf44b8fcb18dd317dd",
+      "preflight": {
+        "before": false,
+        "after": true
+      }
+    },
+    {
+      "id": "session-tail-assistant",
+      "commit": "6d3857fda56f7283044d5fb1dc5eb594fe0937a4",
+      "paths": [
+        "packages/coding-agent/src/session/session-listing.ts"
+      ],
+      "objective_sha256": "a4526e69cb5e6ca4750d728e6e0fa9ac774dd30b0126b2494ac3df80ec9da51d",
+      "initial_manifest": {
+        "packages/coding-agent/src/session/session-listing.ts": "d3fb8430de9579d20910a0025528faca30830f881db5de58f971e74bd3528045"
+      },
+      "expected_manifest": {
+        "packages/coding-agent/src/session/session-listing.ts": "0835b4f9ca4eee0fc430530b7fd92d3dd4ad0d6bcdf9383301f4174762213725"
+      },
+      "plan_sha256": "8135ad1096eac3162da0666cacc43df057540d571174467b41b6fddc4a7fd869",
+      "preflight": {
+        "before": false,
+        "after": true
+      }
+    },
+    {
+      "id": "lsp-abort-and-local-stdin",
+      "commit": "3cba6a2e7cd5b4a5ddc08ae76d6bba1375fbebaf",
+      "paths": [
+        "packages/coding-agent/src/lsp/client.ts",
+        "packages/metaharness/agent/omp_local.py"
+      ],
+      "objective_sha256": "b6bece9b6d2a0e600f2e70d024534663abb1bf4a583d1787947f8dcc2ed48d99",
+      "initial_manifest": {
+        "packages/metaharness/agent/omp_local.py": "a7103395abd30e75427d20e8dcbb6dc6c5a85757fc2d8e127bbf1fabe1e3f4d9",
+        "packages/coding-agent/src/lsp/client.ts": "8e0b7a057fc8880cafd3a3df74ff32fce47fe7a9a368b90d4a349cbe0fcce91d"
+      },
+      "expected_manifest": {
+        "packages/metaharness/agent/omp_local.py": "8919afc1c78a858b55339fd4fc4fd1a1fc7472368baec08a8c6850981547ce90",
+        "packages/coding-agent/src/lsp/client.ts": "4758209a47d54ef0d121d130766c20cd64ddc2af127edbc0c8a5af0d8dc8e31b"
+      },
+      "plan_sha256": "46686fe0df8d0b5cd221c4db59e6689da4fd4fed3301513321194c13a9fa1f87",
+      "preflight": {
+        "before": false,
+        "after": true
+      }
+    }
+  ],
+  "grading": "Exact changed-file bytes from the historical commit and no extra files. Alternative behaviorally correct patches can fail this strict grade and must be reported separately without changing it.",
+  "scope": "Four real historical bugfixes replayed from parent-commit source snapshots; isolated source subsets, not full repository execution or global workload."
+}

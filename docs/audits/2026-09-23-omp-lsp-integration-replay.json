@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "historical_lsp_integration_replay",
+  "commit": "3cba6a2e7cd5b4a5ddc08ae76d6bba1375fbebaf",
+  "test": "bun test packages/coding-agent/test/tools/lsp-regressions.test.ts",
+  "historical_after_commit_baseline": {"passed": 122, "failed": 0},
+  "omp_candidate": {"passed": 122, "failed": 0, "seconds": 5.04},
+  "stratum_v13e_candidate": {
+    "passed": 120,
+    "failed": 2,
+    "unhandled_errors": 1,
+    "seconds": 10.044,
+    "failed_cases": [
+      "does not tear down when a caller aborts before its queued write reaches flush",
+      "bounds a wedged notification flush on the caller signal and tears down the client"
+    ],
+    "cause_observed": "The candidate's abort race resolves instead of rejecting on caller abort."
+  },
+  "experimental_v16_candidate": {"passed": 122, "failed": 0, "seconds": 5.028},
+  "method": "Archive the historical after-commit repository, install dependencies via a symlink to the separate OMP checkout, then overlay only each generated client.ts candidate and run the complete LSP regression file. Restore the original after-commit client.ts after each test.",
+  "limits": "Only the TypeScript LSP file was exercised; the paired Python stdin file was not behavior tested. v16 is a reused development task, not an independent holdout or a promoted product route. The original byte-exact grade remains unchanged.",
+  "raw_logs": ".stratum/omp-lsp-integration/{baseline,omp,stratum,v16}.log"
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "platform": "macos",
+  "python": "3.11",
+  "exit_code": 0,
+  "tests": 194,
+  "seconds": 42.466,
+  "skipped": 0,
+  "passed": true,
+  "output_tail": "----------------------------------------------------------------------\nRan 194 tests in 42.466s\n\nOK\n"
+}

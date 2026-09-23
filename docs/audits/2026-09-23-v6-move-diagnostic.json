@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "reused_task_diagnostic",
+  "row": {
+    "task": "structural-move-distant-block-001",
+    "arm": "on",
+    "success": true,
+    "exit_code": 0,
+    "status": "verified_candidate",
+    "model_valid": true,
+    "grade": {
+      "passed": true,
+      "actual_manifest": {
+        "13-session-runtime.ts": "fa17c379f0b2009c4c47635a8da9e562f446105e8e277c1c3608ae2683dcd998"
+      },
+      "expected_manifest": {
+        "13-session-runtime.ts": "fa17c379f0b2009c4c47635a8da9e562f446105e8e277c1c3608ae2683dcd998"
+      }
+    },
+    "usage": {
+      "input": 3255,
+      "output": 376,
+      "cacheRead": 4928,
+      "cacheWrite": 0,
+      "totalTokens": 8559,
+      "estimated_cost_usd": 0.00082409,
+      "provider_turns": 5
+    },
+    "tool_calls": [
+      "source_search",
+      "source_excerpt",
+      "source_edit",
+      "source_edit"
+    ],
+    "elapsed_seconds": 27.409,
+    "raw": [
+      ".stratum/v6-move-diagnostic/structural-move-distant-block-001/on/coding-runs/7cf1c9b61e5e52dbf43d47eef5b97ca8b1e1fc58ae2731c3dbee1dbfdf6e21a0/agent-events-1.jsonl"
+    ],
+    "state": ".stratum/v6-move-diagnostic/structural-move-distant-block-001/on/stdout.json"
+  }
+}

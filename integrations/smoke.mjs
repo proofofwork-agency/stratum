@@ -1,5 +1,5 @@
 // Real native extension loaders + real Python subprocess; no model/provider call.
-// Run: node smoke.mjs pi | bun smoke.mjs omp /absolute/path/to/installed/package
+// Run: node smoke.mjs pi | bun smoke.mjs omp /absolute/path/to/installed/package [prefetch]
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, rmSync, readFileSync } from "node:fs";
@@ -25,7 +25,8 @@ try {
   const pkg = mode === "pi" ? resolve(here, "node_modules/@earendil-works/pi-coding-agent") : resolve(process.argv[3]);
   const loaderPath = mode === "pi" ? "dist/core/extensions/loader.js" : "src/extensibility/extensions/loader.ts";
   const { loadExtensions } = await import(pathToFileURL(resolve(pkg, loaderPath)).href);
-  const loaded = await loadExtensions([resolve(here, `${mode}.ts`)], root);
+  const variant = mode === "omp" && process.argv[4] === "prefetch" ? "omp-prefetch" : mode;
+  const loaded = await loadExtensions([resolve(here, `${variant}.ts`)], root);
   assert.deepEqual(loaded.errors, []);
   assert.equal(loaded.extensions.length, 1);
   const tools = loaded.extensions[0].tools;
@@ -35,7 +36,7 @@ try {
     assert.ok(definition.parameters);
     return mode === "pi"
       ? definition.execute("smoke-call", params, signal, undefined, {})
-      : definition.execute("smoke-call", params, undefined, {}, signal);
+      : definition.execute("smoke-call", params, signal, undefined, {});
   };
   const result = await call("stratum_research", { query: "amber_token", budget: 3500 });
   assert.ok(Buffer.byteLength(result.content[0].text) <= 3500);
@@ -44,6 +45,12 @@ try {
   const ref = request.evidence[0].ref;
   const expanded = await call("stratum_expand", { ref });
   assert.match(JSON.parse(expanded.content[0].text).text, /amber_token/);
+  if (mode === "omp") {
+    const found = await call("stratum_locate", { scope: "smoke", path: "example.py", literal: "accepted" });
+    assert.equal(JSON.parse(found.content[0].text).matches, 1);
+    await assert.rejects(call("stratum_locate", { scope: "different-scope", path: "example.py", literal: "accepted" }), /Scope/);
+    await assert.rejects(call("stratum_locate", { scope: "smoke", path: "../example.py", literal: "accepted" }), /Path/);
+  }
   await assert.rejects(call("stratum_research", { query: "amber_token", budget: 4001 }), /Budget/);
   const controller = new AbortController();
   controller.abort();
@@ -56,9 +63,12 @@ try {
   await assert.rejects(invoke("expand", { ref }, undefined, restricted), /outside configured scopes/);
   writeFileSync(resolve(root, "example.py"), "def amber_token(value):\n    return value == 'changed'\n");
   await assert.rejects(call("stratum_expand", { ref }), /stale/);
+  if (mode === "omp") {
+    await assert.rejects(call("stratum_locate", { scope: "smoke", path: "example.py", literal: "changed" }), /changed/);
+  }
   const fresh = await call("stratum_research", { query: "amber_token" });
   assert.match(fresh.content[0].text, /changed/);
-  console.log(JSON.stringify({ harness: mode, version: JSON.parse(readFileSync(resolve(pkg, "package.json"))).version,
+  console.log(JSON.stringify({ harness: variant, version: JSON.parse(readFileSync(resolve(pkg, "package.json"))).version,
     native_loader: "passed", real_subprocess: "passed", freshness: "passed", scope_boundary: "passed",
     budget: "passed", cancellation: "passed", provider_calls: 0 }));
 } finally {

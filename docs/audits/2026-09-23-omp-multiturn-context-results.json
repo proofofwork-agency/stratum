@@ -1,0 +1,432 @@
+{
+  "rows": [
+    {
+      "turn": 1,
+      "task": "event-sink",
+      "arm": "baseline",
+      "session_id": "01a0cbba-8608-7000-9771-847e5805333c",
+      "valid_model": true,
+      "success": true,
+      "answer": "`AgentEventSink`",
+      "tools": [
+        "grep"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 5874,
+        "output": 43,
+        "cacheRead": 4800,
+        "cacheWrite": 0,
+        "totalTokens": 10717,
+        "estimated_cost_usd": 0.0010466
+      },
+      "elapsed_seconds": 8.659,
+      "exit_code": 0,
+      "raw": ".stratum/omp-multiturn-context/baseline/01-event-sink.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "turn": 1,
+      "task": "event-sink",
+      "arm": "prefetch",
+      "session_id": "01a0cbba-a7d7-7000-9d3f-4acf7929fcff",
+      "valid_model": true,
+      "success": true,
+      "answer": "AgentEventSink",
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 532,
+        "output": 5,
+        "cacheRead": 5248,
+        "cacheWrite": 0,
+        "totalTokens": 5785,
+        "estimated_cost_usd": 0.00023973999999999998
+      },
+      "elapsed_seconds": 5.303,
+      "exit_code": 0,
+      "raw": ".stratum/omp-multiturn-context/prefetch/01-event-sink.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "turn": 1,
+      "task": "event-sink",
+      "arm": "prefetch_elide",
+      "session_id": "01a0cbba-bc81-7000-b1c7-dce42341bdd7",
+      "valid_model": true,
+      "success": true,
+      "answer": "`AgentEventSink`",
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 20,
+        "output": 7,
+        "cacheRead": 5760,
+        "cacheWrite": 0,
+        "totalTokens": 5787,
+        "estimated_cost_usd": 0.00017929999999999997
+      },
+      "elapsed_seconds": 5.354,
+      "exit_code": 0,
+      "raw": ".stratum/omp-multiturn-context/prefetch_elide/01-event-sink.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "turn": 2,
+      "task": "grep-timeout",
+      "arm": "prefetch",
+      "session_id": "01a0cbba-a7d7-7000-9d3f-4acf7929fcff",
+      "valid_model": true,
+      "success": true,
+      "answer": "30_000",
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 13,
+        "output": 5,
+        "cacheRead": 5888,
+        "cacheWrite": 0,
+        "totalTokens": 5906,
+        "estimated_cost_usd": 0.00018109
+      },
+      "elapsed_seconds": 2.525,
+      "exit_code": 0,
+      "raw": ".stratum/omp-multiturn-context/prefetch/02-grep-timeout.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "turn": 2,
+      "task": "grep-timeout",
+      "arm": "prefetch_elide",
+      "session_id": "01a0cbba-bc81-7000-b1c7-dce42341bdd7",
+      "valid_model": true,
+      "success": true,
+      "answer": "30_000",
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 13,
+        "output": 5,
+        "cacheRead": 5888,
+        "cacheWrite": 0,
+        "totalTokens": 5906,
+        "estimated_cost_usd": 0.00018109
+      },
+      "elapsed_seconds": 6.107,
+      "exit_code": 0,
+      "raw": ".stratum/omp-multiturn-context/prefetch_elide/02-grep-timeout.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "turn": 2,
+      "task": "grep-timeout",
+      "arm": "baseline",
+      "session_id": "01a0cbba-8608-7000-9771-847e5805333c",
+      "valid_model": true,
+      "success": true,
+      "answer": "30_000",
+      "tools": [
+        "grep"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 339,
+        "output": 42,
+        "cacheRead": 9600,
+        "cacheWrite": 0,
+        "totalTokens": 9981,
+        "estimated_cost_usd": 0.00035985
+      },
+      "elapsed_seconds": 8.799,
+      "exit_code": 0,
+      "raw": ".stratum/omp-multiturn-context/baseline/02-grep-timeout.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "turn": 3,
+      "task": "witness-grade",
+      "arm": "prefetch_elide",
+      "session_id": "01a0cbba-bc81-7000-b1c7-dce42341bdd7",
+      "valid_model": true,
+      "success": true,
+      "answer": "`current_source_excerpt`",
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 301,
+        "output": 7,
+        "cacheRead": 5248,
+        "cacheWrite": 0,
+        "totalTokens": 5556,
+        "estimated_cost_usd": 0.00020608999999999997
+      },
+      "elapsed_seconds": 5.348,
+      "exit_code": 0,
+      "raw": ".stratum/omp-multiturn-context/prefetch_elide/03-witness-grade.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "turn": 3,
+      "task": "witness-grade",
+      "arm": "baseline",
+      "session_id": "01a0cbba-8608-7000-9771-847e5805333c",
+      "valid_model": true,
+      "success": true,
+      "answer": "`current_source_excerpt`",
+      "tools": [
+        "grep",
+        "grep",
+        "grep"
+      ],
+      "provider_turns": 4,
+      "usage": {
+        "input": 18407,
+        "output": 114,
+        "cacheRead": 37184,
+        "cacheWrite": 0,
+        "totalTokens": 55705,
+        "estimated_cost_usd": 0.00393357
+      },
+      "elapsed_seconds": 14.501,
+      "exit_code": 0,
+      "raw": ".stratum/omp-multiturn-context/baseline/03-witness-grade.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "turn": 3,
+      "task": "witness-grade",
+      "arm": "prefetch",
+      "session_id": "01a0cbba-a7d7-7000-9d3f-4acf7929fcff",
+      "valid_model": true,
+      "success": true,
+      "answer": "`current_source_excerpt`",
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 45,
+        "output": 7,
+        "cacheRead": 5504,
+        "cacheWrite": 0,
+        "totalTokens": 5556,
+        "estimated_cost_usd": 0.00017537
+      },
+      "elapsed_seconds": 5.26,
+      "exit_code": 0,
+      "raw": ".stratum/omp-multiturn-context/prefetch/03-witness-grade.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "turn": 4,
+      "task": "raw-limit",
+      "arm": "baseline",
+      "session_id": "01a0cbba-8608-7000-9771-847e5805333c",
+      "valid_model": true,
+      "success": true,
+      "answer": "DEFAULT_MAX_BYTES",
+      "tools": [
+        "grep",
+        "grep"
+      ],
+      "provider_turns": 3,
+      "usage": {
+        "input": 1732,
+        "output": 90,
+        "cacheRead": 14464,
+        "cacheWrite": 0,
+        "totalTokens": 16286,
+        "estimated_cost_usd": 0.0007387199999999999
+      },
+      "elapsed_seconds": 9.435,
+      "exit_code": 0,
+      "raw": ".stratum/omp-multiturn-context/baseline/04-raw-limit.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "turn": 4,
+      "task": "raw-limit",
+      "arm": "prefetch",
+      "session_id": "01a0cbba-a7d7-7000-9d3f-4acf7929fcff",
+      "valid_model": true,
+      "success": true,
+      "answer": "DEFAULT_MAX_BYTES",
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 30,
+        "output": 5,
+        "cacheRead": 5888,
+        "cacheWrite": 0,
+        "totalTokens": 5923,
+        "estimated_cost_usd": 0.00018364
+      },
+      "elapsed_seconds": 5.43,
+      "exit_code": 0,
+      "raw": ".stratum/omp-multiturn-context/prefetch/04-raw-limit.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "turn": 4,
+      "task": "raw-limit",
+      "arm": "prefetch_elide",
+      "session_id": "01a0cbba-bc81-7000-b1c7-dce42341bdd7",
+      "valid_model": true,
+      "success": true,
+      "answer": "`DEFAULT_MAX_BYTES`",
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 30,
+        "output": 7,
+        "cacheRead": 5888,
+        "cacheWrite": 0,
+        "totalTokens": 5925,
+        "estimated_cost_usd": 0.00018464
+      },
+      "elapsed_seconds": 2.727,
+      "exit_code": 0,
+      "raw": ".stratum/omp-multiturn-context/prefetch_elide/04-raw-limit.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "turn": 5,
+      "task": "image-estimate",
+      "arm": "prefetch",
+      "session_id": "01a0cbba-a7d7-7000-9d3f-4acf7929fcff",
+      "valid_model": true,
+      "success": true,
+      "answer": "4800",
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 16,
+        "output": 4,
+        "cacheRead": 5760,
+        "cacheWrite": 0,
+        "totalTokens": 5780,
+        "estimated_cost_usd": 0.00017719999999999997
+      },
+      "elapsed_seconds": 5.248,
+      "exit_code": 0,
+      "raw": ".stratum/omp-multiturn-context/prefetch/05-image-estimate.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "turn": 5,
+      "task": "image-estimate",
+      "arm": "prefetch_elide",
+      "session_id": "01a0cbba-bc81-7000-b1c7-dce42341bdd7",
+      "valid_model": true,
+      "success": true,
+      "answer": "4800",
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 16,
+        "output": 4,
+        "cacheRead": 5760,
+        "cacheWrite": 0,
+        "totalTokens": 5780,
+        "estimated_cost_usd": 0.00017719999999999997
+      },
+      "elapsed_seconds": 5.255,
+      "exit_code": 0,
+      "raw": ".stratum/omp-multiturn-context/prefetch_elide/05-image-estimate.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "turn": 5,
+      "task": "image-estimate",
+      "arm": "baseline",
+      "session_id": "01a0cbba-8608-7000-9771-847e5805333c",
+      "valid_model": true,
+      "success": true,
+      "answer": "4800",
+      "tools": [
+        "grep"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 273,
+        "output": 50,
+        "cacheRead": 9600,
+        "cacheWrite": 0,
+        "totalTokens": 9923,
+        "estimated_cost_usd": 0.00035394999999999996
+      },
+      "elapsed_seconds": 7.247,
+      "exit_code": 0,
+      "raw": ".stratum/omp-multiturn-context/baseline/05-image-estimate.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "turn": 6,
+      "task": "recall-first",
+      "arm": "prefetch_elide",
+      "session_id": "01a0cbba-bc81-7000-b1c7-dce42341bdd7",
+      "valid_model": true,
+      "success": false,
+      "answer": "There is no earlier turn \u2014 this is the first message in our conversation, so I did not report any type name previously.",
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 52,
+        "output": 39,
+        "cacheRead": 5248,
+        "cacheWrite": 0,
+        "totalTokens": 5339,
+        "estimated_cost_usd": 0.00018473999999999997
+      },
+      "elapsed_seconds": 5.943,
+      "exit_code": 0,
+      "raw": ".stratum/omp-multiturn-context/prefetch_elide/06-recall-first.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "turn": 6,
+      "task": "recall-first",
+      "arm": "baseline",
+      "session_id": "01a0cbba-8608-7000-9771-847e5805333c",
+      "valid_model": true,
+      "success": false,
+      "answer": "There was no earlier turn in this conversation \u2014 this is my first reply, so I never reported a type name. If you're thinking of a different session or want me to look up a type in this repo, let me know which one.",
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 40,
+        "output": 187,
+        "cacheRead": 4800,
+        "cacheWrite": 0,
+        "totalTokens": 5027,
+        "estimated_cost_usd": 0.00024349999999999996
+      },
+      "elapsed_seconds": 7.881,
+      "exit_code": 0,
+      "raw": ".stratum/omp-multiturn-context/baseline/06-recall-first.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "turn": 6,
+      "task": "recall-first",
+      "arm": "prefetch",
+      "session_id": "01a0cbba-a7d7-7000-9d3f-4acf7929fcff",
+      "valid_model": true,
+      "success": false,
+      "answer": "There's no earlier turn \u2014 this is the first message in our conversation, so I didn't previously report any type name.",
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 52,
+        "output": 39,
+        "cacheRead": 5248,
+        "cacheWrite": 0,
+        "totalTokens": 5339,
+        "estimated_cost_usd": 0.00018473999999999997
+      },
+      "elapsed_seconds": 6.055,
+      "exit_code": 0,
+      "raw": ".stratum/omp-multiturn-context/prefetch/06-recall-first.jsonl",
+      "stderr_tail": ""
+    }
+  ],
+  "protocol": "docs/audits/2026-09-23-omp-multiturn-context-protocol.json"
+}

@@ -1,0 +1,268 @@
+{
+  "protocol": "docs/audits/2026-09-23-omp-guarded-tools-pilot-protocol.json",
+  "rows": [
+    {
+      "task": "py-ranked-topk",
+      "success": true,
+      "valid_model": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "changed": [
+        "api.py"
+      ],
+      "usage": {
+        "input": 1076,
+        "output": 222,
+        "cacheRead": 1984,
+        "cacheWrite": 0,
+        "totalTokens": 3282,
+        "estimated_cost_usd": 0.00033192
+      },
+      "provider_turns": 4,
+      "tools": [
+        "source_search",
+        "source_read",
+        "source_edit"
+      ],
+      "elapsed_seconds": 22.408,
+      "exit_code": 0,
+      "stderr_tail": "",
+      "raw": ".stratum/omp-guarded-tools-pilot/py-ranked-topk/events.jsonl"
+    },
+    {
+      "task": "py-nested-redact",
+      "success": true,
+      "valid_model": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "changed": [
+        "api.py"
+      ],
+      "usage": {
+        "input": 652,
+        "output": 267,
+        "cacheRead": 2560,
+        "cacheWrite": 0,
+        "totalTokens": 3479,
+        "estimated_cost_usd": 0.00030809999999999995
+      },
+      "provider_turns": 4,
+      "tools": [
+        "source_search",
+        "source_read",
+        "source_edit"
+      ],
+      "elapsed_seconds": 30.995,
+      "exit_code": 0,
+      "stderr_tail": "",
+      "raw": ".stratum/omp-guarded-tools-pilot/py-nested-redact/events.jsonl"
+    },
+    {
+      "task": "py-run-lengths",
+      "success": true,
+      "valid_model": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "changed": [
+        "api.py"
+      ],
+      "usage": {
+        "input": 489,
+        "output": 204,
+        "cacheRead": 1792,
+        "cacheWrite": 0,
+        "totalTokens": 2485,
+        "estimated_cost_usd": 0.00022910999999999998
+      },
+      "provider_turns": 3,
+      "tools": [
+        "source_read",
+        "source_edit"
+      ],
+      "elapsed_seconds": 17.391,
+      "exit_code": 0,
+      "stderr_tail": "",
+      "raw": ".stratum/omp-guarded-tools-pilot/py-run-lengths/events.jsonl"
+    },
+    {
+      "task": "py-sliding-sums",
+      "success": true,
+      "valid_model": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "changed": [
+        "api.py"
+      ],
+      "usage": {
+        "input": 524,
+        "output": 201,
+        "cacheRead": 1792,
+        "cacheWrite": 0,
+        "totalTokens": 2517,
+        "estimated_cost_usd": 0.00023286
+      },
+      "provider_turns": 3,
+      "tools": [
+        "source_read",
+        "source_edit"
+      ],
+      "elapsed_seconds": 15.416,
+      "exit_code": 0,
+      "stderr_tail": "",
+      "raw": ".stratum/omp-guarded-tools-pilot/py-sliding-sums/events.jsonl"
+    },
+    {
+      "task": "py-ipv4-number",
+      "success": true,
+      "valid_model": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "changed": [
+        "api.py",
+        "parse.py"
+      ],
+      "usage": {
+        "input": 1623,
+        "output": 460,
+        "cacheRead": 2304,
+        "cacheWrite": 0,
+        "totalTokens": 4387,
+        "estimated_cost_usd": 0.0005425699999999999
+      },
+      "provider_turns": 4,
+      "tools": [
+        "source_read",
+        "source_read",
+        "source_edit",
+        "source_edit"
+      ],
+      "elapsed_seconds": 26.043,
+      "exit_code": 0,
+      "stderr_tail": "",
+      "raw": ".stratum/omp-guarded-tools-pilot/py-ipv4-number/events.jsonl"
+    },
+    {
+      "task": "py-range-expression",
+      "success": true,
+      "valid_model": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "changed": [
+        "api.py"
+      ],
+      "usage": {
+        "input": 738,
+        "output": 240,
+        "cacheRead": 1600,
+        "cacheWrite": 0,
+        "totalTokens": 2578,
+        "estimated_cost_usd": 0.0002787
+      },
+      "provider_turns": 3,
+      "tools": [
+        "source_read",
+        "source_edit"
+      ],
+      "elapsed_seconds": 19.157,
+      "exit_code": 0,
+      "stderr_tail": "",
+      "raw": ".stratum/omp-guarded-tools-pilot/py-range-expression/events.jsonl"
+    }
+  ]
+}

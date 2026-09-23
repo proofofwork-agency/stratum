@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "protocol": "docs/audits/2026-09-23-omp-multifile-transcript-protocol.json",
+  "rows": [
+    {
+      "arm": "off",
+      "success": true,
+      "exit_code": 0,
+      "model_valid": true,
+      "usage": {
+        "input": 5689,
+        "output": 1150,
+        "cacheRead": 25856,
+        "cacheWrite": 0,
+        "totalTokens": 32695,
+        "estimated_cost_usd": 0.00220403,
+        "provider_turns": 7
+      },
+      "tool_calls": [
+        "bash",
+        "edit",
+        "edit",
+        "edit",
+        "bash",
+        "bash",
+        "bash"
+      ],
+      "elapsed_seconds": 36.336,
+      "grade": {
+        "passed": true,
+        "cases_passed": true,
+        "protected_unchanged": true,
+        "exact_paths": true,
+        "report": ".stratum/omp-multifile-pilot/off/hidden.xml",
+        "actual_manifest": {
+          "smoke.ts": "9f58e3dd3b55459be89519ec19ae74113a2d1c9219cdac877fec69094e7e8ae6",
+          "jsonl.ts": "17bb69009df9decc6e4fccb7075d503155c49dfb9a4a3787087f1fcb0221c754",
+          "transcript-poll.ts": "5e1328e84efb5c3f0f16f47e3384f2f3bf9f8ada3e7ce8e3c7e1f4719f00b7ec"
+        }
+      },
+      "raw": ".stratum/omp-multifile-pilot/off/events.jsonl"
+    },
+    {
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "usage": {
+        "input": 3417,
+        "output": 597,
+        "cacheRead": 12736,
+        "cacheWrite": 0,
+        "totalTokens": 16750,
+        "estimated_cost_usd": 0.00119313,
+        "provider_turns": 7
+      },
+      "tool_calls": [
+        "source_read",
+        "source_read",
+        "source_edit",
+        "source_search",
+        "source_search",
+        "source_edit",
+        "source_read"
+      ],
+      "elapsed_seconds": 38.371,
+      "grade": {
+        "passed": true,
+        "cases_passed": true,
+        "protected_unchanged": true,
+        "exact_paths": true,
+        "report": ".stratum/omp-multifile-pilot/on/hidden.xml",
+        "actual_manifest": {
+          "smoke.ts": "9f58e3dd3b55459be89519ec19ae74113a2d1c9219cdac877fec69094e7e8ae6",
+          "jsonl.ts": "17bb69009df9decc6e4fccb7075d503155c49dfb9a4a3787087f1fcb0221c754",
+          "transcript-poll.ts": "65c6b94799554b9f894702392f6c1f194b33b2ac3cdca1e00c88bf49f175f9e8"
+        }
+      },
+      "state": ".stratum/omp-multifile-pilot/on/stdout.json",
+      "raw": [
+        ".stratum/omp-multifile-pilot/on/coding-runs/14dc57e565eeea29203ac28568fec0ebc50cc0e25adc371448d52f52833078f8/agent-events-1.jsonl"
+      ]
+    }
+  ]
+}

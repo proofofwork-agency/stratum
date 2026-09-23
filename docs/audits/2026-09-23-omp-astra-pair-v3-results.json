@@ -1,0 +1,255 @@
+{
+  "rows": [
+    {
+      "task": "fix-preflight",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "--pull=never --network=none --read-only",
+      "errors": [],
+      "tools": [
+        "grep",
+        "read",
+        "grep"
+      ],
+      "provider_turns": 4,
+      "usage": {
+        "input": 7059,
+        "output": 176,
+        "cacheRead": 14976,
+        "cacheWrite": 0,
+        "totalTokens": 22211,
+        "estimated_cost_usd": 0.094366
+      },
+      "elapsed_seconds": 12.783,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-pair-v3/fix-preflight-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "fix-preflight",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "--pull=never --network=none --read-only",
+      "errors": [],
+      "tools": [
+        "stratum_research"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 912,
+        "output": 63,
+        "cacheRead": 8704,
+        "cacheWrite": 0,
+        "totalTokens": 9679,
+        "estimated_cost_usd": 0.020974
+      },
+      "elapsed_seconds": 5.737,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-pair-v3/fix-preflight-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "compiler-witness",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "min(1000, budget // 4)",
+      "errors": [],
+      "tools": [
+        "stratum_research"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 5064,
+        "output": 55,
+        "cacheRead": 4352,
+        "cacheWrite": 0,
+        "totalTokens": 9471,
+        "estimated_cost_usd": 0.05774200000000001
+      },
+      "elapsed_seconds": 5.969,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-pair-v3/compiler-witness-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "compiler-witness",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "min(1000, budget // 4)",
+      "errors": [],
+      "tools": [
+        "grep"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 5053,
+        "output": 86,
+        "cacheRead": 4352,
+        "cacheWrite": 0,
+        "totalTokens": 9491,
+        "estimated_cost_usd": 0.059182000000000005
+      },
+      "elapsed_seconds": 6.457,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-pair-v3/compiler-witness-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "adapter-cwd",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "directory",
+      "errors": [],
+      "tools": [
+        "grep",
+        "read",
+        "grep"
+      ],
+      "provider_turns": 4,
+      "usage": {
+        "input": 13286,
+        "output": 190,
+        "cacheRead": 8832,
+        "cacheWrite": 0,
+        "totalTokens": 22308,
+        "estimated_cost_usd": 0.15119200000000002
+      },
+      "elapsed_seconds": 13.032,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-pair-v3/adapter-cwd-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "adapter-cwd",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "directory",
+      "errors": [],
+      "tools": [
+        "stratum_research",
+        "read",
+        "stratum_research",
+        "stratum_research"
+      ],
+      "provider_turns": 5,
+      "usage": {
+        "input": 13067,
+        "output": 173,
+        "cacheRead": 14208,
+        "cacheWrite": 0,
+        "totalTokens": 27448,
+        "estimated_cost_usd": 0.15352800000000003
+      },
+      "elapsed_seconds": 15.712,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-pair-v3/adapter-cwd-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "docker-security",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "--security-opt=no-new-privileges\n--pids-limit=64",
+      "errors": [],
+      "tools": [
+        "stratum_research"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 5044,
+        "output": 65,
+        "cacheRead": 4352,
+        "cacheWrite": 0,
+        "totalTokens": 9461,
+        "estimated_cost_usd": 0.05804200000000001
+      },
+      "elapsed_seconds": 7.864,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-pair-v3/docker-security-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "docker-security",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "`--security-opt=no-new-privileges` `--pids-limit=64`",
+      "errors": [],
+      "tools": [
+        "grep",
+        "read",
+        "grep"
+      ],
+      "provider_turns": 4,
+      "usage": {
+        "input": 6866,
+        "output": 181,
+        "cacheRead": 14976,
+        "cacheWrite": 0,
+        "totalTokens": 22023,
+        "estimated_cost_usd": 0.092686
+      },
+      "elapsed_seconds": 15.711,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-pair-v3/docker-security-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "catalog-commands",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "code, fix",
+      "errors": [],
+      "tools": [
+        "grep",
+        "read"
+      ],
+      "provider_turns": 3,
+      "usage": {
+        "input": 5994,
+        "output": 136,
+        "cacheRead": 9472,
+        "cacheWrite": 0,
+        "totalTokens": 15602,
+        "estimated_cost_usd": 0.076212
+      },
+      "elapsed_seconds": 9.482,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-pair-v3/catalog-commands-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "catalog-commands",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "code, fix",
+      "errors": [],
+      "tools": [
+        "stratum_research"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 9481,
+        "output": 54,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 9535,
+        "estimated_cost_usd": 0.09751000000000001
+      },
+      "elapsed_seconds": 5.963,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-pair-v3/catalog-commands-on.jsonl",
+      "stderr_tail": ""
+    }
+  ],
+  "protocol": "docs/audits/2026-09-23-omp-astra-pair-v3-protocol.json"
+}

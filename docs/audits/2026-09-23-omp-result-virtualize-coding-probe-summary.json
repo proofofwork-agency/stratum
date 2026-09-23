@@ -1,0 +1,41 @@
+{
+  "ordinary": {
+    "tasks": 2,
+    "passed": 2,
+    "seconds": 30.001,
+    "read_result_chars": 51513,
+    "tool_calls": 4,
+    "usage": {
+      "input": 13358,
+      "output": 209,
+      "cacheRead": 24896,
+      "cacheWrite": 0,
+      "totalTokens": 38463,
+      "estimated_cost_usd": 0.00285508,
+      "provider_turns": 6
+    }
+  },
+  "virtualized": {
+    "tasks": 2,
+    "passed": 2,
+    "seconds": 29.954,
+    "read_result_chars": 4793,
+    "tool_calls": 4,
+    "usage": {
+      "input": 3512,
+      "output": 233,
+      "cacheRead": 14848,
+      "cacheWrite": 0,
+      "totalTokens": 18593,
+      "estimated_cost_usd": 0.00108874,
+      "provider_turns": 6
+    }
+  },
+  "changes_pct": {
+    "logical_tokens": -51.66,
+    "estimated_cost": -61.87,
+    "seconds": -0.16,
+    "read_result_chars": -90.7
+  },
+  "scope": "Two authored large-file exact TypeScript edits with read required in both arms. Development mechanism proof only, not natural task frequency, broad coding quality or global outcome."
+}

@@ -1,0 +1,185 @@
+{
+  "protocol": "docs/audits/2026-09-23-omp-glm-direct-product-pilot-protocol.json",
+  "rows": [
+    {
+      "task": "py-clamp-control",
+      "status": "stalled",
+      "verified_outcome": false,
+      "success": false,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch"
+        },
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch"
+        },
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch"
+        }
+      ],
+      "rounds": 2,
+      "usage": [
+        {},
+        {}
+      ],
+      "total_tokens": 0,
+      "elapsed_seconds": 0.91,
+      "exit_code": 1,
+      "stdout": ".stratum/omp-glm-direct-product-pilot/py-clamp-control/stdout.json",
+      "stderr": ".stratum/omp-glm-direct-product-pilot/py-clamp-control/stderr.txt"
+    },
+    {
+      "task": "py-invoice",
+      "status": "stalled",
+      "verified_outcome": false,
+      "success": false,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch"
+        },
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch"
+        }
+      ],
+      "rounds": 2,
+      "usage": [
+        {},
+        {}
+      ],
+      "total_tokens": 0,
+      "elapsed_seconds": 0.864,
+      "exit_code": 1,
+      "stdout": ".stratum/omp-glm-direct-product-pilot/py-invoice/stdout.json",
+      "stderr": ".stratum/omp-glm-direct-product-pilot/py-invoice/stderr.txt"
+    },
+    {
+      "task": "py-config-merge",
+      "status": "stalled",
+      "verified_outcome": false,
+      "success": false,
+      "heldout": [
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch"
+        },
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch"
+        }
+      ],
+      "rounds": 2,
+      "usage": [
+        {},
+        {}
+      ],
+      "total_tokens": 0,
+      "elapsed_seconds": 0.926,
+      "exit_code": 1,
+      "stdout": ".stratum/omp-glm-direct-product-pilot/py-config-merge/stdout.json",
+      "stderr": ".stratum/omp-glm-direct-product-pilot/py-config-merge/stderr.txt"
+    },
+    {
+      "task": "py-window-decoy",
+      "status": "stalled",
+      "verified_outcome": false,
+      "success": false,
+      "heldout": [
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch"
+        }
+      ],
+      "rounds": 2,
+      "usage": [
+        {},
+        {}
+      ],
+      "total_tokens": 0,
+      "elapsed_seconds": 0.879,
+      "exit_code": 1,
+      "stdout": ".stratum/omp-glm-direct-product-pilot/py-window-decoy/stdout.json",
+      "stderr": ".stratum/omp-glm-direct-product-pilot/py-window-decoy/stderr.txt"
+    },
+    {
+      "task": "py-cursor",
+      "status": "stalled",
+      "verified_outcome": false,
+      "success": false,
+      "heldout": [
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch"
+        },
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch"
+        }
+      ],
+      "rounds": 2,
+      "usage": [
+        {},
+        {}
+      ],
+      "total_tokens": 0,
+      "elapsed_seconds": 0.94,
+      "exit_code": 1,
+      "stdout": ".stratum/omp-glm-direct-product-pilot/py-cursor/stdout.json",
+      "stderr": ".stratum/omp-glm-direct-product-pilot/py-cursor/stderr.txt"
+    },
+    {
+      "task": "py-retry-policy",
+      "status": "stalled",
+      "verified_outcome": false,
+      "success": false,
+      "heldout": [
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch"
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch"
+        },
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch"
+        },
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch"
+        }
+      ],
+      "rounds": 2,
+      "usage": [
+        {},
+        {}
+      ],
+      "total_tokens": 0,
+      "elapsed_seconds": 0.955,
+      "exit_code": 1,
+      "stdout": ".stratum/omp-glm-direct-product-pilot/py-retry-policy/stdout.json",
+      "stderr": ".stratum/omp-glm-direct-product-pilot/py-retry-policy/stderr.txt"
+    }
+  ]
+}

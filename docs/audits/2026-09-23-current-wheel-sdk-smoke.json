@@ -1,0 +1,17 @@
+{
+  "schema": "stratum.wheel-sdk-smoke/1",
+  "wheel_sha256": "767d65416a8b8c784a12a0f459d63efaf8210a345c4acadfb0f49b0f25afab6e",
+  "installed_python": "3.14",
+  "model": "zai/glm-5.3-flash",
+  "model_turns": 2,
+  "total_tokens": 834,
+  "tool_calls": [],
+  "raw_events": [
+    ".stratum/wheel-sdk-smoke/omp-events-1-draft.jsonl",
+    ".stratum/wheel-sdk-smoke/omp-events-1-review.jsonl"
+  ],
+  "adapter_exit_code": 0,
+  "adapter_action": "edit",
+  "adapter_edits": 1,
+  "scope": "One archived versioned source request, clean wheel install; not a paired quality benchmark"
+}

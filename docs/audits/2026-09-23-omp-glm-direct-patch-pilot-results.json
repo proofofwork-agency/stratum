@@ -1,0 +1,276 @@
+{
+  "protocol": "docs/audits/2026-09-23-omp-glm-direct-patch-pilot-protocol.json",
+  "rows": [
+    {
+      "task": "py-clamp-control",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "parse_error": "",
+      "changed": [
+        "api.py"
+      ],
+      "usage": {
+        "input": 9170,
+        "output": 54,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 9224
+      },
+      "elapsed_seconds": 7.336,
+      "provider_turns": 1,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-direct-patch-pilot/py-clamp-control/events.jsonl"
+    },
+    {
+      "task": "py-invoice",
+      "success": false,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch\nTraceback (most recent call last):\n  File \"<string>\", line 8, in <module>\n    try: answers.append({'value': run(value)})\n                                  ~~~^^^^^^^\n  File \"/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-glm-direct-patch-pilot/py-invoice/task/api.py\", line 7, in run\n    subtotal = sum(cents(i[\"price\"]) * int(i[\"quantity\"]) for i in x[\"items\"])\n  File \"/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-glm-direct-patch-pilot/py-invoice/task/api.py\", line 7, in <genexpr>\n    subtotal = sum(cents(i[\"price\"]) * int(i[\"quantity\"]) for i in x[\"items\"])\n                                           ~^^^^^^^^^^^^\nKeyError: 'quantity'\n"
+        },
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch\nTraceback (most recent call last):\n  File \"<string>\", line 8, in <module>\n    try: answers.append({'value': run(value)})\n                                  ~~~^^^^^^^\n  File \"/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-glm-direct-patch-pilot/py-invoice/task/api.py\", line 7, in run\n    subtotal = sum(cents(i[\"price\"]) * int(i[\"quantity\"]) for i in x[\"items\"])\n  File \"/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-glm-direct-patch-pilot/py-invoice/task/api.py\", line 7, in <genexpr>\n    subtotal = sum(cents(i[\"price\"]) * int(i[\"quantity\"]) for i in x[\"items\"])\n                                           ~^^^^^^^^^^^^\nKeyError: 'quantity'\n"
+        }
+      ],
+      "parse_error": "",
+      "changed": [
+        "api.py",
+        "money.py"
+      ],
+      "usage": {
+        "input": 9244,
+        "output": 234,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 9478
+      },
+      "elapsed_seconds": 9.53,
+      "provider_turns": 1,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-direct-patch-pilot/py-invoice/events.jsonl"
+    },
+    {
+      "task": "py-config-merge",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "parse_error": "",
+      "changed": [
+        "api.py",
+        "merge.py"
+      ],
+      "usage": {
+        "input": 168,
+        "output": 268,
+        "cacheRead": 9088,
+        "cacheWrite": 0,
+        "totalTokens": 9524
+      },
+      "elapsed_seconds": 9.785,
+      "provider_turns": 1,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-direct-patch-pilot/py-config-merge/events.jsonl"
+    },
+    {
+      "task": "py-window-decoy",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "parse_error": "",
+      "changed": [
+        "api.py",
+        "clock.py"
+      ],
+      "usage": {
+        "input": 191,
+        "output": 244,
+        "cacheRead": 9088,
+        "cacheWrite": 0,
+        "totalTokens": 9523
+      },
+      "elapsed_seconds": 8.882,
+      "provider_turns": 1,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-direct-patch-pilot/py-window-decoy/events.jsonl"
+    },
+    {
+      "task": "py-cursor",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "parse_error": "",
+      "changed": [
+        "api.py",
+        "page.py"
+      ],
+      "usage": {
+        "input": 165,
+        "output": 148,
+        "cacheRead": 9088,
+        "cacheWrite": 0,
+        "totalTokens": 9401
+      },
+      "elapsed_seconds": 7.784,
+      "provider_turns": 1,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-direct-patch-pilot/py-cursor/events.jsonl"
+    },
+    {
+      "task": "py-retry-policy",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "parse_error": "",
+      "changed": [
+        "api.py",
+        "policy.py"
+      ],
+      "usage": {
+        "input": 162,
+        "output": 290,
+        "cacheRead": 9088,
+        "cacheWrite": 0,
+        "totalTokens": 9540
+      },
+      "elapsed_seconds": 10.705,
+      "provider_turns": 1,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-direct-patch-pilot/py-retry-policy/events.jsonl"
+    },
+    {
+      "task": "ts-headers",
+      "success": false,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch\nTypeError: out[name].push is not a function\n    at run (file:///Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-glm-direct-patch-pilot/ts-headers/task/api.ts:8:24)\n    at file:///Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-glm-direct-patch-pilot/ts-headers/task/[eval1]:7:38\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "parse_error": "",
+      "changed": [
+        "api.ts",
+        "split.ts"
+      ],
+      "usage": {
+        "input": 172,
+        "output": 208,
+        "cacheRead": 9088,
+        "cacheWrite": 0,
+        "totalTokens": 9468
+      },
+      "elapsed_seconds": 8.353,
+      "provider_turns": 1,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-direct-patch-pilot/ts-headers/events.jsonl"
+    },
+    {
+      "task": "ts-route-match",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "parse_error": "",
+      "changed": [
+        "api.ts",
+        "segments.ts"
+      ],
+      "usage": {
+        "input": 224,
+        "output": 269,
+        "cacheRead": 9088,
+        "cacheWrite": 0,
+        "totalTokens": 9581
+      },
+      "elapsed_seconds": 8.592,
+      "provider_turns": 1,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-direct-patch-pilot/ts-route-match/events.jsonl"
+    }
+  ]
+}

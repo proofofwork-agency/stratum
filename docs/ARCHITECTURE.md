@@ -1,10 +1,9 @@
 # Stratum: evidence and execution outside the prompt
 
-Status (2026-09-21): experimental standalone coding harness. The runtime exists;
-general savings, adversarial execution safety and competitive superiority remain
-unproven. A frozen four-arm live coding experiment is paused at the user's request;
-no default has
-been changed on the strength of the offline patch-size comparison.
+Status (2026-09-23): installable standalone runtime with a locally verified
+Docker oracle CLI for JSON-callable Python functions. General savings and
+competitive superiority remain unproven. The separate 48-run `gpt-6-sol` study
+is complete; no experimental edit default passed its promotion gate.
 
 Read [the README](../README.md) for setup and the short explanation, the
 [roadmap](ROADMAP.md) for priorities and acceptance gates, and the
@@ -19,32 +18,32 @@ from experiments and planned work.
 | Coding edit contract | Exact substring replacement is the default; strict unified hunks are opt-in | Compare completed tasks, not response length |
 | Failure locations | `failure_context` / `--failure-context` is implemented, off by default | Compare on/off inside each edit-format arm; record whether usable hints actually occurred |
 | Model context | Fresh self-contained compilation per call; no raw transcript replay | Preserve this boundary; do not add a lossy summary or a cross-turn “already seen” shortcut |
-| Live experiment | Twelve frozen authored tasks, Python + TypeScript; ten multi-file, two short controls, two legacy-code distractor cases | Forty-eight planned runs, same requested model, effort, transport and limits, counterbalanced order |
+| Live experiment | Twelve frozen authored tasks, Python + TypeScript; ten multi-file, two short controls, two legacy-code distractor cases | Forty-eight completed Sol runs with complete receipts; no model mixing with incomplete V2 |
 | Experiment transport | Local OpenCode `codex-delegator` library, authenticated Codex app-server on the existing ChatGPT plan | A fresh ephemeral thread per packet; no silent fallback or model switch; not direct HTTP or billed dollars |
-| Verification | Ordinary runtime uses operator-configured argv and parsed JUnit; experiment assertions run in a parent process | Neither is an OS sandbox or a proof against malicious same-user code |
+| Verification | Supported `stratum fix`/`code` CLI requires external parent-owned catalog and Docker oracle for JSON-callable Python functions; experimental Python API still accepts operator argv | Candidate executes in a read-only restricted container, while expectations and JUnit remain in the host parent. Arbitrary operator API verifiers have no adversarial guarantee |
 | Host plugins | Pi/Oh My Pi research/expand tools and MCP | They do not replace, compact or clear host history |
-| Production readiness | Local tests and reports; no hosted CI/release assurance established here | Keep prerequisites, safety and measurement limits explicit |
+| Product readiness | Six local suites and six clean wheel smokes on macOS/Linux × Python 3.11/3.12/3.14 | Local standalone gate passes for the documented function scope; hosted CI and registry publication remain separate |
 
-**Resume state:** the study resumed on 2026-09-22 and stopped on a Codex usage
-limit (retry 2026-09-27 04:17 local). 36 rows are recorded and reconciled
-(23 valid outcomes, 13 retained transport failures); 12 rows remain. The
-interrupted in-flight run was reconciled by user decision as a retained failure
-row. See [TASKS.md](TASKS.md) for the resume procedure and the interim audit at
-[audits/2026-09-22-v2-interim-audit.json](audits/2026-09-22-v2-interim-audit.json).
+**Study state:** the prior Astra V2 study is retained at 36/48 with its
+[interim audit](audits/2026-09-22-v2-interim-audit.json). The user then required
+no further Astra calls. A new Sol study was frozen and completed at 48/48; its
+[final audit](audits/2026-09-23-factorial-sol-final.json) passed before measured
+source was changed. See [TASKS.md](TASKS.md) for the result and limits.
 
 Experiment implementation: [runner](../evals/factorial.py),
 [fixtures](../evals/factorial_cases.py), [external grader](../evals/factorial_grader.py),
 [delegate adapter](../evals/delegate_adapter.ts). Local run artifacts are
-`.stratum/factorial-live-v2/{protocol,preflight,results}.json` plus each run's
+`.stratum/factorial-live-v3-sol/{protocol,preflight,results}.json` plus each run's
 requests, responses and candidate receipts. The frozen protocol is authoritative
 for this experiment. `results.json` reports whether all runs are complete; a
-partial aggregate is not a winner. Local artifacts are not a published benchmark.
+partial aggregate is not a winner. The completed Sol protocol/results/audit are
+copied to `docs/audits/`; this authored task set is not an independent benchmark.
 
 The initial `factorial-live-v1` was stopped because the evaluation bridge treated
 the delegate library's `userMessage` lifecycle events as tool execution. Its failed
 runs, raw answers and usage are retained separately. V2 fixes that event filter,
 with a regression test, without revising the task text or acceptance cases.
-Do not pool the two versions as the same treatment or erase the setup cost.
+Do not pool V1, V2 or Sol V3 as the same treatment or erase setup cost.
 
 ## Target and scope
 
@@ -96,7 +95,7 @@ flowchart TD
 | Evidence and retrieval | [store.py](../stratum/store.py), [semantic.py](../stratum/semantic.py), [dependencies.py](../stratum/dependencies.py) | Local scopes, versioned text, optional embeddings and static Python import hints |
 | Request construction | [compiler.py](../stratum/compiler.py), [witness.py](../stratum/witness.py) | Whole-owned-request budget; optional source excerpts are off by default |
 | Research state machine | [session.py](../stratum/session.py) | Structured actions and retained findings; answers are not verified outcomes |
-| Coding and verification | [coding.py](../stratum/coding.py), [patches.py](../stratum/patches.py), [signals.py](../stratum/signals.py), [locations.py](../stratum/locations.py) | Candidate edits, strict opt-in hunks, bounded opt-in source-location hints, checks and explicit application |
+| Coding and verification | [coding.py](../stratum/coding.py), [patches.py](../stratum/patches.py), [signals.py](../stratum/signals.py), [locations.py](../stratum/locations.py), [Docker oracle](../stratum/oracle/docker_verify.py), [oracle fix entry point](../stratum/oracle/fix.py) | Candidate edits and explicit application; supported CLI requires the parent-owned oracle/container boundary for JSON-callable Python functions only |
 | Local orchestration | [workflow.py](../stratum/workflow.py), [lease.py](../stratum/lease.py) | Serial trusted stages and a single-host lease, not an OS sandbox |
 | Inference and accounting | [model.py](../stratum/model.py), [codex_adapter.py](../stratum/codex_adapter.py), [accounting.py](../stratum/accounting.py) | Explicit transports; owned context and reported usage are separate metrics |
 | Experimental ID encoding | [compact.py](../stratum/compact.py) | Working-tree opt-in; validation and efficiency gates remain open |
@@ -222,7 +221,10 @@ reconciliation. Delete/rename and transactional recovery are not implemented.
 An ordinary verifier executes project code on the host. Protecting its source
 file does not isolate its verdict state from candidate code loaded in the same
 process; counting JUnit elements does not authenticate their origin against an
-adversary. The new experiment keeps expected values, comparisons and JUnit writing
+adversary. A [synthetic probe](audits/2026-09-22-verifier-forgery.json) now
+demonstrates false `verified_candidate` with three fabricated passing cases and
+exit 0; this blocks production use against adversarial candidate code. The new
+experiment keeps expected values, comparisons and JUnit writing
 in the evaluator process, while a child returns values. Its hidden assertions
 are outside indexed workspaces and model packets, but are **not** protected from
 hostile same-user filesystem/process access. It is a development grader, not an
@@ -388,7 +390,10 @@ including binaries; excluded inputs and host state remain outside that boundary.
    edits and uncertain effects; per-file rename is not atomic application.
 
 Research inputs remain distinct from integrations: Cairn informs contested versus
-insufficient evidence; Umwelt Impact informs test ordering, not test omission;
+insufficient evidence; the optional Umwelt-inspired impact path orders tests,
+runs priority tests in a bounded byte copy, then runs the full discovered suite
+on the original checkout as an acceptance gate, with no test omission; external
+state still needs OS/process isolation;
 Actweave informs deterministic replay of observed calls. Syntra and Jev routing,
 ANN indexes, more hosts, compact-ID tuning, delete/rename, copy-on-write and a
 history-replacing Pi hook stay outside this measurement cycle. Version control

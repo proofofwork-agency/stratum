@@ -1,0 +1,596 @@
+{
+  "schema": 1,
+  "protocol": "docs/audits/2026-09-23-omp-external-edit-v6-holdout-protocol.json",
+  "rows": [
+    {
+      "task": "identifier-identifier-multi-edit-007",
+      "arm": "off",
+      "success": true,
+      "exit_code": 0,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "openai-responses.ts": "693becbfadd85bd3fcafb0cecd0ee7dce1f0b2ca3764697b2fa43aff4e0343a1"
+        },
+        "expected_manifest": {
+          "openai-responses.ts": "693becbfadd85bd3fcafb0cecd0ee7dce1f0b2ca3764697b2fa43aff4e0343a1"
+        }
+      },
+      "usage": {
+        "input": 6487,
+        "output": 228,
+        "cacheRead": 28800,
+        "cacheWrite": 0,
+        "totalTokens": 35515,
+        "estimated_cost_usd": 0.0019510499999999997,
+        "provider_turns": 6
+      },
+      "tool_calls": [
+        "bash",
+        "bash",
+        "read",
+        "edit",
+        "edit"
+      ],
+      "elapsed_seconds": 21.453,
+      "raw": ".stratum/omp-external-edit-v6-holdout/identifier-identifier-multi-edit-007/off/events.jsonl"
+    },
+    {
+      "task": "identifier-identifier-multi-edit-007",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "openai-responses.ts": "693becbfadd85bd3fcafb0cecd0ee7dce1f0b2ca3764697b2fa43aff4e0343a1"
+        },
+        "expected_manifest": {
+          "openai-responses.ts": "693becbfadd85bd3fcafb0cecd0ee7dce1f0b2ca3764697b2fa43aff4e0343a1"
+        }
+      },
+      "usage": {
+        "input": 1762,
+        "output": 184,
+        "cacheRead": 1920,
+        "cacheWrite": 0,
+        "totalTokens": 3866,
+        "estimated_cost_usd": 0.0004139,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "source_search",
+        "source_edit_batch"
+      ],
+      "elapsed_seconds": 17.455,
+      "raw": [
+        ".stratum/omp-external-edit-v6-holdout/identifier-identifier-multi-edit-007/on/coding-runs/9083d7421485d4f2f17bd34c44291a1f8525a39057c12f97e34fe9defe1037dc/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-external-edit-v6-holdout/identifier-identifier-multi-edit-007/on/stdout.json"
+    },
+    {
+      "task": "duplicate-duplicate-line-flip-003",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "validation.ts": "55ae3a874f75921f67f56953c4c2788eab6128b2602f48587372788aa0973641"
+        },
+        "expected_manifest": {
+          "validation.ts": "55ae3a874f75921f67f56953c4c2788eab6128b2602f48587372788aa0973641"
+        }
+      },
+      "usage": {
+        "input": 661,
+        "output": 145,
+        "cacheRead": 3008,
+        "cacheWrite": 0,
+        "totalTokens": 3814,
+        "estimated_cost_usd": 0.00026189,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "source_search",
+        "source_edit"
+      ],
+      "elapsed_seconds": 13.579,
+      "raw": [
+        ".stratum/omp-external-edit-v6-holdout/duplicate-duplicate-line-flip-003/on/coding-runs/6bc5a9f889df0cd46802706ebf6a51980ef15bb06b3e9780d108325ded2eab66/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-external-edit-v6-holdout/duplicate-duplicate-line-flip-003/on/stdout.json"
+    },
+    {
+      "task": "duplicate-duplicate-line-flip-003",
+      "arm": "off",
+      "success": true,
+      "exit_code": 0,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "validation.ts": "55ae3a874f75921f67f56953c4c2788eab6128b2602f48587372788aa0973641"
+        },
+        "expected_manifest": {
+          "validation.ts": "55ae3a874f75921f67f56953c4c2788eab6128b2602f48587372788aa0973641"
+        }
+      },
+      "usage": {
+        "input": 717,
+        "output": 154,
+        "cacheRead": 22400,
+        "cacheWrite": 0,
+        "totalTokens": 23271,
+        "estimated_cost_usd": 0.00085655,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "bash",
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 14.932,
+      "raw": ".stratum/omp-external-edit-v6-holdout/duplicate-duplicate-line-flip-003/off/events.jsonl"
+    },
+    {
+      "task": "structural-swap-adjacent-lines-004",
+      "arm": "off",
+      "success": true,
+      "exit_code": 0,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "compat.ts": "3279674d856a3e1209dc38c188257ed016c3b2f0cbf92b5987d6477140172dd2"
+        },
+        "expected_manifest": {
+          "compat.ts": "3279674d856a3e1209dc38c188257ed016c3b2f0cbf92b5987d6477140172dd2"
+        }
+      },
+      "usage": {
+        "input": 820,
+        "output": 234,
+        "cacheRead": 22848,
+        "cacheWrite": 0,
+        "totalTokens": 23902,
+        "estimated_cost_usd": 0.0009254399999999999,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "bash",
+        "bash",
+        "edit"
+      ],
+      "elapsed_seconds": 19.806,
+      "raw": ".stratum/omp-external-edit-v6-holdout/structural-swap-adjacent-lines-004/off/events.jsonl"
+    },
+    {
+      "task": "structural-swap-adjacent-lines-004",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "compat.ts": "3279674d856a3e1209dc38c188257ed016c3b2f0cbf92b5987d6477140172dd2"
+        },
+        "expected_manifest": {
+          "compat.ts": "3279674d856a3e1209dc38c188257ed016c3b2f0cbf92b5987d6477140172dd2"
+        }
+      },
+      "usage": {
+        "input": 2442,
+        "output": 287,
+        "cacheRead": 5120,
+        "cacheWrite": 0,
+        "totalTokens": 7849,
+        "estimated_cost_usd": 0.0006634,
+        "provider_turns": 5
+      },
+      "tool_calls": [
+        "source_search",
+        "source_read",
+        "source_excerpt",
+        "source_edit"
+      ],
+      "elapsed_seconds": 28.635,
+      "raw": [
+        ".stratum/omp-external-edit-v6-holdout/structural-swap-adjacent-lines-004/on/coding-runs/d44df85a66975bd8cf530afdc6de58916ae2fb2f9d747fbb7ff11399e7fcca50/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-external-edit-v6-holdout/structural-swap-adjacent-lines-004/on/stdout.json"
+    },
+    {
+      "task": "structural-swap-sibling-blocks-012",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "index.ts": "e7bf1237afa2f59871581dfffa622c9d2bf1fb54128f7a954f3231713fa03a64"
+        },
+        "expected_manifest": {
+          "index.ts": "e7bf1237afa2f59871581dfffa622c9d2bf1fb54128f7a954f3231713fa03a64"
+        }
+      },
+      "usage": {
+        "input": 1848,
+        "output": 422,
+        "cacheRead": 4864,
+        "cacheWrite": 0,
+        "totalTokens": 7134,
+        "estimated_cost_usd": 0.00063412,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "source_search",
+        "source_excerpt",
+        "source_edit"
+      ],
+      "elapsed_seconds": 28.536,
+      "raw": [
+        ".stratum/omp-external-edit-v6-holdout/structural-swap-sibling-blocks-012/on/coding-runs/0966532243fcc5866ba3287733fcb25c872e8254dd2670142edb59044d1b2b8c/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-external-edit-v6-holdout/structural-swap-sibling-blocks-012/on/stdout.json"
+    },
+    {
+      "task": "structural-swap-sibling-blocks-012",
+      "arm": "off",
+      "success": true,
+      "exit_code": 0,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "index.ts": "e7bf1237afa2f59871581dfffa622c9d2bf1fb54128f7a954f3231713fa03a64"
+        },
+        "expected_manifest": {
+          "index.ts": "e7bf1237afa2f59871581dfffa622c9d2bf1fb54128f7a954f3231713fa03a64"
+        }
+      },
+      "usage": {
+        "input": 7476,
+        "output": 851,
+        "cacheRead": 17792,
+        "cacheWrite": 0,
+        "totalTokens": 26119,
+        "estimated_cost_usd": 0.00208066,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "bash",
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 28.964,
+      "raw": ".stratum/omp-external-edit-v6-holdout/structural-swap-sibling-blocks-012/off/events.jsonl"
+    },
+    {
+      "task": "structural-duplicate-block-004",
+      "arm": "off",
+      "success": true,
+      "exit_code": 0,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "ssh.ts": "a5d992c2e305ee28e33a67df1288fb4cee79b6a464f34927b1aadf5f82ee302d"
+        },
+        "expected_manifest": {
+          "ssh.ts": "a5d992c2e305ee28e33a67df1288fb4cee79b6a464f34927b1aadf5f82ee302d"
+        }
+      },
+      "usage": {
+        "input": 1191,
+        "output": 304,
+        "cacheRead": 29248,
+        "cacheWrite": 0,
+        "totalTokens": 30743,
+        "estimated_cost_usd": 0.00120809,
+        "provider_turns": 5
+      },
+      "tool_calls": [
+        "bash",
+        "read",
+        "edit",
+        "read"
+      ],
+      "elapsed_seconds": 25.848,
+      "raw": ".stratum/omp-external-edit-v6-holdout/structural-duplicate-block-004/off/events.jsonl"
+    },
+    {
+      "task": "structural-duplicate-block-004",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "ssh.ts": "a5d992c2e305ee28e33a67df1288fb4cee79b6a464f34927b1aadf5f82ee302d"
+        },
+        "expected_manifest": {
+          "ssh.ts": "a5d992c2e305ee28e33a67df1288fb4cee79b6a464f34927b1aadf5f82ee302d"
+        }
+      },
+      "usage": {
+        "input": 2599,
+        "output": 328,
+        "cacheRead": 3840,
+        "cacheWrite": 0,
+        "totalTokens": 6767,
+        "estimated_cost_usd": 0.00066905,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "source_search",
+        "source_excerpt",
+        "source_edit"
+      ],
+      "elapsed_seconds": 24.166,
+      "raw": [
+        ".stratum/omp-external-edit-v6-holdout/structural-duplicate-block-004/on/coding-runs/32812fbdff49e38277ab5595606f8472bdb3e78126fb3a9cff4686450d30dae2/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-external-edit-v6-holdout/structural-duplicate-block-004/on/stdout.json"
+    },
+    {
+      "task": "structural-remove-case-label-007",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "branch-summarization.ts": "18960e833b8870e9b2fff1f0de0a74251fca9f1020dac9eee82b19a6ed08e56f"
+        },
+        "expected_manifest": {
+          "branch-summarization.ts": "18960e833b8870e9b2fff1f0de0a74251fca9f1020dac9eee82b19a6ed08e56f"
+        }
+      },
+      "usage": {
+        "input": 852,
+        "output": 205,
+        "cacheRead": 4544,
+        "cacheWrite": 0,
+        "totalTokens": 5601,
+        "estimated_cost_usd": 0.00036661999999999996,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "source_search",
+        "source_excerpt",
+        "source_edit"
+      ],
+      "elapsed_seconds": 21.921,
+      "raw": [
+        ".stratum/omp-external-edit-v6-holdout/structural-remove-case-label-007/on/coding-runs/4452900bbe6c7ee0629c6c0027a7eddc2becce5789e6094a39e5e4f2dc6ba493/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-external-edit-v6-holdout/structural-remove-case-label-007/on/stdout.json"
+    },
+    {
+      "task": "structural-remove-case-label-007",
+      "arm": "off",
+      "success": true,
+      "exit_code": 0,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "branch-summarization.ts": "18960e833b8870e9b2fff1f0de0a74251fca9f1020dac9eee82b19a6ed08e56f"
+        },
+        "expected_manifest": {
+          "branch-summarization.ts": "18960e833b8870e9b2fff1f0de0a74251fca9f1020dac9eee82b19a6ed08e56f"
+        }
+      },
+      "usage": {
+        "input": 6312,
+        "output": 302,
+        "cacheRead": 17024,
+        "cacheWrite": 0,
+        "totalTokens": 23638,
+        "estimated_cost_usd": 0.00160852,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "bash",
+        "bash",
+        "edit"
+      ],
+      "elapsed_seconds": 18.809,
+      "raw": ".stratum/omp-external-edit-v6-holdout/structural-remove-case-label-007/off/events.jsonl"
+    },
+    {
+      "task": "multi-composite-multi-edit-004",
+      "arm": "off",
+      "success": true,
+      "exit_code": 0,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "snake.ts": "6133b6fb3476c2230fc56a1ac916bc260de98c6b5d24325acca50db410b12247"
+        },
+        "expected_manifest": {
+          "snake.ts": "6133b6fb3476c2230fc56a1ac916bc260de98c6b5d24325acca50db410b12247"
+        }
+      },
+      "usage": {
+        "input": 1078,
+        "output": 349,
+        "cacheRead": 23168,
+        "cacheWrite": 0,
+        "totalTokens": 24595,
+        "estimated_cost_usd": 0.0010312399999999999,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "bash",
+        "read",
+        "edit",
+        "edit",
+        "edit"
+      ],
+      "elapsed_seconds": 19.119,
+      "raw": ".stratum/omp-external-edit-v6-holdout/multi-composite-multi-edit-004/off/events.jsonl"
+    },
+    {
+      "task": "multi-composite-multi-edit-004",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "snake.ts": "6133b6fb3476c2230fc56a1ac916bc260de98c6b5d24325acca50db410b12247"
+        },
+        "expected_manifest": {
+          "snake.ts": "6133b6fb3476c2230fc56a1ac916bc260de98c6b5d24325acca50db410b12247"
+        }
+      },
+      "usage": {
+        "input": 2668,
+        "output": 445,
+        "cacheRead": 4096,
+        "cacheWrite": 0,
+        "totalTokens": 7209,
+        "estimated_cost_usd": 0.00074558,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "source_search",
+        "source_search",
+        "source_search",
+        "source_excerpt",
+        "source_edit_batch"
+      ],
+      "elapsed_seconds": 30.084,
+      "raw": [
+        ".stratum/omp-external-edit-v6-holdout/multi-composite-multi-edit-004/on/coding-runs/7e57873a0722467413419b276982545d4adc0a605dbe6a6ef18f9d01c0e1f79d/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-external-edit-v6-holdout/multi-composite-multi-edit-004/on/stdout.json"
+    },
+    {
+      "task": "multi-composite-multi-edit-012",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "clipboard-image.ts": "2c77de848565dc69a405d8bcaf00eb132d1611f0fbb31ca3f8c4495f81002904"
+        },
+        "expected_manifest": {
+          "clipboard-image.ts": "2c77de848565dc69a405d8bcaf00eb132d1611f0fbb31ca3f8c4495f81002904"
+        }
+      },
+      "usage": {
+        "input": 1754,
+        "output": 578,
+        "cacheRead": 5760,
+        "cacheWrite": 0,
+        "totalTokens": 8092,
+        "estimated_cost_usd": 0.0007248999999999999,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "source_search",
+        "source_search",
+        "source_search",
+        "source_search",
+        "source_excerpt",
+        "source_excerpt",
+        "source_edit_batch"
+      ],
+      "elapsed_seconds": 27.232,
+      "raw": [
+        ".stratum/omp-external-edit-v6-holdout/multi-composite-multi-edit-012/on/coding-runs/7f25c3e76747f8c9c6cd215e1b9a5470621aade9430193d368521463272e3b9a/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-external-edit-v6-holdout/multi-composite-multi-edit-012/on/stdout.json"
+    },
+    {
+      "task": "multi-composite-multi-edit-012",
+      "arm": "off",
+      "success": true,
+      "exit_code": 0,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "clipboard-image.ts": "2c77de848565dc69a405d8bcaf00eb132d1611f0fbb31ca3f8c4495f81002904"
+        },
+        "expected_manifest": {
+          "clipboard-image.ts": "2c77de848565dc69a405d8bcaf00eb132d1611f0fbb31ca3f8c4495f81002904"
+        }
+      },
+      "usage": {
+        "input": 7883,
+        "output": 1236,
+        "cacheRead": 44416,
+        "cacheWrite": 0,
+        "totalTokens": 53535,
+        "estimated_cost_usd": 0.00313293,
+        "provider_turns": 8
+      },
+      "tool_calls": [
+        "bash",
+        "bash",
+        "bash",
+        "bash",
+        "bash",
+        "bash",
+        "bash"
+      ],
+      "elapsed_seconds": 62.46,
+      "raw": ".stratum/omp-external-edit-v6-holdout/multi-composite-multi-edit-012/off/events.jsonl"
+    }
+  ],
+  "summary": {
+    "arms": {
+      "off": {
+        "correct": 8,
+        "tasks": 8,
+        "logical_tokens": 241318,
+        "input_tokens": 31964,
+        "output_tokens": 3658,
+        "cache_read_tokens": 205696,
+        "estimated_cost_usd": 0.012794479999999999,
+        "wall_seconds": 211.391,
+        "provider_turns": 39
+      },
+      "on": {
+        "correct": 8,
+        "tasks": 8,
+        "logical_tokens": 50332,
+        "input_tokens": 14586,
+        "output_tokens": 2594,
+        "cache_read_tokens": 33152,
+        "estimated_cost_usd": 0.004479459999999999,
+        "wall_seconds": 191.608,
+        "provider_turns": 31
+      }
+    },
+    "logical_token_reduction_percent": 79.14,
+    "estimated_cost_reduction_percent": 64.99,
+    "wall_time_reduction_percent": 9.36,
+    "quality_parity": true,
+    "scope_limit": "External single-file exact-edit precision; not representative persistent coding sessions.",
+    "at_least_50_percent_on_this_scope_met": true
+  }
+}

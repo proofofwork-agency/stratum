@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "installed_v19b_exact_edit_and_agent_fallback_smoke",
+  "wheel_sha256": "8e97341efa39f3e7c1c6944cdebdc775c626877f5f615b9b16713d43aa95b82f",
+  "model_configured": "zai/glm-5.3-flash",
+  "exact_task": {
+    "status": "verified_candidate",
+    "model_tokens": 0,
+    "model_rounds": 0,
+    "baseline_cases": {"tests": 2, "failures": 2},
+    "candidate_cases": {"tests": 2, "failures": 0},
+    "original_unchanged": true,
+    "raw_result": ".stratum/guarded-v19b-installed-exact-smoke/result.json"
+  },
+  "extra_requirements_task": {
+    "status": "verified_candidate",
+    "local_prepass_skipped": true,
+    "model_tokens": 2853,
+    "model_rounds": 1,
+    "baseline_cases": {"tests": 2, "failures": 2},
+    "candidate_cases": {"tests": 2, "failures": 0},
+    "raw_result": ".stratum/guarded-v19b-installed-fallback-smoke/result.json"
+  },
+  "method": "Fresh Python 3.14 environment installed the v19b wheel. Two separate runs used the installed stratum code CLI and parent-owned Docker Bun command cases on the same TypeScript bug. One objective contained a complete unique fenced replacement; the other added an independent requirement and therefore used the restricted OMP SDK agent.",
+  "limits": "Two development smokes, not a global on/off benchmark. The candidate was inspected but not promoted into the original project."
+}

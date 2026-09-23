@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "protocol": "docs/audits/2026-09-23-omp-v15-stable-system-protocol.json",
+  "rows": [
+    {
+      "task": "own-property-and-enotdir",
+      "arm": "omp",
+      "success": true,
+      "exit_code": 0,
+      "model_valid": true,
+      "usage": {
+        "input": 5675,
+        "output": 365,
+        "cacheRead": 14720,
+        "cacheWrite": 0,
+        "totalTokens": 20760,
+        "estimated_cost_usd": 0.0014753499999999998,
+        "provider_turns": 5
+      },
+      "tool_calls": [
+        "read",
+        "read",
+        "edit",
+        "edit",
+        "edit",
+        "bash"
+      ],
+      "elapsed_seconds": 17.926,
+      "grade": {
+        "passed": true,
+        "protected_unchanged": true,
+        "exact_paths": true,
+        "public": {
+          "passed": true,
+          "output": "bun test v1.3.14 (0d9b296a)\n\npublic.test.ts:\n(pass) own data properties only [0.10ms]\n(pass) ENOTDIR only [0.06ms]\n\n 2 pass\n 0 fail\n 6 expect() calls\nRan 2 tests across 1 file. [27.00ms]\n"
+        },
+        "hidden": {
+          "passed": true,
+          "output": "bun test v1.3.14 (0d9b296a)\n\nhidden.test.ts:\n(pass) data descriptor and inherited edge cases [0.13ms]\n(pass) filesystem error contract [0.08ms]\n\n 2 pass\n 0 fail\n 9 expect() calls\nRan 2 tests across 1 file. [27.00ms]\n"
+        },
+        "actual_manifest": {
+          "type-guards.ts": "ae171fc8266a6090ded97631381387bee0190589ff9c9d861b00b7b680cc8875",
+          "fs-error.ts": "cc119ca2c39dd8c7d84df2580719abe6608bec6d06fc19726c0a6ec4ad264eb8",
+          "public.test.ts": "b8c9d040e347246253ac49846c68d7897736e1ea95276f54737c6e78c934251c"
+        }
+      },
+      "raw": ".stratum/omp-v15-stable-system-holdout/own-property-and-enotdir/omp/events.jsonl"
+    },
+    {
+      "task": "own-property-and-enotdir",
+      "arm": "v13e",
+      "success": true,
+      "exit_code": 0,
+      "model_valid": true,
+      "usage": {
+        "input": 2626,
+        "output": 373,
+        "cacheRead": 2688,
+        "cacheWrite": 0,
+        "totalTokens": 5687,
+        "estimated_cost_usd": 0.00066104,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "source_read",
+        "source_read",
+        "source_edit",
+        "source_edit"
+      ],
+      "elapsed_seconds": 14.568,
+      "grade": {
+        "passed": true,
+        "protected_unchanged": true,
+        "exact_paths": true,
+        "public": {
+          "passed": true,
+          "output": "bun test v1.3.14 (0d9b296a)\n\npublic.test.ts:\n(pass) own data properties only [0.10ms]\n(pass) ENOTDIR only [0.05ms]\n\n 2 pass\n 0 fail\n 6 expect() calls\nRan 2 tests across 1 file. [38.00ms]\n"
+        },
+        "hidden": {
+          "passed": true,
+          "output": "bun test v1.3.14 (0d9b296a)\n\nhidden.test.ts:\n(pass) data descriptor and inherited edge cases [0.12ms]\n(pass) filesystem error contract [0.06ms]\n\n 2 pass\n 0 fail\n 9 expect() calls\nRan 2 tests across 1 file. [32.00ms]\n"
+        },
+        "actual_manifest": {
+          "type-guards.ts": "86a5fb728ab7635711ea82c2de2dacbcc849e56acd7e4bfaf5041d555a9090dd",
+          "fs-error.ts": "cc119ca2c39dd8c7d84df2580719abe6608bec6d06fc19726c0a6ec4ad264eb8",
+          "public.test.ts": "b8c9d040e347246253ac49846c68d7897736e1ea95276f54737c6e78c934251c"
+        }
+      },
+      "raw": ".stratum/omp-v15-stable-system-holdout/own-property-and-enotdir/v13e/events.jsonl"
+    },
+    {
+      "task": "own-property-and-enotdir",
+      "arm": "v15",
+      "success": true,
+      "exit_code": 0,
+      "model_valid": true,
+      "usage": {
+        "input": 1679,
+        "output": 371,
+        "cacheRead": 3648,
+        "cacheWrite": 0,
+        "totalTokens": 5698,
+        "estimated_cost_usd": 0.00054679,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "source_read",
+        "source_read",
+        "source_edit",
+        "source_edit"
+      ],
+      "elapsed_seconds": 11.574,
+      "grade": {
+        "passed": true,
+        "protected_unchanged": true,
+        "exact_paths": true,
+        "public": {
+          "passed": true,
+          "output": "bun test v1.3.14 (0d9b296a)\n\npublic.test.ts:\n(pass) own data properties only [0.10ms]\n(pass) ENOTDIR only [0.06ms]\n\n 2 pass\n 0 fail\n 6 expect() calls\nRan 2 tests across 1 file. [27.00ms]\n"
+        },
+        "hidden": {
+          "passed": true,
+          "output": "bun test v1.3.14 (0d9b296a)\n\nhidden.test.ts:\n(pass) data descriptor and inherited edge cases [0.12ms]\n(pass) filesystem error contract [0.05ms]\n\n 2 pass\n 0 fail\n 9 expect() calls\nRan 2 tests across 1 file. [27.00ms]\n"
+        },
+        "actual_manifest": {
+          "type-guards.ts": "86a5fb728ab7635711ea82c2de2dacbcc849e56acd7e4bfaf5041d555a9090dd",
+          "fs-error.ts": "cc119ca2c39dd8c7d84df2580719abe6608bec6d06fc19726c0a6ec4ad264eb8",
+          "public.test.ts": "b8c9d040e347246253ac49846c68d7897736e1ea95276f54737c6e78c934251c"
+        }
+      },
+      "raw": ".stratum/omp-v15-stable-system-holdout/own-property-and-enotdir/v15/events.jsonl"
+    },
+    {
+      "task": "utf16-and-error-value",
+      "arm": "v15",
+      "success": true,
+      "exit_code": 0,
+      "model_valid": true,
+      "usage": {
+        "input": 1563,
+        "output": 659,
+        "cacheRead": 5504,
+        "cacheWrite": 0,
+        "totalTokens": 7726,
+        "estimated_cost_usd": 0.00072907,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "source_read",
+        "source_read",
+        "source_edit",
+        "source_edit",
+        "source_edit",
+        "source_edit"
+      ],
+      "elapsed_seconds": 23.447,
+      "grade": {
+        "passed": true,
+        "protected_unchanged": true,
+        "exact_paths": true,
+        "public": {
+          "passed": true,
+          "output": "bun test v1.3.14 (0d9b296a)\n\npublic.test.ts:\n(pass) lone surrogate survives [0.10ms]\n(pass) error message and identity [0.04ms]\n\n 2 pass\n 0 fail\n 3 expect() calls\nRan 2 tests across 1 file. [27.00ms]\n"
+        },
+        "hidden": {
+          "passed": true,
+          "output": "bun test v1.3.14 (0d9b296a)\n\nhidden.test.ts:\n(pass) UTF-16 units and ordinary text [0.13ms]\n(pass) toError conversion contract [0.07ms]\n\n 2 pass\n 0 fail\n 7 expect() calls\nRan 2 tests across 1 file. [27.00ms]\n"
+        },
+        "actual_manifest": {
+          "type-guards.ts": "86a5fb728ab7635711ea82c2de2dacbcc849e56acd7e4bfaf5041d555a9090dd",
+          "public.test.ts": "ee4b72123f0cc7e657bac49535cdd00c37edacc2519f9106139283fa05659f59",
+          "materialize-string.ts": "c87a78b984704648b7ab2ec6206c6ee4563b766cf0cd27054e0907b783acb597"
+        }
+      },
+      "raw": ".stratum/omp-v15-stable-system-holdout/utf16-and-error-value/v15/events.jsonl"
+    },
+    {
+      "task": "utf16-and-error-value",
+      "arm": "omp",
+      "success": true,
+      "exit_code": 0,
+      "model_valid": true,
+      "usage": {
+        "input": 1788,
+        "output": 237,
+        "cacheRead": 12608,
+        "cacheWrite": 0,
+        "totalTokens": 14633,
+        "estimated_cost_usd": 0.00076494,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "bash",
+        "edit",
+        "edit",
+        "bash"
+      ],
+      "elapsed_seconds": 16.003,
+      "grade": {
+        "passed": true,
+        "protected_unchanged": true,
+        "exact_paths": true,
+        "public": {
+          "passed": true,
+          "output": "bun test v1.3.14 (0d9b296a)\n\npublic.test.ts:\n(pass) lone surrogate survives [0.25ms]\n(pass) error message and identity [0.04ms]\n\n 2 pass\n 0 fail\n 3 expect() calls\nRan 2 tests across 1 file. [28.00ms]\n"
+        },
+        "hidden": {
+          "passed": true,
+          "output": "bun test v1.3.14 (0d9b296a)\n\nhidden.test.ts:\n(pass) UTF-16 units and ordinary text [0.31ms]\n(pass) toError conversion contract [0.06ms]\n\n 2 pass\n 0 fail\n 7 expect() calls\nRan 2 tests across 1 file. [28.00ms]\n"
+        },
+        "actual_manifest": {
+          "type-guards.ts": "86a5fb728ab7635711ea82c2de2dacbcc849e56acd7e4bfaf5041d555a9090dd",
+          "public.test.ts": "ee4b72123f0cc7e657bac49535cdd00c37edacc2519f9106139283fa05659f59",
+          "materialize-string.ts": "a89c970a601638d76da64f92c315a3a8285e1c642838acf927eb961d479756c8"
+        }
+      },
+      "raw": ".stratum/omp-v15-stable-system-holdout/utf16-and-error-value/omp/events.jsonl"
+    },
+    {
+      "task": "utf16-and-error-value",
+      "arm": "v13e",
+      "success": true,
+      "exit_code": 0,
+      "model_valid": true,
+      "usage": {
+        "input": 1211,
+        "output": 344,
+        "cacheRead": 3264,
+        "cacheWrite": 0,
+        "totalTokens": 4819,
+        "estimated_cost_usd": 0.00045157,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "source_read",
+        "source_read",
+        "source_edit",
+        "source_edit"
+      ],
+      "elapsed_seconds": 14.972,
+      "grade": {
+        "passed": true,
+        "protected_unchanged": true,
+        "exact_paths": true,
+        "public": {
+          "passed": true,
+          "output": "bun test v1.3.14 (0d9b296a)\n\npublic.test.ts:\n(pass) lone surrogate survives [0.22ms]\n(pass) error message and identity [0.04ms]\n\n 2 pass\n 0 fail\n 3 expect() calls\nRan 2 tests across 1 file. [27.00ms]\n"
+        },
+        "hidden": {
+          "passed": true,
+          "output": "bun test v1.3.14 (0d9b296a)\n\nhidden.test.ts:\n(pass) UTF-16 units and ordinary text [0.25ms]\n(pass) toError conversion contract [0.07ms]\n\n 2 pass\n 0 fail\n 7 expect() calls\nRan 2 tests across 1 file. [27.00ms]\n"
+        },
+        "actual_manifest": {
+          "type-guards.ts": "e68570c443e65c21a099e01a24a4c1e1475df1ffc49899e99e098d83e970dd6f",
+          "public.test.ts": "ee4b72123f0cc7e657bac49535cdd00c37edacc2519f9106139283fa05659f59",
+          "materialize-string.ts": "a89c970a601638d76da64f92c315a3a8285e1c642838acf927eb961d479756c8"
+        }
+      },
+      "raw": ".stratum/omp-v15-stable-system-holdout/utf16-and-error-value/v13e/events.jsonl"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "kind": "exploratory_native_omp_plugin_use",
+  "model": "openrouter/openai/gpt-6-sol",
+  "thinking": "low",
+  "max_output_tokens": 2048,
+  "task": "fix-preflight",
+  "on_prompt": "Use stratum_research to find the three Docker run flags in stratum/oracle/fix.py _preflight that disable image pulling, networking, and writes to the container root filesystem. Reply with only the three flags.",
+  "plugin_tool": "stratum_research",
+  "on_builtin_tools": "none",
+  "comparison_note": "Prior off run from first frozen study used read,grep and different prompt; not a randomized matched pair. No causal gain claim.",
+  "failure_policy": "Retain any error and reported usage."
+}

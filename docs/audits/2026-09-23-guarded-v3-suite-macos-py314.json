@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "platform": "macos",
+  "python": "3.14",
+  "wheel_sha256": "c52f36a48ca0fc9e290819c65d830e22385be7d58e184048e9739b35b76e77fd",
+  "exit_code": 0,
+  "tests": 194,
+  "seconds": 30.989,
+  "skipped": 0,
+  "passed": true,
+  "output_tail": "----------------------------------------------------------------------\nRan 194 tests in 30.989s\n\nOK\n",
+  "receipt_parser_correction": "The unittest process exited 0; its captured summary was parsed from output_tail after an escaped-regex reporting typo. No test was rerun for this correction."
+}

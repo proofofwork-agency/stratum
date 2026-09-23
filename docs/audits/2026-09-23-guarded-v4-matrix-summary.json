@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "kind": "guarded_current_wheel_six_platform_matrix",
+  "wheel_sha256": "36a70d233a43d7d98dbb1605fcc4e86149c1e512f042ea521aa5bd004a239a9d",
+  "package_files": {
+    "python": 32,
+    "mjs": 2
+  },
+  "all_package_files_byte_match_source": true,
+  "tests_run": 1182,
+  "skipped": 0,
+  "platforms": [
+    {
+      "platform": "macos",
+      "python": "3.11",
+      "suite": "docs/audits/2026-09-23-guarded-v4-suite-macos-py311.json",
+      "wheel_smoke": "docs/audits/2026-09-23-guarded-wheel-v4-macos-py311.json",
+      "tests": 197,
+      "skipped": 0,
+      "passed": true
+    },
+    {
+      "platform": "macos",
+      "python": "3.12",
+      "suite": "docs/audits/2026-09-23-guarded-v4-suite-macos-py312.json",
+      "wheel_smoke": "docs/audits/2026-09-23-guarded-wheel-v4-macos-py312.json",
+      "tests": 197,
+      "skipped": 0,
+      "passed": true
+    },
+    {
+      "platform": "macos",
+      "python": "3.14",
+      "suite": "docs/audits/2026-09-23-guarded-v4-suite-macos-py314.json",
+      "wheel_smoke": "docs/audits/2026-09-23-guarded-wheel-v4-macos-py314.json",
+      "tests": 197,
+      "skipped": 0,
+      "passed": true
+    },
+    {
+      "platform": "linux",
+      "python": "3.11",
+      "suite": "docs/audits/2026-09-23-guarded-v4-suite-linux-py311.json",
+      "wheel_smoke": "docs/audits/2026-09-23-guarded-wheel-v4-linux-py311.json",
+      "tests": 197,
+      "skipped": 0,
+      "passed": true
+    },
+    {
+      "platform": "linux",
+      "python": "3.12",
+      "suite": "docs/audits/2026-09-23-guarded-v4-suite-linux-py312.json",
+      "wheel_smoke": "docs/audits/2026-09-23-guarded-wheel-v4-linux-py312.json",
+      "tests": 197,
+      "skipped": 0,
+      "passed": true
+    },
+    {
+      "platform": "linux",
+      "python": "3.14",
+      "suite": "docs/audits/2026-09-23-guarded-v4-suite-linux-py314.json",
+      "wheel_smoke": "docs/audits/2026-09-23-guarded-wheel-v4-linux-py314.json",
+      "tests": 197,
+      "skipped": 0,
+      "passed": true
+    }
+  ],
+  "model_smoke": "docs/audits/2026-09-23-guarded-wheel-v4-ts-model-smoke.json",
+  "passed": true,
+  "limits": [
+    "Local macOS and Docker Linux only; hosted CI not run.",
+    "One real-model TypeScript wheel smoke is not a broad workload efficiency validation."
+  ]
+}

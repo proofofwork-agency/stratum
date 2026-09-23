@@ -1,0 +1,117 @@
+{
+  "protocol": {
+    "schema": 1,
+    "kind": "targeted_read_unseen_holdout_pair",
+    "tasks": [
+      {
+        "id": "structural-remove-case-label-001",
+        "input_sha256": "ce5d1427e40d49ead12f680cb79fdcd4df21433e0f85c65151c47ca40f7fe677",
+        "expected_sha256": "34f662313ef83185f5126cc902cb440ce190e575a375b3b364201afa29679fca",
+        "prompt_sha256": "ded6e4b88de678398c39e4993d2e265c1a55ac4a1b2c1da30fdd096492965bf1"
+      },
+      {
+        "id": "structural-remove-case-label-006",
+        "input_sha256": "a93ad4a7b777a450831c6374b0c2a693aff741d66a6860ed48235e82bc0b3eb9",
+        "expected_sha256": "e3544445552df03af99d85dc78a758d1fce42619a1bcfea996301124866b615b",
+        "prompt_sha256": "29d484c1cb3b095b08e64366d1da4c790d1bb90de58a59a7560761e7c59451ad"
+      }
+    ],
+    "script_sha256": {
+      "8k": "46cd6d0bc124f6f76df85928c93a7db6c2208c9319744882eb8f8163325c5361",
+      "targeted": "741ea9ceb39f23d700d3bf74af18ac8e2f75b2564344aa7e134ac4f51544c8a7"
+    },
+    "runner_sha256": "784f1b7a50af56341421e504a0b94fc31bde9a73b6ca39eeddc12c5261ffea24",
+    "model": "zai/glm-5.3-flash",
+    "scope": "Previously unused large-file structural edits selected by file size greater than 8 KB and prompt Around line N syntax without inspecting expected bytes; two-task holdout, not global evidence."
+  },
+  "rows": [
+    {
+      "task": "structural-remove-case-label-001",
+      "arm": "8k",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_seconds": 10.417,
+      "usage": {
+        "input": 667,
+        "output": 155,
+        "cacheRead": 3008,
+        "cacheWrite": 0,
+        "totalTokens": 3830,
+        "estimated_cost_usd": 0.00026778999999999996,
+        "provider_turns": 3
+      },
+      "tools": [
+        "source_search",
+        "source_edit"
+      ],
+      "stderr_excerpt": ""
+    },
+    {
+      "task": "structural-remove-case-label-001",
+      "arm": "targeted",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_seconds": 8.908,
+      "usage": {
+        "input": 796,
+        "output": 153,
+        "cacheRead": 2880,
+        "cacheWrite": 0,
+        "totalTokens": 3829,
+        "estimated_cost_usd": 0.0002823,
+        "provider_turns": 3
+      },
+      "tools": [
+        "source_search",
+        "source_edit"
+      ],
+      "stderr_excerpt": ""
+    },
+    {
+      "task": "structural-remove-case-label-006",
+      "arm": "targeted",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_seconds": 14.13,
+      "usage": {
+        "input": 1091,
+        "output": 238,
+        "cacheRead": 5696,
+        "cacheWrite": 0,
+        "totalTokens": 7025,
+        "estimated_cost_usd": 0.00045352999999999995,
+        "provider_turns": 5
+      },
+      "tools": [
+        "source_search",
+        "source_search",
+        "source_excerpt",
+        "source_edit"
+      ],
+      "stderr_excerpt": ""
+    },
+    {
+      "task": "structural-remove-case-label-006",
+      "arm": "8k",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_seconds": 16.081,
+      "usage": {
+        "input": 1243,
+        "output": 249,
+        "cacheRead": 5824,
+        "cacheWrite": 0,
+        "totalTokens": 7316,
+        "estimated_cost_usd": 0.00048566999999999995,
+        "provider_turns": 5
+      },
+      "tools": [
+        "source_search",
+        "source_read",
+        "source_excerpt",
+        "source_edit"
+      ],
+      "stderr_excerpt": ""
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "protocol": "docs/audits/2026-09-23-omp-result-virtualize-coding-probe-protocol.json",
+  "rows": [
+    {
+      "task": "edit-01",
+      "arm": "ordinary",
+      "passed": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "usage": {
+        "input": 7444,
+        "output": 103,
+        "cacheRead": 11648,
+        "cacheWrite": 0,
+        "totalTokens": 19195,
+        "estimated_cost_usd": 0.00151754,
+        "provider_turns": 3
+      },
+      "elapsed_seconds": 15.667,
+      "tool_calls": [
+        "read",
+        "edit"
+      ],
+      "read_result_chars": [
+        25748
+      ],
+      "raw": ".stratum/omp-result-virtualize-coding-probe/ordinary/turn-1.json"
+    },
+    {
+      "task": "edit-01",
+      "arm": "virtualized",
+      "passed": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "usage": {
+        "input": 2522,
+        "output": 104,
+        "cacheRead": 6592,
+        "cacheWrite": 0,
+        "totalTokens": 9218,
+        "estimated_cost_usd": 0.00062806,
+        "provider_turns": 3
+      },
+      "elapsed_seconds": 15.643,
+      "tool_calls": [
+        "read",
+        "edit"
+      ],
+      "read_result_chars": [
+        2388
+      ],
+      "raw": ".stratum/omp-result-virtualize-coding-probe/virtualized/turn-1.json"
+    },
+    {
+      "task": "edit-02",
+      "arm": "virtualized",
+      "passed": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "usage": {
+        "input": 990,
+        "output": 129,
+        "cacheRead": 8256,
+        "cacheWrite": 0,
+        "totalTokens": 9375,
+        "estimated_cost_usd": 0.00046068,
+        "provider_turns": 3
+      },
+      "elapsed_seconds": 14.311,
+      "tool_calls": [
+        "read",
+        "edit"
+      ],
+      "read_result_chars": [
+        2405
+      ],
+      "raw": ".stratum/omp-result-virtualize-coding-probe/virtualized/turn-2.json"
+    },
+    {
+      "task": "edit-02",
+      "arm": "ordinary",
+      "passed": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "usage": {
+        "input": 5914,
+        "output": 106,
+        "cacheRead": 13248,
+        "cacheWrite": 0,
+        "totalTokens": 19268,
+        "estimated_cost_usd": 0.00133754,
+        "provider_turns": 3
+      },
+      "elapsed_seconds": 14.334,
+      "tool_calls": [
+        "read",
+        "edit"
+      ],
+      "read_result_chars": [
+        25765
+      ],
+      "raw": ".stratum/omp-result-virtualize-coding-probe/ordinary/turn-2.json"
+    }
+  ]
+}

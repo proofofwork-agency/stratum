@@ -1,0 +1,371 @@
+{
+  "protocol": "docs/audits/2026-09-23-omp-context-elide-pilot-protocol.json",
+  "rows": [
+    {
+      "turn": 1,
+      "task": "event-sink",
+      "arm": "baseline",
+      "valid_model": true,
+      "first_user_present": true,
+      "success": true,
+      "answer": "`AgentEventSink`",
+      "usage": {
+        "input": 5875,
+        "output": 44,
+        "cacheRead": 4800,
+        "cacheWrite": 0,
+        "totalTokens": 10719,
+        "estimated_cost_usd": 0.0010472499999999998
+      },
+      "provider_turns": 2,
+      "tool_calls": [
+        "grep"
+      ],
+      "elapsed_seconds": 6.204,
+      "raw": ".stratum/omp-context-elide-pilot/baseline-01-event-sink.json"
+    },
+    {
+      "turn": 1,
+      "task": "event-sink",
+      "arm": "elide",
+      "valid_model": true,
+      "first_user_present": true,
+      "success": true,
+      "answer": "AgentEventSink",
+      "usage": {
+        "input": 1074,
+        "output": 50,
+        "cacheRead": 9600,
+        "cacheWrite": 0,
+        "totalTokens": 10724,
+        "estimated_cost_usd": 0.0004740999999999999
+      },
+      "provider_turns": 2,
+      "tool_calls": [
+        "grep"
+      ],
+      "elapsed_seconds": 9.275,
+      "raw": ".stratum/omp-context-elide-pilot/elide-01-event-sink.json"
+    },
+    {
+      "turn": 2,
+      "task": "grep-timeout",
+      "arm": "elide",
+      "valid_model": true,
+      "first_user_present": true,
+      "success": true,
+      "answer": "30_000",
+      "usage": {
+        "input": 458,
+        "output": 46,
+        "cacheRead": 11648,
+        "cacheWrite": 0,
+        "totalTokens": 12152,
+        "estimated_cost_usd": 0.0004411399999999999
+      },
+      "provider_turns": 2,
+      "tool_calls": [
+        "grep"
+      ],
+      "elapsed_seconds": 6.338,
+      "raw": ".stratum/omp-context-elide-pilot/elide-02-grep-timeout.json"
+    },
+    {
+      "turn": 2,
+      "task": "grep-timeout",
+      "arm": "baseline",
+      "valid_model": true,
+      "first_user_present": true,
+      "success": true,
+      "answer": "30_000",
+      "usage": {
+        "input": 204,
+        "output": 52,
+        "cacheRead": 11648,
+        "cacheWrite": 0,
+        "totalTokens": 11904,
+        "estimated_cost_usd": 0.00040604
+      },
+      "provider_turns": 2,
+      "tool_calls": [
+        "grep"
+      ],
+      "elapsed_seconds": 9.725,
+      "raw": ".stratum/omp-context-elide-pilot/baseline-02-grep-timeout.json"
+    },
+    {
+      "turn": 3,
+      "task": "witness-grade",
+      "arm": "baseline",
+      "valid_model": true,
+      "first_user_present": true,
+      "success": true,
+      "answer": "`current_source_excerpt`",
+      "usage": {
+        "input": 5903,
+        "output": 127,
+        "cacheRead": 29248,
+        "cacheWrite": 0,
+        "totalTokens": 35278,
+        "estimated_cost_usd": 0.0018263899999999998
+      },
+      "provider_turns": 4,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep"
+      ],
+      "elapsed_seconds": 9.216,
+      "raw": ".stratum/omp-context-elide-pilot/baseline-03-witness-grade.json"
+    },
+    {
+      "turn": 3,
+      "task": "witness-grade",
+      "arm": "elide",
+      "valid_model": true,
+      "first_user_present": true,
+      "success": true,
+      "answer": "current_source_excerpt",
+      "usage": {
+        "input": 6393,
+        "output": 213,
+        "cacheRead": 53952,
+        "cacheWrite": 0,
+        "totalTokens": 60558,
+        "estimated_cost_usd": 0.0026840099999999997
+      },
+      "provider_turns": 6,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep",
+        "read",
+        "grep"
+      ],
+      "elapsed_seconds": 15.028,
+      "raw": ".stratum/omp-context-elide-pilot/elide-03-witness-grade.json"
+    },
+    {
+      "turn": 4,
+      "task": "raw-limit",
+      "arm": "elide",
+      "valid_model": true,
+      "first_user_present": true,
+      "success": true,
+      "answer": "DEFAULT_MAX_BYTES",
+      "usage": {
+        "input": 584,
+        "output": 96,
+        "cacheRead": 24768,
+        "cacheWrite": 0,
+        "totalTokens": 25448,
+        "estimated_cost_usd": 0.00087864
+      },
+      "provider_turns": 2,
+      "tool_calls": [
+        "grep"
+      ],
+      "elapsed_seconds": 5.343,
+      "raw": ".stratum/omp-context-elide-pilot/elide-04-raw-limit.json"
+    },
+    {
+      "turn": 4,
+      "task": "raw-limit",
+      "arm": "baseline",
+      "valid_model": true,
+      "first_user_present": true,
+      "success": true,
+      "answer": "`DEFAULT_MAX_BYTES`",
+      "usage": {
+        "input": 565,
+        "output": 79,
+        "cacheRead": 23360,
+        "cacheWrite": 0,
+        "totalTokens": 24004,
+        "estimated_cost_usd": 0.0008250499999999999
+      },
+      "provider_turns": 2,
+      "tool_calls": [
+        "grep"
+      ],
+      "elapsed_seconds": 15.347,
+      "raw": ".stratum/omp-context-elide-pilot/baseline-04-raw-limit.json"
+    },
+    {
+      "turn": 5,
+      "task": "image-estimate",
+      "arm": "baseline",
+      "valid_model": true,
+      "first_user_present": true,
+      "success": true,
+      "answer": "4800",
+      "usage": {
+        "input": 230,
+        "output": 52,
+        "cacheRead": 24320,
+        "cacheWrite": 0,
+        "totalTokens": 24602,
+        "estimated_cost_usd": 0.0007901
+      },
+      "provider_turns": 2,
+      "tool_calls": [
+        "grep"
+      ],
+      "elapsed_seconds": 6.147,
+      "raw": ".stratum/omp-context-elide-pilot/baseline-05-image-estimate.json"
+    },
+    {
+      "turn": 5,
+      "task": "image-estimate",
+      "arm": "elide",
+      "valid_model": true,
+      "first_user_present": true,
+      "success": true,
+      "answer": "4800",
+      "usage": {
+        "input": 200,
+        "output": 52,
+        "cacheRead": 25792,
+        "cacheWrite": 0,
+        "totalTokens": 26044,
+        "estimated_cost_usd": 0.0008297599999999999
+      },
+      "provider_turns": 2,
+      "tool_calls": [
+        "grep"
+      ],
+      "elapsed_seconds": 9.046,
+      "raw": ".stratum/omp-context-elide-pilot/elide-05-image-estimate.json"
+    },
+    {
+      "turn": 6,
+      "task": "recall-first",
+      "arm": "elide",
+      "valid_model": true,
+      "first_user_present": true,
+      "success": true,
+      "answer": "AgentEventSink",
+      "usage": {
+        "input": 85,
+        "output": 5,
+        "cacheRead": 12992,
+        "cacheWrite": 0,
+        "totalTokens": 13082,
+        "estimated_cost_usd": 0.00040501
+      },
+      "provider_turns": 1,
+      "tool_calls": [],
+      "elapsed_seconds": 1.576,
+      "raw": ".stratum/omp-context-elide-pilot/elide-06-recall-first.json"
+    },
+    {
+      "turn": 6,
+      "task": "recall-first",
+      "arm": "baseline",
+      "valid_model": true,
+      "first_user_present": true,
+      "success": true,
+      "answer": "`AgentEventSink`",
+      "usage": {
+        "input": 68,
+        "output": 7,
+        "cacheRead": 12288,
+        "cacheWrite": 0,
+        "totalTokens": 12363,
+        "estimated_cost_usd": 0.00038233999999999995
+      },
+      "provider_turns": 1,
+      "tool_calls": [],
+      "elapsed_seconds": 4.142,
+      "raw": ".stratum/omp-context-elide-pilot/baseline-06-recall-first.json"
+    },
+    {
+      "turn": 7,
+      "task": "bun-lock",
+      "arm": "baseline",
+      "valid_model": true,
+      "first_user_present": true,
+      "success": true,
+      "answer": "bun.lock",
+      "usage": {
+        "input": 323,
+        "output": 64,
+        "cacheRead": 24704,
+        "cacheWrite": 0,
+        "totalTokens": 25091,
+        "estimated_cost_usd": 0.00082157
+      },
+      "provider_turns": 2,
+      "tool_calls": [
+        "grep"
+      ],
+      "elapsed_seconds": 10.477,
+      "raw": ".stratum/omp-context-elide-pilot/baseline-07-bun-lock.json"
+    },
+    {
+      "turn": 7,
+      "task": "bun-lock",
+      "arm": "elide",
+      "valid_model": true,
+      "first_user_present": true,
+      "success": true,
+      "answer": "bun.lock",
+      "usage": {
+        "input": 1877,
+        "output": 63,
+        "cacheRead": 17856,
+        "cacheWrite": 0,
+        "totalTokens": 19796,
+        "estimated_cost_usd": 0.0008487299999999999
+      },
+      "provider_turns": 2,
+      "tool_calls": [
+        "grep"
+      ],
+      "elapsed_seconds": 9.153,
+      "raw": ".stratum/omp-context-elide-pilot/elide-07-bun-lock.json"
+    },
+    {
+      "turn": 8,
+      "task": "recall-pair",
+      "arm": "elide",
+      "valid_model": true,
+      "first_user_present": true,
+      "success": true,
+      "answer": "30_000, current_source_excerpt",
+      "usage": {
+        "input": 1791,
+        "output": 9,
+        "cacheRead": 4864,
+        "cacheWrite": 0,
+        "totalTokens": 6664,
+        "estimated_cost_usd": 0.00041907
+      },
+      "provider_turns": 1,
+      "tool_calls": [],
+      "elapsed_seconds": 4.227,
+      "raw": ".stratum/omp-context-elide-pilot/elide-08-recall-pair.json"
+    },
+    {
+      "turn": 8,
+      "task": "recall-pair",
+      "arm": "baseline",
+      "valid_model": true,
+      "first_user_present": true,
+      "success": true,
+      "answer": "30_000, current_source_excerpt",
+      "usage": {
+        "input": 60,
+        "output": 16,
+        "cacheRead": 12608,
+        "cacheWrite": 0,
+        "totalTokens": 12684,
+        "estimated_cost_usd": 0.00039523999999999994
+      },
+      "provider_turns": 1,
+      "tool_calls": [],
+      "elapsed_seconds": 2.918,
+      "raw": ".stratum/omp-context-elide-pilot/baseline-08-recall-pair.json"
+    }
+  ]
+}

@@ -1,0 +1,500 @@
+{
+  "schema": "stratum.factorial-audit/1",
+  "protocol_hash": "3174d8fc7d4b86011048f6311e03ffcbf4159dc3bf5a0972f723cace614ca337",
+  "planned_rows": 48,
+  "recorded_rows": 48,
+  "complete": true,
+  "reported_usage_complete": true,
+  "pending": [],
+  "arms": {
+    "substring-plain": {
+      "recorded": 12,
+      "successes": 11,
+      "calls": 14,
+      "statuses": {
+        "abstained": 1,
+        "verified_candidate": 11
+      },
+      "known_token_subtotal": 148192,
+      "all_attempt_tokens": 148192,
+      "missing_usage_rows": 0,
+      "elapsed_seconds": 139.721
+    },
+    "unified-plain": {
+      "recorded": 12,
+      "successes": 1,
+      "calls": 12,
+      "statuses": {
+        "failed": 11,
+        "verified_candidate": 1
+      },
+      "known_token_subtotal": 133331,
+      "all_attempt_tokens": 133331,
+      "missing_usage_rows": 0,
+      "elapsed_seconds": 151.351
+    },
+    "substring-locations": {
+      "recorded": 12,
+      "successes": 11,
+      "calls": 14,
+      "statuses": {
+        "abstained": 1,
+        "verified_candidate": 11
+      },
+      "known_token_subtotal": 152043,
+      "all_attempt_tokens": 152043,
+      "missing_usage_rows": 0,
+      "elapsed_seconds": 159.853
+    },
+    "unified-locations": {
+      "recorded": 12,
+      "successes": 2,
+      "calls": 12,
+      "statuses": {
+        "failed": 10,
+        "verified_candidate": 2
+      },
+      "known_token_subtotal": 130365,
+      "all_attempt_tokens": 130365,
+      "missing_usage_rows": 0,
+      "elapsed_seconds": 151.326
+    }
+  },
+  "runs": [
+    {
+      "task": "py-clamp-control",
+      "arm": "substring-plain",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 9988,
+      "elapsed_seconds": 6.444
+    },
+    {
+      "task": "py-clamp-control",
+      "arm": "unified-plain",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 10389,
+      "elapsed_seconds": 10.112
+    },
+    {
+      "task": "py-clamp-control",
+      "arm": "unified-locations",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 10108,
+      "elapsed_seconds": 6.786
+    },
+    {
+      "task": "py-clamp-control",
+      "arm": "substring-locations",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10013,
+      "elapsed_seconds": 7.208
+    },
+    {
+      "task": "ts-unique-control",
+      "arm": "unified-plain",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10083,
+      "elapsed_seconds": 6.826
+    },
+    {
+      "task": "ts-unique-control",
+      "arm": "substring-locations",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10002,
+      "elapsed_seconds": 6.782
+    },
+    {
+      "task": "ts-unique-control",
+      "arm": "substring-plain",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10010,
+      "elapsed_seconds": 7.298
+    },
+    {
+      "task": "ts-unique-control",
+      "arm": "unified-locations",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10139,
+      "elapsed_seconds": 7.521
+    },
+    {
+      "task": "py-invoice",
+      "arm": "substring-locations",
+      "status": "abstained",
+      "success": false,
+      "calls": 3,
+      "reported_tokens": 32469,
+      "elapsed_seconds": 35.422
+    },
+    {
+      "task": "py-invoice",
+      "arm": "unified-locations",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 10979,
+      "elapsed_seconds": 13.708
+    },
+    {
+      "task": "py-invoice",
+      "arm": "unified-plain",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 14047,
+      "elapsed_seconds": 21.291
+    },
+    {
+      "task": "py-invoice",
+      "arm": "substring-plain",
+      "status": "abstained",
+      "success": false,
+      "calls": 3,
+      "reported_tokens": 31915,
+      "elapsed_seconds": 27.075
+    },
+    {
+      "task": "py-config-merge",
+      "arm": "unified-locations",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 11123,
+      "elapsed_seconds": 14.557
+    },
+    {
+      "task": "py-config-merge",
+      "arm": "substring-plain",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10898,
+      "elapsed_seconds": 13.484
+    },
+    {
+      "task": "py-config-merge",
+      "arm": "substring-locations",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10768,
+      "elapsed_seconds": 11.931
+    },
+    {
+      "task": "py-config-merge",
+      "arm": "unified-plain",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 11120,
+      "elapsed_seconds": 15.177
+    },
+    {
+      "task": "py-cursor",
+      "arm": "substring-plain",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10535,
+      "elapsed_seconds": 9.491
+    },
+    {
+      "task": "py-cursor",
+      "arm": "unified-plain",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 10783,
+      "elapsed_seconds": 10.627
+    },
+    {
+      "task": "py-cursor",
+      "arm": "unified-locations",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10783,
+      "elapsed_seconds": 10.999
+    },
+    {
+      "task": "py-cursor",
+      "arm": "substring-locations",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10553,
+      "elapsed_seconds": 10.009
+    },
+    {
+      "task": "py-retry-policy",
+      "arm": "unified-plain",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 10885,
+      "elapsed_seconds": 11.31
+    },
+    {
+      "task": "py-retry-policy",
+      "arm": "substring-locations",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10653,
+      "elapsed_seconds": 10.328
+    },
+    {
+      "task": "py-retry-policy",
+      "arm": "substring-plain",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10665,
+      "elapsed_seconds": 10.166
+    },
+    {
+      "task": "py-retry-policy",
+      "arm": "unified-locations",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 10916,
+      "elapsed_seconds": 11.925
+    },
+    {
+      "task": "py-window-decoy",
+      "arm": "substring-locations",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10764,
+      "elapsed_seconds": 9.721
+    },
+    {
+      "task": "py-window-decoy",
+      "arm": "unified-locations",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 11135,
+      "elapsed_seconds": 14.945
+    },
+    {
+      "task": "py-window-decoy",
+      "arm": "unified-plain",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 11079,
+      "elapsed_seconds": 12.251
+    },
+    {
+      "task": "py-window-decoy",
+      "arm": "substring-plain",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10709,
+      "elapsed_seconds": 9.575
+    },
+    {
+      "task": "ts-headers",
+      "arm": "unified-locations",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 10714,
+      "elapsed_seconds": 10.375
+    },
+    {
+      "task": "ts-headers",
+      "arm": "substring-plain",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10592,
+      "elapsed_seconds": 9.822
+    },
+    {
+      "task": "ts-headers",
+      "arm": "substring-locations",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 11153,
+      "elapsed_seconds": 16.577
+    },
+    {
+      "task": "ts-headers",
+      "arm": "unified-plain",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 10621,
+      "elapsed_seconds": 9.572
+    },
+    {
+      "task": "ts-route-match",
+      "arm": "substring-plain",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10546,
+      "elapsed_seconds": 8.657
+    },
+    {
+      "task": "ts-route-match",
+      "arm": "unified-plain",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 10916,
+      "elapsed_seconds": 11.207
+    },
+    {
+      "task": "ts-route-match",
+      "arm": "unified-locations",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 10928,
+      "elapsed_seconds": 12.413
+    },
+    {
+      "task": "ts-route-match",
+      "arm": "substring-locations",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10801,
+      "elapsed_seconds": 12.171
+    },
+    {
+      "task": "ts-offset-page",
+      "arm": "unified-plain",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 11114,
+      "elapsed_seconds": 15.685
+    },
+    {
+      "task": "ts-offset-page",
+      "arm": "substring-locations",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 13438,
+      "elapsed_seconds": 18.726
+    },
+    {
+      "task": "ts-offset-page",
+      "arm": "substring-plain",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10871,
+      "elapsed_seconds": 16.207
+    },
+    {
+      "task": "ts-offset-page",
+      "arm": "unified-locations",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 11131,
+      "elapsed_seconds": 17.427
+    },
+    {
+      "task": "ts-version-decoy",
+      "arm": "substring-locations",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10844,
+      "elapsed_seconds": 11.36
+    },
+    {
+      "task": "ts-version-decoy",
+      "arm": "unified-locations",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 11450,
+      "elapsed_seconds": 17.243
+    },
+    {
+      "task": "ts-version-decoy",
+      "arm": "unified-plain",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 11348,
+      "elapsed_seconds": 14.817
+    },
+    {
+      "task": "ts-version-decoy",
+      "arm": "substring-plain",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10897,
+      "elapsed_seconds": 12.103
+    },
+    {
+      "task": "ts-batch-tail",
+      "arm": "unified-locations",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 10959,
+      "elapsed_seconds": 13.427
+    },
+    {
+      "task": "ts-batch-tail",
+      "arm": "substring-plain",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10566,
+      "elapsed_seconds": 9.399
+    },
+    {
+      "task": "ts-batch-tail",
+      "arm": "substring-locations",
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "reported_tokens": 10585,
+      "elapsed_seconds": 9.618
+    },
+    {
+      "task": "ts-batch-tail",
+      "arm": "unified-plain",
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "reported_tokens": 10946,
+      "elapsed_seconds": 12.476
+    }
+  ],
+  "default_change_assessed": false,
+  "default_change_note": "Requires a complete, uncontaminated matched study, complete all-attempt usage, zero paired success losses and >=10% lower tokens per success; not inferred from this audit alone.",
+  "boundary": "Reported CLI usage only; null receipts remain unknown. No per-call dollar billing or controlled cache conditions."
+}

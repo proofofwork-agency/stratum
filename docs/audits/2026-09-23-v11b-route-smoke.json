@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "kind": "reused_task_route_smoke",
+  "wheel_sha256": "ba8120fb738b790427651056eeef3f608b7aa9655e2de661e846c637c0232498",
+  "rows": [
+    {
+      "task": "theme-duplicate",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "theme.ts": "ed7831c65049b270b3b6221d9ee5bf143940e143ac7ed6bd69d3c5fa84b0ef16"
+        },
+        "expected_manifest": {
+          "theme.ts": "ed7831c65049b270b3b6221d9ee5bf143940e143ac7ed6bd69d3c5fa84b0ef16"
+        }
+      },
+      "usage": {
+        "input": 1742,
+        "output": 147,
+        "cacheRead": 2432,
+        "cacheWrite": 0,
+        "totalTokens": 4321,
+        "estimated_cost_usd": 0.00040775999999999996,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "source_search",
+        "source_remove_duplicate"
+      ],
+      "elapsed_seconds": 16.718,
+      "raw": [
+        ".stratum/v11b-route-smoke/theme-duplicate/on/coding-runs/c27d06e2fbe75b918764ff3e9f56022315358b96004ecccd5bd1f8fa94325f00/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/v11b-route-smoke/theme-duplicate/on/stdout.json"
+    },
+    {
+      "task": "multi-composite-multi-edit-001",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "initial-message.ts": "8a469fe27a9cbfa25b1552e837b773b20ea4537bc5ece3069f5dc05847154ec9"
+        },
+        "expected_manifest": {
+          "initial-message.ts": "8a469fe27a9cbfa25b1552e837b773b20ea4537bc5ece3069f5dc05847154ec9"
+        }
+      },
+      "usage": {
+        "input": 2318,
+        "output": 274,
+        "cacheRead": 2496,
+        "cacheWrite": 0,
+        "totalTokens": 5088,
+        "estimated_cost_usd": 0.00055958,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "source_read",
+        "source_edit_batch"
+      ],
+      "elapsed_seconds": 15.195,
+      "raw": [
+        ".stratum/v11b-route-smoke/multi-composite-multi-edit-001/on/coding-runs/c4fc6861f45274a63065e8256a5a94a53296c7f0093ad6095cce39ba97855b74/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/v11b-route-smoke/multi-composite-multi-edit-001/on/stdout.json"
+    }
+  ]
+}

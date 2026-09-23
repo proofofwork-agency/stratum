@@ -1,0 +1,70 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  local-suite:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ['3.11', '3.12', '3.14']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: oven-sh/setup-bun@v2
+      - name: Install ripgrep on Linux
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ripgrep
+      - name: Install ripgrep on macOS
+        if: runner.os == 'macOS'
+        run: brew install ripgrep
+      - name: Install Stratum
+        run: python -m pip install -e '.[tokens]' numpy
+      - name: Prepare isolated oracle image
+        if: runner.os == 'Linux'
+        run: docker pull python:3.12-slim
+      - name: Check installed prerequisites
+        run: stratum-doctor --json --require-tokens --require-bun > doctor-ci.json
+      - name: Verify local suite and source stability
+        run: python integrations/check.py --output local-tests-ci.json
+      - name: Verify impact shadow path with the full suite
+        if: runner.os == 'Linux' && matrix.python == '3.12'
+        run: |
+          stratum-impact --repo . --changed stratum/coding.py --output impact-plan-ci.json
+          stratum-impact-verify --repo . --plan impact-plan-ci.json --output impact-receipt-ci.json --timeout 180
+      - name: Verify Docker oracle boundary
+        if: runner.os == 'Linux'
+        run: |
+          docker image inspect python:3.12-slim
+          python -m unittest discover -s tests -p test_oracle_docker.py -v
+      - name: Verify clean wheel installation and user flow
+        if: runner.os == 'Linux' && matrix.python == '3.12'
+        run: |
+          python -m pip wheel --no-deps --wheel-dir /tmp/stratum-wheel .
+          python -m venv /tmp/stratum-wheel-venv
+          /tmp/stratum-wheel-venv/bin/python -m pip install --no-index --find-links=/tmp/stratum-wheel stratum-context-runtime
+          /tmp/stratum-wheel-venv/bin/python evals/wheel_smoke.py --wheel /tmp/stratum-wheel/stratum_context_runtime-*.whl --output wheel-smoke-ci.json
+      - name: Upload test receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: local-tests-${{ matrix.os }}-py${{ matrix.python }}
+          path: |
+            local-tests-ci.json
+            doctor-ci.json
+            impact-plan-ci.json
+            impact-receipt-ci.json
+            wheel-smoke-ci.json
+          if-no-files-found: ignore

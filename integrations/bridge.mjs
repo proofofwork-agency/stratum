@@ -46,6 +46,31 @@ export function invoke(action, params, signal, config = configuration()) {
       }
     }
     argv.push(params.ref);
+  } else if (action === "locate" || action === "prefetch" || action === "discover" || action === "bundle") {
+    if (typeof params.scope !== "string" || !config.scopes.includes(params.scope)) {
+      return Promise.reject(new Error("Scope must be one of the configured scopes."));
+    }
+    if (action !== "discover" && (typeof params.path !== "string" || !params.path || params.path.length > 1000 || params.path.startsWith("/") || params.path.split("/").some(s => s === "." || s === ".."))) {
+      return Promise.reject(new Error("Path must be relative to the indexed scope."));
+    }
+    if (action === "locate") {
+      if (typeof params.literal !== "string" || !params.literal || params.literal.length > 1000) {
+        return Promise.reject(new Error("A literal of 1..1000 characters is required."));
+      }
+      argv.push("locate", "--budget", String(budget), "--", params.scope, params.path, params.literal);
+    } else if (action === "prefetch") {
+      if (typeof params.query !== "string" || !params.query.trim() || params.query.length > 16000) {
+        return Promise.reject(new Error("A bounded nonempty query is required."));
+      }
+      argv.push("prefetch", "--budget", String(budget), "--", params.scope, params.path, params.query);
+    } else if (action === "discover") {
+      if (typeof params.query !== "string" || !params.query.trim() || params.query.length > 16000) {
+        return Promise.reject(new Error("A bounded nonempty query is required."));
+      }
+      argv.push("discover", "--", params.scope, params.query);
+    } else {
+      argv.push("bundle", "--budget", String(budget), "--", params.scope, params.path);
+    }
   } else {
     return Promise.reject(new Error("Unknown Stratum operation."));
   }

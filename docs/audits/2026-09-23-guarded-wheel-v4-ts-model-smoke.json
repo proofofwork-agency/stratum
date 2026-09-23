@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "wheel_sha256": "36a70d233a43d7d98dbb1605fcc4e86149c1e512f042ea521aa5bd004a239a9d",
+  "model": "zai/glm-5.3-flash",
+  "status": "applied",
+  "source_unchanged_before_promotion": true,
+  "docker_cases_passed": true,
+  "applied_paths": [
+    "main.ts"
+  ],
+  "model_tokens": 3217,
+  "reported_logical_tokens": 3217,
+  "reported_cost_usd": 0.00028824,
+  "tool_calls": [
+    "source_search",
+    "source_read",
+    "source_edit"
+  ],
+  "provider_turns": 4,
+  "raw_events": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/guarded-wheel-v4-ts-sdk-smoke/coding-runs/c0021b3dace6187cfcdbb1424b6a7607178579783dbd321ead2c3051b7198df2/agent-events-1.jsonl",
+  "local_test": "Installed wheel Python 3.14, real GLM via OMP SDK, TypeScript, parent Docker command cases, explicit promotion, reconciled stratum report."
+}

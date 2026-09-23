@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "kind": "same_v5_holdout_failures_reused_as_v6_development",
+  "wheel_sha256": "12d5e44e26e0e0a53affed268b4613d67c36b7be96e4395bc9fe56d66672dd5a",
+  "rows": [
+    {
+      "task": "identifier-identifier-multi-edit-004",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "index.ts": "e7bf1237afa2f59871581dfffa622c9d2bf1fb54128f7a954f3231713fa03a64"
+        },
+        "expected_manifest": {
+          "index.ts": "e7bf1237afa2f59871581dfffa622c9d2bf1fb54128f7a954f3231713fa03a64"
+        }
+      },
+      "usage": {
+        "input": 1976,
+        "output": 145,
+        "cacheRead": 1728,
+        "cacheWrite": 0,
+        "totalTokens": 3849,
+        "estimated_cost_usd": 0.00042073999999999996,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "source_search",
+        "source_edit_batch"
+      ],
+      "elapsed_seconds": 20.15,
+      "raw": [
+        ".stratum/omp-external-edit-v6-development/identifier-identifier-multi-edit-004/on/coding-runs/c92d3f2323d1223dddb5061fd86eb462a6a713b7d4ef8d63642e2afd29ba2583/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-external-edit-v6-development/identifier-identifier-multi-edit-004/on/stdout.json"
+    },
+    {
+      "task": "multi-composite-multi-edit-015",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "agent-loop.ts": "34f662313ef83185f5126cc902cb440ce190e575a375b3b364201afa29679fca"
+        },
+        "expected_manifest": {
+          "agent-loop.ts": "34f662313ef83185f5126cc902cb440ce190e575a375b3b364201afa29679fca"
+        }
+      },
+      "usage": {
+        "input": 1758,
+        "output": 331,
+        "cacheRead": 4032,
+        "cacheWrite": 0,
+        "totalTokens": 6121,
+        "estimated_cost_usd": 0.00055016,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "source_search",
+        "source_read",
+        "source_edit_batch"
+      ],
+      "elapsed_seconds": 29.351,
+      "raw": [
+        ".stratum/omp-external-edit-v6-development/multi-composite-multi-edit-015/on/coding-runs/a8aa1b60f0520f9341706f3e867632439afb02969ae5f89a4e44bd5e702d4a16/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-external-edit-v6-development/multi-composite-multi-edit-015/on/stdout.json"
+    }
+  ]
+}

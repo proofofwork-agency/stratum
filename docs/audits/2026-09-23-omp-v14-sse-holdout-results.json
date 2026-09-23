@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "protocol": "docs/audits/2026-09-23-omp-v14-sse-holdout-protocol.json",
+  "rows": [
+    {
+      "arm": "omp",
+      "success": false,
+      "exit_code": 1,
+      "model_valid": true,
+      "usage": {
+        "input": 13720,
+        "output": 3389,
+        "cacheRead": 39808,
+        "cacheWrite": 0,
+        "totalTokens": 56917,
+        "estimated_cost_usd": 0.00494674,
+        "provider_turns": 9
+      },
+      "tool_calls": [
+        "read",
+        "read",
+        "read",
+        "read",
+        "bash",
+        "bash",
+        "bash",
+        "bash",
+        "bash"
+      ],
+      "elapsed_seconds": 180.491,
+      "grade": {
+        "passed": false,
+        "protected_unchanged": true,
+        "exact_paths": true,
+        "public": {
+          "passed": false,
+          "output": "tives.remoteOutputFrame{offset:18, data:[]uint8{}}, primitives.remoteOutputFrame{offset:18, data:[]uint8{}}}, want []primitives.remoteOutputFrame{primitives.remoteOutputFrame{offset:0, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x6f, 0x6e, 0x65}}, primitives.remoteOutputFrame{offset:9, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x74, 0x77, 0x6f}}}\n--- FAIL: TestRemoteSSEFramerCountsSplitCRLFInFrameSize (0.00s)\n    remote_sse_test.go:202: expected frame size failure\n--- FAIL: TestSSEData (0.00s)\n    --- FAIL: TestSSEData/field_whitespace/\"\\n\" (0.00s)\n        sse_test.go:61: SSEData(\" data: ignored\\ndata : ignored\\ndata\\t: ignored\") = \"ignored\" (nil=false), want \"\" (nil=true)\n    --- FAIL: TestSSEData/field_whitespace/\"\\r\\n\" (0.00s)\n        sse_test.go:61: SSEData(\" data: ignored\\r\\ndata : ignored\\r\\ndata\\t: ignored\") = \"ignored\" (nil=false), want \"\" (nil=true)\n    --- FAIL: TestSSEData/field_whitespace/\"\\r\" (0.00s)\n        sse_test.go:61: SSEData(\" data: ignored\\rdata : ignored\\rdata\\t: ignored\") = \"ignored\" (nil=false), want \"\" (nil=true)\n    --- FAIL: TestSSEData/leading_BOM/\"\\n\" (0.00s)\n        sse_test.go:61: SSEData(\"\\ufeffdata: hello\") = \"\" (nil=true), want \"hello\" (nil=false)\n    --- FAIL: TestSSEData/leading_BOM/\"\\r\\n\" (0.00s)\n        sse_test.go:61: SSEData(\"\\ufeffdata: hello\") = \"\" (nil=true), want \"hello\" (nil=false)\n    --- FAIL: TestSSEData/leading_BOM/\"\\r\" (0.00s)\n        sse_test.go:61: SSEData(\"\\ufeffdata: hello\") = \"\" (nil=true), want \"hello\" (nil=false)\n    --- FAIL: TestSSEData/leading_BOM_and_BOM_in_data/\"\\n\" (0.00s)\n        sse_test.go:61: SSEData(\"\\ufeffdata: \\ufefftext\") = \"\" (nil=true), want \"\\ufefftext\" (nil=false)\n    --- FAIL: TestSSEData/leading_BOM_and_BOM_in_data/\"\\r\\n\" (0.00s)\n        sse_test.go:61: SSEData(\"\\ufeffdata: \\ufefftext\") = \"\" (nil=true), want \"\\ufefftext\" (nil=false)\n    --- FAIL: TestSSEData/leading_BOM_and_BOM_in_data/\"\\r\" (0.00s)\n        sse_test.go:61: SSEData(\"\\ufeffdata: \\ufefftext\") = \"\" (nil=true), want \"\\ufefftext\" (nil=false)\n--- FAIL: TestSSEDataWithFramerChunkBoundaries (0.00s)\n    sse_test.go:122: ending=\"\\n\" split=0: got [][]uint8{[]uint8(nil), []uint8(nil), []uint8(nil), []uint8{0xa, 0x68, 0x65, 0x6c, 0x6c, 0x6f, 0xa}, []uint8{0x5b, 0x44, 0x4f, 0x4e, 0x45, 0x5d}}, want [][]uint8{[]uint8{0x66, 0x69, 0x72, 0x73, 0x74}, []uint8(nil), []uint8{}, []uint8{0xa, 0x68, 0x65, 0x6c, 0x6c, 0x6f, 0xa}, []uint8{0x5b, 0x44, 0x4f, 0x4e, 0x45, 0x5d}}\nFAIL\nFAIL\texample.com/stratum-sse-holdout\t0.178s\nFAIL\n"
+        },
+        "hidden": {
+          "passed": false,
+          "output": "tives.remoteOutputFrame{offset:18, data:[]uint8{}}, primitives.remoteOutputFrame{offset:18, data:[]uint8{}}}, want []primitives.remoteOutputFrame{primitives.remoteOutputFrame{offset:0, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x6f, 0x6e, 0x65}}, primitives.remoteOutputFrame{offset:9, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x74, 0x77, 0x6f}}}\n--- FAIL: TestRemoteSSEFramerCountsSplitCRLFInFrameSize (0.00s)\n    remote_sse_test.go:202: expected frame size failure\n--- FAIL: TestSSEData (0.00s)\n    --- FAIL: TestSSEData/field_whitespace/\"\\n\" (0.00s)\n        sse_test.go:61: SSEData(\" data: ignored\\ndata : ignored\\ndata\\t: ignored\") = \"ignored\" (nil=false), want \"\" (nil=true)\n    --- FAIL: TestSSEData/field_whitespace/\"\\r\\n\" (0.00s)\n        sse_test.go:61: SSEData(\" data: ignored\\r\\ndata : ignored\\r\\ndata\\t: ignored\") = \"ignored\" (nil=false), want \"\" (nil=true)\n    --- FAIL: TestSSEData/field_whitespace/\"\\r\" (0.00s)\n        sse_test.go:61: SSEData(\" data: ignored\\rdata : ignored\\rdata\\t: ignored\") = \"ignored\" (nil=false), want \"\" (nil=true)\n    --- FAIL: TestSSEData/leading_BOM/\"\\n\" (0.00s)\n        sse_test.go:61: SSEData(\"\\ufeffdata: hello\") = \"\" (nil=true), want \"hello\" (nil=false)\n    --- FAIL: TestSSEData/leading_BOM/\"\\r\\n\" (0.00s)\n        sse_test.go:61: SSEData(\"\\ufeffdata: hello\") = \"\" (nil=true), want \"hello\" (nil=false)\n    --- FAIL: TestSSEData/leading_BOM/\"\\r\" (0.00s)\n        sse_test.go:61: SSEData(\"\\ufeffdata: hello\") = \"\" (nil=true), want \"hello\" (nil=false)\n    --- FAIL: TestSSEData/leading_BOM_and_BOM_in_data/\"\\n\" (0.00s)\n        sse_test.go:61: SSEData(\"\\ufeffdata: \\ufefftext\") = \"\" (nil=true), want \"\\ufefftext\" (nil=false)\n    --- FAIL: TestSSEData/leading_BOM_and_BOM_in_data/\"\\r\\n\" (0.00s)\n        sse_test.go:61: SSEData(\"\\ufeffdata: \\ufefftext\") = \"\" (nil=true), want \"\\ufefftext\" (nil=false)\n    --- FAIL: TestSSEData/leading_BOM_and_BOM_in_data/\"\\r\" (0.00s)\n        sse_test.go:61: SSEData(\"\\ufeffdata: \\ufefftext\") = \"\" (nil=true), want \"\\ufefftext\" (nil=false)\n--- FAIL: TestSSEDataWithFramerChunkBoundaries (0.00s)\n    sse_test.go:122: ending=\"\\n\" split=0: got [][]uint8{[]uint8(nil), []uint8(nil), []uint8(nil), []uint8{0xa, 0x68, 0x65, 0x6c, 0x6c, 0x6f, 0xa}, []uint8{0x5b, 0x44, 0x4f, 0x4e, 0x45, 0x5d}}, want [][]uint8{[]uint8{0x66, 0x69, 0x72, 0x73, 0x74}, []uint8(nil), []uint8{}, []uint8{0xa, 0x68, 0x65, 0x6c, 0x6c, 0x6f, 0xa}, []uint8{0x5b, 0x44, 0x4f, 0x4e, 0x45, 0x5d}}\nFAIL\nFAIL\texample.com/stratum-sse-holdout\t0.136s\nFAIL\n"
+        },
+        "actual_manifest": {
+          "go.mod": "c2b846a519ebbb437d5dbfd466e2510aee5878132768bf98cf758f3a2fe908ec",
+          "remote_sse_test.go": "a7d7c2158c1a94357f44448416b181933be6ca0addb82d3db2daea8a96dea446",
+          "sse.go": "4e068faae6f4fa226bf7b758b1e4968e4ae4026b1bccc118d805d1eee3d561cc",
+          "types.go": "695bc0b7d7347577fa59cdad62e214edbab4424630b305100039b1428fec7757",
+          "remote_sse.go": "a7923a6f9d12b1fc47f9c1aaa7bfec6c8e5b982ec3110348971db5aff65c0f7a",
+          "sse_test.go": "c31965fda4fd5fdb747f6543e03ec74836c01acfd8ad6555845bace53f4813a9"
+        }
+      },
+      "raw": ".stratum/omp-v14-sse-holdout/omp/events.jsonl"
+    },
+    {
+      "arm": "v13c",
+      "success": false,
+      "exit_code": 0,
+      "model_valid": true,
+      "usage": {
+        "input": 5875,
+        "output": 2677,
+        "cacheRead": 3712,
+        "cacheWrite": 0,
+        "totalTokens": 12264,
+        "estimated_cost_usd": 0.00233111,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "source_read",
+        "source_read",
+        "source_edit",
+        "source_edit"
+      ],
+      "elapsed_seconds": 72.161,
+      "grade": {
+        "passed": false,
+        "protected_unchanged": true,
+        "exact_paths": true,
+        "public": {
+          "passed": false,
+          "output": "61, 0x74, 0x61, 0x3a, 0x20, 0x74, 0x77, 0x6f}}}\n    --- FAIL: TestRemoteSSEFramerStripsEveryFrameDelimiter/line=\"\\r\"/blank=\"\\r\" (0.00s)\n        remote_sse_test.go:173: cut 0: frames = []primitives.remoteOutputFrame(nil), want []primitives.remoteOutputFrame{primitives.remoteOutputFrame{offset:0, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x6f, 0x6e, 0x65}}, primitives.remoteOutputFrame{offset:9, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x74, 0x77, 0x6f}}}\n    --- FAIL: TestRemoteSSEFramerStripsEveryFrameDelimiter/line=\"\\r\\n\"/blank=\"\\r\\n\" (0.00s)\n        remote_sse_test.go:173: cut 0: frames = []primitives.remoteOutputFrame{primitives.remoteOutputFrame{offset:0, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x6f, 0x6e, 0x65}}, primitives.remoteOutputFrame{offset:9, data:[]uint8{}}, primitives.remoteOutputFrame{offset:9, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x74, 0x77, 0x6f}}, primitives.remoteOutputFrame{offset:18, data:[]uint8{}}}, want []primitives.remoteOutputFrame{primitives.remoteOutputFrame{offset:0, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x6f, 0x6e, 0x65}}, primitives.remoteOutputFrame{offset:9, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x74, 0x77, 0x6f}}}\n--- FAIL: TestRemoteSSEFramerCountsSplitCRLFInFrameSize (0.00s)\n    remote_sse_test.go:202: expected frame size failure\n--- FAIL: TestSSEData (0.00s)\n    --- FAIL: TestSSEData/field_whitespace/\"\\n\" (0.00s)\n        sse_test.go:61: SSEData(\" data: ignored\\ndata : ignored\\ndata\\t: ignored\") = \"ignored\" (nil=false), want \"\" (nil=true)\n    --- FAIL: TestSSEData/field_whitespace/\"\\r\\n\" (0.00s)\n        sse_test.go:61: SSEData(\" data: ignored\\r\\ndata : ignored\\r\\ndata\\t: ignored\") = \"ignored\" (nil=false), want \"\" (nil=true)\n    --- FAIL: TestSSEData/field_whitespace/\"\\r\" (0.00s)\n        sse_test.go:61: SSEData(\" data: ignored\\rdata : ignored\\rdata\\t: ignored\") = \"ignored\" (nil=false), want \"\" (nil=true)\n--- FAIL: TestSSEDataWithFramerChunkBoundaries (0.00s)\n    sse_test.go:122: ending=\"\\r\\n\" split=0: got [][]uint8{[]uint8{0x66, 0x69, 0x72, 0x73, 0x74}, []uint8(nil), []uint8(nil), []uint8(nil), []uint8{}, []uint8(nil), []uint8{0xa, 0x68, 0x65, 0x6c, 0x6c, 0x6f, 0xa}, []uint8(nil), []uint8{0x5b, 0x44, 0x4f, 0x4e, 0x45, 0x5d}, []uint8(nil)}, want [][]uint8{[]uint8{0x66, 0x69, 0x72, 0x73, 0x74}, []uint8(nil), []uint8{}, []uint8{0xa, 0x68, 0x65, 0x6c, 0x6c, 0x6f, 0xa}, []uint8{0x5b, 0x44, 0x4f, 0x4e, 0x45, 0x5d}}\nFAIL\nFAIL\texample.com/stratum-sse-holdout\t0.165s\nFAIL\n"
+        },
+        "hidden": {
+          "passed": false,
+          "output": "61, 0x74, 0x61, 0x3a, 0x20, 0x74, 0x77, 0x6f}}}\n    --- FAIL: TestRemoteSSEFramerStripsEveryFrameDelimiter/line=\"\\r\"/blank=\"\\r\" (0.00s)\n        remote_sse_test.go:173: cut 0: frames = []primitives.remoteOutputFrame(nil), want []primitives.remoteOutputFrame{primitives.remoteOutputFrame{offset:0, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x6f, 0x6e, 0x65}}, primitives.remoteOutputFrame{offset:9, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x74, 0x77, 0x6f}}}\n    --- FAIL: TestRemoteSSEFramerStripsEveryFrameDelimiter/line=\"\\r\\n\"/blank=\"\\r\\n\" (0.00s)\n        remote_sse_test.go:173: cut 0: frames = []primitives.remoteOutputFrame{primitives.remoteOutputFrame{offset:0, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x6f, 0x6e, 0x65}}, primitives.remoteOutputFrame{offset:9, data:[]uint8{}}, primitives.remoteOutputFrame{offset:9, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x74, 0x77, 0x6f}}, primitives.remoteOutputFrame{offset:18, data:[]uint8{}}}, want []primitives.remoteOutputFrame{primitives.remoteOutputFrame{offset:0, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x6f, 0x6e, 0x65}}, primitives.remoteOutputFrame{offset:9, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x74, 0x77, 0x6f}}}\n--- FAIL: TestRemoteSSEFramerCountsSplitCRLFInFrameSize (0.00s)\n    remote_sse_test.go:202: expected frame size failure\n--- FAIL: TestSSEData (0.00s)\n    --- FAIL: TestSSEData/field_whitespace/\"\\n\" (0.00s)\n        sse_test.go:61: SSEData(\" data: ignored\\ndata : ignored\\ndata\\t: ignored\") = \"ignored\" (nil=false), want \"\" (nil=true)\n    --- FAIL: TestSSEData/field_whitespace/\"\\r\\n\" (0.00s)\n        sse_test.go:61: SSEData(\" data: ignored\\r\\ndata : ignored\\r\\ndata\\t: ignored\") = \"ignored\" (nil=false), want \"\" (nil=true)\n    --- FAIL: TestSSEData/field_whitespace/\"\\r\" (0.00s)\n        sse_test.go:61: SSEData(\" data: ignored\\rdata : ignored\\rdata\\t: ignored\") = \"ignored\" (nil=false), want \"\" (nil=true)\n--- FAIL: TestSSEDataWithFramerChunkBoundaries (0.00s)\n    sse_test.go:122: ending=\"\\r\\n\" split=0: got [][]uint8{[]uint8{0x66, 0x69, 0x72, 0x73, 0x74}, []uint8(nil), []uint8(nil), []uint8(nil), []uint8{}, []uint8(nil), []uint8{0xa, 0x68, 0x65, 0x6c, 0x6c, 0x6f, 0xa}, []uint8(nil), []uint8{0x5b, 0x44, 0x4f, 0x4e, 0x45, 0x5d}, []uint8(nil)}, want [][]uint8{[]uint8{0x66, 0x69, 0x72, 0x73, 0x74}, []uint8(nil), []uint8{}, []uint8{0xa, 0x68, 0x65, 0x6c, 0x6c, 0x6f, 0xa}, []uint8{0x5b, 0x44, 0x4f, 0x4e, 0x45, 0x5d}}\nFAIL\nFAIL\texample.com/stratum-sse-holdout\t0.139s\nFAIL\n"
+        },
+        "actual_manifest": {
+          "go.mod": "c2b846a519ebbb437d5dbfd466e2510aee5878132768bf98cf758f3a2fe908ec",
+          "remote_sse_test.go": "a7d7c2158c1a94357f44448416b181933be6ca0addb82d3db2daea8a96dea446",
+          "sse.go": "8a5e67c7102b4346e86229a7fe270ef20edc6523860a563d82f6bbd7b2e425c5",
+          "types.go": "695bc0b7d7347577fa59cdad62e214edbab4424630b305100039b1428fec7757",
+          "remote_sse.go": "d2e82405b09efba4b734f1eb46f4da04e00df5832c2ef763a471d38a32c8bf3a",
+          "sse_test.go": "c31965fda4fd5fdb747f6543e03ec74836c01acfd8ad6555845bace53f4813a9"
+        }
+      },
+      "raw": ".stratum/omp-v14-sse-holdout/v13c/events.jsonl"
+    },
+    {
+      "arm": "v14",
+      "success": false,
+      "exit_code": 0,
+      "model_valid": true,
+      "usage": {
+        "input": 13754,
+        "output": 2958,
+        "cacheRead": 768,
+        "cacheWrite": 0,
+        "totalTokens": 17480,
+        "estimated_cost_usd": 0.00356514,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "source_edit",
+        "source_edit_batch",
+        "source_edit"
+      ],
+      "elapsed_seconds": 77.725,
+      "grade": {
+        "passed": false,
+        "protected_unchanged": true,
+        "exact_paths": true,
+        "public": {
+          "passed": false,
+          "output": "tFrame{primitives.remoteOutputFrame{offset:0, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x6f, 0x6e, 0x65}}, primitives.remoteOutputFrame{offset:9, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x74, 0x77, 0x6f}}}\n    --- FAIL: TestRemoteSSEFramerStripsEveryFrameDelimiter/line=\"\\r\"/blank=\"\\r\" (0.00s)\n        remote_sse_test.go:173: cut 0: frames = []primitives.remoteOutputFrame(nil), want []primitives.remoteOutputFrame{primitives.remoteOutputFrame{offset:0, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x6f, 0x6e, 0x65}}, primitives.remoteOutputFrame{offset:9, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x74, 0x77, 0x6f}}}\n    --- FAIL: TestRemoteSSEFramerStripsEveryFrameDelimiter/line=\"\\r\\n\"/blank=\"\\r\\n\" (0.00s)\n        remote_sse_test.go:173: cut 0: frames = []primitives.remoteOutputFrame{primitives.remoteOutputFrame{offset:0, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x6f, 0x6e, 0x65}}, primitives.remoteOutputFrame{offset:9, data:[]uint8{0xa, 0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x74, 0x77, 0x6f}}}, want []primitives.remoteOutputFrame{primitives.remoteOutputFrame{offset:0, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x6f, 0x6e, 0x65}}, primitives.remoteOutputFrame{offset:9, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x74, 0x77, 0x6f}}}\n--- FAIL: TestRemoteSSEFramerCountsSplitCRLFInFrameSize (0.00s)\n    remote_sse_test.go:202: expected frame size failure\n--- FAIL: TestSSEData (0.00s)\n    --- FAIL: TestSSEData/field_whitespace/\"\\n\" (0.00s)\n        sse_test.go:61: SSEData(\" data: ignored\\ndata : ignored\\ndata\\t: ignored\") = \"ignored\" (nil=false), want \"\" (nil=true)\n    --- FAIL: TestSSEData/field_whitespace/\"\\r\\n\" (0.00s)\n        sse_test.go:61: SSEData(\" data: ignored\\r\\ndata : ignored\\r\\ndata\\t: ignored\") = \"ignored\" (nil=false), want \"\" (nil=true)\n    --- FAIL: TestSSEData/field_whitespace/\"\\r\" (0.00s)\n        sse_test.go:61: SSEData(\" data: ignored\\rdata : ignored\\rdata\\t: ignored\") = \"ignored\" (nil=false), want \"\" (nil=true)\n--- FAIL: TestSSEDataWithFramerChunkBoundaries (0.00s)\n    sse_test.go:122: ending=\"\\r\\n\" split=0: got [][]uint8{[]uint8{0x66, 0x69, 0x72, 0x73, 0x74}, []uint8(nil), []uint8(nil), []uint8{0xa, 0x68, 0x65, 0x6c, 0x6c, 0x6f, 0xa}, []uint8{0x5b, 0x44, 0x4f, 0x4e, 0x45, 0x5d}}, want [][]uint8{[]uint8{0x66, 0x69, 0x72, 0x73, 0x74}, []uint8(nil), []uint8{}, []uint8{0xa, 0x68, 0x65, 0x6c, 0x6c, 0x6f, 0xa}, []uint8{0x5b, 0x44, 0x4f, 0x4e, 0x45, 0x5d}}\nFAIL\nFAIL\texample.com/stratum-sse-holdout\t0.174s\nFAIL\n"
+        },
+        "hidden": {
+          "passed": false,
+          "output": "tFrame{primitives.remoteOutputFrame{offset:0, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x6f, 0x6e, 0x65}}, primitives.remoteOutputFrame{offset:9, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x74, 0x77, 0x6f}}}\n    --- FAIL: TestRemoteSSEFramerStripsEveryFrameDelimiter/line=\"\\r\"/blank=\"\\r\" (0.00s)\n        remote_sse_test.go:173: cut 0: frames = []primitives.remoteOutputFrame(nil), want []primitives.remoteOutputFrame{primitives.remoteOutputFrame{offset:0, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x6f, 0x6e, 0x65}}, primitives.remoteOutputFrame{offset:9, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x74, 0x77, 0x6f}}}\n    --- FAIL: TestRemoteSSEFramerStripsEveryFrameDelimiter/line=\"\\r\\n\"/blank=\"\\r\\n\" (0.00s)\n        remote_sse_test.go:173: cut 0: frames = []primitives.remoteOutputFrame{primitives.remoteOutputFrame{offset:0, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x6f, 0x6e, 0x65}}, primitives.remoteOutputFrame{offset:9, data:[]uint8{0xa, 0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x74, 0x77, 0x6f}}}, want []primitives.remoteOutputFrame{primitives.remoteOutputFrame{offset:0, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x6f, 0x6e, 0x65}}, primitives.remoteOutputFrame{offset:9, data:[]uint8{0x64, 0x61, 0x74, 0x61, 0x3a, 0x20, 0x74, 0x77, 0x6f}}}\n--- FAIL: TestRemoteSSEFramerCountsSplitCRLFInFrameSize (0.00s)\n    remote_sse_test.go:202: expected frame size failure\n--- FAIL: TestSSEData (0.00s)\n    --- FAIL: TestSSEData/field_whitespace/\"\\n\" (0.00s)\n        sse_test.go:61: SSEData(\" data: ignored\\ndata : ignored\\ndata\\t: ignored\") = \"ignored\" (nil=false), want \"\" (nil=true)\n    --- FAIL: TestSSEData/field_whitespace/\"\\r\\n\" (0.00s)\n        sse_test.go:61: SSEData(\" data: ignored\\r\\ndata : ignored\\r\\ndata\\t: ignored\") = \"ignored\" (nil=false), want \"\" (nil=true)\n    --- FAIL: TestSSEData/field_whitespace/\"\\r\" (0.00s)\n        sse_test.go:61: SSEData(\" data: ignored\\rdata : ignored\\rdata\\t: ignored\") = \"ignored\" (nil=false), want \"\" (nil=true)\n--- FAIL: TestSSEDataWithFramerChunkBoundaries (0.00s)\n    sse_test.go:122: ending=\"\\r\\n\" split=0: got [][]uint8{[]uint8{0x66, 0x69, 0x72, 0x73, 0x74}, []uint8(nil), []uint8(nil), []uint8{0xa, 0x68, 0x65, 0x6c, 0x6c, 0x6f, 0xa}, []uint8{0x5b, 0x44, 0x4f, 0x4e, 0x45, 0x5d}}, want [][]uint8{[]uint8{0x66, 0x69, 0x72, 0x73, 0x74}, []uint8(nil), []uint8{}, []uint8{0xa, 0x68, 0x65, 0x6c, 0x6c, 0x6f, 0xa}, []uint8{0x5b, 0x44, 0x4f, 0x4e, 0x45, 0x5d}}\nFAIL\nFAIL\texample.com/stratum-sse-holdout\t0.140s\nFAIL\n"
+        },
+        "actual_manifest": {
+          "go.mod": "c2b846a519ebbb437d5dbfd466e2510aee5878132768bf98cf758f3a2fe908ec",
+          "remote_sse_test.go": "a7d7c2158c1a94357f44448416b181933be6ca0addb82d3db2daea8a96dea446",
+          "sse.go": "8a5e67c7102b4346e86229a7fe270ef20edc6523860a563d82f6bbd7b2e425c5",
+          "types.go": "695bc0b7d7347577fa59cdad62e214edbab4424630b305100039b1428fec7757",
+          "remote_sse.go": "8c1dcda34612f5804e2eb8216c6b24f4db1f3ebaf335ccb1aaf90392dc291888",
+          "sse_test.go": "c31965fda4fd5fdb747f6543e03ec74836c01acfd8ad6555845bace53f4813a9"
+        }
+      },
+      "raw": ".stratum/omp-v14-sse-holdout/v14/events.jsonl"
+    }
+  ]
+}

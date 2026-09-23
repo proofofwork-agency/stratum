@@ -1,0 +1,525 @@
+{
+  "rows": [
+    {
+      "task": "pi-projection",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "`await config.transformContext(messages, signal)` (line 390 of `streamAssistantResponse`)",
+      "errors": [],
+      "tools": [
+        "grep"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 5241,
+        "output": 61,
+        "cacheRead": 4800,
+        "cacheWrite": 0,
+        "totalTokens": 10102,
+        "estimated_cost_usd": 0.00096065
+      },
+      "elapsed_seconds": 15.13,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-locate-pair/pi-projection-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "pi-projection",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "`messages = await config.transformContext(messages, signal);`",
+      "errors": [],
+      "tools": [
+        "stratum_locate",
+        "stratum_locate"
+      ],
+      "provider_turns": 3,
+      "usage": {
+        "input": 9755,
+        "output": 116,
+        "cacheRead": 6336,
+        "cacheWrite": 0,
+        "totalTokens": 16207,
+        "estimated_cost_usd": 0.0017113299999999998
+      },
+      "elapsed_seconds": 16.744,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-locate-pair/pi-projection-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "pi-compaction",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "`settings.reserveTokens`",
+      "errors": [],
+      "tools": [
+        "stratum_locate"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 4389,
+        "output": 60,
+        "cacheRead": 5888,
+        "cacheWrite": 0,
+        "totalTokens": 10337,
+        "estimated_cost_usd": 0.00086499
+      },
+      "elapsed_seconds": 10.196,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-locate-pair/pi-compaction-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "pi-compaction",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "`settings.reserveTokens`",
+      "errors": [],
+      "tools": [
+        "grep"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 227,
+        "output": 38,
+        "cacheRead": 9600,
+        "cacheWrite": 0,
+        "totalTokens": 9865,
+        "estimated_cost_usd": 0.00034104999999999997
+      },
+      "elapsed_seconds": 9.858,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-locate-pair/pi-compaction-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "pi-extension",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "`context_with_system`",
+      "errors": [],
+      "tools": [
+        "grep"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 1135,
+        "output": 40,
+        "cacheRead": 9600,
+        "cacheWrite": 0,
+        "totalTokens": 10775,
+        "estimated_cost_usd": 0.00047825
+      },
+      "elapsed_seconds": 9.822,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-locate-pair/pi-extension-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "pi-extension",
+      "arm": "on",
+      "valid_model": true,
+      "success": false,
+      "answer": "`before_agent_start`",
+      "errors": [],
+      "tools": [
+        "stratum_locate",
+        "stratum_research",
+        "stratum_locate",
+        "stratum_locate",
+        "stratum_locate",
+        "stratum_locate"
+      ],
+      "provider_turns": 7,
+      "usage": {
+        "input": 2715,
+        "output": 331,
+        "cacheRead": 41920,
+        "cacheWrite": 0,
+        "totalTokens": 44966,
+        "estimated_cost_usd": 0.00183035
+      },
+      "elapsed_seconds": 33.508,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-locate-pair/pi-extension-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "omp-summary",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "```ts\nconst SUMMARY_CACHE_MAX = 48;\n```",
+      "errors": [],
+      "tools": [
+        "stratum_locate"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 423,
+        "output": 61,
+        "cacheRead": 9856,
+        "cacheWrite": 0,
+        "totalTokens": 10340,
+        "estimated_cost_usd": 0.00038962999999999997
+      },
+      "elapsed_seconds": 15.546,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-locate-pair/omp-summary-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "omp-summary",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "```ts\nconst SUMMARY_CACHE_MAX = 48;\n```",
+      "errors": [],
+      "tools": [
+        "grep",
+        "grep"
+      ],
+      "provider_turns": 3,
+      "usage": {
+        "input": 2158,
+        "output": 111,
+        "cacheRead": 14528,
+        "cacheWrite": 0,
+        "totalTokens": 16797,
+        "estimated_cost_usd": 0.00081504
+      },
+      "elapsed_seconds": 36.585,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-locate-pair/omp-summary-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "omp-fresh-read",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "`Bun.hash(code)`",
+      "errors": [],
+      "tools": [
+        "grep",
+        "grep",
+        "read",
+        "grep",
+        "grep"
+      ],
+      "provider_turns": 5,
+      "usage": {
+        "input": 14625,
+        "output": 240,
+        "cacheRead": 52352,
+        "cacheWrite": 0,
+        "totalTokens": 67217,
+        "estimated_cost_usd": 0.0038843099999999998
+      },
+      "elapsed_seconds": 45.847,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-locate-pair/omp-fresh-read-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "omp-fresh-read",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "`Bun.hash(code)`",
+      "errors": [],
+      "tools": [
+        "stratum_locate"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 490,
+        "output": 54,
+        "cacheRead": 9856,
+        "cacheWrite": 0,
+        "totalTokens": 10400,
+        "estimated_cost_usd": 0.00039618
+      },
+      "elapsed_seconds": 9.934,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-locate-pair/omp-fresh-read-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "plan-tier",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "`changed_test_file`",
+      "errors": [],
+      "tools": [
+        "stratum_locate",
+        "stratum_research",
+        "stratum_research"
+      ],
+      "provider_turns": 4,
+      "usage": {
+        "input": 1348,
+        "output": 146,
+        "cacheRead": 20416,
+        "cacheWrite": 0,
+        "totalTokens": 21910,
+        "estimated_cost_usd": 0.0008876799999999998
+      },
+      "elapsed_seconds": 24.802,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-locate-pair/plan-tier-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "plan-tier",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "`changed_test_file`",
+      "errors": [],
+      "tools": [
+        "grep",
+        "grep",
+        "grep",
+        "read",
+        "grep"
+      ],
+      "provider_turns": 6,
+      "usage": {
+        "input": 12149,
+        "output": 118,
+        "cacheRead": 61248,
+        "cacheWrite": 0,
+        "totalTokens": 73515,
+        "estimated_cost_usd": 0.0037187899999999996
+      },
+      "elapsed_seconds": 27.31,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-locate-pair/plan-tier-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "plan-order",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "unknown",
+      "errors": [],
+      "tools": [
+        "grep",
+        "grep"
+      ],
+      "provider_turns": 3,
+      "usage": {
+        "input": 1073,
+        "output": 61,
+        "cacheRead": 14464,
+        "cacheWrite": 0,
+        "totalTokens": 15598,
+        "estimated_cost_usd": 0.00062537
+      },
+      "elapsed_seconds": 10.221,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-locate-pair/plan-order-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "plan-order",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "unknown",
+      "errors": [],
+      "tools": [
+        "stratum_locate"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 598,
+        "output": 45,
+        "cacheRead": 9856,
+        "cacheWrite": 0,
+        "totalTokens": 10499,
+        "estimated_cost_usd": 0.00040788
+      },
+      "elapsed_seconds": 10.503,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-locate-pair/plan-order-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "doctor-boundary",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "`SCHEMA`",
+      "errors": [],
+      "tools": [
+        "stratum_locate",
+        "read"
+      ],
+      "provider_turns": 3,
+      "usage": {
+        "input": 760,
+        "output": 75,
+        "cacheRead": 14976,
+        "cacheWrite": 0,
+        "totalTokens": 15811,
+        "estimated_cost_usd": 0.00060078
+      },
+      "elapsed_seconds": 14.934,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-locate-pair/doctor-boundary-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "doctor-boundary",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "The constant `SCHEMA` (defined at line 16 as `\"stratum.doctor/1\"`) is returned in the `\"schema\"` field of the dict returned by `diagnose`.",
+      "errors": [],
+      "tools": [
+        "grep",
+        "grep",
+        "read",
+        "grep"
+      ],
+      "provider_turns": 5,
+      "usage": {
+        "input": 969,
+        "output": 143,
+        "cacheRead": 25024,
+        "cacheWrite": 0,
+        "totalTokens": 26136,
+        "estimated_cost_usd": 0.0009675699999999998
+      },
+      "elapsed_seconds": 21.89,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-locate-pair/doctor-boundary-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "doctor-required",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "`all(item[\"passed\"] for item in checks if item[\"required\"])`",
+      "errors": [],
+      "tools": [
+        "grep",
+        "grep",
+        "grep",
+        "read",
+        "grep",
+        "read",
+        "read",
+        "grep",
+        "grep"
+      ],
+      "provider_turns": 9,
+      "usage": {
+        "input": 11667,
+        "output": 283,
+        "cacheRead": 97664,
+        "cacheWrite": 0,
+        "totalTokens": 109614,
+        "estimated_cost_usd": 0.00482147
+      },
+      "elapsed_seconds": 42.925,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-locate-pair/doctor-required-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "doctor-required",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "`all(item[\"passed\"] for item in checks if item[\"required\"])`",
+      "errors": [],
+      "tools": [
+        "stratum_locate"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 4600,
+        "output": 58,
+        "cacheRead": 5888,
+        "cacheWrite": 0,
+        "totalTokens": 10546,
+        "estimated_cost_usd": 0.0008956400000000001
+      },
+      "elapsed_seconds": 10.298,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-locate-pair/doctor-required-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "impact-hash",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "`plan[\"plan_sha256\"] = sha256(canonical(plan))` (impact/plan.py:128)",
+      "errors": [],
+      "tools": [
+        "stratum_locate",
+        "stratum_locate",
+        "stratum_locate",
+        "stratum_expand",
+        "stratum_research"
+      ],
+      "provider_turns": 6,
+      "usage": {
+        "input": 2135,
+        "output": 287,
+        "cacheRead": 33664,
+        "cacheWrite": 0,
+        "totalTokens": 36086,
+        "estimated_cost_usd": 0.0014736699999999998
+      },
+      "elapsed_seconds": 33.289,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-locate-pair/impact-hash-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "impact-hash",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "`sha256(canonical(plan))`",
+      "errors": [],
+      "tools": [
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "read",
+        "grep"
+      ],
+      "provider_turns": 8,
+      "usage": {
+        "input": 16431,
+        "output": 234,
+        "cacheRead": 80512,
+        "cacheWrite": 0,
+        "totalTokens": 97177,
+        "estimated_cost_usd": 0.00499701
+      },
+      "elapsed_seconds": 35.251,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-locate-pair/impact-hash-off.jsonl",
+      "stderr_tail": ""
+    }
+  ],
+  "protocol": "docs/audits/2026-09-23-omp-glm-locate-pair-protocol.json"
+}

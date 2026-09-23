@@ -1,0 +1,42 @@
+{
+  "off": {
+    "turns": 8,
+    "passed": 8,
+    "cumulative_passed": true,
+    "elapsed_seconds": 129.171,
+    "tool_calls": 18,
+    "usage": {
+      "input": 14155,
+      "output": 3102,
+      "cacheRead": 148608,
+      "cacheWrite": 0,
+      "totalTokens": 165865,
+      "estimated_cost_usd": 0.00813249,
+      "provider_turns": 26
+    }
+  },
+  "on": {
+    "turns": 8,
+    "passed": 8,
+    "cumulative_passed": true,
+    "elapsed_seconds": 177.943,
+    "tool_calls": 21,
+    "usage": {
+      "input": 24620,
+      "output": 3552,
+      "cacheRead": 36928,
+      "cacheWrite": 0,
+      "totalTokens": 65100,
+      "estimated_cost_usd": 0.00657684,
+      "provider_turns": 30
+    }
+  },
+  "changes_pct": {
+    "logical_tokens": -60.75,
+    "estimated_cost": -19.13,
+    "elapsed_seconds": 37.76,
+    "uncached_input_plus_output": 63.25
+  },
+  "scope": "Eight previously unused single-file benchmark edits, one persistent repo, exact-file Docker grader, GLM-5.3-Flash both arms. Not a representative global production mix.",
+  "interpretation": "Quality and logical-token target pass in this segment; speed target fails. Do not promote as global 50-60% without representative segment mix and speed improvement."
+}

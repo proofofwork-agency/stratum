@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "omp_immediate_read_result_virtualization_development_pair",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "archive_sha256": "50cff5a60072d57e3d4443bfe8b1281d6d7d6d37cffb7a263511a7d53c303644",
+  "hook_sha256": "cf70812230caf8e24eb14d903237b23d78e16fcb41347c077391988fd586dc97",
+  "runner_sha256": "80a1944b8a2bbefcd8609b95923f1f87690d6bb05f7ac5c0a43c20965f45f5ff",
+  "system_sha256": "ee5e4721ea775199be9792c6b558c91350304bccb6fd671f57942974d35b7ca5",
+  "tasks": [
+    {
+      "id": "structural-swap-adjacent-lines-002",
+      "source_sha256": "c683148dacb61381e06f33ed676f208f0533c5da86f486371a61082d16f4f640",
+      "expected_sha256": "6b390036284c3818c1f1f6e33274c8bd8b4062d1f6eb25bdad34abb58c2f669a",
+      "prompt_sha256": "c178f235a9d8730134a30b96718e52ed9a4be34814dd8504157a52c89c0770eb"
+    },
+    {
+      "id": "structural-swap-sibling-blocks-002",
+      "source_sha256": "3c4c80ab450397e17dd950bb315b9580546529edce8bc87dff3cc1190c16d383",
+      "expected_sha256": "5d3f8d8aaf8ac2c84e4b1a64277448d53a7411967f98dc38d42e8b671a0426e7",
+      "prompt_sha256": "882f97303ac4a91f3cf9754d9f3c76949453d86e5f1ce399ab7a555fe29101c2"
+    }
+  ],
+  "arms": [
+    "ordinary",
+    "virtualized"
+  ],
+  "order": [
+    [
+      0,
+      "ordinary"
+    ],
+    [
+      0,
+      "virtualized"
+    ],
+    [
+      1,
+      "virtualized"
+    ],
+    [
+      1,
+      "ordinary"
+    ]
+  ],
+  "grading": "Exact target bytes and all other files unchanged; all attempts and reported usage retained.",
+  "scope": "Two previously used 10 KB structural edits, development reuse, not a fresh holdout or global workload."
+}

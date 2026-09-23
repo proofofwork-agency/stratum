@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "protocol": "docs/audits/2026-09-23-omp-v17-direct-exact-pair-protocol.json",
+  "rows": [
+    {
+      "task": "multi-composite-multi-edit-010",
+      "arm": "v16",
+      "exit_code": 0,
+      "model_valid": true,
+      "passed": true,
+      "actual_sha256": "2a66eeec176557be3d0c13766d78a10e5505b741584e521f2d2bfb83bf560748",
+      "expected_sha256": "2a66eeec176557be3d0c13766d78a10e5505b741584e521f2d2bfb83bf560748",
+      "usage": {
+        "input": 2233,
+        "output": 287,
+        "cacheRead": 2240,
+        "cacheWrite": 0,
+        "totalTokens": 4760,
+        "estimated_cost_usd": 0.00054565,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "source_search",
+        "source_search",
+        "source_search",
+        "source_edit_batch"
+      ],
+      "seconds": 9.848
+    },
+    {
+      "task": "multi-composite-multi-edit-010",
+      "arm": "v17",
+      "exit_code": 0,
+      "model_valid": true,
+      "passed": true,
+      "actual_sha256": "2a66eeec176557be3d0c13766d78a10e5505b741584e521f2d2bfb83bf560748",
+      "expected_sha256": "2a66eeec176557be3d0c13766d78a10e5505b741584e521f2d2bfb83bf560748",
+      "usage": {
+        "input": 774,
+        "output": 180,
+        "cacheRead": 1984,
+        "cacheWrite": 0,
+        "totalTokens": 2938,
+        "estimated_cost_usd": 0.00026561999999999994,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "source_edit_batch"
+      ],
+      "seconds": 6.423
+    },
+    {
+      "task": "multi-composite-multi-edit-004",
+      "arm": "v17",
+      "exit_code": 0,
+      "model_valid": true,
+      "passed": true,
+      "actual_sha256": "6133b6fb3476c2230fc56a1ac916bc260de98c6b5d24325acca50db410b12247",
+      "expected_sha256": "6133b6fb3476c2230fc56a1ac916bc260de98c6b5d24325acca50db410b12247",
+      "usage": {
+        "input": 1721,
+        "output": 703,
+        "cacheRead": 7424,
+        "cacheWrite": 0,
+        "totalTokens": 9848,
+        "estimated_cost_usd": 0.0008323699999999999,
+        "provider_turns": 5
+      },
+      "tool_calls": [
+        "source_search",
+        "source_search",
+        "source_search",
+        "source_edit_batch",
+        "source_excerpt",
+        "source_edit_batch"
+      ],
+      "seconds": 21.322
+    },
+    {
+      "task": "multi-composite-multi-edit-004",
+      "arm": "v16",
+      "exit_code": 0,
+      "model_valid": true,
+      "passed": true,
+      "actual_sha256": "6133b6fb3476c2230fc56a1ac916bc260de98c6b5d24325acca50db410b12247",
+      "expected_sha256": "6133b6fb3476c2230fc56a1ac916bc260de98c6b5d24325acca50db410b12247",
+      "usage": {
+        "input": 1588,
+        "output": 629,
+        "cacheRead": 7168,
+        "cacheWrite": 0,
+        "totalTokens": 9385,
+        "estimated_cost_usd": 0.0007677399999999999,
+        "provider_turns": 5
+      },
+      "tool_calls": [
+        "source_search",
+        "source_search",
+        "source_search",
+        "source_excerpt",
+        "source_edit_batch",
+        "source_edit_batch"
+      ],
+      "seconds": 18.537
+    }
+  ]
+}

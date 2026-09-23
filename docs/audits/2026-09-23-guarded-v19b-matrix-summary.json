@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "installed_guarded_v19b_six_platform_gate",
+  "wheel_sha256": "8e97341efa39f3e7c1c6944cdebdc775c626877f5f615b9b16713d43aa95b82f",
+  "code_file_count": 36,
+  "source_matches_wheel": true,
+  "platforms": [
+    {
+      "platform": "macos",
+      "python": "311",
+      "tests": 204,
+      "suite_passed": true,
+      "skipped": 0,
+      "wheel_passed": true
+    },
+    {
+      "platform": "macos",
+      "python": "312",
+      "tests": 204,
+      "suite_passed": true,
+      "skipped": 0,
+      "wheel_passed": true
+    },
+    {
+      "platform": "macos",
+      "python": "314",
+      "tests": 204,
+      "suite_passed": true,
+      "skipped": 0,
+      "wheel_passed": true
+    },
+    {
+      "platform": "linux",
+      "python": "311",
+      "tests": 204,
+      "suite_passed": true,
+      "skipped": 0,
+      "wheel_passed": true
+    },
+    {
+      "platform": "linux",
+      "python": "312",
+      "tests": 204,
+      "suite_passed": true,
+      "skipped": 0,
+      "wheel_passed": true
+    },
+    {
+      "platform": "linux",
+      "python": "314",
+      "tests": 204,
+      "suite_passed": true,
+      "skipped": 0,
+      "wheel_passed": true
+    }
+  ],
+  "tests_total": 1224,
+  "tests_passed": true,
+  "wheel_smokes_passed": true,
+  "bun_duplicate_helper_tests": 3,
+  "exact_edit_session": "docs/audits/2026-09-23-omp-v19-persistent-exact-results.json",
+  "passed": true
+}

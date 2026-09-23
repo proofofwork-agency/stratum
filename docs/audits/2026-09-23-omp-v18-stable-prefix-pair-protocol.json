@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "kind": "stable_prefix_paired_experiment",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "archive_sha256": "50cff5a60072d57e3d4443bfe8b1281d6d7d6d37cffb7a263511a7d53c303644",
+  "task_manifest": [
+    {
+      "id": "literal-flip-boolean-001",
+      "source": "extension-input.ts",
+      "input_sha256": "1ac3b7b2ccf62cb6db50d2f6c823f5c17426a4ee52bc1f2446462f7753400e39",
+      "expected_sha256": "e8f94ecce96750b165997ad4c378292d42abea429b0310262c91bcae2c9236b4",
+      "input_bytes": 2562,
+      "prompt_sha256": "78386ef1cb7d4c67df5a67cf9c84a7ba69af3ee1b759218c180e4b9afe79408d"
+    },
+    {
+      "id": "structural-duplicate-block-006",
+      "source": "daxnuts.ts",
+      "input_sha256": "f5ff8a2f6cf682c883eee9585d37d20e9595a724d30d851a27c479a595ca81ef",
+      "expected_sha256": "d69136f0962b97093a9ad9cb9d5632b84ea7f0efeffaae0788a02b8e72b08f14",
+      "input_bytes": 10866,
+      "prompt_sha256": "27119d1ddc29de064d7425d14434a1edbb689454e7fef177cf4e165222b2674f"
+    },
+    {
+      "id": "structural-move-distant-block-010",
+      "source": "summarize.ts",
+      "input_sha256": "0e98252212762476b06da10f90634796b8d4ee035a7ffa1e6dd22399ea0db972",
+      "expected_sha256": "4ae6aa13f31461c888eef0f75b4f99f8c09774ebf1995908eac03acddbc090ce",
+      "input_bytes": 5744,
+      "prompt_sha256": "9a516128495aa9a294171b98a374acd5119121655c56053a04893bdc61687482"
+    },
+    {
+      "id": "call-swap-call-args-001",
+      "source": "html.ts",
+      "input_sha256": "8992c65565443b9388e11647eb742d67ca7300e6fece9841331294d0e8fa88e4",
+      "expected_sha256": "fbf3c1df49dbf2c148a49fa4efe92550998651921d950d0a1041c1400f3b3a62",
+      "input_bytes": 1278,
+      "prompt_sha256": "d289086bd98fea3c06776d2ea2ebc4522aa736c1e7ca59289488f1aee0852407"
+    }
+  ],
+  "scripts_sha256": {
+    "v16": "46cd6d0bc124f6f76df85928c93a7db6c2208c9319744882eb8f8163325c5361",
+    "v18": "a408441c2769b777bf4ef554226673ab3991ddddd1110cae561934d6578aa447"
+  },
+  "order": [
+    [
+      "literal-flip-boolean-001",
+      "v16"
+    ],
+    [
+      "literal-flip-boolean-001",
+      "v18"
+    ],
+    [
+      "structural-duplicate-block-006",
+      "v18"
+    ],
+    [
+      "structural-duplicate-block-006",
+      "v16"
+    ],
+    [
+      "structural-move-distant-block-010",
+      "v16"
+    ],
+    [
+      "structural-move-distant-block-010",
+      "v18"
+    ],
+    [
+      "call-swap-call-args-001",
+      "v18"
+    ],
+    [
+      "call-swap-call-args-001",
+      "v16"
+    ]
+  ],
+  "grading": "Exact expected bytes for each independent fixture, no extra files, all attempts retained.",
+  "scope": "Four previously unused TypeScript edit fixtures of varied edit type and source size; development comparison, not global workload."
+}

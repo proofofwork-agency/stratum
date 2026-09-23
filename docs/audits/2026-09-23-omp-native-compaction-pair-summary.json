@@ -1,0 +1,41 @@
+{
+  "default": {
+    "turns": 21,
+    "passed": 21,
+    "elapsed_seconds": 169.876,
+    "tool_calls": 18,
+    "usage": {
+      "input": 57747,
+      "output": 721,
+      "cacheRead": 1209152,
+      "cacheWrite": 0,
+      "totalTokens": 1267620,
+      "estimated_cost_usd": 0.045297109999999995,
+      "provider_turns": 39
+    },
+    "auto_compactions": 0
+  },
+  "early": {
+    "turns": 21,
+    "passed": 21,
+    "elapsed_seconds": 185.404,
+    "tool_calls": 20,
+    "usage": {
+      "input": 186868,
+      "output": 782,
+      "cacheRead": 701824,
+      "cacheWrite": 0,
+      "totalTokens": 889474,
+      "estimated_cost_usd": 0.04947592,
+      "provider_turns": 41
+    },
+    "auto_compactions": 4
+  },
+  "changes_pct": {
+    "logical_tokens": -29.831179691074617,
+    "estimated_cost": 9.225334684707276,
+    "elapsed_seconds": 9.140785043207988,
+    "uncached_input_plus_output": 220.94479031264967
+  },
+  "conclusion": "Native early shake reduced reported logical tokens in a synthetic long read-only session, but increased uncached input, estimated cost, latency, and recall tool calls. Not suitable as a quality-and-speed-preserving global token strategy without further design and representative proof."
+}

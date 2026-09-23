@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "protocol": "docs/audits/2026-09-23-omp-v13e-multifile-utils-protocol.json",
+  "rows": [
+    {
+      "arm": "omp",
+      "success": true,
+      "exit_code": 0,
+      "status": "omp_completed",
+      "model_valid": true,
+      "usage": {
+        "input": 5023,
+        "output": 329,
+        "cacheRead": 12480,
+        "cacheWrite": 0,
+        "totalTokens": 17832,
+        "estimated_cost_usd": 0.0012923499999999998,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "bash",
+        "edit",
+        "edit",
+        "bash"
+      ],
+      "elapsed_seconds": 16.515,
+      "grade": {
+        "passed": true,
+        "protected_unchanged": true,
+        "exact_paths": true,
+        "public": {
+          "passed": true,
+          "output": "bun test v1.3.14 (0d9b296a)\n\npublic.test.ts:\n(pass) recursive key ordering [0.39ms]\n(pass) NUL and UTF-8 classification [0.09ms]\n\n 2 pass\n 0 fail\n 3 expect() calls\nRan 2 tests across 1 file. [32.00ms]\n"
+        },
+        "hidden": {
+          "passed": true,
+          "output": "bun test v1.3.14 (0d9b296a)\n\nhidden.test.ts:\n(pass) nested objects and arrays retain their contract [0.49ms]\n(pass) binary sniff boundary cases [0.08ms]\n\n 2 pass\n 0 fail\n 8 expect() calls\nRan 2 tests across 1 file. [32.00ms]\n"
+        },
+        "actual_manifest": {
+          "json.ts": "654a0f381c4a23e3beaf1fab6242597dbf4f9686385db6a1efb3aaf64dd90cb8",
+          "peek-file.ts": "88a1427de4c6e10871f4f0293ca1a259f6c662aec3cd249d04e12ffe15866341",
+          "public.test.ts": "8ac31f619e4867d620c8fb373ba89c1a4fe4022242677c519d87d78a3387c737",
+          "binary.ts": "418b7e4bf838a082285314f93e22d598f1c7607608654eda54ee4afd8a4bf043"
+        }
+      }
+    },
+    {
+      "arm": "stratum",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "usage": {
+        "input": 3567,
+        "output": 404,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 7427,
+        "estimated_cost_usd": 0.0008407299999999999,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "source_read",
+        "source_read",
+        "source_edit",
+        "source_edit"
+      ],
+      "elapsed_seconds": 28.25,
+      "grade": {
+        "passed": true,
+        "protected_unchanged": true,
+        "exact_paths": true,
+        "public": {
+          "passed": true,
+          "output": "bun test v1.3.14 (0d9b296a)\n\npublic.test.ts:\n(pass) recursive key ordering [0.53ms]\n(pass) NUL and UTF-8 classification [0.10ms]\n\n 2 pass\n 0 fail\n 3 expect() calls\nRan 2 tests across 1 file. [19.00ms]\n"
+        },
+        "hidden": {
+          "passed": true,
+          "output": "bun test v1.3.14 (0d9b296a)\n\nhidden.test.ts:\n(pass) nested objects and arrays retain their contract [0.65ms]\n(pass) binary sniff boundary cases [0.08ms]\n\n 2 pass\n 0 fail\n 8 expect() calls\nRan 2 tests across 1 file. [11.00ms]\n"
+        },
+        "actual_manifest": {
+          "json.ts": "654a0f381c4a23e3beaf1fab6242597dbf4f9686385db6a1efb3aaf64dd90cb8",
+          "peek-file.ts": "88a1427de4c6e10871f4f0293ca1a259f6c662aec3cd249d04e12ffe15866341",
+          "public.test.ts": "8ac31f619e4867d620c8fb373ba89c1a4fe4022242677c519d87d78a3387c737",
+          "binary.ts": "418b7e4bf838a082285314f93e22d598f1c7607608654eda54ee4afd8a4bf043"
+        }
+      }
+    }
+  ]
+}

@@ -45,13 +45,14 @@ usage were retained. A narrow event-filter regression test precedes V2. The task
 and their expected answers did not change. V1 is instrumentation failure evidence,
 not a loss attributable to either edit format; its consumed usage is still cost.
 
-V2 is paused with **23 of 48 runs recorded**, after
-`py-retry-policy-substring-plain`. Its source and task freeze remain unchanged.
-The existing admission guard was used to stop before the next task by placing
-only `PAUSED-BY-OPERATOR.md` in the next run directory. The active task completed
-and saved its receipt before the runner exited. The resulting “unfinished run”
-error is the deliberate stop barrier, not a started or failed inference for
-`py-retry-policy-unified-locations`. See [resume instructions](TASKS.md#resume-without-replaying-model-calls).
+V2 first paused with **23 of 48 runs recorded**, after
+`py-retry-policy-substring-plain`. The existing admission guard stopped before
+the next task with `PAUSED-BY-OPERATOR.md`; that stop did not start or fail
+`py-retry-policy-unified-locations`. A later resume recorded 13 more rows,
+including transport failures. The current state is **36 of 48 rows** with the
+source and task freeze unchanged. See the [interim audit](audits/2026-09-22-v2-interim-audit.json)
+and the [frozen study handoff](TASKS.md#frozen-study-handoff). That V2 run is
+historical; a separate GPT-6 Sol study completed 48/48 runs.
 
 Artifacts remain local in `.stratum/factorial-live-v1/` and
 `.stratum/factorial-live-v2/`: protocol, preflight, results, per-run states,
@@ -152,8 +153,12 @@ address space. Signing an attacker-controlled verdict is not trusted verificatio
 Implication for Stratum: a frozen verifier file and parsed JUnit are useful for
 ordinary coding, not sufficient against malicious project code. The existing
 scripted injection test proves forbidden verifier edits are rejected, **not** that
-a candidate imported by the verifier cannot forge its report. A controlled Stratum
-report-forgery reproduction was identified as follow-up but **not executed**.
+a candidate imported by the verifier cannot forge its report. The controlled
+[Stratum report-forgery probe](audits/2026-09-22-verifier-forgery.json) has now
+reproduced false acceptance in a temporary fixture: an incorrect candidate
+monkeypatches JUnit writing and `sys.exit`, producing three fabricated passing
+cases and exit 0 while the protected verifier file stays unchanged. No model
+call was involved. This blocks a production verification claim.
 
 Applied narrowly to the new evaluator: expected values, comparison and JUnit
 writing live in a parent process, while a child only returns values. The hidden

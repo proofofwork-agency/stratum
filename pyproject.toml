@@ -15,6 +15,14 @@ semantic = ["fastembed==0.8.0"]
 
 [project.scripts]
 stratum = "stratum.cli:main"
+stratum-impact = "stratum.impact.plan:main"
+stratum-impact-verify = "stratum.impact.verify:main"
+stratum-doctor = "stratum.doctor.check:main"
+stratum-oracle-verify = "stratum.oracle.docker_verify:main"
+stratum-oracle-fix = "stratum.oracle.fix:main"
 
 [tool.setuptools.packages.find]
 include = ["stratum*"]
+
+[tool.setuptools.package-data]
+stratum = ["*.mjs"]

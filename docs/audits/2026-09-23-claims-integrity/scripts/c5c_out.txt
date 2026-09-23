@@ -1,0 +1,107 @@
+{
+ "persistent": {
+  "input": 14298,
+  "output": 3081,
+  "cacheRead": 142272,
+  "cacheWrite": 0,
+  "totalTokens": 159651,
+  "uncached_in_plus_out": 17379,
+  "cost": 0.007953,
+  "calls": 25,
+  "peak_ctx": 11223,
+  "mean_ctx": 6262.8,
+  "total_mismatch": 0,
+  "extra_usage_fields": [
+   "reasoningTokens"
+  ],
+  "per_turn_tokens": [
+   14262,
+   12917,
+   14687,
+   16279,
+   18216,
+   21656,
+   28770,
+   32864
+  ],
+  "row_tokens": 159651,
+  "passed": [
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "sum_elapsed": 92.445,
+  "elapsed": [
+   16.728,
+   11.977,
+   6.855,
+   7.487,
+   6.38,
+   11.012,
+   21.114,
+   10.892
+  ]
+ },
+ "reset": {
+  "input": 17212,
+  "output": 5302,
+  "cacheRead": 150080,
+  "cacheWrite": 0,
+  "totalTokens": 172594,
+  "uncached_in_plus_out": 22514,
+  "cost": 0.009735,
+  "calls": 38,
+  "peak_ctx": 8829,
+  "mean_ctx": 4402.4,
+  "total_mismatch": 0,
+  "extra_usage_fields": [
+   "reasoningTokens"
+  ],
+  "per_turn_tokens": [
+   18320,
+   14558,
+   14034,
+   11373,
+   10718,
+   53900,
+   34012,
+   15679
+  ],
+  "row_tokens": 172594,
+  "passed": [
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "sum_elapsed": 212.042,
+  "elapsed": [
+   14.131,
+   26.207,
+   7.985,
+   18.279,
+   7.787,
+   92.671,
+   30.79,
+   14.192
+  ]
+ }
+}
+totalTokens 159651 172594 8.11
+cost 0.007953 0.009735 22.41
+sum_elapsed 92.445 212.042 129.37
+uncached_in_plus_out 17379 22514 29.55
+peak_ctx 11223 8829 -21.33
+mean_ctx 6262.8 4402.4 -29.71
+calls 25 38 52.0
+REGRADE persistent 7 / 8 ['cli.ts']
+REGRADE reset 7 / 8 ['cli.ts']

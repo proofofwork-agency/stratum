@@ -1,0 +1,509 @@
+{
+  "rows": [
+    {
+      "task": "pi-projection",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "await config.transformContext(messages, signal)",
+      "errors": [],
+      "tools": [
+        "grep"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 5022,
+        "output": 89,
+        "cacheRead": 4352,
+        "cacheWrite": 0,
+        "totalTokens": 9463,
+        "estimated_cost_usd": 0.059022
+      },
+      "elapsed_seconds": 8.554,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-broad-pair/pi-projection-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "pi-projection",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "config.transformContext(messages, signal)",
+      "errors": [],
+      "tools": [
+        "stratum_research"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 5152,
+        "output": 63,
+        "cacheRead": 4352,
+        "cacheWrite": 0,
+        "totalTokens": 9567,
+        "estimated_cost_usd": 0.059022000000000005
+      },
+      "elapsed_seconds": 13.393,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-broad-pair/pi-projection-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "pi-compaction",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "settings.reserveTokens",
+      "errors": [],
+      "tools": [
+        "stratum_research"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 5087,
+        "output": 58,
+        "cacheRead": 4352,
+        "cacheWrite": 0,
+        "totalTokens": 9497,
+        "estimated_cost_usd": 0.05812200000000001
+      },
+      "elapsed_seconds": 9.732,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-broad-pair/pi-compaction-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "pi-compaction",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "settings.reserveTokens",
+      "errors": [],
+      "tools": [
+        "grep"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 4881,
+        "output": 84,
+        "cacheRead": 4352,
+        "cacheWrite": 0,
+        "totalTokens": 9317,
+        "estimated_cost_usd": 0.057362
+      },
+      "elapsed_seconds": 6.925,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-broad-pair/pi-compaction-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "pi-extension",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "context_with_system",
+      "errors": [],
+      "tools": [
+        "grep"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 11865,
+        "output": 63,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 11928,
+        "estimated_cost_usd": 0.12180000000000002
+      },
+      "elapsed_seconds": 7.155,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-broad-pair/pi-extension-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "pi-extension",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "context_with_system",
+      "errors": [],
+      "tools": [
+        "stratum_research",
+        "stratum_research"
+      ],
+      "provider_turns": 3,
+      "usage": {
+        "input": 5936,
+        "output": 104,
+        "cacheRead": 9472,
+        "cacheWrite": 0,
+        "totalTokens": 15512,
+        "estimated_cost_usd": 0.074032
+      },
+      "elapsed_seconds": 10.673,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-broad-pair/pi-extension-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "omp-summary",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "const SUMMARY_CACHE_MAX = 48;",
+      "errors": [],
+      "tools": [
+        "stratum_research",
+        "stratum_research",
+        "read",
+        "read",
+        "stratum_research"
+      ],
+      "provider_turns": 6,
+      "usage": {
+        "input": 13050,
+        "output": 228,
+        "cacheRead": 31616,
+        "cacheWrite": 0,
+        "totalTokens": 44894,
+        "estimated_cost_usd": 0.173516
+      },
+      "elapsed_seconds": 20.97,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-broad-pair/omp-summary-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "omp-summary",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "const SUMMARY_CACHE_MAX = 48;",
+      "errors": [],
+      "tools": [
+        "grep"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 4971,
+        "output": 87,
+        "cacheRead": 4352,
+        "cacheWrite": 0,
+        "totalTokens": 9410,
+        "estimated_cost_usd": 0.058412000000000006
+      },
+      "elapsed_seconds": 7.614,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-broad-pair/omp-summary-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "omp-fresh-read",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "Bun.hash(code)",
+      "errors": [],
+      "tools": [
+        "grep"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 5081,
+        "output": 70,
+        "cacheRead": 4352,
+        "cacheWrite": 0,
+        "totalTokens": 9503,
+        "estimated_cost_usd": 0.058662000000000006
+      },
+      "elapsed_seconds": 9.672,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-broad-pair/omp-fresh-read-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "omp-fresh-read",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "Bun.hash(code)",
+      "errors": [],
+      "tools": [
+        "stratum_research",
+        "stratum_research",
+        "read",
+        "stratum_research"
+      ],
+      "provider_turns": 5,
+      "usage": {
+        "input": 12433,
+        "output": 218,
+        "cacheRead": 14848,
+        "cacheWrite": 0,
+        "totalTokens": 27499,
+        "estimated_cost_usd": 0.15007800000000002
+      },
+      "elapsed_seconds": 23.116,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-broad-pair/omp-fresh-read-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "plan-tier",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "changed_test_file",
+      "errors": [],
+      "tools": [
+        "stratum_research"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 5154,
+        "output": 55,
+        "cacheRead": 4352,
+        "cacheWrite": 0,
+        "totalTokens": 9561,
+        "estimated_cost_usd": 0.058642
+      },
+      "elapsed_seconds": 8.125,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-broad-pair/plan-tier-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "plan-tier",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "changed_test_file",
+      "errors": [],
+      "tools": [
+        "grep",
+        "read",
+        "grep"
+      ],
+      "provider_turns": 4,
+      "usage": {
+        "input": 6773,
+        "output": 191,
+        "cacheRead": 14592,
+        "cacheWrite": 0,
+        "totalTokens": 21556,
+        "estimated_cost_usd": 0.09187200000000001
+      },
+      "elapsed_seconds": 12.918,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-broad-pair/plan-tier-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "plan-order",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "unknown",
+      "errors": [],
+      "tools": [
+        "grep",
+        "read",
+        "grep"
+      ],
+      "provider_turns": 4,
+      "usage": {
+        "input": 6703,
+        "output": 184,
+        "cacheRead": 14592,
+        "cacheWrite": 0,
+        "totalTokens": 21479,
+        "estimated_cost_usd": 0.09082200000000001
+      },
+      "elapsed_seconds": 12.298,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-broad-pair/plan-order-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "plan-order",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "unknown",
+      "errors": [],
+      "tools": [
+        "stratum_research"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 5037,
+        "output": 49,
+        "cacheRead": 4352,
+        "cacheWrite": 0,
+        "totalTokens": 9438,
+        "estimated_cost_usd": 0.057172
+      },
+      "elapsed_seconds": 6.277,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-broad-pair/plan-order-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "doctor-boundary",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "SCHEMA",
+      "errors": [],
+      "tools": [
+        "stratum_research",
+        "stratum_research",
+        "stratum_research"
+      ],
+      "provider_turns": 4,
+      "usage": {
+        "input": 6392,
+        "output": 132,
+        "cacheRead": 14720,
+        "cacheWrite": 0,
+        "totalTokens": 21244,
+        "estimated_cost_usd": 0.08524000000000001
+      },
+      "elapsed_seconds": 17.121,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-broad-pair/doctor-boundary-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "doctor-boundary",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "SCHEMA",
+      "errors": [],
+      "tools": [
+        "grep",
+        "read",
+        "grep"
+      ],
+      "provider_turns": 4,
+      "usage": {
+        "input": 12422,
+        "output": 188,
+        "cacheRead": 8832,
+        "cacheWrite": 0,
+        "totalTokens": 21442,
+        "estimated_cost_usd": 0.14245200000000002
+      },
+      "elapsed_seconds": 12.534,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-broad-pair/doctor-boundary-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "doctor-required",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "all(item[\"passed\"] for item in checks if item[\"required\"])",
+      "errors": [],
+      "tools": [
+        "grep",
+        "read",
+        "grep"
+      ],
+      "provider_turns": 4,
+      "usage": {
+        "input": 12342,
+        "output": 188,
+        "cacheRead": 10112,
+        "cacheWrite": 0,
+        "totalTokens": 22642,
+        "estimated_cost_usd": 0.142932
+      },
+      "elapsed_seconds": 16.159,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-broad-pair/doctor-required-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "doctor-required",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "all(item[\"passed\"] for item in checks if item[\"required\"])",
+      "errors": [],
+      "tools": [
+        "stratum_research",
+        "stratum_research",
+        "read"
+      ],
+      "provider_turns": 4,
+      "usage": {
+        "input": 11987,
+        "output": 131,
+        "cacheRead": 9344,
+        "cacheWrite": 0,
+        "totalTokens": 21462,
+        "estimated_cost_usd": 0.13576400000000002
+      },
+      "elapsed_seconds": 15.809,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-broad-pair/doctor-required-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "impact-hash",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "sha256(canonical(plan))",
+      "errors": [],
+      "tools": [
+        "stratum_research",
+        "stratum_research",
+        "read"
+      ],
+      "provider_turns": 4,
+      "usage": {
+        "input": 11740,
+        "output": 131,
+        "cacheRead": 10112,
+        "cacheWrite": 0,
+        "totalTokens": 21983,
+        "estimated_cost_usd": 0.13406200000000001
+      },
+      "elapsed_seconds": 19.356,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-broad-pair/impact-hash-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "impact-hash",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "sha256(canonical(plan))",
+      "errors": [],
+      "tools": [
+        "grep",
+        "read",
+        "grep"
+      ],
+      "provider_turns": 4,
+      "usage": {
+        "input": 7139,
+        "output": 160,
+        "cacheRead": 14592,
+        "cacheWrite": 0,
+        "totalTokens": 21891,
+        "estimated_cost_usd": 0.09398200000000001
+      },
+      "elapsed_seconds": 12.92,
+      "exit_code": 0,
+      "raw": ".stratum/omp-astra-broad-pair/impact-hash-off.jsonl",
+      "stderr_tail": ""
+    }
+  ],
+  "protocol": "docs/audits/2026-09-23-omp-astra-broad-pair-protocol.json"
+}

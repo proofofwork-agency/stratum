@@ -12,7 +12,7 @@ export default function (pi: ExtensionAPI) {
   });
   pi.registerTool({
     name: "stratum_expand", label: "Stratum expand",
-    description: "Expand a Stratum evidence reference; optional start/end select original line numbers. Rejects changed or deleted evidence.",
+    description: "Read more of one evidence chunk. Optional start/end are original line numbers and must stay within that evidence item's lines range; search again for neighboring lines. Rejects changed or deleted evidence.",
     parameters: Type.Object({ ref: Type.String(), start: Type.Optional(Type.Integer({ minimum: 1 })), end: Type.Optional(Type.Integer({ minimum: 1 })), budget: Type.Optional(Type.Integer({ minimum: 1, maximum: config.budget })) }),
     async execute(_id, params, signal) { return invoke("expand", params, signal, config); },
   });

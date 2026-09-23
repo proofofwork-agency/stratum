@@ -1,0 +1,42 @@
+{
+  "persistent": {
+    "turns": 8,
+    "passed": 7,
+    "cumulative_passed": false,
+    "elapsed_seconds": 92.445,
+    "tool_calls": 17,
+    "usage": {
+      "input": 14298,
+      "output": 3081,
+      "cacheRead": 142272,
+      "cacheWrite": 0,
+      "totalTokens": 159651,
+      "estimated_cost_usd": 0.00795336,
+      "provider_turns": 25
+    }
+  },
+  "reset": {
+    "turns": 8,
+    "passed": 7,
+    "cumulative_passed": false,
+    "elapsed_seconds": 212.042,
+    "tool_calls": 30,
+    "usage": {
+      "input": 17212,
+      "output": 5302,
+      "cacheRead": 150080,
+      "cacheWrite": 0,
+      "totalTokens": 172594,
+      "estimated_cost_usd": 0.0097352,
+      "provider_turns": 38
+    }
+  },
+  "changes_pct": {
+    "logical_tokens": 8.11,
+    "estimated_cost": 22.4,
+    "elapsed_seconds": 129.37,
+    "uncached_input_plus_output": 29.55
+  },
+  "scope": "Development reuse of eight previously measured independent single-file structural edits. Both arms OMP full tools, GLM-5.3-Flash; exact target file and cumulative repo grader. No Stratum product change.",
+  "conclusion": "Blind per-turn reset does not preserve the requested efficiency on this coding set: both arms 7/8, and reset is slower due to a 92.7-second, 53.9k-token turn. It is not a general coding context policy."
+}

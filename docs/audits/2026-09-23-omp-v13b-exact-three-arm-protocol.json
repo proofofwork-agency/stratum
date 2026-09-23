@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "kind": "external_omp_small_exact_edit_three_arm_holdout",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "archive_sha256": "50cff5a60072d57e3d4443bfe8b1281d6d7d6d37cffb7a263511a7d53c303644",
+  "wheel_sha256": {
+    "v12": "de894247d8ec932c38c2a6d3c227bcb6e58b4c3faf7a5422c4f3de2b96a5a613",
+    "v13b": "eb08276340f0fa2db35607d94a0f9190e0d528f369d8ba907f7d36e8e11b2a33"
+  },
+  "product_script_sha256": "e60ad917b493b96956d6b6fb367834f1ac07ad9c52ec40c5a5963e2391ea9045",
+  "pair_runner_sha256": "f00d7277fdc771053f320e573742b5ca9f4c2cabebd4d8c35a8f4cded044bc66",
+  "holdout_runner_sha256": "73c630273ab88293b54ad96deb535cf6dc7d52fa8be3b86282592bb841f0396a",
+  "task_ids": [
+    "literal-off-by-one-001",
+    "multi-composite-multi-edit-009",
+    "multi-composite-multi-edit-014",
+    "operator-swap-comparison-001",
+    "multi-composite-multi-edit-013",
+    "unicode-unicode-hyphen-001"
+  ],
+  "order": [
+    [
+      "literal-off-by-one-001",
+      "off"
+    ],
+    [
+      "literal-off-by-one-001",
+      "v12"
+    ],
+    [
+      "literal-off-by-one-001",
+      "v13b"
+    ],
+    [
+      "multi-composite-multi-edit-009",
+      "v12"
+    ],
+    [
+      "multi-composite-multi-edit-009",
+      "v13b"
+    ],
+    [
+      "multi-composite-multi-edit-009",
+      "off"
+    ],
+    [
+      "multi-composite-multi-edit-014",
+      "v13b"
+    ],
+    [
+      "multi-composite-multi-edit-014",
+      "off"
+    ],
+    [
+      "multi-composite-multi-edit-014",
+      "v12"
+    ],
+    [
+      "operator-swap-comparison-001",
+      "off"
+    ],
+    [
+      "operator-swap-comparison-001",
+      "v12"
+    ],
+    [
+      "operator-swap-comparison-001",
+      "v13b"
+    ],
+    [
+      "multi-composite-multi-edit-013",
+      "v12"
+    ],
+    [
+      "multi-composite-multi-edit-013",
+      "v13b"
+    ],
+    [
+      "multi-composite-multi-edit-013",
+      "off"
+    ],
+    [
+      "unicode-unicode-hyphen-001",
+      "v13b"
+    ],
+    [
+      "unicode-unicode-hyphen-001",
+      "off"
+    ],
+    [
+      "unicode-unicode-hyphen-001",
+      "v12"
+    ]
+  ],
+  "task_manifest": [
+    {
+      "id": "literal-off-by-one-001",
+      "difficulty": "easy",
+      "mutation": "off-by-one",
+      "source": "context.ts",
+      "input_sha256": "15666693eefc14fc3c6cab266b438843c8c257f2b161826ebf278401a93c126d",
+      "expected_sha256": "3abf217e8ec19999d245b1237b222a79cc858d47968b0a60a5730e296165a664",
+      "input_bytes": 1412,
+      "prompt_sha256": "751e48426276de1fa6ba3b746e14050e10fd31dbdd989b268bca6ca9355b00c4"
+    },
+    {
+      "id": "multi-composite-multi-edit-009",
+      "difficulty": "easy",
+      "mutation": "composite-multi-edit",
+      "source": "protected-paths.ts",
+      "input_sha256": "32e118a8d44ff52d4e7cc97cf2ef49d7768466e0f5b546f911bad71e77e1f4c1",
+      "expected_sha256": "55a7629747e1e541a7f020168256584764758ea20c72415f5b69062a19f8e999",
+      "input_bytes": 841,
+      "prompt_sha256": "5cc696800563c06273dd827959b7783f4ca26b4c8b9403de2d2083501eecb589"
+    },
+    {
+      "id": "multi-composite-multi-edit-014",
+      "difficulty": "medium",
+      "mutation": "composite-multi-edit",
+      "source": "agent-session-services.ts",
+      "input_sha256": "bb00230b0625995468e5c451a6e75b91be77f8a6fd3864284584efe6c556ff2d",
+      "expected_sha256": "efbf05cdebe41777edb4add8491c561423d27574a08fa4e8653d76818136369d",
+      "input_bytes": 7562,
+      "prompt_sha256": "15fab4e4628474971059338b80029e4594f810781439ee8eb83ebf5750b250a3"
+    },
+    {
+      "id": "operator-swap-comparison-001",
+      "difficulty": "easy",
+      "mutation": "swap-comparison",
+      "source": "restore-sandbox-env.ts",
+      "input_sha256": "8a3c68dc49019b1ea5d163a0d55b58b386d159a2a39fc6fd0c00ca2d678c1535",
+      "expected_sha256": "c9401fae6d2190752cd404fe9b665f8b2b0ab65229904d76581e571f64174d5e",
+      "input_bytes": 1176,
+      "prompt_sha256": "017e70d980585404deefe4036e70a248bba2000a806f9f2647edbfb9e91c22f2"
+    },
+    {
+      "id": "multi-composite-multi-edit-013",
+      "difficulty": "easy",
+      "mutation": "composite-multi-edit",
+      "source": "entry-renderer.ts",
+      "input_sha256": "e939c341d7c50e63c5ac2f3b17446d7f6828eb6b3f3aace50b56cf383fd01091",
+      "expected_sha256": "62e64cdaa434afd2f98c6e66215ec156e15c1ef4cfffc1d3ca40f40392210005",
+      "input_bytes": 1414,
+      "prompt_sha256": "3498c006b55d91f15a0c6257577a17dc3280a82615624a9797d6c3cec0231d74"
+    },
+    {
+      "id": "unicode-unicode-hyphen-001",
+      "difficulty": "easy",
+      "mutation": "unicode-hyphen",
+      "source": "shared.ts",
+      "input_sha256": "914aa4a97f02575533e7a6c34cd5bd69e2fb15a214ff5297f6e37b6aede0d434",
+      "expected_sha256": "fc7d9b5a0136665ae96b62aa3095f84b04052b4b7b4fe355b81ee2f5b04719d3",
+      "input_bytes": 1148,
+      "prompt_sha256": "728caac737084633f9044f574e143a9030ccdda6de5cd60113ec69cbbe288c7c"
+    }
+  ],
+  "v12": "Installed v12 wheel with ordinary guarded tools; parent Docker exact-file oracle",
+  "v13b": "Installed v13b wheel with small exact-snippet hash prefetch; same parent Docker oracle",
+  "off": "Full OMP 18.2.9 CLI with read/bash/edit/write",
+  "grading": "Exact external fixture output bytes and no extra source files; all attempts retained.",
+  "primary": "Equal quality, all-attempt logical tokens including cache reads, cost and wall time.",
+  "scope": "Six previously unused small exact-snippet TypeScript edits; focused speed comparison, not a global workload."
+}

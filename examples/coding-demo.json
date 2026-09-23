@@ -2,9 +2,8 @@
   "objective": "Fix add(a, b) in arithmetic.py to return the sum, including negative and zero inputs.",
   "writable": ["arithmetic.py"],
   "adapter": ["python3", "-c", "import json,sys; p=json.load(sys.stdin); print(json.dumps({'action':'edit','edits':[{'path':'arithmetic.py','version':p['state']['current_versions']['arithmetic.py'],'find':'return a - b','replace':'return a + b'}],'reason':'Deterministic smoke fixture, not live model reasoning.'}))"],
-  "verifier": ["python3", "verify.py", "{report}"],
   "requirements": ["Keep the public function signature and acceptance tests unchanged."],
   "max_rounds": 2,
   "budget": 12000,
-  "timeout": 30
+  "timeout": 90
 }

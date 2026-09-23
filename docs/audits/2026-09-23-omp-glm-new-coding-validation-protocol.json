@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "kind": "new_authored_python_coding_validation",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "omp_version": "18.2.9",
+  "task_file_sha256": "bbede4c4401dbb0320be7c06c7b6315765651e0736b2cb7f7904d562118b8ef1",
+  "adapter_sha256": "7e84ee5befddb360b416702b8c4f5e604e63df0ead93e33e77564d73d3c69e96",
+  "grader_sha256": "3852e10b984966c436f4c6d477f4a63a2771048f520a8c6702a83021b933f1a3",
+  "tasks": [
+    {
+      "id": "py-inclusive-union",
+      "objective": "Merge inclusive integer ranges. Endpoints are ordered. Sort by start and merge ranges that overlap or touch (next start <= current end + 1). Return ascending [start,end] pairs; do not mutate input.",
+      "files": {
+        "api.py": "def run(ranges):\n    out = []\n    for start, end in ranges:\n        if out and start <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], end)\n        else:\n            out.append([start, end])\n    return out\n"
+      },
+      "writable": [
+        "api.py"
+      ],
+      "smoke": [
+        {
+          "input": [
+            [
+              5,
+              7
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              7
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-query-multimap",
+      "objective": "Parse the query portion of a URL: use text after the first ? and before any #. Split pairs on &, ignore segments without =, split each pair on the first =. Decode percent escapes and plus-as-space in both key and value. Return each key mapped to values in arrival order, preserving blank values.",
+      "files": {
+        "api.py": "def run(url):\n    query = url.split(\"?\", 1)[-1]\n    out = {}\n    for pair in query.split(\"&\"):\n        if \"=\" in pair:\n            key, value = pair.split(\"=\")\n            out[key] = [value]\n    return out\n"
+      },
+      "writable": [
+        "api.py"
+      ],
+      "smoke": [
+        {
+          "input": "https://x.test/?a=one&a=two#frag",
+          "expected": {
+            "a": [
+              "one",
+              "two"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "py-bounded-reach",
+      "objective": "Given {\"edges\": adjacency mapping, \"start\": node, \"max_edges\": nonnegative integer}, return all distinct nodes reachable in at most max_edges directed edges, including start, sorted lexicographically. Missing adjacency entries have no neighbors. Handle cycles without recursion.",
+      "files": {
+        "api.py": "def run(x):\n    found = [x[\"start\"]]\n    for node in list(found):\n        found.extend(x[\"edges\"].get(node, []))\n    return sorted(found)\n"
+      },
+      "writable": [
+        "api.py"
+      ],
+      "smoke": [
+        {
+          "input": {
+            "edges": {
+              "a": [
+                "b"
+              ],
+              "b": [
+                "c"
+              ]
+            },
+            "start": "a",
+            "max_edges": 1
+          },
+          "expected": [
+            "a",
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-unicode-frequency",
+      "objective": "For each string, Unicode-normalize with NFKC, strip surrounding whitespace, then casefold. Ignore normalized empty strings. Return counts by normalized string; never mutate the input list.",
+      "files": {
+        "api.py": "def run(items):\n    out = {}\n    for item in items:\n        key = item.lower()\n        out[key] = out.get(key, 0) + 1\n    return out\n"
+      },
+      "writable": [
+        "api.py"
+      ],
+      "smoke": [
+        {
+          "input": [
+            " A ",
+            "a"
+          ],
+          "expected": {
+            "a": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "py-rotate-grid",
+      "objective": "Rotate a rectangular grid 90 degrees clockwise. Return a new nested list. Empty grid and grids with zero columns return []. Do not mutate the input or any input row.",
+      "files": {
+        "api.py": "def run(grid):\n    return [list(row) for row in zip(*grid)]\n"
+      },
+      "writable": [
+        "api.py"
+      ],
+      "smoke": [
+        {
+          "input": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ]
+          ],
+          "expected": [
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              6,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-ledger-rollback",
+      "objective": "Start with a balance map. Apply transactions in order, each {\"account\": string, \"delta\": integer}; absent accounts start at 0. If any intermediate balance becomes negative, reject all transactions and return {\"accepted\":false,\"balances\":original balances}. Otherwise return accepted true and final balances. Do not mutate input balances or transactions.",
+      "files": {
+        "ledger.py": "def apply(balances, txs):\n    out = dict(balances)\n    for tx in txs:\n        name = tx[\"account\"]\n        out[name] = out.get(name, 0) + tx[\"delta\"]\n    return out\n",
+        "api.py": "from ledger import apply\ndef run(x):\n    final = apply(x[\"balances\"], x[\"transactions\"])\n    return {\"accepted\": all(v >= 0 for v in final.values()), \"balances\": final}\n"
+      },
+      "writable": [
+        "api.py",
+        "ledger.py"
+      ],
+      "smoke": [
+        {
+          "input": {
+            "balances": {
+              "a": 5
+            },
+            "transactions": [
+              {
+                "account": "a",
+                "delta": -6
+              },
+              {
+                "account": "a",
+                "delta": 3
+              }
+            ]
+          },
+          "expected": {
+            "accepted": false,
+            "balances": {
+              "a": 5
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "order": [
+    [
+      "py-inclusive-union",
+      "off"
+    ],
+    [
+      "py-inclusive-union",
+      "on"
+    ],
+    [
+      "py-query-multimap",
+      "on"
+    ],
+    [
+      "py-query-multimap",
+      "off"
+    ],
+    [
+      "py-bounded-reach",
+      "off"
+    ],
+    [
+      "py-bounded-reach",
+      "on"
+    ],
+    [
+      "py-unicode-frequency",
+      "on"
+    ],
+    [
+      "py-unicode-frequency",
+      "off"
+    ],
+    [
+      "py-rotate-grid",
+      "off"
+    ],
+    [
+      "py-rotate-grid",
+      "on"
+    ],
+    [
+      "py-ledger-rollback",
+      "on"
+    ],
+    [
+      "py-ledger-rollback",
+      "off"
+    ]
+  ],
+  "system_prompt_off": "Edit only task/ source files to satisfy the objective. You may run python task/smoke.py. Do not edit smoke.py. Keep run(x) and final answer short.",
+  "on": "stratum code + OMP direct adapter --review; max two model rounds; parent Docker smoke oracle",
+  "off": "OMP read,bash,edit,write with visible same smoke.py; up to 3m",
+  "grading": "After each run, parent applies hidden cases and exact unchanged-file gate",
+  "primary": "All-attempt total tokens at unchanged verified hidden success; sum elapsed and model turns also reported.",
+  "cache": "Provider cache uncontrolled; report cached tokens separately.",
+  "scope": "Six new authored Python JSON-callable functions. Not external repository work."
+}

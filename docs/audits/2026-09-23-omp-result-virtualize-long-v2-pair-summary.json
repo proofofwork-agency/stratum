@@ -1,0 +1,42 @@
+{
+  "ordinary": {
+    "turns": 21,
+    "passed": 21,
+    "seconds": 132.655,
+    "tool_calls": 18,
+    "usage": {
+      "input": 53407,
+      "output": 770,
+      "cacheRead": 1214464,
+      "cacheWrite": 0,
+      "totalTokens": 1268641,
+      "estimated_cost_usd": 0.04482997,
+      "provider_turns": 39
+    },
+    "recall_reads": 0
+  },
+  "virtualized": {
+    "turns": 21,
+    "passed": 21,
+    "seconds": 115.738,
+    "tool_calls": 18,
+    "usage": {
+      "input": 15150,
+      "output": 729,
+      "cacheRead": 449600,
+      "cacheWrite": 0,
+      "totalTokens": 465479,
+      "estimated_cost_usd": 0.016125,
+      "provider_turns": 39
+    },
+    "recall_reads": 0
+  },
+  "changes_pct": {
+    "logical_tokens": -63.31,
+    "estimated_cost": -64.03,
+    "seconds": -12.75,
+    "uncached_input_plus_output": -70.69
+  },
+  "scope": "Development reuse of authored independent source tasks, 18 full reads and 3 late named-file recall questions, OMP persistent session both arms. General declaration retention, still not representative command-heavy coding or implicit memory.",
+  "conclusion": "Immediate read-result shortening with compact declaration retention passes all quality checks in this authored session and clears the target token reduction; global coding quality and speed remain unproven."
+}

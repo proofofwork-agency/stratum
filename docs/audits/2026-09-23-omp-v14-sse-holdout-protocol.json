@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "omp_v14_external_sse_multifile_holdout",
+  "runner_sha256": "e6fc3fea60488aa78fca86b71ec7440bf78a4a20f170b5d74800d53c719e79b9",
+  "external_source_sha256": {
+    "sse.go": "a24c88b4a614521ca4dcf597abdc8f7efafb3e63fa331a9064652fbda3bd7f3c",
+    "remote_sse.go": "5381376c7d48de6fba436caae1e48638d5ca82dcc49f24944f9f0c4c1fbfb116"
+  },
+  "initial_manifest": {
+    "go.mod": "c2b846a519ebbb437d5dbfd466e2510aee5878132768bf98cf758f3a2fe908ec",
+    "remote_sse_test.go": "a7d7c2158c1a94357f44448416b181933be6ca0addb82d3db2daea8a96dea446",
+    "sse.go": "4e068faae6f4fa226bf7b758b1e4968e4ae4026b1bccc118d805d1eee3d561cc",
+    "types.go": "695bc0b7d7347577fa59cdad62e214edbab4424630b305100039b1428fec7757",
+    "remote_sse.go": "a7923a6f9d12b1fc47f9c1aaa7bfec6c8e5b982ec3110348971db5aff65c0f7a",
+    "sse_test.go": "c31965fda4fd5fdb747f6543e03ec74836c01acfd8ad6555845bace53f4813a9"
+  },
+  "hidden_test_sha256": "8120a1a01a423f10289ca00d51d46805edf81b13284b04ee968bf2f963b0842c",
+  "objective": "Repair SSE handling in sse.go and remote_sse.go. SSEData must ignore one UTF-8 BOM at the start of a frame, retain data field semantics, and return nil when no data exists. The framer must recognize a CRLF boundary even when CR and LF arrive in separate chunks, while preserving strip/pass-through output, offsets, and frame size limits. Edit only sse.go and remote_sse.go. Public check: go test ./...",
+  "writable": [
+    "sse.go",
+    "remote_sse.go"
+  ],
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "arms": [
+    "omp",
+    "v13c",
+    "v14"
+  ],
+  "grading": "Public Go suite and separate hidden Go tests; exact original manifest for protected files; source edits only.",
+  "preflight": {
+    "original_public": true,
+    "original_hidden": true,
+    "broken_public": false,
+    "broken_hidden": false
+  },
+  "scope": "Two real Unreal Agent SSE modules with two injected regressions; independent of transcript pilot."
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "v13e_feedback_transcript_development_reuse",
+  "wheel_sha256": "b0cc0e03906495604c34661a5efb6cae4596e54114175aee1b90610b101f6464",
+  "reused_fixture": true,
+  "current": {
+    "status": "verified_candidate",
+    "model_tokens": 11440,
+    "elapsed_seconds": 24.655,
+    "hidden_passed": true,
+    "protected_unchanged": true,
+    "rounds": 1
+  },
+  "historical": {
+    "off": {
+      "tokens": 32695,
+      "seconds": 36.336,
+      "success": true
+    },
+    "on": {
+      "tokens": 16750,
+      "seconds": 38.371,
+      "success": true
+    }
+  },
+  "scope": "Development comparison on a reused two-file task; not independent holdout or global workload evidence."
+}

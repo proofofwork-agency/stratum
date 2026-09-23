@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "platform": "macos",
+  "python": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/guarded-wheel-venv-v13e-py311/bin/python",
+  "wheel_sha256": "35f4627e95619edda6e733ededfdc8f2c425c9303a4bdac8d89afb9a961abc19",
+  "tests": 200,
+  "seconds": 37.244,
+  "skipped": 0,
+  "exit_code": 0,
+  "passed": true,
+  "output_tail": "----------------------------------------------------------------------\nRan 200 tests in 37.244s\n\nOK\n",
+  "wheel_smoke_exit_code": 0,
+  "wheel_smoke_output_tail": ""
+}

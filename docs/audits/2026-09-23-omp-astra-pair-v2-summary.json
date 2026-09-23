@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "kind": "native_omp_astra_retrieval_pair_corrected_summary",
+  "source": "docs/audits/2026-09-23-omp-astra-pair-v2-results.json",
+  "off": {
+    "successes": 5,
+    "runs": 5,
+    "wall_seconds": 68.88,
+    "provider_turns": 17,
+    "tool_calls": 12,
+    "usage": {
+      "input": 41105,
+      "output": 848,
+      "cacheRead": 49792,
+      "cacheWrite": 0,
+      "totalTokens": 91745,
+      "estimated_cost_usd": 0.5032420000000001
+    }
+  },
+  "on": {
+    "successes": 5,
+    "runs": 5,
+    "wall_seconds": 52.812,
+    "provider_turns": 14,
+    "tool_calls": 9,
+    "usage": {
+      "input": 41469,
+      "output": 537,
+      "cacheRead": 64768,
+      "cacheWrite": 0,
+      "totalTokens": 106774,
+      "estimated_cost_usd": 0.506308
+    }
+  },
+  "relative_on_vs_off": {
+    "wall_time": -0.2333,
+    "provider_turns": -0.1765,
+    "tool_calls": -0.25,
+    "reported_total_tokens": 0.1638,
+    "estimated_cost": 0.0061
+  },
+  "paired": [
+    {
+      "task": "fix-preflight",
+      "off_success": true,
+      "on_success": true,
+      "off_seconds": 19.323,
+      "on_seconds": 17.537,
+      "off_tokens": 22195,
+      "on_tokens": 30933,
+      "off_estimated_cost_usd": 0.096918,
+      "on_estimated_cost_usd": 0.12029800000000002
+    },
+    {
+      "task": "compiler-witness",
+      "off_success": true,
+      "on_success": true,
+      "off_seconds": 7.109,
+      "on_seconds": 9.865,
+      "off_tokens": 9493,
+      "on_tokens": 14669,
+      "off_estimated_cost_usd": 0.09841000000000001,
+      "on_estimated_cost_usd": 0.08668200000000001
+    },
+    {
+      "task": "adapter-cwd",
+      "off_success": true,
+      "on_success": true,
+      "off_seconds": 13.232,
+      "on_seconds": 12.409,
+      "off_tokens": 22346,
+      "on_tokens": 31426,
+      "off_estimated_cost_usd": 0.09643600000000001,
+      "on_estimated_cost_usd": 0.121404
+    },
+    {
+      "task": "docker-security",
+      "off_success": true,
+      "on_success": true,
+      "off_seconds": 19.921,
+      "on_seconds": 6.949,
+      "off_tokens": 22105,
+      "on_tokens": 14664,
+      "off_estimated_cost_usd": 0.13514600000000002,
+      "on_estimated_cost_usd": 0.08711200000000001
+    },
+    {
+      "task": "catalog-commands",
+      "off_success": true,
+      "on_success": true,
+      "off_seconds": 9.295,
+      "on_seconds": 6.052,
+      "off_tokens": 15606,
+      "on_tokens": 15082,
+      "off_estimated_cost_usd": 0.076332,
+      "on_estimated_cost_usd": 0.090812
+    }
+  ],
+  "limitations": [
+    "Five authored source questions, not a held-out real-work benchmark.",
+    "Tool sets differ by design: Stratum retrieval only versus OMP read/grep only.",
+    "Provider cache hits were observed but not controlled.",
+    "OMP estimated cost is not a billing invoice.",
+    "Earlier plugin-signature failure is retained separately; this summary uses only corrected V2 runs."
+  ]
+}

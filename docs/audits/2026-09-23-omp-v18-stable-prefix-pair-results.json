@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "protocol": "docs/audits/2026-09-23-omp-v18-stable-prefix-pair-protocol.json",
+  "rows": [
+    {
+      "task": "literal-flip-boolean-001",
+      "arm": "v16",
+      "exit_code": 0,
+      "model_valid": true,
+      "passed": true,
+      "actual_sha256": "e8f94ecce96750b165997ad4c378292d42abea429b0310262c91bcae2c9236b4",
+      "expected_sha256": "e8f94ecce96750b165997ad4c378292d42abea429b0310262c91bcae2c9236b4",
+      "usage": {
+        "input": 1643,
+        "output": 108,
+        "cacheRead": 768,
+        "cacheWrite": 0,
+        "totalTokens": 2519,
+        "estimated_cost_usd": 0.00032348999999999995,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "source_edit"
+      ],
+      "seconds": 8.639
+    },
+    {
+      "task": "literal-flip-boolean-001",
+      "arm": "v18",
+      "exit_code": 0,
+      "model_valid": true,
+      "passed": true,
+      "actual_sha256": "e8f94ecce96750b165997ad4c378292d42abea429b0310262c91bcae2c9236b4",
+      "expected_sha256": "e8f94ecce96750b165997ad4c378292d42abea429b0310262c91bcae2c9236b4",
+      "usage": {
+        "input": 557,
+        "output": 111,
+        "cacheRead": 1856,
+        "cacheWrite": 0,
+        "totalTokens": 2524,
+        "estimated_cost_usd": 0.00019473,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "source_edit"
+      ],
+      "seconds": 16.915
+    },
+    {
+      "task": "structural-duplicate-block-006",
+      "arm": "v18",
+      "exit_code": 0,
+      "model_valid": true,
+      "passed": true,
+      "actual_sha256": "d69136f0962b97093a9ad9cb9d5632b84ea7f0efeffaae0788a02b8e72b08f14",
+      "expected_sha256": "d69136f0962b97093a9ad9cb9d5632b84ea7f0efeffaae0788a02b8e72b08f14",
+      "usage": {
+        "input": 1981,
+        "output": 178,
+        "cacheRead": 896,
+        "cacheWrite": 0,
+        "totalTokens": 3055,
+        "estimated_cost_usd": 0.00041302999999999994,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "source_remove_duplicate"
+      ],
+      "seconds": 9.963
+    },
+    {
+      "task": "structural-duplicate-block-006",
+      "arm": "v16",
+      "exit_code": 0,
+      "model_valid": true,
+      "passed": true,
+      "actual_sha256": "d69136f0962b97093a9ad9cb9d5632b84ea7f0efeffaae0788a02b8e72b08f14",
+      "expected_sha256": "d69136f0962b97093a9ad9cb9d5632b84ea7f0efeffaae0788a02b8e72b08f14",
+      "usage": {
+        "input": 630,
+        "output": 164,
+        "cacheRead": 2240,
+        "cacheWrite": 0,
+        "totalTokens": 3034,
+        "estimated_cost_usd": 0.00024369999999999996,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "source_remove_duplicate"
+      ],
+      "seconds": 6.202
+    },
+    {
+      "task": "structural-move-distant-block-010",
+      "arm": "v16",
+      "exit_code": 0,
+      "model_valid": true,
+      "passed": true,
+      "actual_sha256": "4ae6aa13f31461c888eef0f75b4f99f8c09774ebf1995908eac03acddbc090ce",
+      "expected_sha256": "4ae6aa13f31461c888eef0f75b4f99f8c09774ebf1995908eac03acddbc090ce",
+      "usage": {
+        "input": 3030,
+        "output": 516,
+        "cacheRead": 5248,
+        "cacheWrite": 0,
+        "totalTokens": 8794,
+        "estimated_cost_usd": 0.0008699399999999998,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "source_read",
+        "source_edit_batch"
+      ],
+      "seconds": 14.487
+    },
+    {
+      "task": "structural-move-distant-block-010",
+      "arm": "v18",
+      "exit_code": 0,
+      "model_valid": true,
+      "passed": true,
+      "actual_sha256": "4ae6aa13f31461c888eef0f75b4f99f8c09774ebf1995908eac03acddbc090ce",
+      "expected_sha256": "4ae6aa13f31461c888eef0f75b4f99f8c09774ebf1995908eac03acddbc090ce",
+      "usage": {
+        "input": 3134,
+        "output": 518,
+        "cacheRead": 8704,
+        "cacheWrite": 0,
+        "totalTokens": 12356,
+        "estimated_cost_usd": 0.00099022,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "source_read",
+        "source_edit",
+        "source_edit"
+      ],
+      "seconds": 21.407
+    },
+    {
+      "task": "call-swap-call-args-001",
+      "arm": "v18",
+      "exit_code": 0,
+      "model_valid": true,
+      "passed": true,
+      "actual_sha256": "fbf3c1df49dbf2c148a49fa4efe92550998651921d950d0a1041c1400f3b3a62",
+      "expected_sha256": "fbf3c1df49dbf2c148a49fa4efe92550998651921d950d0a1041c1400f3b3a62",
+      "usage": {
+        "input": 786,
+        "output": 126,
+        "cacheRead": 1664,
+        "cacheWrite": 0,
+        "totalTokens": 2576,
+        "estimated_cost_usd": 0.00023082000000000002,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "source_edit"
+      ],
+      "seconds": 6.323
+    },
+    {
+      "task": "call-swap-call-args-001",
+      "arm": "v16",
+      "exit_code": 0,
+      "model_valid": true,
+      "passed": true,
+      "actual_sha256": "fbf3c1df49dbf2c148a49fa4efe92550998651921d950d0a1041c1400f3b3a62",
+      "expected_sha256": "fbf3c1df49dbf2c148a49fa4efe92550998651921d950d0a1041c1400f3b3a62",
+      "usage": {
+        "input": 593,
+        "output": 130,
+        "cacheRead": 1856,
+        "cacheWrite": 0,
+        "totalTokens": 2579,
+        "estimated_cost_usd": 0.00020962999999999998,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "source_edit"
+      ],
+      "seconds": 8.518
+    }
+  ]
+}

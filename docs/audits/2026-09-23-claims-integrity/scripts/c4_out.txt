@@ -1,0 +1,176 @@
+{
+ "files_total": 794,
+ "files_skipped_steelseed_unopened": 172,
+ "files_parsed": 622,
+ "all_now": {
+  "project_sessions": 380,
+  "user_turns": 1097,
+  "provider_turns": 17970,
+  "logical_tokens": 3095166472,
+  "cacheRead_share": 0.9741,
+  "cost": 870.21,
+  "top10_share": 0.6842,
+  "lane_share": {
+   "source_only": 0.0029,
+   "other_tools": 0.0611,
+   "command_or_edit": 0.9254,
+   "tool_free": 0.0107
+  },
+  "lane_user_turns": {
+   "source_only": 53,
+   "other_tools": 140,
+   "command_or_edit": 652,
+   "tool_free": 250
+  },
+  "median_provider_turns_per_user_turn_cmd": null,
+  "top_projects": [
+   [
+    "pipe2",
+    1267503043
+   ],
+   [
+    "headless",
+    727895996
+   ],
+   [
+    "jbreano-kernel",
+    553264653
+   ],
+   [
+    "OpenRA-Web",
+    186182636
+   ],
+   [
+    "black",
+    168272748
+   ],
+   [
+    "pfs",
+    152242733
+   ],
+   [
+    "borderly-customs-insights",
+    13806294
+   ],
+   [
+    "concepts",
+    8779292
+   ]
+  ]
+ },
+ "<=session_census_time": {
+  "project_sessions": 380,
+  "user_turns": 1097,
+  "provider_turns": 17970,
+  "logical_tokens": 3095166472,
+  "cacheRead_share": 0.9741,
+  "cost": 870.21,
+  "top10_share": 0.6842,
+  "lane_share": {
+   "source_only": 0.0029,
+   "other_tools": 0.0611,
+   "command_or_edit": 0.9254,
+   "tool_free": 0.0107
+  },
+  "lane_user_turns": {
+   "source_only": 53,
+   "other_tools": 140,
+   "command_or_edit": 652,
+   "tool_free": 250
+  },
+  "median_provider_turns_per_user_turn_cmd": null,
+  "top_projects": [
+   [
+    "pipe2",
+    1267503043
+   ],
+   [
+    "headless",
+    727895996
+   ],
+   [
+    "jbreano-kernel",
+    553264653
+   ],
+   [
+    "OpenRA-Web",
+    186182636
+   ],
+   [
+    "black",
+    168272748
+   ],
+   [
+    "pfs",
+    152242733
+   ],
+   [
+    "borderly-customs-insights",
+    13806294
+   ],
+   [
+    "concepts",
+    8779292
+   ]
+  ]
+ },
+ "<=turn_profile_time": {
+  "project_sessions": 380,
+  "user_turns": 1097,
+  "provider_turns": 17970,
+  "logical_tokens": 3095166472,
+  "cacheRead_share": 0.9741,
+  "cost": 870.21,
+  "top10_share": 0.6842,
+  "lane_share": {
+   "source_only": 0.0029,
+   "other_tools": 0.0611,
+   "command_or_edit": 0.9254,
+   "tool_free": 0.0107
+  },
+  "lane_user_turns": {
+   "source_only": 53,
+   "other_tools": 140,
+   "command_or_edit": 652,
+   "tool_free": 250
+  },
+  "median_provider_turns_per_user_turn_cmd": null,
+  "top_projects": [
+   [
+    "pipe2",
+    1267503043
+   ],
+   [
+    "headless",
+    727895996
+   ],
+   [
+    "jbreano-kernel",
+    553264653
+   ],
+   [
+    "OpenRA-Web",
+    186182636
+   ],
+   [
+    "black",
+    168272748
+   ],
+   [
+    "pfs",
+    152242733
+   ],
+   [
+    "borderly-customs-insights",
+    13806294
+   ],
+   [
+    "concepts",
+    8779292
+   ]
+  ]
+ }
+}
+audited project totals: 552 2510 10026353886
+audited steelseed row: {'sessions': 168, 'totalTokens': 6930391834, 'user_turns': 1409} share 0.6912
+implied non-steelseed: 384 1101 3095962052

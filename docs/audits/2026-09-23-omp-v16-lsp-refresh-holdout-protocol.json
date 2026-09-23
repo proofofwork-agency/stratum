@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "independent_historical_lsp_refresh_holdout",
+  "commit": "39478ba2293d8492172a206d83505da824709e9a",
+  "objective": "Fix code actions after reconciling a changed on-disk document in the LSP tool. When reconcileFileFromDisk sends a didChange, wait up to the tool timeout for fresh diagnostics matching that document version before building the code-action context. Keep the wait best-effort: abort or timeout still allows ordinary actions. Preserve unchanged and in-flight-write behavior. Edit only client.ts and tool.ts.",
+  "objective_sha256": "15344d7c82e7221654641a8bbc25a2921284998f03953f2c2b15f082abb68a3c",
+  "paths": [
+    "packages/coding-agent/src/lsp/client.ts",
+    "packages/coding-agent/src/lsp/tool.ts"
+  ],
+  "initial_manifest": {
+    "packages/coding-agent/src/lsp/client.ts": "897ee5a381396dc82d4c96c0c88deb83705446332bb6791d9b70c3174144cad7",
+    "packages/coding-agent/src/lsp/tool.ts": "3447cfac3d13083499122053799552b7bc4acb3342f96dee160bae9227242504"
+  },
+  "after_manifest": {
+    "packages/coding-agent/src/lsp/client.ts": "8e0b7a057fc8880cafd3a3df74ff32fce47fe7a9a368b90d4a349cbe0fcce91d",
+    "packages/coding-agent/src/lsp/tool.ts": "8a2574c0c9553a858d264fea3ab017b3c93a1f61b4dc6327e3f43056cd5132fd"
+  },
+  "test": "packages/coding-agent/test/tools/lsp-regressions.test.ts",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "arms": [
+    "omp",
+    "v13e",
+    "v16"
+  ],
+  "scripts_sha256": {
+    "v13e": "b11e1fd7142052f779ed0a7e44f6ca58f2a6f5a9a5a5a69cec9786c8041993f0",
+    "v16": "9015ec3eb889617ce3a6a6151d557ccbd2abe66d7e2ec2e07a0a844cf750cb89"
+  },
+  "grading": "After-commit historical LSP regression suite with only the candidate source files overlaid; separately report strict original-commit byte equality.",
+  "scope": "One newly selected real OMP two-file LSP bugfix, no OMP model arm has seen this selected task in this evaluation."
+}

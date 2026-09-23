@@ -1,0 +1,51 @@
+fixture regeneration matches protocol hashes: OK
+ordinary 1 tokens 19195 calls 3 ctx [2592, 8176, 8324] read chars [25748]
+   edit args: {"new_string": "export const FEATURE_GATE = true;", "old_string": "export const FEATURE_GATE = false;", "path": "module-01.ts"}
+   edit result: {"content": [{"type": "text", "text": "[module-01.ts]\n189:// filler 189: stable source context for routing, reference, validation, and imports.\n190:// filler 190: stable source context for routing, reference, validation, and imports.\n191:export const FEATURE_GATE = true;\n192:// filler 192: stabl isError False
+ordinary 2 tokens 19268 calls 3 ctx [2610, 8196, 8356] read chars [25765]
+   edit args: {"new_string": "return n * 4;", "old_string": "return n * 3;", "path": "module-02.ts"}
+   edit result: {"content": [{"type": "text", "text": "[module-02.ts]\n256:// filler 256: stable source context for routing, reference, validation, and imports.\n257:// filler 257: stable source context for routing, reference, validation, and imports.\n258:export function budget(n: number) { return n * 4; }\n259:// isError False
+virtualized 1 tokens 9218 calls 3 ctx [2592, 3187, 3335] read chars [2388]
+   edit args: {"new_string": "export const FEATURE_GATE = true;", "old_string": "export const FEATURE_GATE = false;", "path": "module-01.ts"}
+   edit result: {"content": [{"type": "text", "text": "[module-01.ts]\n189:// filler 189: stable source context for routing, reference, validation, and imports.\n190:// filler 190: stable source context for routing, reference, validation, and imports.\n191:export const FEATURE_GATE = true;\n192:// filler 192: stabl isError False
+virtualized 2 tokens 9375 calls 3 ctx [2610, 3229, 3407] read chars [2405]
+   edit args: {"new_string": "export function budget(n: number) { return n * 4; }", "old_string": "export function budget(n: number) { return n * 3; }", "path": "module-02.ts"}
+   edit result: {"content": [{"type": "text", "text": "[module-02.ts]\n256:// filler 256: stable source context for routing, reference, validation, and imports.\n257:// filler 257: stable source context for routing, reference, validation, and imports.\n258:export function budget(n: number) { return n * 4; }\n259:// isError False
+{
+ "ordinary": {
+  "input": 13358,
+  "output": 209,
+  "cacheRead": 24896,
+  "cacheWrite": 0,
+  "totalTokens": 38463,
+  "uncached_in_plus_out": 13567,
+  "cost": 0.002855,
+  "calls": 6,
+  "peak_ctx": 8356,
+  "mean_ctx": 6375.7,
+  "total_mismatch": 0,
+  "extra_usage_fields": []
+ },
+ "virtualized": {
+  "input": 3512,
+  "output": 233,
+  "cacheRead": 14848,
+  "cacheWrite": 0,
+  "totalTokens": 18593,
+  "uncached_in_plus_out": 3745,
+  "cost": 0.001089,
+  "calls": 6,
+  "peak_ctx": 3407,
+  "mean_ctx": 3060.0,
+  "total_mismatch": 0,
+  "extra_usage_fields": []
+ }
+}
+totalTokens 38463 18593 -51.66
+cost 0.002855 0.001089 -61.86
+uncached_in_plus_out 13567 3745 -72.4
+input 13358 3512 -73.71
+cacheRead 24896 14848 -40.36
+peak_ctx 8356 3407 -59.23
+mean_ctx 6375.7 3060.0 -52.01
+time 30.000999999999998 29.954 -0.16

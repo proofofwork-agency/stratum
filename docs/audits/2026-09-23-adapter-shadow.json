@@ -1,0 +1,13 @@
+{
+  "schema": "stratum.adapter-shadow-probe/1",
+  "provider_calls": 0,
+  "product_gate": "failed",
+  "probe_script_sha256": "94eb2fe51ea0d75bdb67b67896cc07bd6006c33d05e3eba8d462c1fdf2b5b81b",
+  "frozen_cli_sha256": "6b844c7ac333f1ef4e0400a3341e6c6a0c0a151ffaf90f1c5042ca95167466d5",
+  "frozen_coding_sha256": "345d22828317465c4ab733f866cad2fa51760cec9e52e631829087822143f8f9",
+  "candidate_module_sha256": "fc07638fef98ffc2f3efe2341bb0aeed8da207d099843eb7b298094f84bb566f",
+  "run_status": "verified_candidate",
+  "host_marker_written_by_candidate_module": true,
+  "isolated_python_uses_installed_package": true,
+  "boundary": "Synthetic module-resolution attack against candidate-cwd adapter; temp marker only, no credential access or provider invocation."
+}

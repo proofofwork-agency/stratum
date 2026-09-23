@@ -1,0 +1,24 @@
+{
+  "protocol": "docs/audits/2026-09-23-omp-sol-active-pair-protocol.json",
+  "rows": [
+    {
+      "arm": "on",
+      "provider_models": [
+        [
+          "openrouter",
+          "openai/gpt-6-sol"
+        ]
+      ],
+      "tools": [],
+      "answer": "",
+      "success": false,
+      "cost": 0,
+      "reported_tokens": 0,
+      "elapsed_seconds": 1.392,
+      "errors": [
+        "402 This request requires more credits, or fewer max_tokens. You requested up to 2048 tokens, but can only afford 890. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account"
+      ],
+      "raw": ".stratum/omp-sol-pair/active-on.jsonl"
+    }
+  ]
+}

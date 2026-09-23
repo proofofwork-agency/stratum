@@ -1,0 +1,31 @@
+{
+  "schema": 3,
+  "kind": "stratum_codingrun_omp_direct_development_parser_and_audit_fix",
+  "model": "zai/glm-5.3-flash",
+  "omp_version": "18.2.9",
+  "ids": [
+    "py-clamp-control",
+    "py-invoice",
+    "py-config-merge",
+    "py-window-decoy",
+    "py-cursor",
+    "py-retry-policy"
+  ],
+  "adapter_sha256": "e3c6277206817c04ee5ef825d62c59fd246b58bb875f767aecf46b7e85f6165d",
+  "task_hashes": {
+    "py-clamp-control": "0fea8b2282008dfeadc06735602bb06a42fa2a721fb5699ddc8821142c4bf411",
+    "py-invoice": "9d577e780ae4df49bd2c0a0e350448c23949aedb4b02c1045633eb10dee2b740",
+    "py-config-merge": "b5d86a852ea64064190adcd05ce45629a48d11bad2a5450767460170ec96c906",
+    "py-window-decoy": "af76300f514b4fa1a643bde4efcedb05bc592f2215fe3d6887e1dff584d2847e",
+    "py-cursor": "aed2877e399c67b08891bbc39d732b03a7c363c463708e36b23216660d8ac12b",
+    "py-retry-policy": "596bc3460ac110b675c2738594ede00fa346207d0756ea576c29469080d8385e"
+  },
+  "verifier": "Parent-owned Docker oracle with authored smoke cases. Heldout grader remains outside model/verifier.",
+  "limits": {
+    "max_rounds": 2,
+    "budget": 5000,
+    "timeout": 145,
+    "oracle_timeout": 60
+  },
+  "status": "Development; prior direct patch pilot influenced design."
+}

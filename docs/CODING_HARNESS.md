@@ -16,6 +16,10 @@ model proposes edits or asks one focused research question.
    writable bytes and permissions. Environment/generated trees are excluded.
 3. Execute acceptance checks once. A passing baseline needs no model request.
    Missing, empty, all-skipped, malformed or timed-out checks cannot pass.
+   If a one-file objective contains a complete set of uniquely matching fenced
+   old/new replacements and no separate requirements, Stratum can compile it
+   locally. It still checks the candidate with the same parent-owned verifier;
+   a failed check restores the source and continues through the ordinary agent.
 4. Compile the immutable objective, requirements, current source versions,
    selected evidence and bounded structured JUnit failures into one request.
    Scoped static Python import hints can add definition-bearing dependency chunks
@@ -42,22 +46,146 @@ local. Later prompts retain the objective and necessary evidence, not raw histor
 
 ## Commands and adapters
 
-`stratum fix` is the convenience entry point. `stratum code SPEC.json` accepts the
-full operator configuration; see [the no-provider demo](../examples/coding-demo.json).
+`stratum fix` is the Python-function convenience entry point. `stratum code SPEC.json`
+accepts the model adapter or restricted agent and coding settings. It requires
+either an external Python `--catalog` or a language-neutral `--plan`; both
+construct a parent-owned Docker verifier. See
+[the no-provider demo](../examples/coding-demo.json).
 Replace its deterministic adapter with a real inference transport:
 
 ```json
-["/absolute/stratum/.venv/bin/python", "-m", "stratum.codex_adapter"]
+["/absolute/stratum/.venv/bin/python", "-I", "-m", "stratum.codex_adapter", "--model", "gpt-6-sol"]
 ```
 
 or:
 
 ```json
-["/absolute/stratum/.venv/bin/python", "-m", "stratum.model", "/absolute/model.json"]
+["/absolute/stratum/.venv/bin/python", "-I", "-m", "stratum.model", "/absolute/model.json"]
 ```
+
+For OMP's configured GLM model, the bounded direct-patch adapter is:
+
+```json
+["/absolute/stratum/.venv/bin/python", "-I", "-m", "stratum.omp_adapter", "--model", "zai/glm-5.3-flash", "--review"]
+```
+
+This optional adapter needs Bun and an installed OMP package. It uses an OMP
+SDK session with a small, explicit system prompt, `restrictToolNames: true`
+and MCP disabled. The usual OMP CLI `--no-tools` only disables built-in tools;
+an earlier CLI pilot unexpectedly reached a configured MCP tool once. The SDK
+adapter rejects any tool event and accepts only the exact configured model.
+The wheel includes its SDK transport script. `STRATUM_OMP_PACKAGE` may name an
+absolute OMP package directory when `omp` is not on `PATH`.
+
+For OMP coding with local source tools, omit `adapter` and set `agent_model`
+in the `stratum code` spec:
+
+```json
+{
+  "objective": "Fix add in arithmetic.py to return the sum of its arguments",
+  "writable": ["arithmetic.py"],
+  "agent_model": "zai/glm-5.3-flash",
+  "max_model_tokens": 20000,
+  "max_rounds": 2,
+  "timeout": 150
+}
+```
+
+Run `stratum code SPEC.json --root PROJECT --run RUN_ID --catalog CATALOG.json`
+and inspect the returned patch before `stratum apply-candidate RUN_ID`. The
+agent runs in the isolated candidate with five core SDK tools:
+`source_read`, `source_search`, `source_excerpt` and SHA-256 guarded
+`source_edit`/`source_edit_batch`. The batch tool applies 1–20 exact
+replacements atomically, with a required occurrence count for each one.
+When the objective describes an adjacent duplicated block, a sixth guarded
+tool, `source_remove_duplicate`, can remove the second exact copy locally. It
+refuses ambiguous start lines, unequal copies and stale file hashes. For this
+operation, the agent receives only parent-calculated candidate file hashes at
+the start and can call the tool without fetching source text. Other objectives
+retain the five-tool surface. For one writable file of at most 8 KB with
+explicit fenced old/new snippets, the agent can likewise receive only its
+current hash and attempt an exact guarded edit directly. Escaped Unicode
+literals and structural moves or wraps use the ordinary source-reading path.
+Files over 8 KB use search or bounded line excerpts so a small
+edit does not push the whole file through model context. For excerpts below
+line 80, the agent may also receive up to four relevant import lines from that
+file's header, bounded to 1,500 bytes, so it can reuse local helpers without a
+whole-file read. It cannot
+invoke OMP's built-in shell, file tools, extensions or MCP. Each writable path
+is exact; protected files and source permissions are checked after the agent
+returns. Every provider turn, tool event and usage count is retained. The
+parent-owned Docker oracle decides whether the candidate passes, and the
+original stays untouched until explicit promotion. Agent mode requires an
+installed OMP package, Bun and model access through that package. It has no
+model-generated shell command. `require_edit` defaults to true in this CLI
+mode so an incomplete baseline smoke test does not skip the objective.
+
+For other languages, give `stratum code` an operator-owned `--plan PLAN.json`
+outside the project. A plan pins a locally available Docker image and 2–20
+cases. Each case has a name, command argv, stdin, exact expected stdout and
+expected exit code. For example, a Bun-enabled image can check TypeScript:
+
+```json
+{
+  "image": "stratum-test-linux:py312-bun",
+  "cases": [
+    {"name":"positive","argv":["bun","-e","import {sum} from './main.ts'; console.log(sum(3,2));"],"stdin":"","expected_stdout":"5\n","expected_exit":0},
+    {"name":"mixed","argv":["bun","-e","import {sum} from './main.ts'; console.log(sum(-1,1));"],"stdin":"","expected_stdout":"0\n","expected_exit":0}
+  ]
+}
+```
+
+The image must already exist and include Python to run the parent-supplied
+case driver; it is never pulled during verification. The plan and expected
+outputs are not mounted into the container or sent to the model. Candidate
+source is mounted read-only; the container has no network, Docker socket or
+host credentials. The parent creates the JUnit report from bounded process
+results. `--image` applies only to `--catalog`; a plan owns its image. This
+supports multi-language checks, but the operator must supply cases that
+actually cover the objective. The lower-level `CodingRun` API with arbitrary
+verifier argv does not inherit this Docker boundary.
+
+Put this array in the `adapter` field of a `stratum code` spec. Use a
+`budget` large enough for the complete current writable files, for example
+5,000 UTF-8 bytes on small modules, and set `max_rounds` to two or more if the
+Docker acceptance checks can guide a repair. Set `"require_edit": true` when
+the objective requires a code change even if the supplied smoke tests pass.
+This prevents an incomplete smoke suite from ending the run before the model
+addresses the objective. The new candidate must still pass the parent-owned
+verifier. The adapter reconstructs each
+file only when the supplied evidence hashes to its current source version; if
+evidence is partial, it requests more research. It asks OMP for full replacement
+bytes in a tool-free turn, optionally asks a second model turn to check edge
+cases, then returns SHA-256 guarded edits. OMP never receives a writable
+candidate directory. Raw OMP events are saved in CodingRun's private audit
+directory even when parsing fails, so every attempted provider turn can be
+counted. The parent-owned Docker oracle still decides whether the candidate
+passes; promotion remains a separate explicit action.
+
+In guarded agent mode, a failed parent check is returned to the next attempt
+as bounded JUnit case details. Docker command cases include a short preview of
+observed process output, labeled as untrusted test data. Expected outputs
+stay in the parent-owned plan. Compiled Go tests need temporary space to build
+and run the test binary; the command case container now provides a 256 MB
+executable temporary mount while keeping candidate source read-only, network
+disabled, and the 512 MB memory cap.
+
+The earlier CLI transport passed 6/6 hidden checks on one authored Python
+development set versus 5/6 for an OMP read/edit agent, using 102,092 versus
+240,389 reported tokens. On twelve distinct authored tasks, the restricted SDK
+transport passed 12/12 in both arms and used 10,595 versus 442,780 reported
+tokens. These tasks and earlier failures influenced the adapter design, and the
+Stratum side received local smoke-test feedback. See
+[the full study](TOKEN_REDUCTION_EVAL.md). This is a promising supported-scope
+result, not an independently sampled global guarantee.
 
 Adapters read one JSON request from stdin and return one JSON object. They are
 trusted operator-supplied programs, not scripts generated by the model.
+Keep the `-I` flag for Python module adapters. The earlier
+[adapter-shadow audit](audits/2026-09-23-adapter-shadow.json) demonstrates the
+previous candidate-cwd vulnerability without a provider call. The current
+runtime starts adapters outside candidate module resolution, and the supported
+`fix` command supplies an isolated adapter by default.
 
 The Codex transport starts an ephemeral CLI execution in an empty temporary
 directory with read-only mode, ignored user config and web search disabled.
@@ -68,16 +196,16 @@ Internal provider requests/retries and dollar billing are unknown. OpenAI Docs
 guided the supported existing-login/JSONL integration:
 [official non-interactive documentation](https://learn.chatgpt.com/docs/non-interactive-mode).
 
-Verifier argv runs with candidate cwd and a minimal environment without inherited
-model credentials. `{report}` becomes a fresh JUnit path. The verifier must test
-the candidate: avoid absolute source imports or editable installs pointing back
-at the original checkout. Dependencies may require an external interpreter because
-dependency directories are not copied.
+The CLI verifier argv runs with candidate cwd and a minimal environment without
+inherited model credentials. `{report}` becomes a fresh JUnit path written by
+the parent-owned Docker oracle; candidate code runs only in the read-only
+container. The lower-level Python `CodingRun` API still accepts arbitrary
+operator verifier argv for experiments and does not provide that safety boundary.
 
 ## Experimental multi-hunk edits
 
 Set `"edit_format": "unified"` in a coding spec, or pass `--edit-format unified`
-to `stratum fix` before `--verify`. The default remains `substring`; formats are
+to `stratum fix`. The default remains `substring`; formats are
 not silently mixed. The model receives numbered evidence, original line ranges,
 source versions and line-ending information, all counted in the request budget.
 Numbers are display labels, not source content. Example reply:

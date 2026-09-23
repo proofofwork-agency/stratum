@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "kind": "local_omp_tool_result_size_census",
+  "generated_utc": "2026-09-23T06:58:47.931362+00:00",
+  "coverage": {
+    "files_seen": 773,
+    "valid_sessions": 773,
+    "project_sessions": 553
+  },
+  "total_tool_result_characters": 113270928,
+  "tools": {
+    "read": {
+      "results": 13432,
+      "characters": 63853808,
+      "results_over_512": 12579,
+      "characters_over_512": 63701252,
+      "results_over_2048": 8759,
+      "characters_over_2048": 58640366,
+      "results_over_8192": 2239,
+      "characters_over_8192": 31853442,
+      "results_over_32768": 68,
+      "characters_over_32768": 2847553,
+      "duplicate_results_over_512": 82,
+      "duplicate_characters_over_512": 294499
+    },
+    "grep": {
+      "results": 4507,
+      "characters": 22643629,
+      "results_over_512": 3606,
+      "characters_over_512": 22469618,
+      "results_over_2048": 2344,
+      "characters_over_2048": 20974414,
+      "results_over_8192": 829,
+      "characters_over_8192": 14479385,
+      "results_over_32768": 73,
+      "characters_over_32768": 3032728,
+      "duplicate_results_over_512": 12,
+      "duplicate_characters_over_512": 30550
+    },
+    "bash": {
+      "results": 17401,
+      "characters": 13078534,
+      "results_over_512": 6130,
+      "characters_over_512": 11054492,
+      "results_over_2048": 1381,
+      "characters_over_2048": 6208700,
+      "results_over_8192": 113,
+      "characters_over_8192": 1858421,
+      "results_over_32768": 11,
+      "characters_over_32768": 502144,
+      "duplicate_results_over_512": 4,
+      "duplicate_characters_over_512": 3446
+    },
+    "edit": {
+      "results": 7633,
+      "characters": 6247098,
+      "results_over_512": 4291,
+      "characters_over_512": 5134542,
+      "results_over_2048": 418,
+      "characters_over_2048": 1571149,
+      "duplicate_results_over_512": 2,
+      "duplicate_characters_over_512": 1782,
+      "results_over_8192": 18,
+      "characters_over_8192": 229499
+    },
+    "hub": {
+      "results": 4547,
+      "characters": 3534360,
+      "results_over_512": 1116,
+      "characters_over_512": 3019439,
+      "duplicate_results_over_512": 3,
+      "duplicate_characters_over_512": 1670,
+      "results_over_2048": 349,
+      "characters_over_2048": 2271662,
+      "results_over_8192": 46,
+      "characters_over_8192": 990259,
+      "results_over_32768": 7,
+      "characters_over_32768": 289953
+    },
+    "write": {
+      "results": 1266,
+      "characters": 1070834,
+      "results_over_512": 108,
+      "characters_over_512": 911600,
+      "results_over_2048": 61,
+      "characters_over_2048": 850178,
+      "results_over_8192": 27,
+      "characters_over_8192": 714934,
+      "results_over_32768": 9,
+      "characters_over_32768": 358888
+    },
+    "todo": {
+      "results": 820,
+      "characters": 1035235,
+      "results_over_512": 749,
+      "characters_over_512": 1009634,
+      "duplicate_results_over_512": 36,
+      "duplicate_characters_over_512": 53199,
+      "results_over_2048": 103,
+      "characters_over_2048": 289026
+    },
+    "eval": {
+      "results": 1545,
+      "characters": 848769,
+      "results_over_512": 460,
+      "characters_over_512": 630351,
+      "duplicate_results_over_512": 8,
+      "duplicate_characters_over_512": 5799,
+      "results_over_2048": 51,
+      "characters_over_2048": 240437,
+      "results_over_8192": 5,
+      "characters_over_8192": 87382,
+      "results_over_32768": 1,
+      "characters_over_32768": 34136
+    },
+    "glob": {
+      "results": 648,
+      "characters": 598793,
+      "results_over_512": 228,
+      "characters_over_512": 535467,
+      "results_over_2048": 116,
+      "characters_over_2048": 426804
+    },
+    "task": {
+      "results": 233,
+      "characters": 178028,
+      "results_over_512": 228,
+      "characters_over_512": 177504
+    },
+    "web_search": {
+      "results": 82,
+      "characters": 155623,
+      "results_over_512": 78,
+      "characters_over_512": 154996,
+      "results_over_2048": 32,
+      "characters_over_2048": 86737
+    },
+    "yield": {
+      "results": 488,
+      "characters": 12260
+    },
+    "ask": {
+      "results": 29,
+      "characters": 8661,
+      "results_over_512": 3,
+      "characters_over_512": 6180,
+      "results_over_2048": 1,
+      "characters_over_2048": 3138
+    },
+    "goal": {
+      "results": 18,
+      "characters": 5296,
+      "results_over_512": 1,
+      "characters_over_512": 1768
+    }
+  },
+  "read_plus_grep_character_share": 0.763633,
+  "read_plus_grep_exact_duplicate_character_share": 0.003772,
+  "limits": [
+    "Character counts are not tokens and do not account for repeated context replay or prompt caching.",
+    "This is a local convenience sample and may include historical experiments.",
+    "No prompt, tool-result text, file path, or session identifier is retained in this report."
+  ]
+}

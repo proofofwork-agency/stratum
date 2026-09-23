@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "reused_task_v11c_installed_model_smoke",
+  "wheel_sha256": "7fca04a47d5af5037a613cec9e89030809b2ada430dd2bc59f711c133cfcd9d9",
+  "row": {
+    "task": "registry-go-duplicate",
+    "arm": "on",
+    "success": true,
+    "exit_code": 0,
+    "status": "verified_candidate",
+    "model_valid": true,
+    "grade": {
+      "passed": true,
+      "actual_manifest": {
+        "registry.go": "f4c6821e4d4d38a67485b0916be37ce935e1b1e8ee820cb3336139b0913a77d5"
+      },
+      "expected_manifest": {
+        "registry.go": "f4c6821e4d4d38a67485b0916be37ce935e1b1e8ee820cb3336139b0913a77d5"
+      }
+    },
+    "usage": {
+      "input": 1813,
+      "output": 154,
+      "cacheRead": 2432,
+      "cacheWrite": 0,
+      "totalTokens": 4399,
+      "estimated_cost_usd": 0.00042190999999999995,
+      "provider_turns": 3
+    },
+    "tool_calls": [
+      "source_search",
+      "source_remove_duplicate"
+    ],
+    "elapsed_seconds": 17.688,
+    "raw": [
+      ".stratum/v11c-model-smoke/registry-go-duplicate/on/coding-runs/68b309728ff31e27a8dce846b4cbe8aa01d60960bbae820ecc567915f83131ac/agent-events-1.jsonl"
+    ],
+    "state": ".stratum/v11c-model-smoke/registry-go-duplicate/on/stdout.json"
+  }
+}

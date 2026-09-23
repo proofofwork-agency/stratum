@@ -16,7 +16,7 @@ def main():
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(root))
-    paths = sorted([*root.joinpath('stratum').glob('*.py'), *root.joinpath('tests').glob('test_*.py'), Path(__file__).resolve()])
+    paths = sorted([*root.joinpath('stratum').rglob('*.py'), *root.joinpath('tests').rglob('test_*.py'), Path(__file__).resolve()])
     def hashes():
         return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     before = hashes()

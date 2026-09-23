@@ -1,0 +1,2 @@
+non-steelseed project: {'project_sessions': 380, 'user_turns': 1097, 'exact_turns': 0}
+other categories (sanity: eval sessions should contain benchmark prompts): {'outside_project_root_sessions': 49, 'user_turns': 248, 'exact_turns': 42, 'stratum_evaluation_sessions': 192}

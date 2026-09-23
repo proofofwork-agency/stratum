@@ -1,0 +1,315 @@
+{
+  "schema": 1,
+  "kind": "native_omp_glm_prefetch_heldout_pair_source_only",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "omp_version": "18.2.9",
+  "plugin_sha256": "446713d4762fc102a9ababc3dc0982b3c953758cef867d56c63ae5ba704b6f1a",
+  "system_prompt": "Answer from source evidence using an available search tool. Keep the final answer short. Do not modify files.",
+  "workspace": "/Users/danillofelanso/projects/proofofworks/ds",
+  "on": "OMP read/grep plus Stratum research/expand/locate and pre-turn extractive source prefetch",
+  "off": "OMP read and grep built-ins only; extension disabled",
+  "sources": {
+    "stratum": "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum",
+    "pi": "/Users/danillofelanso/projects/proofofworks/ds/pi",
+    "omp": "/Users/danillofelanso/projects/proofofworks/ds/oh-my-pi"
+  },
+  "source_sha256": {
+    "pi-no-changes": "c3d99a5b0f24d1e7fde41cbeb2cd7a2f3559aa3e9c1df975abef21d7e0ecd189",
+    "pi-reserve-default": "16973a169a6f5dc1b7a35875d0c9a186da5bbf53dd850dd64fe292d34b50b8b0",
+    "pi-terminate": "c3d99a5b0f24d1e7fde41cbeb2cd7a2f3559aa3e9c1df975abef21d7e0ecd189",
+    "pi-compaction-name": "16973a169a6f5dc1b7a35875d0c9a186da5bbf53dd850dd64fe292d34b50b8b0",
+    "omp-file-limit": "8f6171abc727fcdfba9d09630e6f9db65fcd7b8922562ff4d22ca8325e390014",
+    "omp-single-file": "8f6171abc727fcdfba9d09630e6f9db65fcd7b8922562ff4d22ca8325e390014",
+    "omp-snapshot": "1771510bef56527bc94c81952f6fe52039dd43060c2bef71fd2ccf0511301b43",
+    "omp-repeat-hint": "1771510bef56527bc94c81952f6fe52039dd43060c2bef71fd2ccf0511301b43",
+    "stratum-index-max": "8c9c8f6c1f1aac4757fe2b42dff5685baa3f422d3bba0ab0e9ef85cebf515596",
+    "stratum-tokenizer": "8c9c8f6c1f1aac4757fe2b42dff5685baa3f422d3bba0ab0e9ef85cebf515596",
+    "stratum-short-words": "797f6ce971f5a9b67f5a9e2d828f63e89b279e77abc60d4bf8208c1e95926f0e",
+    "stratum-excerpt-cap": "e27470591255335c4088130f5e4375e9b106e0b92069ff9f5fc3ca6ceef70b26",
+    "find-pi-tool-batch": "c3d99a5b0f24d1e7fde41cbeb2cd7a2f3559aa3e9c1df975abef21d7e0ecd189",
+    "find-omp-single-file": "8f6171abc727fcdfba9d09630e6f9db65fcd7b8922562ff4d22ca8325e390014",
+    "find-stratum-witness": "e27470591255335c4088130f5e4375e9b106e0b92069ff9f5fc3ca6ceef70b26",
+    "find-pi-compaction": "16973a169a6f5dc1b7a35875d0c9a186da5bbf53dd850dd64fe292d34b50b8b0"
+  },
+  "tasks": [
+    {
+      "id": "pi-no-changes",
+      "scope": "pi",
+      "path": "packages/agent/src/agent-loop.ts",
+      "prompt": "In pi/packages/agent/src/agent-loop.ts, what exact constant name holds the empty toolsAdded/toolsRemoved change record? Reply with the name only.",
+      "must": [
+        "NO_CHANGES"
+      ]
+    },
+    {
+      "id": "pi-reserve-default",
+      "scope": "pi",
+      "path": "packages/coding-agent/src/core/compaction/compaction.ts",
+      "prompt": "In pi/packages/coding-agent/src/core/compaction/compaction.ts, what numeric reserveTokens value appears in DEFAULT_COMPACTION_SETTINGS? Reply with the number only.",
+      "must": [
+        "16384"
+      ]
+    },
+    {
+      "id": "pi-terminate",
+      "scope": "pi",
+      "path": "packages/agent/src/agent-loop.ts",
+      "prompt": "In pi/packages/agent/src/agent-loop.ts, what function name decides whether a finalized tool batch terminates? Reply with the function name only.",
+      "must": [
+        "shouldTerminateToolBatch"
+      ]
+    },
+    {
+      "id": "pi-compaction-name",
+      "scope": "pi",
+      "path": "packages/coding-agent/src/core/compaction/compaction.ts",
+      "prompt": "In pi/packages/coding-agent/src/core/compaction/compaction.ts, what is the exported constant name for the default compaction settings? Reply with the name only.",
+      "must": [
+        "DEFAULT_COMPACTION_SETTINGS"
+      ]
+    },
+    {
+      "id": "omp-file-limit",
+      "scope": "omp",
+      "path": "packages/coding-agent/src/tools/grep.ts",
+      "prompt": "In oh-my-pi/packages/coding-agent/src/tools/grep.ts, what numeric value is assigned to DEFAULT_FILE_LIMIT? Reply with the number only.",
+      "must": [
+        "20"
+      ]
+    },
+    {
+      "id": "omp-single-file",
+      "scope": "omp",
+      "path": "packages/coding-agent/src/tools/grep.ts",
+      "prompt": "In oh-my-pi/packages/coding-agent/src/tools/grep.ts, what numeric value is assigned to SINGLE_FILE_MATCHES? Reply with the number only.",
+      "must": [
+        "200"
+      ]
+    },
+    {
+      "id": "omp-snapshot",
+      "scope": "omp",
+      "path": "packages/coding-agent/src/tools/read.ts",
+      "prompt": "In oh-my-pi/packages/coding-agent/src/tools/read.ts, give the exact expression assigned to SNAPSHOT_MAX_BYTES. Reply with the expression only.",
+      "must": [
+        "4 * 1024 * 1024"
+      ]
+    },
+    {
+      "id": "omp-repeat-hint",
+      "scope": "omp",
+      "path": "packages/coding-agent/src/tools/read.ts",
+      "prompt": "In oh-my-pi/packages/coding-agent/src/tools/read.ts, what numeric value is assigned to REPEAT_READ_HINT_THRESHOLD? Reply with the number only.",
+      "must": [
+        "3"
+      ]
+    },
+    {
+      "id": "stratum-index-max",
+      "scope": "stratum",
+      "path": "store.py",
+      "prompt": "In stratum/store.py, what is the default max_bytes argument of Store.index? Reply with the integer literal only.",
+      "must": [
+        "2_000_000"
+      ]
+    },
+    {
+      "id": "stratum-tokenizer",
+      "scope": "stratum",
+      "path": "store.py",
+      "prompt": "In stratum/store.py, which FTS5 tokenizer name is configured for the search table? Reply with the name only.",
+      "must": [
+        "unicode61"
+      ]
+    },
+    {
+      "id": "stratum-short-words",
+      "scope": "stratum",
+      "path": "core.py",
+      "prompt": "In stratum/core.py, what exact length condition filters short words in words()? Reply with the expression only.",
+      "must": [
+        "len(w) > 1"
+      ]
+    },
+    {
+      "id": "stratum-excerpt-cap",
+      "scope": "stratum",
+      "path": "witness.py",
+      "prompt": "In stratum/witness.py, what is the default max_bytes for excerpt()? Reply with the number only.",
+      "must": [
+        "512"
+      ]
+    },
+    {
+      "id": "find-pi-tool-batch",
+      "scope": "pi",
+      "path": "packages/agent/src/agent-loop.ts",
+      "prompt": "In the pi repository, which source file defines shouldTerminateToolBatch? Reply with its full repository-relative path only.",
+      "must": [
+        "packages/agent/src/agent-loop.ts"
+      ]
+    },
+    {
+      "id": "find-omp-single-file",
+      "scope": "omp",
+      "path": "packages/coding-agent/src/tools/grep.ts",
+      "prompt": "In the oh-my-pi repository, which source file declares SINGLE_FILE_MATCHES? Reply with its full repository-relative path only.",
+      "must": [
+        "packages/coding-agent/src/tools/grep.ts"
+      ]
+    },
+    {
+      "id": "find-stratum-witness",
+      "scope": "stratum",
+      "path": "witness.py",
+      "prompt": "In the Stratum Python package, which source file defines match_source_value? Reply with its package-relative path only.",
+      "must": [
+        "witness.py"
+      ]
+    },
+    {
+      "id": "find-pi-compaction",
+      "scope": "pi",
+      "path": "packages/coding-agent/src/core/compaction/compaction.ts",
+      "prompt": "In the pi repository, which source file declares DEFAULT_COMPACTION_SETTINGS? Reply with its full repository-relative path only.",
+      "must": [
+        "packages/coding-agent/src/core/compaction/compaction.ts"
+      ]
+    }
+  ],
+  "order": [
+    [
+      "pi-no-changes",
+      "off"
+    ],
+    [
+      "pi-no-changes",
+      "on"
+    ],
+    [
+      "pi-reserve-default",
+      "on"
+    ],
+    [
+      "pi-reserve-default",
+      "off"
+    ],
+    [
+      "pi-terminate",
+      "off"
+    ],
+    [
+      "pi-terminate",
+      "on"
+    ],
+    [
+      "pi-compaction-name",
+      "on"
+    ],
+    [
+      "pi-compaction-name",
+      "off"
+    ],
+    [
+      "omp-file-limit",
+      "off"
+    ],
+    [
+      "omp-file-limit",
+      "on"
+    ],
+    [
+      "omp-single-file",
+      "on"
+    ],
+    [
+      "omp-single-file",
+      "off"
+    ],
+    [
+      "omp-snapshot",
+      "off"
+    ],
+    [
+      "omp-snapshot",
+      "on"
+    ],
+    [
+      "omp-repeat-hint",
+      "on"
+    ],
+    [
+      "omp-repeat-hint",
+      "off"
+    ],
+    [
+      "stratum-index-max",
+      "off"
+    ],
+    [
+      "stratum-index-max",
+      "on"
+    ],
+    [
+      "stratum-tokenizer",
+      "on"
+    ],
+    [
+      "stratum-tokenizer",
+      "off"
+    ],
+    [
+      "stratum-short-words",
+      "off"
+    ],
+    [
+      "stratum-short-words",
+      "on"
+    ],
+    [
+      "stratum-excerpt-cap",
+      "on"
+    ],
+    [
+      "stratum-excerpt-cap",
+      "off"
+    ],
+    [
+      "find-pi-tool-batch",
+      "off"
+    ],
+    [
+      "find-pi-tool-batch",
+      "on"
+    ],
+    [
+      "find-omp-single-file",
+      "on"
+    ],
+    [
+      "find-omp-single-file",
+      "off"
+    ],
+    [
+      "find-stratum-witness",
+      "off"
+    ],
+    [
+      "find-stratum-witness",
+      "on"
+    ],
+    [
+      "find-pi-compaction",
+      "on"
+    ],
+    [
+      "find-pi-compaction",
+      "off"
+    ]
+  ],
+  "task_file_sha256": "dcbd7b13c8cb222ad2d2d147e70ca185b8038f9dab22e2c773f624292b59493b",
+  "grading": "Exact required strings in final answer; every attempt retained",
+  "cache": "Observed provider cache receipts; no controlled cache flush",
+  "primary": "Correct tasks and all-attempt reported total tokens; also input+output, estimated cost, tool turns and wall time."
+}

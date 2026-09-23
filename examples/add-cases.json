@@ -1,0 +1,1 @@
+{"module":"arithmetic","function":"add","cases":[{"args":[3,2],"kwargs":{},"expected":5},{"args":[-1,1],"kwargs":{},"expected":0},{"args":[0,0],"kwargs":{},"expected":0}]}

@@ -1,0 +1,115 @@
+{
+  "protocol": {
+    "schema": 1,
+    "kind": "read_cap_development_pair",
+    "tasks": [
+      {
+        "id": "structural-swap-adjacent-lines-002",
+        "input_sha256": "c683148dacb61381e06f33ed676f208f0533c5da86f486371a61082d16f4f640",
+        "expected_sha256": "6b390036284c3818c1f1f6e33274c8bd8b4062d1f6eb25bdad34abb58c2f669a",
+        "prompt_sha256": "c178f235a9d8730134a30b96718e52ed9a4be34814dd8504157a52c89c0770eb"
+      },
+      {
+        "id": "structural-swap-sibling-blocks-002",
+        "input_sha256": "3c4c80ab450397e17dd950bb315b9580546529edce8bc87dff3cc1190c16d383",
+        "expected_sha256": "5d3f8d8aaf8ac2c84e4b1a64277448d53a7411967f98dc38d42e8b671a0426e7",
+        "prompt_sha256": "882f97303ac4a91f3cf9754d9f3c76949453d86e5f1ce399ab7a555fe29101c2"
+      }
+    ],
+    "script_sha256": {
+      "8k": "46cd6d0bc124f6f76df85928c93a7db6c2208c9319744882eb8f8163325c5361",
+      "12k": "e816960a4c29bcec6fda9c31685275b1eb7f2e8f80ad3cc01b1bd31a1c9ada40"
+    },
+    "runner_sha256": "fb0a3678fa8def4a05367e72e0c6ec2bc0a084ae2841ba1a1ace75206eade20d",
+    "model": "zai/glm-5.3-flash",
+    "scope": "Development reuse of two previously measured 10 KB structural edits; not holdout or global evidence."
+  },
+  "rows": [
+    {
+      "task": "structural-swap-adjacent-lines-002",
+      "arm": "8k",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_seconds": 10.322,
+      "usage": {
+        "input": 2045,
+        "output": 217,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 5718,
+        "estimated_cost_usd": 0.00051893,
+        "provider_turns": 4
+      },
+      "tools": [
+        "source_read",
+        "source_excerpt",
+        "source_edit"
+      ],
+      "stderr_excerpt": ""
+    },
+    {
+      "task": "structural-swap-adjacent-lines-002",
+      "arm": "12k",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_seconds": 11.574,
+      "usage": {
+        "input": 4491,
+        "output": 175,
+        "cacheRead": 5248,
+        "cacheWrite": 0,
+        "totalTokens": 9914,
+        "estimated_cost_usd": 0.0009185899999999999,
+        "provider_turns": 3
+      },
+      "tools": [
+        "source_read",
+        "source_edit"
+      ],
+      "stderr_excerpt": ""
+    },
+    {
+      "task": "structural-swap-sibling-blocks-002",
+      "arm": "12k",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_seconds": 16.088,
+      "usage": {
+        "input": 5470,
+        "output": 613,
+        "cacheRead": 5120,
+        "cacheWrite": 0,
+        "totalTokens": 11203,
+        "estimated_cost_usd": 0.0012806,
+        "provider_turns": 3
+      },
+      "tools": [
+        "source_read",
+        "source_edit"
+      ],
+      "stderr_excerpt": ""
+    },
+    {
+      "task": "structural-swap-sibling-blocks-002",
+      "arm": "8k",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_seconds": 17.509,
+      "usage": {
+        "input": 1985,
+        "output": 646,
+        "cacheRead": 5376,
+        "cacheWrite": 0,
+        "totalTokens": 8007,
+        "estimated_cost_usd": 0.00078203,
+        "provider_turns": 4
+      },
+      "tools": [
+        "source_read",
+        "source_excerpt",
+        "source_edit"
+      ],
+      "stderr_excerpt": ""
+    }
+  ]
+}

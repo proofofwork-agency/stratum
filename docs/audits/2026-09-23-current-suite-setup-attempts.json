@@ -1,0 +1,30 @@
+{
+  "schema": "stratum.platform-suite-setup-attempts/1",
+  "status": "excluded_environment_attempts",
+  "macos": {
+    "python": [
+      "3.11",
+      "3.12"
+    ],
+    "first_attempt": "191 tests ran with 15 errors and 8 skips in each clean-wheel environment because optional tiktoken and numpy test dependencies were absent; both were installed before final passing runs",
+    "source_changed": false
+  },
+  "linux": {
+    "python": [
+      "3.11",
+      "3.12",
+      "3.14"
+    ],
+    "first_attempt": "source mounted but wheel not installed inside ephemeral containers, causing python -I module imports and Docker oracle calls to fail; initial results replaced by final run receipts, not pooled",
+    "second_attempt": "installed wheel with TMPDIR on macOS bind mount; 3.11 had 1 failed workspace lease test because flock semantics on that mounted filesystem differ; this is a test-environment limitation, not evidence of cross-process lease safety there",
+    "final_setup": "installed current wheel in each container and used container-local /tmp; all 191 tests passed on each version with zero skips",
+    "logs": [
+      ".stratum/linux-suite-311.log",
+      ".stratum/linux-suite-311-installed.log",
+      ".stratum/linux-suite-311-localtmp.log",
+      ".stratum/linux-suite-312-localtmp.log",
+      ".stratum/linux-suite-314-localtmp.log"
+    ]
+  },
+  "interpretation": "The final six-platform gate applies to native macOS and container-local Linux filesystems. It does not certify flock on Docker Desktop host bind mounts."
+}

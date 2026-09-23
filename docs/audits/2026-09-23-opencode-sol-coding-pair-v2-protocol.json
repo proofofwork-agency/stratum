@@ -1,0 +1,60 @@
+{
+  "schema": 2,
+  "kind": "opencode_codex_delegate_sol_coding_pair_development_explicit_dir",
+  "model": "codex-delegate/gpt-6-sol",
+  "variant": "low",
+  "opencode_version": "1.18.16+local.941e71d",
+  "tasks": [
+    {
+      "id": "py-cursor",
+      "language": "python",
+      "objective": "Return records sorted ascending by unique integer id strictly AFTER cursor (null means start), at most positive limit. next is last returned id only if more matching records remain, else null. Do not mutate records.",
+      "files": {
+        "page.py": "def after(records, cursor):\n    return [r for r in records if cursor is None or r[\"id\"] >= cursor]\n",
+        "api.py": "from page import after\ndef run(x):\n    items = after(x[\"records\"], x[\"cursor\"])[:x[\"limit\"]]\n    return {\"items\": items, \"next\": items[-1][\"id\"] if items else None}\n"
+      },
+      "writable": [
+        "page.py",
+        "api.py"
+      ]
+    },
+    {
+      "id": "py-retry-policy",
+      "language": "python",
+      "objective": "Only HTTP 429 and 500..599 are retryable. Return null for other status codes. Delay is min(cap_ms, base_ms * 2**max(0, attempt-1)), all integer inputs nonnegative except attempt may be negative. Handle attempt 10000 without overflow or giant intermediate integers.",
+      "files": {
+        "policy.py": "def retryable(status):\n    return status >= 400\n",
+        "api.py": "from policy import retryable\ndef run(x):\n    if not retryable(x[\"status\"]):\n        return None\n    return x[\"base_ms\"] * 2 ** x[\"attempt\"]\n"
+      },
+      "writable": [
+        "policy.py",
+        "api.py"
+      ]
+    }
+  ],
+  "order": [
+    [
+      "py-cursor",
+      "off"
+    ],
+    [
+      "py-cursor",
+      "on"
+    ],
+    [
+      "py-retry-policy",
+      "on"
+    ],
+    [
+      "py-retry-policy",
+      "off"
+    ]
+  ],
+  "on": "Same OpenCode model and tools; prompt includes Stratum fresh bounded entry-plus-local-import source bundle",
+  "off": "Same OpenCode model and tools; objective prompt only",
+  "working_directory": "Each invocation passes --dir pointing to its own isolated workspace, to avoid delegate cwd ambiguity",
+  "bundle_sha256": "4ad8de4da65f81f4a9cf4b884c27c4734ab0537472dd9a454ae21cfd27425864",
+  "grading": "Parent-owned heldout cases; exact unchanged-file gate; all attempts retained",
+  "cache": "Provider cache uncontrolled; OpenCode step_finish total includes cache read",
+  "primary": "Verified success and all-attempt total tokens, cost and wall time."
+}

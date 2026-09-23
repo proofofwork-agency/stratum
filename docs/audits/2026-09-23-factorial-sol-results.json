@@ -1,0 +1,3223 @@
+{
+  "protocol_hash": "3174d8fc7d4b86011048f6311e03ffcbf4159dc3bf5a0972f723cace614ca337",
+  "summary": {
+    "complete": true,
+    "arms": {
+      "substring-plain": {
+        "attempted_tasks": 12,
+        "successes": 11,
+        "abstentions": 1,
+        "calls": 14,
+        "total_tokens": 148192,
+        "tokens_per_success": 13472.0,
+        "elapsed_seconds": 139.721,
+        "paired_success_losses": []
+      },
+      "unified-plain": {
+        "attempted_tasks": 12,
+        "successes": 1,
+        "abstentions": 0,
+        "calls": 12,
+        "total_tokens": 133331,
+        "tokens_per_success": 133331.0,
+        "elapsed_seconds": 151.351,
+        "paired_success_losses": [
+          "py-clamp-control",
+          "py-config-merge",
+          "py-cursor",
+          "py-retry-policy",
+          "py-window-decoy",
+          "ts-headers",
+          "ts-route-match",
+          "ts-offset-page",
+          "ts-version-decoy",
+          "ts-batch-tail"
+        ]
+      },
+      "substring-locations": {
+        "attempted_tasks": 12,
+        "successes": 11,
+        "abstentions": 1,
+        "calls": 14,
+        "total_tokens": 152043,
+        "tokens_per_success": 13822.09090909091,
+        "elapsed_seconds": 159.853,
+        "paired_success_losses": []
+      },
+      "unified-locations": {
+        "attempted_tasks": 12,
+        "successes": 2,
+        "abstentions": 0,
+        "calls": 12,
+        "total_tokens": 130365,
+        "tokens_per_success": 65182.5,
+        "elapsed_seconds": 151.326,
+        "paired_success_losses": [
+          "py-clamp-control",
+          "py-config-merge",
+          "py-retry-policy",
+          "py-window-decoy",
+          "ts-headers",
+          "ts-route-match",
+          "ts-offset-page",
+          "ts-version-decoy",
+          "ts-batch-tail"
+        ]
+      }
+    },
+    "default_changed": false,
+    "cache_controlled": false,
+    "billed_cost_usd": null
+  },
+  "runs": [
+    {
+      "task": "py-clamp-control",
+      "language": "python",
+      "tags": [
+        "short-control"
+      ],
+      "arm": "substring-plain",
+      "order_position": 1,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 2139,
+      "usage": {
+        "input_tokens": 9763,
+        "output_tokens": 225,
+        "cached_input_tokens": 0,
+        "total_tokens": 9988,
+        "cache_receipt_groups": {
+          "observed_zero_hits": 1
+        },
+        "cache_condition": "observed_zero_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 6.444,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 9763,
+          "output_tokens": 225,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 9763,
+            "outputTokens": 225,
+            "cachedInputTokens": 0,
+            "reasoningTokens": null,
+            "totalTokens": 9988
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb52-0378-7332-a5da-6dd2f4c95ef1",
+          "turn_id": "01a0cb52-0422-7772-a92b-ee69e1508122",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 5771
+        }
+      ],
+      "first_evidence_paths": [
+        "api.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-clamp-control",
+      "language": "python",
+      "tags": [
+        "short-control"
+      ],
+      "arm": "unified-plain",
+      "order_position": 2,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 2443,
+      "usage": {
+        "input_tokens": 9855,
+        "output_tokens": 534,
+        "cached_input_tokens": 0,
+        "total_tokens": 10389,
+        "cache_receipt_groups": {
+          "observed_zero_hits": 1
+        },
+        "cache_condition": "observed_zero_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 10.112,
+      "original_unchanged": true,
+      "error": "Invalid unified hunk line; use prefixes and explicit no-newline markers",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 9855,
+          "output_tokens": 534,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 9855,
+            "outputTokens": 534,
+            "cachedInputTokens": 0,
+            "reasoningTokens": null,
+            "totalTokens": 10389
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb52-1c9a-78b1-80ea-d7b1c7137c22",
+          "turn_id": "01a0cb52-1d01-7d50-8d3e-5fb98badb323",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 9668
+        }
+      ],
+      "first_evidence_paths": [
+        "api.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-clamp-control",
+      "language": "python",
+      "tags": [
+        "short-control"
+      ],
+      "arm": "unified-locations",
+      "order_position": 3,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 2443,
+      "usage": {
+        "input_tokens": 9852,
+        "output_tokens": 256,
+        "cached_input_tokens": 0,
+        "total_tokens": 10108,
+        "cache_receipt_groups": {
+          "observed_zero_hits": 1
+        },
+        "cache_condition": "observed_zero_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 6.786,
+      "original_unchanged": true,
+      "error": "Invalid unified hunk line; use prefixes and explicit no-newline markers",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 9852,
+          "output_tokens": 256,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 9852,
+            "outputTokens": 256,
+            "cachedInputTokens": 0,
+            "reasoningTokens": null,
+            "totalTokens": 10108
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb52-4477-76c3-8688-dea96e13baf8",
+          "turn_id": "01a0cb52-44e4-7d21-a145-7b75e6baab35",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 6241
+        }
+      ],
+      "first_evidence_paths": [
+        "api.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-clamp-control",
+      "language": "python",
+      "tags": [
+        "short-control"
+      ],
+      "arm": "substring-locations",
+      "order_position": 4,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 2139,
+      "usage": {
+        "input_tokens": 9776,
+        "output_tokens": 237,
+        "cached_input_tokens": 0,
+        "total_tokens": 10013,
+        "cache_receipt_groups": {
+          "observed_zero_hits": 1
+        },
+        "cache_condition": "observed_zero_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 7.208,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 9776,
+          "output_tokens": 237,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 9776,
+            "outputTokens": 237,
+            "cachedInputTokens": 0,
+            "reasoningTokens": null,
+            "totalTokens": 10013
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb52-5f51-79d3-8c62-30233d0b6c5d",
+          "turn_id": "01a0cb52-5fce-7b32-886b-b98c07e6527c",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 6324
+        }
+      ],
+      "first_evidence_paths": [
+        "api.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-unique-control",
+      "language": "typescript",
+      "tags": [
+        "short-control"
+      ],
+      "arm": "unified-plain",
+      "order_position": 1,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 2432,
+      "usage": {
+        "input_tokens": 9843,
+        "output_tokens": 240,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10083,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 6.826,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 9843,
+          "output_tokens": 240,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 9843,
+            "outputTokens": 240,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10083
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb52-7b6c-7e50-a9d8-21ef237f3d0f",
+          "turn_id": "01a0cb52-7bda-7861-bf4d-62c61813153f",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 5882
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-unique-control",
+      "language": "typescript",
+      "tags": [
+        "short-control"
+      ],
+      "arm": "substring-locations",
+      "order_position": 2,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 2131,
+      "usage": {
+        "input_tokens": 9776,
+        "output_tokens": 226,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10002,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 6.782,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 9776,
+          "output_tokens": 226,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 9776,
+            "outputTokens": 226,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10002
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb52-960b-7df2-aeaf-f96e80670283",
+          "turn_id": "01a0cb52-9671-7942-9e14-f96b195a9f71",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 5867
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-unique-control",
+      "language": "typescript",
+      "tags": [
+        "short-control"
+      ],
+      "arm": "substring-plain",
+      "order_position": 3,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 2131,
+      "usage": {
+        "input_tokens": 9778,
+        "output_tokens": 232,
+        "cached_input_tokens": 0,
+        "total_tokens": 10010,
+        "cache_receipt_groups": {
+          "observed_zero_hits": 1
+        },
+        "cache_condition": "observed_zero_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 7.298,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 9778,
+          "output_tokens": 232,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 9778,
+            "outputTokens": 232,
+            "cachedInputTokens": 0,
+            "reasoningTokens": null,
+            "totalTokens": 10010
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb52-b091-71a0-b6e4-b3a684f1600f",
+          "turn_id": "01a0cb52-b118-7e12-b976-59537ea88c8a",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 6336
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-unique-control",
+      "language": "typescript",
+      "tags": [
+        "short-control"
+      ],
+      "arm": "unified-locations",
+      "order_position": 4,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 2432,
+      "usage": {
+        "input_tokens": 9851,
+        "output_tokens": 288,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10139,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 7.521,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 9851,
+          "output_tokens": 288,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 9851,
+            "outputTokens": 288,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10139
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb52-cd05-7fe2-ac82-ad6b7db25e2e",
+          "turn_id": "01a0cb52-cd76-7201-9496-405f17b29bd0",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 6605
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-invoice",
+      "language": "python",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "substring-locations",
+      "order_position": 1,
+      "status": "abstained",
+      "success": false,
+      "calls": 3,
+      "owned_input_bytes": 10157,
+      "usage": {
+        "input_tokens": 30582,
+        "output_tokens": 1887,
+        "cached_input_tokens": 13312,
+        "total_tokens": 32469,
+        "cache_receipt_groups": {
+          "observed_hits": 2,
+          "observed_zero_hits": 1
+        },
+        "cache_condition": "mixed",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 35.422,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10081,
+          "output_tokens": 713,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10081,
+            "outputTokens": 713,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10794
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb52-ebbc-7c33-9165-d369e192f7d4",
+          "turn_id": "01a0cb52-ec26-7171-ac28-4c7ee82e6b70",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 13039
+        },
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10344,
+          "output_tokens": 634,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10344,
+            "outputTokens": 634,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10978
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb53-20b1-7ca3-8fd6-e9dd8371e77b",
+          "turn_id": "01a0cb53-2121-7d61-ba77-e96ae6a9dc11",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 10788
+        },
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10157,
+          "output_tokens": 540,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10157,
+            "outputTokens": 540,
+            "cachedInputTokens": 0,
+            "reasoningTokens": null,
+            "totalTokens": 10697
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb53-4cd2-7820-a5d1-b24f48a5c353",
+          "turn_id": "01a0cb53-4d45-7ef1-8e6f-70247f8057ab",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 9648
+        }
+      ],
+      "first_evidence_paths": [
+        "api.py",
+        "money.py"
+      ],
+      "location_hints": 1
+    },
+    {
+      "task": "py-invoice",
+      "language": "python",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "unified-locations",
+      "order_position": 2,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 3369,
+      "usage": {
+        "input_tokens": 10185,
+        "output_tokens": 794,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10979,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 13.708,
+      "original_unchanged": true,
+      "error": "Invalid unified hunk line; use prefixes and explicit no-newline markers",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10185,
+          "output_tokens": 794,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10185,
+            "outputTokens": 794,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10979
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb53-74a1-7c93-81b9-16dc244f5dde",
+          "turn_id": "01a0cb53-7506-71a3-a0a7-9c27c6ba85e2",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 13122
+        }
+      ],
+      "first_evidence_paths": [
+        "api.py",
+        "money.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-invoice",
+      "language": "python",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "unified-plain",
+      "order_position": 3,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 3369,
+      "usage": {
+        "input_tokens": 12707,
+        "output_tokens": 1340,
+        "cached_input_tokens": 4352,
+        "total_tokens": 14047,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 21.291,
+      "original_unchanged": true,
+      "error": "Invalid unified hunk line; use prefixes and explicit no-newline markers",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 12707,
+          "output_tokens": 1340,
+          "cached_input_tokens": 4352,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 12707,
+            "outputTokens": 1340,
+            "cachedInputTokens": 4352,
+            "reasoningTokens": null,
+            "totalTokens": 14047
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb53-ab66-79b2-9bc9-49a0153dd59f",
+          "turn_id": "01a0cb53-ad06-7740-9a3c-714972a7b746",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 20143
+        }
+      ],
+      "first_evidence_paths": [
+        "api.py",
+        "money.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-invoice",
+      "language": "python",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "substring-plain",
+      "order_position": 4,
+      "status": "abstained",
+      "success": false,
+      "calls": 3,
+      "owned_input_bytes": 10061,
+      "usage": {
+        "input_tokens": 30564,
+        "output_tokens": 1351,
+        "cached_input_tokens": 19968,
+        "total_tokens": 31915,
+        "cache_receipt_groups": {
+          "observed_hits": 3
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 27.075,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10081,
+          "output_tokens": 806,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10081,
+            "outputTokens": 806,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10887
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb53-fd6c-7183-b17c-64cfafe0f51a",
+          "turn_id": "01a0cb53-fe0d-7502-aa00-9b52a127e32f",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 12635
+        },
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10341,
+          "output_tokens": 280,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10341,
+            "outputTokens": 280,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10621
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb54-30e2-7ad1-b1d7-71a0f101f926",
+          "turn_id": "01a0cb54-314f-76c1-beb8-25eead2db255",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 6281
+        },
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10142,
+          "output_tokens": 265,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10142,
+            "outputTokens": 265,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10407
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb54-4b33-7403-8152-541e35699c49",
+          "turn_id": "01a0cb54-4b9f-7a41-8a4b-192a1b69e8ae",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 6659
+        }
+      ],
+      "first_evidence_paths": [
+        "api.py",
+        "money.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-config-merge",
+      "language": "python",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "unified-locations",
+      "order_position": 1,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 3512,
+      "usage": {
+        "input_tokens": 10205,
+        "output_tokens": 918,
+        "cached_input_tokens": 0,
+        "total_tokens": 11123,
+        "cache_receipt_groups": {
+          "observed_zero_hits": 1
+        },
+        "cache_condition": "observed_zero_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 14.557,
+      "original_unchanged": true,
+      "error": "Invalid unified hunk line; use prefixes and explicit no-newline markers",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10205,
+          "output_tokens": 918,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10205,
+            "outputTokens": 918,
+            "cachedInputTokens": 0,
+            "reasoningTokens": null,
+            "totalTokens": 11123
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb54-66f0-74c3-8a25-ae7c5a0798c2",
+          "turn_id": "01a0cb54-675c-7f21-afed-78c06dc63eac",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 14097
+        }
+      ],
+      "first_evidence_paths": [
+        "api.py",
+        "merge.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-config-merge",
+      "language": "python",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "substring-plain",
+      "order_position": 2,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 3139,
+      "usage": {
+        "input_tokens": 10103,
+        "output_tokens": 795,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10898,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 13.484,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10103,
+          "output_tokens": 795,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10103,
+            "outputTokens": 795,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10898
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb54-a018-7ef3-9d94-1ea352c04e7c",
+          "turn_id": "01a0cb54-a07c-7511-8341-cb8b0e63e1e0",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 12811
+        }
+      ],
+      "first_evidence_paths": [
+        "api.py",
+        "merge.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-config-merge",
+      "language": "python",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "substring-locations",
+      "order_position": 3,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 3139,
+      "usage": {
+        "input_tokens": 10094,
+        "output_tokens": 674,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10768,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 11.931,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10094,
+          "output_tokens": 674,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10094,
+            "outputTokens": 674,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10768
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb54-d4bf-7b23-a29d-521b67cae136",
+          "turn_id": "01a0cb54-d522-74b1-a7aa-e9cad4fb4d8a",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 11105
+        }
+      ],
+      "first_evidence_paths": [
+        "api.py",
+        "merge.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-config-merge",
+      "language": "python",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "unified-plain",
+      "order_position": 4,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 3512,
+      "usage": {
+        "input_tokens": 10187,
+        "output_tokens": 933,
+        "cached_input_tokens": 6656,
+        "total_tokens": 11120,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 15.177,
+      "original_unchanged": true,
+      "error": "Invalid unified hunk line; use prefixes and explicit no-newline markers",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10187,
+          "output_tokens": 933,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10187,
+            "outputTokens": 933,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 11120
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb55-03aa-7100-a5e0-2b7f9a6a6e10",
+          "turn_id": "01a0cb55-044a-72c0-aaf6-17289b4cc2ff",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 14560
+        }
+      ],
+      "first_evidence_paths": [
+        "api.py",
+        "merge.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-cursor",
+      "language": "python",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "substring-plain",
+      "order_position": 1,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 3031,
+      "usage": {
+        "input_tokens": 10070,
+        "output_tokens": 465,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10535,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 9.491,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10070,
+          "output_tokens": 465,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10070,
+            "outputTokens": 465,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10535
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb55-3ea4-7071-b791-e7f02f5073ca",
+          "turn_id": "01a0cb55-3f1d-71c3-b01e-d4d32d717a92",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 8820
+        }
+      ],
+      "first_evidence_paths": [
+        "page.py",
+        "api.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-cursor",
+      "language": "python",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "unified-plain",
+      "order_position": 2,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 3398,
+      "usage": {
+        "input_tokens": 10171,
+        "output_tokens": 612,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10783,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 10.627,
+      "original_unchanged": true,
+      "error": "Invalid unified hunk line; use prefixes and explicit no-newline markers",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10171,
+          "output_tokens": 612,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10171,
+            "outputTokens": 612,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10783
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb55-639c-7062-a95b-05f34b1aabe2",
+          "turn_id": "01a0cb55-6409-71b0-ada0-1ec05ca8a3e8",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 10156
+        }
+      ],
+      "first_evidence_paths": [
+        "page.py",
+        "api.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-cursor",
+      "language": "python",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "unified-locations",
+      "order_position": 3,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 3398,
+      "usage": {
+        "input_tokens": 10171,
+        "output_tokens": 612,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10783,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 10.999,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10171,
+          "output_tokens": 612,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10171,
+            "outputTokens": 612,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10783
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb55-8d1b-7a00-b792-5b89d6e15ceb",
+          "turn_id": "01a0cb55-8d87-7032-bb04-800a38c9c0b8",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 10350
+        }
+      ],
+      "first_evidence_paths": [
+        "page.py",
+        "api.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-cursor",
+      "language": "python",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "substring-locations",
+      "order_position": 4,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 3031,
+      "usage": {
+        "input_tokens": 10068,
+        "output_tokens": 485,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10553,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 10.009,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10068,
+          "output_tokens": 485,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10068,
+            "outputTokens": 485,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10553
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb55-b90b-7822-9626-6dfc6d2b2fd1",
+          "turn_id": "01a0cb55-b974-74f2-a658-6ab15b75e4a5",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 9061
+        }
+      ],
+      "first_evidence_paths": [
+        "page.py",
+        "api.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-retry-policy",
+      "language": "python",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "unified-plain",
+      "order_position": 1,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 3541,
+      "usage": {
+        "input_tokens": 10211,
+        "output_tokens": 674,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10885,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 11.31,
+      "original_unchanged": true,
+      "error": "Invalid unified hunk line; use prefixes and explicit no-newline markers",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10211,
+          "output_tokens": 674,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10211,
+            "outputTokens": 674,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10885
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb55-df2e-7ce0-ab5d-d7770ecbecdc",
+          "turn_id": "01a0cb55-df97-71b2-88f9-1fc675774fce",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 10879
+        }
+      ],
+      "first_evidence_paths": [
+        "api.py",
+        "policy.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-retry-policy",
+      "language": "python",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "substring-locations",
+      "order_position": 2,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 3171,
+      "usage": {
+        "input_tokens": 10114,
+        "output_tokens": 539,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10653,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 10.328,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10114,
+          "output_tokens": 539,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10114,
+            "outputTokens": 539,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10653
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb56-0b97-7842-99ad-e7354a7d831d",
+          "turn_id": "01a0cb56-0bfd-7f73-a5e9-d825cb8a81f9",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 9595
+        }
+      ],
+      "first_evidence_paths": [
+        "api.py",
+        "policy.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-retry-policy",
+      "language": "python",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "substring-plain",
+      "order_position": 3,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 3171,
+      "usage": {
+        "input_tokens": 10114,
+        "output_tokens": 551,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10665,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 10.166,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10114,
+          "output_tokens": 551,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10114,
+            "outputTokens": 551,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10665
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb56-33d2-7450-8543-6ea9ab698680",
+          "turn_id": "01a0cb56-343a-77d3-b43e-a54c2a2b3d2f",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 9518
+        }
+      ],
+      "first_evidence_paths": [
+        "api.py",
+        "policy.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-retry-policy",
+      "language": "python",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "unified-locations",
+      "order_position": 4,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 3541,
+      "usage": {
+        "input_tokens": 10209,
+        "output_tokens": 707,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10916,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 11.925,
+      "original_unchanged": true,
+      "error": "Invalid unified hunk line; use prefixes and explicit no-newline markers",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10209,
+          "output_tokens": 707,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10209,
+            "outputTokens": 707,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10916
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb56-5b7a-7bc3-8c94-75c9630debed",
+          "turn_id": "01a0cb56-5bdc-7c01-a142-83f11bc959df",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 11494
+        }
+      ],
+      "first_evidence_paths": [
+        "api.py",
+        "policy.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-window-decoy",
+      "language": "python",
+      "tags": [
+        "multi-file",
+        "misleading-search"
+      ],
+      "arm": "substring-locations",
+      "order_position": 1,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 3529,
+      "usage": {
+        "input_tokens": 10258,
+        "output_tokens": 506,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10764,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 9.721,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10258,
+          "output_tokens": 506,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10258,
+            "outputTokens": 506,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10764
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb56-8a11-7472-a4f9-c4218e8a1bf5",
+          "turn_id": "01a0cb56-8a73-70e2-9f1b-38c9e167a3ce",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 9115
+        }
+      ],
+      "first_evidence_paths": [
+        "api.py",
+        "clock.py",
+        "legacy.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-window-decoy",
+      "language": "python",
+      "tags": [
+        "multi-file",
+        "misleading-search"
+      ],
+      "arm": "unified-locations",
+      "order_position": 2,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 3953,
+      "usage": {
+        "input_tokens": 10375,
+        "output_tokens": 760,
+        "cached_input_tokens": 6656,
+        "total_tokens": 11135,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 14.945,
+      "original_unchanged": true,
+      "error": "Invalid unified hunk line; use prefixes and explicit no-newline markers",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10375,
+          "output_tokens": 760,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10375,
+            "outputTokens": 760,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 11135
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb56-b013-72f3-897f-29ebdeced989",
+          "turn_id": "01a0cb56-b085-7d61-9acd-b51280e4455d",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 14470
+        }
+      ],
+      "first_evidence_paths": [
+        "api.py",
+        "clock.py",
+        "legacy.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-window-decoy",
+      "language": "python",
+      "tags": [
+        "multi-file",
+        "misleading-search"
+      ],
+      "arm": "unified-plain",
+      "order_position": 3,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 3953,
+      "usage": {
+        "input_tokens": 10379,
+        "output_tokens": 700,
+        "cached_input_tokens": 6656,
+        "total_tokens": 11079,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 12.251,
+      "original_unchanged": true,
+      "error": "Invalid unified hunk line; use prefixes and explicit no-newline markers",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10379,
+          "output_tokens": 700,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10379,
+            "outputTokens": 700,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 11079
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb56-eaf8-7810-8a64-9b01abfebbf5",
+          "turn_id": "01a0cb56-eb7a-7581-8cd1-dfe30c2808f2",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 11654
+        }
+      ],
+      "first_evidence_paths": [
+        "api.py",
+        "clock.py",
+        "legacy.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "py-window-decoy",
+      "language": "python",
+      "tags": [
+        "multi-file",
+        "misleading-search"
+      ],
+      "arm": "substring-plain",
+      "order_position": 4,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 3529,
+      "usage": {
+        "input_tokens": 10259,
+        "output_tokens": 450,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10709,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 9.575,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10259,
+          "output_tokens": 450,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10259,
+            "outputTokens": 450,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10709
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb57-1afb-7361-afe1-273797b89890",
+          "turn_id": "01a0cb57-1b8f-7512-ad05-1d586821b7c7",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 8641
+        }
+      ],
+      "first_evidence_paths": [
+        "api.py",
+        "clock.py",
+        "legacy.py"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-headers",
+      "language": "typescript",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "unified-locations",
+      "order_position": 1,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 3468,
+      "usage": {
+        "input_tokens": 10173,
+        "output_tokens": 541,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10714,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 10.375,
+      "original_unchanged": true,
+      "error": "Invalid unified hunk line; use prefixes and explicit no-newline markers",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10173,
+          "output_tokens": 541,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10173,
+            "outputTokens": 541,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10714
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb57-403a-7e11-99b3-906e3cd09d4e",
+          "turn_id": "01a0cb57-40ab-7972-8f3b-e321cfc953a6",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 9766
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts",
+        "split.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-headers",
+      "language": "typescript",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "substring-plain",
+      "order_position": 2,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 3098,
+      "usage": {
+        "input_tokens": 10069,
+        "output_tokens": 523,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10592,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 9.822,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10069,
+          "output_tokens": 523,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10069,
+            "outputTokens": 523,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10592
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb57-6871-7922-ba05-753f3f0e042b",
+          "turn_id": "01a0cb57-68d6-74f2-a6fe-39326fadefdf",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 9020
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts",
+        "split.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-headers",
+      "language": "typescript",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "substring-locations",
+      "order_position": 3,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 3098,
+      "usage": {
+        "input_tokens": 10079,
+        "output_tokens": 1074,
+        "cached_input_tokens": 6656,
+        "total_tokens": 11153,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 16.577,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10079,
+          "output_tokens": 1074,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10079,
+            "outputTokens": 1074,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 11153
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb57-8f0d-77e3-bf3a-428b068fc00f",
+          "turn_id": "01a0cb57-8f67-7890-9e65-4e75fe884d2c",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 15686
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts",
+        "split.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-headers",
+      "language": "typescript",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "unified-plain",
+      "order_position": 4,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 3468,
+      "usage": {
+        "input_tokens": 10165,
+        "output_tokens": 456,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10621,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 9.572,
+      "original_unchanged": true,
+      "error": "Invalid unified hunk line; use prefixes and explicit no-newline markers",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10165,
+          "output_tokens": 456,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10165,
+            "outputTokens": 456,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10621
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb57-cfce-7451-99e3-53e90aaae384",
+          "turn_id": "01a0cb57-d02c-7892-b62c-80911196ee2c",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 9049
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts",
+        "split.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-route-match",
+      "language": "typescript",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "substring-plain",
+      "order_position": 1,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 3439,
+      "usage": {
+        "input_tokens": 10184,
+        "output_tokens": 362,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10546,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 8.657,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10184,
+          "output_tokens": 362,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10184,
+            "outputTokens": 362,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10546
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb57-f57a-7c51-91d5-64f85479840f",
+          "turn_id": "01a0cb57-f5e1-7533-b621-5fea0f82cef2",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 7663
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts",
+        "segments.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-route-match",
+      "language": "typescript",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "unified-plain",
+      "order_position": 2,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 3812,
+      "usage": {
+        "input_tokens": 10291,
+        "output_tokens": 625,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10916,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 11.207,
+      "original_unchanged": true,
+      "error": "Invalid unified hunk line; use prefixes and explicit no-newline markers",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10291,
+          "output_tokens": 625,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10291,
+            "outputTokens": 625,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10916
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb58-172f-76f0-abc3-68edee58c000",
+          "turn_id": "01a0cb58-179e-7231-857c-40c712ae996a",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 10580
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts",
+        "segments.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-route-match",
+      "language": "typescript",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "unified-locations",
+      "order_position": 3,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 3812,
+      "usage": {
+        "input_tokens": 10281,
+        "output_tokens": 647,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10928,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 12.413,
+      "original_unchanged": true,
+      "error": "Invalid unified hunk line; use prefixes and explicit no-newline markers",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10281,
+          "output_tokens": 647,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10281,
+            "outputTokens": 647,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10928
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb58-4416-7af0-b5d8-ef6cf03135d3",
+          "turn_id": "01a0cb58-453e-76f3-a1a7-7df48a2a2d09",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 11380
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts",
+        "segments.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-route-match",
+      "language": "typescript",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "substring-locations",
+      "order_position": 4,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 3439,
+      "usage": {
+        "input_tokens": 10182,
+        "output_tokens": 619,
+        "cached_input_tokens": 0,
+        "total_tokens": 10801,
+        "cache_receipt_groups": {
+          "observed_zero_hits": 1
+        },
+        "cache_condition": "observed_zero_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 12.171,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10182,
+          "output_tokens": 619,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10182,
+            "outputTokens": 619,
+            "cachedInputTokens": 0,
+            "reasoningTokens": null,
+            "totalTokens": 10801
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb58-744f-7a52-977e-7d9a6475134a",
+          "turn_id": "01a0cb58-753e-79e0-88e9-248e9ae51004",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 10743
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts",
+        "segments.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-offset-page",
+      "language": "typescript",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "unified-plain",
+      "order_position": 1,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 3359,
+      "usage": {
+        "input_tokens": 10152,
+        "output_tokens": 962,
+        "cached_input_tokens": 6656,
+        "total_tokens": 11114,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 15.685,
+      "original_unchanged": true,
+      "error": "Invalid unified hunk line; use prefixes and explicit no-newline markers",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10152,
+          "output_tokens": 962,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10152,
+            "outputTokens": 962,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 11114
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb58-a399-7f92-8407-91abd3b23b0c",
+          "turn_id": "01a0cb58-a429-7a82-ac1b-4863c0aff5d6",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 14836
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts",
+        "slice.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-offset-page",
+      "language": "typescript",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "substring-locations",
+      "order_position": 2,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 3001,
+      "usage": {
+        "input_tokens": 12607,
+        "output_tokens": 831,
+        "cached_input_tokens": 9216,
+        "total_tokens": 13438,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 18.726,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 12607,
+          "output_tokens": 831,
+          "cached_input_tokens": 9216,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 12607,
+            "outputTokens": 831,
+            "cachedInputTokens": 9216,
+            "reasoningTokens": null,
+            "totalTokens": 13438
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb58-e52a-75c2-8755-e3aaf80d4fd9",
+          "turn_id": "01a0cb58-e9a8-7a00-ac22-1e6679acb148",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 15227
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts",
+        "slice.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-offset-page",
+      "language": "typescript",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "substring-plain",
+      "order_position": 3,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 3001,
+      "usage": {
+        "input_tokens": 10078,
+        "output_tokens": 793,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10871,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 16.207,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10078,
+          "output_tokens": 793,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10078,
+            "outputTokens": 793,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10871
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb59-2b27-7233-92aa-c721a7d71884",
+          "turn_id": "01a0cb59-2c30-7d33-a6b1-5f06cca99800",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 14213
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts",
+        "slice.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-offset-page",
+      "language": "typescript",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "unified-locations",
+      "order_position": 4,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 3359,
+      "usage": {
+        "input_tokens": 10157,
+        "output_tokens": 974,
+        "cached_input_tokens": 6656,
+        "total_tokens": 11131,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 17.427,
+      "original_unchanged": true,
+      "error": "Invalid unified hunk line; use prefixes and explicit no-newline markers",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10157,
+          "output_tokens": 974,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10157,
+            "outputTokens": 974,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 11131
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb59-6ba3-7d21-853a-6e28bd27c629",
+          "turn_id": "01a0cb59-6c77-74f0-9880-b20a2275ebb0",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 16074
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts",
+        "slice.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-version-decoy",
+      "language": "typescript",
+      "tags": [
+        "multi-file",
+        "misleading-search"
+      ],
+      "arm": "substring-locations",
+      "order_position": 1,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 3690,
+      "usage": {
+        "input_tokens": 10265,
+        "output_tokens": 579,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10844,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 11.36,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10265,
+          "output_tokens": 579,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10265,
+            "outputTokens": 579,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10844
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb59-ad5c-77f1-a775-fa1fcbef49cb",
+          "turn_id": "01a0cb59-add8-7930-8fd5-59fec3a34aa2",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 10366
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts",
+        "compare.ts",
+        "legacy.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-version-decoy",
+      "language": "typescript",
+      "tags": [
+        "multi-file",
+        "misleading-search"
+      ],
+      "arm": "unified-locations",
+      "order_position": 2,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 4105,
+      "usage": {
+        "input_tokens": 10383,
+        "output_tokens": 1067,
+        "cached_input_tokens": 6656,
+        "total_tokens": 11450,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 17.243,
+      "original_unchanged": true,
+      "error": "Unified context mismatch; offsets, whitespace repair and fuzz are disabled",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10383,
+          "output_tokens": 1067,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10383,
+            "outputTokens": 1067,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 11450
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb59-d936-7d40-8d8f-cc3d95430e31",
+          "turn_id": "01a0cb59-d997-7092-a4f1-6fee4586e364",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 16728
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts",
+        "compare.ts",
+        "legacy.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-version-decoy",
+      "language": "typescript",
+      "tags": [
+        "multi-file",
+        "misleading-search"
+      ],
+      "arm": "unified-plain",
+      "order_position": 3,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 4105,
+      "usage": {
+        "input_tokens": 10392,
+        "output_tokens": 956,
+        "cached_input_tokens": 6656,
+        "total_tokens": 11348,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 14.817,
+      "original_unchanged": true,
+      "error": "Invalid unified hunk line; use prefixes and explicit no-newline markers",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10392,
+          "output_tokens": 956,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10392,
+            "outputTokens": 956,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 11348
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb5a-1cc3-7980-9243-363badc31478",
+          "turn_id": "01a0cb5a-1d22-7ce0-bbd8-72fdb680eb82",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 14278
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts",
+        "compare.ts",
+        "legacy.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-version-decoy",
+      "language": "typescript",
+      "tags": [
+        "multi-file",
+        "misleading-search"
+      ],
+      "arm": "substring-plain",
+      "order_position": 4,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 3690,
+      "usage": {
+        "input_tokens": 10272,
+        "output_tokens": 625,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10897,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 12.103,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10272,
+          "output_tokens": 625,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10272,
+            "outputTokens": 625,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10897
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb5a-56c5-7092-95c9-96bc5a6158e7",
+          "turn_id": "01a0cb5a-573d-7a11-a028-45dc687b6636",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 10771
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts",
+        "compare.ts",
+        "legacy.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-batch-tail",
+      "language": "typescript",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "unified-locations",
+      "order_position": 1,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 3564,
+      "usage": {
+        "input_tokens": 10193,
+        "output_tokens": 766,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10959,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 13.427,
+      "original_unchanged": true,
+      "error": "Unified context mismatch; offsets, whitespace repair and fuzz are disabled",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10193,
+          "output_tokens": 766,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10193,
+            "outputTokens": 766,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10959
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb5a-8787-7501-9078-20c43360b07d",
+          "turn_id": "01a0cb5a-8873-7870-b537-3c47b7a31ebe",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 12352
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts",
+        "size.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-batch-tail",
+      "language": "typescript",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "substring-plain",
+      "order_position": 2,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 3206,
+      "usage": {
+        "input_tokens": 10126,
+        "output_tokens": 440,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10566,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 9.399,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10126,
+          "output_tokens": 440,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10126,
+            "outputTokens": 440,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10566
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb5a-ba69-7b13-bb43-2ddaa16e8862",
+          "turn_id": "01a0cb5a-bad1-7972-82d7-8df16429e871",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 8501
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts",
+        "size.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-batch-tail",
+      "language": "typescript",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "substring-locations",
+      "order_position": 3,
+      "status": "verified_candidate",
+      "success": true,
+      "calls": 1,
+      "owned_input_bytes": 3206,
+      "usage": {
+        "input_tokens": 10115,
+        "output_tokens": 470,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10585,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 9.618,
+      "original_unchanged": true,
+      "error": null,
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10115,
+          "output_tokens": 470,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10115,
+            "outputTokens": 470,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10585
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb5a-df0f-7e52-8ac9-b999f847fc52",
+          "turn_id": "01a0cb5a-df71-71b0-9866-b03a6f7bc3c5",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 8690
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts",
+        "size.ts"
+      ],
+      "location_hints": 0
+    },
+    {
+      "task": "ts-batch-tail",
+      "language": "typescript",
+      "tags": [
+        "multi-file"
+      ],
+      "arm": "unified-plain",
+      "order_position": 4,
+      "status": "failed",
+      "success": false,
+      "calls": 1,
+      "owned_input_bytes": 3564,
+      "usage": {
+        "input_tokens": 10214,
+        "output_tokens": 732,
+        "cached_input_tokens": 6656,
+        "total_tokens": 10946,
+        "cache_receipt_groups": {
+          "observed_hits": 1
+        },
+        "cache_condition": "observed_hits",
+        "billed_cost_usd": null
+      },
+      "elapsed_seconds": 12.476,
+      "original_unchanged": true,
+      "error": "Unified context mismatch; offsets, whitespace repair and fuzz are disabled",
+      "usage_receipts": [
+        {
+          "source": "codex_delegate_reported",
+          "input_tokens": 10214,
+          "output_tokens": 732,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "raw": {
+            "inputTokens": 10214,
+            "outputTokens": 732,
+            "cachedInputTokens": 6656,
+            "reasoningTokens": null,
+            "totalTokens": 10946
+          },
+          "requested_model": "gpt-6-sol",
+          "observed_models": [
+            "gpt-6-sol"
+          ],
+          "reasoning_effort": "medium",
+          "transport": "app-server",
+          "auth_method": "chatgpt",
+          "cli_version": "0.155.1",
+          "thread_id": "01a0cb5b-04b8-7a93-ab15-7d470ccaee2c",
+          "turn_id": "01a0cb5b-051a-77c2-9c98-3f28280d2342",
+          "fresh_thread": true,
+          "provider_requests": null,
+          "billed_cost_usd": null,
+          "includes_cli_overhead": true,
+          "latency_ms": 11958
+        }
+      ],
+      "first_evidence_paths": [
+        "api.ts",
+        "size.ts"
+      ],
+      "location_hints": 0
+    }
+  ]
+}

@@ -1,0 +1,488 @@
+{
+  "coverage": {
+    "files_seen": 590,
+    "invalid_or_empty": 1,
+    "valid_sessions": 589
+  },
+  "generated_utc": "2026-09-23T02:26:38.917862+00:00",
+  "groups": {
+    "outside_project_root": {
+      "estimated_cost_usd": {
+        "cacheRead": 0.102708,
+        "cacheWrite": 0,
+        "input": 0.08017,
+        "output": 0.024983,
+        "total": 0.207862
+      },
+      "logical_token_share_by_top_sessions": {
+        "1": 0.973393
+      },
+      "models": {
+        "anthropic/claude-opus-5": 1,
+        "zai/glm-5.3-flash": 48
+      },
+      "projects": {
+        "cropenta-blog-engine": {
+          "sessions": 1,
+          "totalTokens": 106642,
+          "user_turns": 4
+        },
+        "proofofworks": {
+          "sessions": 1,
+          "totalTokens": 3901407,
+          "user_turns": 5
+        }
+      },
+      "sessions_with_edit_or_write": 0,
+      "sessions_with_no_tools": 0,
+      "token_percentiles_per_session": {
+        "0": 106642,
+        "100": 3901407,
+        "25": 106642,
+        "50": 106642,
+        "75": 106642,
+        "90": 106642,
+        "99": 106642
+      },
+      "tool_session_counts": {
+        "bash": 2,
+        "edit": 0,
+        "grep": 0,
+        "read": 1,
+        "write": 0
+      },
+      "tools": {
+        "bash": 37,
+        "read": 6,
+        "web_search": 9
+      },
+      "totals": {
+        "cacheRead": 3423616,
+        "cacheWrite": 0,
+        "input": 534467,
+        "output": 49966,
+        "provider_turns": 49,
+        "sessions": 2,
+        "totalTokens": 4008049,
+        "user_turns": 9
+      }
+    },
+    "project": {
+      "estimated_cost_usd": {
+        "cacheRead": 1153.539246,
+        "cacheWrite": 49.661595,
+        "input": 119.749304,
+        "output": 110.289966,
+        "total": 1433.240112
+      },
+      "logical_token_share_by_top_sessions": {
+        "1": 0.120027,
+        "10": 0.651229,
+        "28": 0.799457,
+        "5": 0.454767,
+        "56": 0.883656
+      },
+      "models": {
+        "amazon-bedrock/anthropic.claude-opus-5": 7,
+        "anthropic/claude-opus-5": 1675,
+        "openai-codex/gpt-5.6-sol": 5382,
+        "openai-codex/gpt-6-astra": 79,
+        "openrouter/stealth/union-alpha": 828,
+        "zai/glm-5.3": 9381,
+        "zai/glm-5.3-flash": 28588,
+        "zai/glm-5.3-flashx": 8
+      },
+      "projects": {
+        "OpenRA-Web": {
+          "sessions": 6,
+          "totalTokens": 186182636,
+          "user_turns": 44
+        },
+        "black": {
+          "sessions": 14,
+          "totalTokens": 168272748,
+          "user_turns": 97
+        },
+        "borderly-customs-insights": {
+          "sessions": 1,
+          "totalTokens": 13806294,
+          "user_turns": 19
+        },
+        "concepts": {
+          "sessions": 4,
+          "totalTokens": 8779292,
+          "user_turns": 23
+        },
+        "ds": {
+          "sessions": 2,
+          "totalTokens": 6465097,
+          "user_turns": 21
+        },
+        "headless": {
+          "sessions": 165,
+          "totalTokens": 727895996,
+          "user_turns": 215
+        },
+        "jbreano-kernel": {
+          "sessions": 41,
+          "totalTokens": 553264653,
+          "user_turns": 206
+        },
+        "llm": {
+          "sessions": 1,
+          "totalTokens": 5669358,
+          "user_turns": 3
+        },
+        "pfs": {
+          "sessions": 52,
+          "totalTokens": 152242733,
+          "user_turns": 134
+        },
+        "pipe2": {
+          "sessions": 83,
+          "totalTokens": 1268298623,
+          "user_turns": 312
+        },
+        "refinery": {
+          "sessions": 1,
+          "totalTokens": 900304,
+          "user_turns": 7
+        },
+        "steelseed": {
+          "sessions": 168,
+          "totalTokens": 6930391834,
+          "user_turns": 1409
+        },
+        "storkvtol": {
+          "sessions": 11,
+          "totalTokens": 2841707,
+          "user_turns": 16
+        },
+        "stratum": {
+          "sessions": 1,
+          "totalTokens": 89,
+          "user_turns": 1
+        },
+        "umwelt": {
+          "sessions": 2,
+          "totalTokens": 1342522,
+          "user_turns": 3
+        }
+      },
+      "sessions_with_edit_or_write": 296,
+      "sessions_with_no_tools": 119,
+      "token_percentiles_per_session": {
+        "0": 0,
+        "100": 1203432036,
+        "25": 103965,
+        "50": 903494,
+        "75": 4849627,
+        "90": 19185255,
+        "99": 450008463
+      },
+      "tool_session_counts": {
+        "bash": 232,
+        "edit": 266,
+        "grep": 384,
+        "read": 430,
+        "write": 174
+      },
+      "tools": {
+        "ask": 29,
+        "bash": 17403,
+        "edit": 7633,
+        "eval": 1545,
+        "glob": 648,
+        "goal": 18,
+        "grep": 4507,
+        "hub": 4548,
+        "read": 13432,
+        "task": 233,
+        "todo": 820,
+        "web_search": 82,
+        "write": 1266,
+        "yield": 488
+      },
+      "totals": {
+        "cacheRead": 9790564808,
+        "cacheWrite": 7883019,
+        "input": 203370051,
+        "output": 24536008,
+        "provider_turns": 45948,
+        "sessions": 552,
+        "totalTokens": 10026353886,
+        "user_turns": 2510
+      }
+    },
+    "stratum_evaluation": {
+      "estimated_cost_usd": {
+        "cacheRead": 0.003076,
+        "cacheWrite": 0,
+        "input": 0.002917,
+        "output": 0.003022,
+        "total": 0.009016
+      },
+      "logical_token_share_by_top_sessions": {
+        "1": 0.17968,
+        "10": 0.91942,
+        "28": 0.981027,
+        "5": 0.691756
+      },
+      "models": {
+        "zai/glm-5.3-flash": 65
+      },
+      "projects": {
+        "py-ipv4-number": {
+          "sessions": 1,
+          "totalTokens": 19210,
+          "user_turns": 1
+        },
+        "py-nested-redact": {
+          "sessions": 1,
+          "totalTokens": 15672,
+          "user_turns": 1
+        },
+        "py-range-expression": {
+          "sessions": 1,
+          "totalTokens": 15210,
+          "user_turns": 1
+        },
+        "py-ranked-topk": {
+          "sessions": 1,
+          "totalTokens": 15465,
+          "user_turns": 1
+        },
+        "py-run-lengths": {
+          "sessions": 1,
+          "totalTokens": 15009,
+          "user_turns": 1
+        },
+        "py-sliding-sums": {
+          "sessions": 1,
+          "totalTokens": 12186,
+          "user_turns": 1
+        },
+        "sdk-general-agent-pilot": {
+          "sessions": 1,
+          "totalTokens": 23003,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-0w41qb1j": {
+          "sessions": 1,
+          "totalTokens": 384,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-3avqaic4": {
+          "sessions": 1,
+          "totalTokens": 529,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-6i5a2rt5": {
+          "sessions": 1,
+          "totalTokens": 374,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-764jn2lx": {
+          "sessions": 1,
+          "totalTokens": 872,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-7fv7x3y6": {
+          "sessions": 1,
+          "totalTokens": 457,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-_lqlmk3b": {
+          "sessions": 1,
+          "totalTokens": 417,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-beeb3r83": {
+          "sessions": 1,
+          "totalTokens": 428,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-cdinv5rc": {
+          "sessions": 1,
+          "totalTokens": 480,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-ci3szyx0": {
+          "sessions": 1,
+          "totalTokens": 331,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-clm0gy0p": {
+          "sessions": 1,
+          "totalTokens": 525,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-epu8onep": {
+          "sessions": 1,
+          "totalTokens": 524,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-f4gci95_": {
+          "sessions": 1,
+          "totalTokens": 323,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-gaczhbzf": {
+          "sessions": 1,
+          "totalTokens": 319,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-gpfip99b": {
+          "sessions": 1,
+          "totalTokens": 492,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-h_sfuhbl": {
+          "sessions": 1,
+          "totalTokens": 454,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-k93y08cl": {
+          "sessions": 1,
+          "totalTokens": 349,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-lolzgt3q": {
+          "sessions": 1,
+          "totalTokens": 361,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-mh89f6_1": {
+          "sessions": 1,
+          "totalTokens": 375,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-p3__ocfv": {
+          "sessions": 1,
+          "totalTokens": 391,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-px1dq2ea": {
+          "sessions": 1,
+          "totalTokens": 550,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-pzr6cf0h": {
+          "sessions": 1,
+          "totalTokens": 443,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-uoras3_e": {
+          "sessions": 1,
+          "totalTokens": 406,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-v665ig_k": {
+          "sessions": 1,
+          "totalTokens": 429,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-vcviqdnv": {
+          "sessions": 1,
+          "totalTokens": 409,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-w4l9tq0h": {
+          "sessions": 1,
+          "totalTokens": 436,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-wg9j7h5m": {
+          "sessions": 1,
+          "totalTokens": 431,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-xlbveatc": {
+          "sessions": 1,
+          "totalTokens": 372,
+          "user_turns": 1
+        },
+        "stratum-omp-adapter-xm1kzji9": {
+          "sessions": 1,
+          "totalTokens": 406,
+          "user_turns": 1
+        }
+      },
+      "sessions_with_edit_or_write": 7,
+      "sessions_with_no_tools": 28,
+      "token_percentiles_per_session": {
+        "0": 319,
+        "100": 23003,
+        "25": 384,
+        "50": 436,
+        "75": 529,
+        "90": 15210,
+        "99": 19210
+      },
+      "tool_session_counts": {
+        "bash": 7,
+        "edit": 1,
+        "grep": 0,
+        "read": 4,
+        "write": 6
+      },
+      "tools": {
+        "bash": 14,
+        "edit": 1,
+        "read": 9,
+        "write": 8
+      },
+      "totals": {
+        "cacheRead": 102528,
+        "cacheWrite": 0,
+        "input": 19449,
+        "output": 6045,
+        "provider_turns": 65,
+        "sessions": 35,
+        "totalTokens": 128022,
+        "user_turns": 35
+      }
+    },
+    "temporary": {
+      "estimated_cost_usd": {
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "input": 0,
+        "output": 0,
+        "total": 0
+      },
+      "logical_token_share_by_top_sessions": {},
+      "models": {},
+      "projects": {},
+      "sessions_with_edit_or_write": 0,
+      "sessions_with_no_tools": 0,
+      "token_percentiles_per_session": {},
+      "tool_session_counts": {
+        "bash": 0,
+        "edit": 0,
+        "grep": 0,
+        "read": 0,
+        "write": 0
+      },
+      "tools": {},
+      "totals": {
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "input": 0,
+        "output": 0,
+        "provider_turns": 0,
+        "sessions": 0,
+        "totalTokens": 0,
+        "user_turns": 0
+      }
+    }
+  },
+  "kind": "local_omp_workload_census",
+  "limits": [
+    "Logs are a local convenience sample, not a population-wide workload.",
+    "Session content and task outcomes are not inspected or retained.",
+    "Usage is OMP-reported logical tokens; repeated retries and cached reads count.",
+    "The project group may include historical experiments outside the Stratum eval directory."
+  ],
+  "schema": 1
+}

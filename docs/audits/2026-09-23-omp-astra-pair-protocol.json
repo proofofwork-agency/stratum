@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "kind": "native_omp_astra_retrieval_pair",
+  "model": "openai-codex/gpt-6-astra",
+  "thinking": "high",
+  "omp_version": "18.2.0",
+  "system_prompt": "Answer from source evidence using an available search tool. Keep the final answer short. Do not modify files.",
+  "on": "native Stratum plugin tools only; built-in tools disabled",
+  "off": "read and grep built-in tools only; extension disabled",
+  "tasks": [
+    {
+      "id": "fix-preflight",
+      "prompt": "In stratum/oracle/fix.py, which Docker run flags in _preflight disable image pulling, networking, and writes to the container root filesystem? Reply with only the three flags.",
+      "must": [
+        "--pull=never",
+        "--network=none",
+        "--read-only"
+      ]
+    },
+    {
+      "id": "compiler-witness",
+      "prompt": "In stratum/compiler.py, what exact expression sets witness_cap in research? Reply with only that expression.",
+      "must": [
+        "min(1000, budget // 4)"
+      ]
+    },
+    {
+      "id": "adapter-cwd",
+      "prompt": "In stratum/coding.py, which variable is passed as the working directory when the model adapter command runs? Reply with only the variable name.",
+      "must": [
+        "directory"
+      ]
+    },
+    {
+      "id": "docker-security",
+      "prompt": "In stratum/oracle/docker_verify.py, which two Docker run flags disable privilege escalation and limit the number of processes? Reply with only the two flags.",
+      "must": [
+        "--security-opt=no-new-privileges",
+        "--pids-limit=64"
+      ]
+    },
+    {
+      "id": "catalog-commands",
+      "prompt": "In stratum/cli.py, which two subcommands define a required --catalog argument? Reply with only the two command names.",
+      "must": [
+        "code",
+        "fix"
+      ]
+    }
+  ],
+  "order": [
+    [
+      "fix-preflight",
+      "off"
+    ],
+    [
+      "fix-preflight",
+      "on"
+    ],
+    [
+      "compiler-witness",
+      "on"
+    ],
+    [
+      "compiler-witness",
+      "off"
+    ],
+    [
+      "adapter-cwd",
+      "off"
+    ],
+    [
+      "adapter-cwd",
+      "on"
+    ],
+    [
+      "docker-security",
+      "on"
+    ],
+    [
+      "docker-security",
+      "off"
+    ],
+    [
+      "catalog-commands",
+      "off"
+    ],
+    [
+      "catalog-commands",
+      "on"
+    ]
+  ],
+  "grading": "Exact required strings in final answer; every failed or errored run retained",
+  "cache": "Observed provider cache receipts; no controlled cache flush",
+  "primary": "Correct tasks, all-attempt reported total tokens and estimated cost, tool turns, and wall time per paired task."
+}

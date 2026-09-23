@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "kind": "reused_task_v11_regression",
+  "rows": [
+    {
+      "task": "structural-move-distant-block-001",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "13-session-runtime.ts": "fa17c379f0b2009c4c47635a8da9e562f446105e8e277c1c3608ae2683dcd998"
+        },
+        "expected_manifest": {
+          "13-session-runtime.ts": "fa17c379f0b2009c4c47635a8da9e562f446105e8e277c1c3608ae2683dcd998"
+        }
+      },
+      "usage": {
+        "input": 1832,
+        "output": 448,
+        "cacheRead": 8128,
+        "cacheWrite": 0,
+        "totalTokens": 10408,
+        "estimated_cost_usd": 0.0007426399999999999,
+        "provider_turns": 5
+      },
+      "tool_calls": [
+        "source_search",
+        "source_read",
+        "source_edit",
+        "source_edit_batch"
+      ],
+      "elapsed_seconds": 26.59,
+      "raw": [
+        ".stratum/v11-nonduplicate-regression/structural-move-distant-block-001/on/coding-runs/7cf1c9b61e5e52dbf43d47eef5b97ca8b1e1fc58ae2731c3dbee1dbfdf6e21a0/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/v11-nonduplicate-regression/structural-move-distant-block-001/on/stdout.json"
+    },
+    {
+      "task": "multi-composite-multi-edit-001",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "initial-message.ts": "8a469fe27a9cbfa25b1552e837b773b20ea4537bc5ece3069f5dc05847154ec9"
+        },
+        "expected_manifest": {
+          "initial-message.ts": "8a469fe27a9cbfa25b1552e837b773b20ea4537bc5ece3069f5dc05847154ec9"
+        }
+      },
+      "usage": {
+        "input": 1301,
+        "output": 275,
+        "cacheRead": 4096,
+        "cacheWrite": 0,
+        "totalTokens": 5672,
+        "estimated_cost_usd": 0.00045553,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "source_read",
+        "source_edit_batch"
+      ],
+      "elapsed_seconds": 18.363,
+      "raw": [
+        ".stratum/v11-nonduplicate-regression/multi-composite-multi-edit-001/on/coding-runs/c4fc6861f45274a63065e8256a5a94a53296c7f0093ad6095cce39ba97855b74/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/v11-nonduplicate-regression/multi-composite-multi-edit-001/on/stdout.json"
+    },
+    {
+      "task": "structural-swap-sibling-blocks-008",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "ansi-to-html.ts": "d2857871e71f4267f5e6d4b0152d0de69ac398c0de8bf75841a1cc96b18ca9b1"
+        },
+        "expected_manifest": {
+          "ansi-to-html.ts": "d2857871e71f4267f5e6d4b0152d0de69ac398c0de8bf75841a1cc96b18ca9b1"
+        }
+      },
+      "usage": {
+        "input": 2149,
+        "output": 619,
+        "cacheRead": 7232,
+        "cacheWrite": 0,
+        "totalTokens": 10000,
+        "estimated_cost_usd": 0.00084881,
+        "provider_turns": 5
+      },
+      "tool_calls": [
+        "source_search",
+        "source_search",
+        "source_excerpt",
+        "source_edit"
+      ],
+      "elapsed_seconds": 33.801,
+      "raw": [
+        ".stratum/v11-nonduplicate-regression/structural-swap-sibling-blocks-008/on/coding-runs/eb24652e3c18f933564edb02e1af50c7a528743bb58e712289302ce561ba1dd6/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/v11-nonduplicate-regression/structural-swap-sibling-blocks-008/on/stdout.json"
+    },
+    {
+      "task": "identifier-identifier-multi-edit-001",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "remote-catalog-provider.ts": "22386a0bae4ad3a2f8ee055ae57c19c630a0d9e2f6b5949a1315654508fdeb54"
+        },
+        "expected_manifest": {
+          "remote-catalog-provider.ts": "22386a0bae4ad3a2f8ee055ae57c19c630a0d9e2f6b5949a1315654508fdeb54"
+        }
+      },
+      "usage": {
+        "input": 862,
+        "output": 207,
+        "cacheRead": 5120,
+        "cacheWrite": 0,
+        "totalTokens": 6189,
+        "estimated_cost_usd": 0.00038639999999999996,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "source_search",
+        "source_edit_batch",
+        "source_search"
+      ],
+      "elapsed_seconds": 19.552,
+      "raw": [
+        ".stratum/v11-nonduplicate-regression/identifier-identifier-multi-edit-001/on/coding-runs/cb2f52762ff54c9b0380d1e5ff51be0bcbb2e603eee5755e0f7286c5e5c9f3eb/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/v11-nonduplicate-regression/identifier-identifier-multi-edit-001/on/stdout.json"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kind": "native_omp_tool_only_no_model",
+  "omp_version": "18.2.0",
+  "frozen_cases": [
+    {
+      "id": "coding-boundary",
+      "query": "verification_boundary docker_oracle_v1 trusted verifier",
+      "path": "coding.py",
+      "needle": "verification_boundary"
+    },
+    {
+      "id": "fix-preflight",
+      "query": "docker mount preflight pull never read only",
+      "path": "oracle/fix.py",
+      "needle": "--pull=never"
+    },
+    {
+      "id": "compiler-witness",
+      "query": "witness_cap research budget",
+      "path": "compiler.py",
+      "needle": "witness_cap"
+    },
+    {
+      "id": "cli-catalog",
+      "query": "stratum fix catalog required Docker verifier",
+      "path": "cli.py",
+      "needle": "--catalog"
+    }
+  ],
+  "index_ms": 164.135,
+  "rows": [
+    {
+      "id": "coding-boundary",
+      "hit": true,
+      "full_file_bytes": 29229,
+      "plugin_bytes": 3874,
+      "full_file_read_ms": 0.047,
+      "plugin_call_ms": 73.201
+    },
+    {
+      "id": "fix-preflight",
+      "hit": true,
+      "full_file_bytes": 6186,
+      "plugin_bytes": 3810,
+      "full_file_read_ms": 0.052,
+      "plugin_call_ms": 65.643
+    },
+    {
+      "id": "compiler-witness",
+      "hit": true,
+      "full_file_bytes": 21898,
+      "plugin_bytes": 3890,
+      "full_file_read_ms": 0.044,
+      "plugin_call_ms": 65.572
+    },
+    {
+      "id": "cli-catalog",
+      "hit": false,
+      "full_file_bytes": 14083,
+      "plugin_bytes": 3862,
+      "full_file_read_ms": 0.046,
+      "plugin_call_ms": 65.316
+    }
+  ],
+  "summary": {
+    "hits": 3,
+    "total": 4,
+    "full_file_bytes": 71396,
+    "plugin_bytes": 15436,
+    "byte_reduction_vs_oracle_full_file": 0.7838,
+    "plugin_call_ms": 269.732
+  },
+  "limits": [
+    "The comparator knows the correct file and reads its whole content; OMP can select smaller excerpts.",
+    "No model answered tasks, so this does not establish correctness, billed token, cost, or end-to-end gain.",
+    "Index setup time is separate and must be amortized across use."
+  ]
+}

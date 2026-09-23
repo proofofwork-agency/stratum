@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "protocol": "docs/audits/2026-09-23-omp-v16-lsp-refresh-holdout-protocol.json",
+  "preflight": {
+    "after": {
+      "exit_code": 0,
+      "seconds": 4.937,
+      "pass": true,
+      "summary": "ng Python primaries and before ruff [0.18ms]\n(pass) ty python lsp > registers ty for .pyi stub files [0.15ms]\n(pass) ty python lsp > auto-detects ty when its binary and Python root markers are present [1.16ms]\n(pass) ty python lsp > coexists with ruff: ty is primary, ruff is linter, both auto-detected [1.04ms]\n(pass) ty python lsp > auto-detects ty in a ty.toml-only project, resolving via project-local venv bin [1.57ms]\n\n 122 pass\n 0 fail\n 424 expect() calls\nRan 122 tests across 1 file. [4.93s]\n"
+    },
+    "before": {
+      "exit_code": 1,
+      "seconds": 5.032,
+      "pass": false,
+      "summary": "on lsp > auto-detects ty when its binary and Python root markers are present [1.02ms]\n(pass) ty python lsp > coexists with ruff: ty is primary, ruff is linter, both auto-detected [1.02ms]\n(pass) ty python lsp > auto-detects ty in a ty.toml-only project, resolving via project-local venv bin [1.64ms]\n\n1 tests failed:\n(fail) lsp regressions > waits for reconciled diagnostics before building the code-action context [1.11ms]\n\n 121 pass\n 1 fail\n 424 expect() calls\nRan 122 tests across 1 file. [5.02s]\n"
+    }
+  },
+  "rows": [
+    {
+      "arm": "omp",
+      "exit_code": 0,
+      "seconds": 168.053,
+      "model_valid": true,
+      "usage": {
+        "input": 27497,
+        "output": 5054,
+        "cacheRead": 417152,
+        "cacheWrite": 0,
+        "totalTokens": 449703,
+        "estimated_cost_usd": 0.01916611,
+        "provider_turns": 28
+      },
+      "tool_calls": [
+        "bash",
+        "bash",
+        "read",
+        "bash",
+        "bash",
+        "read",
+        "read",
+        "bash",
+        "read",
+        "read",
+        "read",
+        "bash",
+        "bash",
+        "bash",
+        "bash",
+        "read",
+        "edit",
+        "edit",
+        "edit",
+        "edit",
+        "edit",
+        "edit",
+        "edit",
+        "edit",
+        "edit",
+        "bash",
+        "bash",
+        "bash"
+      ],
+      "exact_commit_match": false,
+      "actual_manifest": {
+        "packages/coding-agent/src/lsp/client.ts": "8ae9ca5c62026401b2ce281955d96bd8349108635504f5f7fb0c0c658c9a7adb",
+        "packages/coding-agent/src/lsp/tool.ts": "3896051dece202d87990463d3642293c6786f7092e10e2e9ee94487a51e0cddf"
+      },
+      "candidate": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-v16-lsp-refresh-holdout/omp",
+      "integration": {
+        "exit_code": 1,
+        "seconds": 5.043,
+        "pass": false,
+        "summary": "on lsp > auto-detects ty when its binary and Python root markers are present [1.33ms]\n(pass) ty python lsp > coexists with ruff: ty is primary, ruff is linter, both auto-detected [1.10ms]\n(pass) ty python lsp > auto-detects ty in a ty.toml-only project, resolving via project-local venv bin [1.38ms]\n\n1 tests failed:\n(fail) lsp regressions > waits for reconciled diagnostics before building the code-action context [1.25ms]\n\n 121 pass\n 1 fail\n 424 expect() calls\nRan 122 tests across 1 file. [5.03s]\n"
+      }
+    },
+    {
+      "arm": "v13e",
+      "exit_code": 0,
+      "seconds": 120.585,
+      "model_valid": true,
+      "usage": {
+        "input": 15339,
+        "output": 3061,
+        "cacheRead": 104512,
+        "cacheWrite": 0,
+        "totalTokens": 122912,
+        "estimated_cost_usd": 0.006966709999999999,
+        "provider_turns": 15
+      },
+      "tool_calls": [
+        "source_search",
+        "source_read",
+        "source_excerpt",
+        "source_excerpt",
+        "source_excerpt",
+        "source_excerpt",
+        "source_excerpt",
+        "source_excerpt",
+        "source_excerpt",
+        "source_search",
+        "source_search",
+        "source_search",
+        "source_excerpt",
+        "source_excerpt",
+        "source_search",
+        "source_search",
+        "source_excerpt",
+        "source_search",
+        "source_read",
+        "source_search",
+        "source_search",
+        "source_excerpt",
+        "source_excerpt",
+        "source_search",
+        "source_search",
+        "source_edit_batch"
+      ],
+      "exact_commit_match": false,
+      "actual_manifest": {
+        "packages/coding-agent/src/lsp/client.ts": "897ee5a381396dc82d4c96c0c88deb83705446332bb6791d9b70c3174144cad7",
+        "packages/coding-agent/src/lsp/tool.ts": "bf955052d598bcd7b53859b5915d5941a0cf07c8aeea4b9b9e7ca0be202bd14a"
+      },
+      "candidate": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-v16-lsp-refresh-holdout/v13e",
+      "integration": {
+        "exit_code": 0,
+        "seconds": 5.043,
+        "pass": true,
+        "summary": "ng Python primaries and before ruff [0.14ms]\n(pass) ty python lsp > registers ty for .pyi stub files [0.11ms]\n(pass) ty python lsp > auto-detects ty when its binary and Python root markers are present [1.17ms]\n(pass) ty python lsp > coexists with ruff: ty is primary, ruff is linter, both auto-detected [1.28ms]\n(pass) ty python lsp > auto-detects ty in a ty.toml-only project, resolving via project-local venv bin [1.69ms]\n\n 122 pass\n 0 fail\n 424 expect() calls\nRan 122 tests across 1 file. [5.03s]\n"
+      }
+    },
+    {
+      "arm": "v16",
+      "exit_code": 0,
+      "seconds": 101.378,
+      "model_valid": true,
+      "usage": {
+        "input": 12818,
+        "output": 2239,
+        "cacheRead": 90816,
+        "cacheWrite": 0,
+        "totalTokens": 105873,
+        "estimated_cost_usd": 0.00576668,
+        "provider_turns": 16
+      },
+      "tool_calls": [
+        "source_search",
+        "source_search",
+        "source_excerpt",
+        "source_excerpt",
+        "source_excerpt",
+        "source_excerpt",
+        "source_excerpt",
+        "source_search",
+        "source_search",
+        "source_excerpt",
+        "source_search",
+        "source_search",
+        "source_excerpt",
+        "source_excerpt",
+        "source_excerpt",
+        "source_excerpt",
+        "source_excerpt",
+        "source_excerpt",
+        "source_search",
+        "source_edit"
+      ],
+      "exact_commit_match": false,
+      "actual_manifest": {
+        "packages/coding-agent/src/lsp/client.ts": "897ee5a381396dc82d4c96c0c88deb83705446332bb6791d9b70c3174144cad7",
+        "packages/coding-agent/src/lsp/tool.ts": "042dc24c80ed45c0f00f05060b973361f7e66ef7b4d293bb32ef82348991c6f9"
+      },
+      "candidate": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-v16-lsp-refresh-holdout/v16",
+      "integration": {
+        "exit_code": 0,
+        "seconds": 5.034,
+        "pass": true,
+        "summary": "ng Python primaries and before ruff [0.14ms]\n(pass) ty python lsp > registers ty for .pyi stub files [0.11ms]\n(pass) ty python lsp > auto-detects ty when its binary and Python root markers are present [1.07ms]\n(pass) ty python lsp > coexists with ruff: ty is primary, ruff is linter, both auto-detected [1.35ms]\n(pass) ty python lsp > auto-detects ty in a ty.toml-only project, resolving via project-local venv bin [1.28ms]\n\n 122 pass\n 0 fail\n 424 expect() calls\nRan 122 tests across 1 file. [5.03s]\n"
+      }
+    }
+  ]
+}

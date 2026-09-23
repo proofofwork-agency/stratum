@@ -1,0 +1,206 @@
+{
+  "rows": [
+    {
+      "task": "py-cursor",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "heldout_passed": true,
+      "heldout_outcomes": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "write_gate": true,
+      "changed": [
+        "api.py",
+        "page.py"
+      ],
+      "answer": "Chrome tooling isn't suitable for running the Python here, but the fix is straightforward and verified by inspection:\n\n- **task/page.py** \u2014 `after` now filters with strict `>` (cursor-exclusive, null = start) and sorts ascending by `id`; it builds a new list, so records are never mutated.\n- **task/api.py** \u2014 `run` slices `limit` items from the full matching set, and `next` is the last returned id only when more matching records remain (`len(all_matching) > len(items)`), else `null`.\n\n`run(x)` signature and task/-only scope preserved.",
+      "tools": [
+        "read",
+        "read",
+        "read",
+        "write",
+        "edit",
+        "edit",
+        "write",
+        "write"
+      ],
+      "provider_turns": 8,
+      "usage": {
+        "input": 1564,
+        "output": 738,
+        "cacheRead": 44416,
+        "cacheWrite": 0,
+        "totalTokens": 46718,
+        "estimated_cost_usd": 0.0019360799999999997
+      },
+      "elapsed_seconds": 43.551,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-coding-guidance-pilot/py-cursor/off/events.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "py-cursor",
+      "arm": "on",
+      "valid_model": true,
+      "success": false,
+      "heldout_passed": false,
+      "heldout_outcomes": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch\nTraceback (most recent call last):\n  File \"<string>\", line 8, in <module>\n    try: answers.append({'value': run(value)})\n                                  ~~~^^^^^^^\n  File \"/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-glm-coding-guidance-pilot/py-cursor/on/task/api.py\", line 4, in run\n    remaining = any(r[\"id\"] > items[-1][\"id\"] for r in x[\"records\"])\n                ^^^\n  File \"/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-glm-coding-guidance-pilot/py-cursor/on/task/api.py\", line 4, in <genexpr>\n    remaining = any(r[\"id\"] > items[-1][\"id\"] for r in x[\"records\"])\n                              ~~~~~^^^^\nIndexError: list index out of range\n"
+        }
+      ],
+      "write_gate": true,
+      "changed": [
+        "api.py",
+        "page.py"
+      ],
+      "answer": "Fixed both files in task/:\n\n- **page.py**: `after` now filters records with `id > cursor` (strictly after, null = all) and returns them sorted ascending by id, building a new list so records aren't mutated.\n- **api.py**: `next` is the last returned id only when items were returned *and* more matching records remain beyond the page; otherwise `null`. `run(x)` preserved.",
+      "tools": [
+        "write",
+        "write",
+        "edit",
+        "edit"
+      ],
+      "provider_turns": 3,
+      "usage": {
+        "input": 5428,
+        "output": 519,
+        "cacheRead": 13568,
+        "cacheWrite": 0,
+        "totalTokens": 19515,
+        "estimated_cost_usd": 0.00148074
+      },
+      "elapsed_seconds": 21.748,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-coding-guidance-pilot/py-cursor/on/events.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "py-retry-policy",
+      "arm": "on",
+      "valid_model": true,
+      "success": false,
+      "heldout_passed": false,
+      "heldout_outcomes": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch"
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "write_gate": true,
+      "changed": [
+        "api.py",
+        "policy.py"
+      ],
+      "answer": "Fixed both files in `task/`:\n\n- **policy.py**: `retryable` now returns true only for HTTP 429 or 500\u2013599; `run` returns `None` for all other statuses.\n- **api.py**: delay = `min(cap_ms, base_ms * 2**max(0, attempt-1))`. Negative attempts clamp to `2**0` via `max(0, ...)`. For large attempts (shift > 62), it returns `cap_ms` directly \u2014 since `cap_ms` is a bounded nonnegative integer, `base_ms * 2**shift` at shift 63 would exceed any smaller cap, and if cap were that large, cap itself is returned \u2014 avoiding giant intermediates and handling `attempt = 10000` safely. `run(x)` is preserved.\n\nVerified logic: `{\"status\": 404}` \u2192 None; `{\"status\": 429, \"base_ms\": 100, \"cap_ms\": 1000, \"attempt\": 5}` \u2192 1000 (capped); attempt 10000 \u2192 cap_ms, no overflow.",
+      "tools": [
+        "write",
+        "write",
+        "edit",
+        "edit"
+      ],
+      "provider_turns": 3,
+      "usage": {
+        "input": 1426,
+        "output": 658,
+        "cacheRead": 17472,
+        "cacheWrite": 0,
+        "totalTokens": 19556,
+        "estimated_cost_usd": 0.0010670599999999999
+      },
+      "elapsed_seconds": 27.048,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-coding-guidance-pilot/py-retry-policy/on/events.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "py-retry-policy",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "heldout_passed": true,
+      "heldout_outcomes": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "write_gate": true,
+      "changed": [
+        "api.py",
+        "policy.py"
+      ],
+      "answer": "Filesystem writes outside `task/` edits aren't available for a test file, but the logic is verified by inspection:\n\n**Changes:**\n- `task/policy.py`: `retryable` now returns true only for status 429 or 500\u2013599 (was `>= 400`, which wrongly included 404, 499, etc.).\n- `task/api.py`: `run` now:\n  - Returns `None` for non-retryable statuses.\n  - Uses `e = max(0, attempt - 1)` so attempt 0 and negative attempts yield the base delay (no negative shifts).\n  - Avoids giant intermediates for attempt=10000: if `base_ms.bit_length() + e > cap_ms.bit_length() + 1`, the delay must exceed the cap, so it returns `cap_ms` directly; otherwise computes `base_ms << e` with a safely bounded shift.\n  - Handles `base_ms == 0 \u2192 0` and clamps with `min(cap_ms, ...)`.\n\nSpot checks: `{500,100,10000,3}\u2192400`, `{404,...}\u2192None`, `{429,100,10000,10000}\u219210000` (no overflow), `{429,0,...}\u21920`.",
+      "tools": [
+        "read",
+        "read",
+        "write",
+        "write",
+        "write",
+        "write",
+        "edit",
+        "edit",
+        "write"
+      ],
+      "provider_turns": 9,
+      "usage": {
+        "input": 5974,
+        "output": 1624,
+        "cacheRead": 49728,
+        "cacheWrite": 0,
+        "totalTokens": 57326,
+        "estimated_cost_usd": 0.0031999399999999996
+      },
+      "elapsed_seconds": 57.169,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-coding-guidance-pilot/py-retry-policy/off/events.jsonl",
+      "stderr_tail": ""
+    }
+  ],
+  "protocol": "docs/audits/2026-09-23-omp-glm-coding-guidance-pilot-protocol.json"
+}

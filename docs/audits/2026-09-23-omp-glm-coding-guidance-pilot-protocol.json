@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "kind": "omp_glm_coding_guidance_development_pilot",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "omp_version": "18.2.9",
+  "system_prompt": "Edit only files in task/ to meet the objective. Preserve run(x). Keep the final answer short.",
+  "tasks": [
+    {
+      "id": "py-cursor",
+      "language": "python",
+      "objective": "Return records sorted ascending by unique integer id strictly AFTER cursor (null means start), at most positive limit. next is last returned id only if more matching records remain, else null. Do not mutate records.",
+      "files": {
+        "page.py": "def after(records, cursor):\n    return [r for r in records if cursor is None or r[\"id\"] >= cursor]\n",
+        "api.py": "from page import after\ndef run(x):\n    items = after(x[\"records\"], x[\"cursor\"])[:x[\"limit\"]]\n    return {\"items\": items, \"next\": items[-1][\"id\"] if items else None}\n"
+      },
+      "writable": [
+        "page.py",
+        "api.py"
+      ]
+    },
+    {
+      "id": "py-retry-policy",
+      "language": "python",
+      "objective": "Only HTTP 429 and 500..599 are retryable. Return null for other status codes. Delay is min(cap_ms, base_ms * 2**max(0, attempt-1)), all integer inputs nonnegative except attempt may be negative. Handle attempt 10000 without overflow or giant intermediate integers.",
+      "files": {
+        "policy.py": "def retryable(status):\n    return status >= 400\n",
+        "api.py": "from policy import retryable\ndef run(x):\n    if not retryable(x[\"status\"]):\n        return None\n    return x[\"base_ms\"] * 2 ** x[\"attempt\"]\n"
+      },
+      "writable": [
+        "policy.py",
+        "api.py"
+      ]
+    }
+  ],
+  "order": [
+    [
+      "py-cursor",
+      "off"
+    ],
+    [
+      "py-cursor",
+      "on"
+    ],
+    [
+      "py-retry-policy",
+      "on"
+    ],
+    [
+      "py-retry-policy",
+      "off"
+    ]
+  ],
+  "on": "OMP read/grep/edit plus Stratum tools and source prefetch",
+  "off": "OMP read/grep/edit only",
+  "plugin_sha256": "6655af60e477afff50a73cd1974102054839a55f48b50d6fc9cdbc9bf719bc28",
+  "core_sha256": {
+    "integrations/bridge.mjs": "94e4656bbfbaf98c7f04214486e9048c85b24db7d74f300ab3d91c308423da03",
+    "stratum/locate.py": "4ad8de4da65f81f4a9cf4b884c27c4734ab0537472dd9a454ae21cfd27425864",
+    "stratum/cli.py": "3565094bcb17ee193326a4871b7a225a01a64048120915596a3e9c4699941113"
+  },
+  "grading": "Parent-owned heldout cases from evals/factorial_cases.py, exact unchanged-file gate, all attempts retained; two Python and two TypeScript tasks",
+  "primary": "Verified task success and all-attempt reported total tokens; also cost and wall time."
+}

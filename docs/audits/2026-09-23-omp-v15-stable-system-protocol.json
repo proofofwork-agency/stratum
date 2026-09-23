@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "kind": "omp_v15_stable_system_external_holdout",
+  "runner_sha256": "402a22e433ecd7e6d9444dd93cbd68ec413ace727be3675764e597cc04ed4fb5",
+  "product_script_sha256": "b11e1fd7142052f779ed0a7e44f6ca58f2a6f5a9a5a5a69cec9786c8041993f0",
+  "variant_script_sha256": "cbe4da62ff4c7485c378c5911a08f3ebb58039134ae804460bae527ea7249569",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "order": [
+    [
+      "own-property-and-enotdir",
+      "omp"
+    ],
+    [
+      "own-property-and-enotdir",
+      "v13e"
+    ],
+    [
+      "own-property-and-enotdir",
+      "v15"
+    ],
+    [
+      "utf16-and-error-value",
+      "v15"
+    ],
+    [
+      "utf16-and-error-value",
+      "omp"
+    ],
+    [
+      "utf16-and-error-value",
+      "v13e"
+    ]
+  ],
+  "tasks": [
+    {
+      "id": "own-property-and-enotdir",
+      "writable": [
+        "type-guards.ts",
+        "fs-error.ts"
+      ],
+      "external_sha256": {
+        "type-guards.ts": "86a5fb728ab7635711ea82c2de2dacbcc849e56acd7e4bfaf5041d555a9090dd",
+        "fs-error.ts": "cc119ca2c39dd8c7d84df2580719abe6608bec6d06fc19726c0a6ec4ad264eb8"
+      },
+      "initial_manifest": {
+        "type-guards.ts": "caa4a1e46f040c996a849778c2fba220a1aebc1f0a99dcb6a3a3f457f5fd6d57",
+        "fs-error.ts": "1775f111735699f45f391ab235f0ec222ca3c3c49e7c375bad3df1d1ef54ca9c",
+        "public.test.ts": "b8c9d040e347246253ac49846c68d7897736e1ea95276f54737c6e78c934251c"
+      },
+      "objective_sha256": "1c404699a1dccd45733cddb21381548c9d27fe7dc143942fee6e50cb16b91e30",
+      "hidden_test_sha256": "361aa9b810380b314121620fc23be445a8bbb29572b1055f556d3ca0c3108c25",
+      "checks": {
+        "broken_public": false,
+        "broken_hidden": false,
+        "original_public": true,
+        "original_hidden": true
+      }
+    },
+    {
+      "id": "utf16-and-error-value",
+      "writable": [
+        "materialize-string.ts",
+        "type-guards.ts"
+      ],
+      "external_sha256": {
+        "materialize-string.ts": "a89c970a601638d76da64f92c315a3a8285e1c642838acf927eb961d479756c8",
+        "type-guards.ts": "86a5fb728ab7635711ea82c2de2dacbcc849e56acd7e4bfaf5041d555a9090dd"
+      },
+      "initial_manifest": {
+        "type-guards.ts": "d3347c465b2b7f1d78bdbccbc67f22b2782ca78877f0f1920d7deb6fab84459d",
+        "public.test.ts": "ee4b72123f0cc7e657bac49535cdd00c37edacc2519f9106139283fa05659f59",
+        "materialize-string.ts": "fe493a3b582f2722e3259db7a3051cd068db3c7631e0bd8e421c80a0e26dd4b2"
+      },
+      "objective_sha256": "ec391abebcbd3ea133173303f75a64cd5df22bfc42e35d3dc3bb06db8f3f0bf5",
+      "hidden_test_sha256": "b84ef23f6de545126cf3018af465d49cac23fb343aaeeb6656292ee82d210ba5",
+      "checks": {
+        "broken_public": false,
+        "broken_hidden": false,
+        "original_public": true,
+        "original_hidden": true
+      }
+    }
+  ],
+  "grading": "Exact protected manifest plus public and hidden Bun checks, all model attempts counted.",
+  "scope": "Two previously unused external two-file repairs; targeted stable-system probe, not a global workload."
+}

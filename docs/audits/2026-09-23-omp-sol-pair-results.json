@@ -1,0 +1,311 @@
+{
+  "rows": [
+    {
+      "task": "fix-preflight",
+      "arm": "off",
+      "exit_code": 0,
+      "elapsed_seconds": 7.67,
+      "model_valid": true,
+      "success": true,
+      "answer": "--pull=never\n--network=none\n--read-only",
+      "usage": {
+        "input": 12,
+        "output": 146,
+        "cacheRead": 15722,
+        "cacheWrite": 6494,
+        "totalTokens": 22374,
+        "cost": 0.0208634
+      },
+      "assistant_messages": 4,
+      "tool_events": [
+        {
+          "type": "tool_execution_start",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_start",
+          "toolName": "read"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "read"
+        },
+        {
+          "type": "tool_execution_start",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "grep"
+        }
+      ],
+      "error": null,
+      "raw": ".stratum/omp-sol-pair/fix-preflight-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "fix-preflight",
+      "arm": "on",
+      "exit_code": 0,
+      "elapsed_seconds": 7.891,
+      "model_valid": true,
+      "success": true,
+      "answer": "--pull=never --network=none --read-only",
+      "usage": {
+        "input": 12,
+        "output": 149,
+        "cacheRead": 15730,
+        "cacheWrite": 6501,
+        "totalTokens": 22392,
+        "cost": 0.0209125
+      },
+      "assistant_messages": 4,
+      "tool_events": [
+        {
+          "type": "tool_execution_start",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_start",
+          "toolName": "read"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "read"
+        },
+        {
+          "type": "tool_execution_start",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "grep"
+        }
+      ],
+      "error": null,
+      "raw": ".stratum/omp-sol-pair/fix-preflight-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "compiler-witness",
+      "arm": "on",
+      "exit_code": 0,
+      "elapsed_seconds": 7.571,
+      "model_valid": true,
+      "success": true,
+      "answer": "min(1000, budget // 4)",
+      "usage": {
+        "input": 12,
+        "output": 188,
+        "cacheRead": 15716,
+        "cacheWrite": 6564,
+        "totalTokens": 22480,
+        "cost": 0.0214572
+      },
+      "assistant_messages": 4,
+      "tool_events": [
+        {
+          "type": "tool_execution_start",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_start",
+          "toolName": "read"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "read"
+        },
+        {
+          "type": "tool_execution_start",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "grep"
+        }
+      ],
+      "error": null,
+      "raw": ".stratum/omp-sol-pair/compiler-witness-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "compiler-witness",
+      "arm": "off",
+      "exit_code": 0,
+      "elapsed_seconds": 8.893,
+      "model_valid": true,
+      "success": true,
+      "answer": "min(1000, budget // 4)",
+      "usage": {
+        "input": 12,
+        "output": 190,
+        "cacheRead": 15716,
+        "cacheWrite": 6558,
+        "totalTokens": 22476,
+        "cost": 0.0214622
+      },
+      "assistant_messages": 4,
+      "tool_events": [
+        {
+          "type": "tool_execution_start",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_start",
+          "toolName": "read"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "read"
+        },
+        {
+          "type": "tool_execution_start",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "grep"
+        }
+      ],
+      "error": null,
+      "raw": ".stratum/omp-sol-pair/compiler-witness-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "adapter-cwd",
+      "arm": "off",
+      "exit_code": 0,
+      "elapsed_seconds": 7.733,
+      "model_valid": true,
+      "success": true,
+      "answer": "directory",
+      "usage": {
+        "input": 12,
+        "output": 183,
+        "cacheRead": 15736,
+        "cacheWrite": 6818,
+        "totalTokens": 22749,
+        "cost": 0.022046200000000002
+      },
+      "assistant_messages": 4,
+      "tool_events": [
+        {
+          "type": "tool_execution_start",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_start",
+          "toolName": "read"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "read"
+        },
+        {
+          "type": "tool_execution_start",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "grep"
+        }
+      ],
+      "error": null,
+      "raw": ".stratum/omp-sol-pair/adapter-cwd-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "adapter-cwd",
+      "arm": "on",
+      "exit_code": 1,
+      "elapsed_seconds": 12.159,
+      "model_valid": true,
+      "success": false,
+      "answer": "",
+      "usage": {
+        "input": 18,
+        "output": 231,
+        "cacheRead": 28455,
+        "cacheWrite": 9278,
+        "totalTokens": 37982,
+        "cost": 0.031232
+      },
+      "assistant_messages": 7,
+      "tool_events": [
+        {
+          "type": "tool_execution_start",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_start",
+          "toolName": "read"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "read"
+        },
+        {
+          "type": "tool_execution_start",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_start",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "grep"
+        },
+        {
+          "type": "tool_execution_start",
+          "toolName": "read"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "read"
+        },
+        {
+          "type": "tool_execution_start",
+          "toolName": "read"
+        },
+        {
+          "type": "tool_execution_end",
+          "toolName": "read"
+        }
+      ],
+      "error": "402 Prompt tokens limit exceeded: 12786 > 11927. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account",
+      "raw": ".stratum/omp-sol-pair/adapter-cwd-on.jsonl",
+      "stderr_tail": ""
+    }
+  ],
+  "protocol": "docs/audits/2026-09-23-omp-sol-pair-protocol.json"
+}

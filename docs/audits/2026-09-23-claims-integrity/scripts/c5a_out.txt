@@ -1,0 +1,78 @@
+{
+ "default": {
+  "input": 57747,
+  "output": 721,
+  "cacheRead": 1209152,
+  "cacheWrite": 0,
+  "totalTokens": 1267620,
+  "uncached_in_plus_out": 58468,
+  "cost": 0.045297,
+  "calls": 39,
+  "peak_ctx": 56593,
+  "mean_ctx": 32484.6,
+  "total_mismatch": 0,
+  "extra_usage_fields": [
+   "reasoningTokens"
+  ],
+  "passed": 21,
+  "reads": 18,
+  "recall_turn_tools": [
+   [],
+   [],
+   []
+  ],
+  "sum_elapsed": 169.876,
+  "models": [
+   [
+    "zai",
+    "glm-5.3-flash"
+   ]
+  ]
+ },
+ "early": {
+  "input": 186868,
+  "output": 782,
+  "cacheRead": 701824,
+  "cacheWrite": 0,
+  "totalTokens": 889474,
+  "uncached_in_plus_out": 187650,
+  "cost": 0.049476,
+  "calls": 41,
+  "peak_ctx": 28428,
+  "mean_ctx": 21675.4,
+  "total_mismatch": 0,
+  "extra_usage_fields": [
+   "reasoningTokens"
+  ],
+  "passed": 21,
+  "reads": 20,
+  "recall_turn_tools": [
+   [
+    "read"
+   ],
+   [
+    "read"
+   ],
+   []
+  ],
+  "sum_elapsed": 185.404,
+  "models": [
+   [
+    "zai",
+    "glm-5.3-flash"
+   ]
+  ]
+ }
+}
+changes vs default
+totalTokens 1267620 889474 -29.83
+cost 0.045297 0.049476 9.23
+sum_elapsed 169.876 185.404 9.14
+uncached_in_plus_out 58468 187650 220.94
+input 57747 186868 223.6
+cacheRead 1209152 701824 -41.96
+peak_ctx 56593 28428 -49.77
+mean_ctx 32484.6 21675.4 -33.27
+per-turn time diffs (b-a): [-2.17, 0.03, 0.05, -0.51, 0.04, 5.8, -7.22, 0.32, -2.67, 8.58, 0.12, 1.16, 1.1, -2.83, 1.23, -0.62, -2.47, -0.79, 14.73, 3.58, -1.95]
+sign test p: 0.6636238098144531 wilcoxon: (0.8648872375488281, 121.0)
+turns where b slower: 12 of 21

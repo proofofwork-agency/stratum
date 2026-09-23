@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "forced_full_read_tool_result_virtualization_coding_probe",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "hook_sha256": "cf70812230caf8e24eb14d903237b23d78e16fcb41347c077391988fd586dc97",
+  "runner_sha256": "43b92b5f19b2a298c0464d26da3eeab3a5fe5cb6b995e2d664b5d31e59abc3ae",
+  "system_sha256": "aa44980aed776c2fe4e59b16d2598b7b98320ebfe3d2b83640a8ceb5f16db04a",
+  "tasks": [
+    {
+      "id": "edit-01",
+      "source_sha256": "feb81040c3dfc6df0e53183de3753adb6003ca1a0cc7ff4ae06d46c949973801",
+      "expected_sha256": "2250d797b8f1ca30e1181af195fdae0c0b87f310f200a6204aebccb14fa0e0f3",
+      "prompt_sha256": "a9ef4008e6f86cf045f9007121645602363957c91abc89bb603592786ae6ea2a"
+    },
+    {
+      "id": "edit-02",
+      "source_sha256": "dd329938f03a72ac2b3bb652e676f60429d886580854ed243d1eb04443c14271",
+      "expected_sha256": "ca213998703fe139b88f734745980afb1b950a5fd745a218a911b801a42a6afd",
+      "prompt_sha256": "641c7a490dbf62a9ac695a3c5f2039eab0b71764e929f28fe90df2f1e27e12fb"
+    }
+  ],
+  "arms": [
+    "ordinary",
+    "virtualized"
+  ],
+  "order": [
+    [
+      0,
+      "ordinary"
+    ],
+    [
+      0,
+      "virtualized"
+    ],
+    [
+      1,
+      "virtualized"
+    ],
+    [
+      1,
+      "ordinary"
+    ]
+  ],
+  "grading": "Exact target bytes, other files unchanged. All attempts, read result sizes and usage retained.",
+  "scope": "Authored TypeScript files force full read before exact edit; development mechanism probe, not natural coding workload or global evidence."
+}

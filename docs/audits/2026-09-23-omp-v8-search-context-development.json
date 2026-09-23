@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "kind": "v8_search_context_development",
+  "script_hash": "324733d183a9588815f60e32b312d6c1d2442869fe5c5b42576a7bc8abe9b588",
+  "archive_hash": "50cff5a60072d57e3d4443bfe8b1281d6d7d6d37cffb7a263511a7d53c303644",
+  "runner_hash": "9679728e40b560631662c32eb50192129369074180f8e12804e9c71700dfca03",
+  "ids": [
+    "structural-swap-adjacent-lines-004",
+    "structural-remove-case-label-007",
+    "multi-composite-multi-edit-004",
+    "multi-composite-multi-edit-012"
+  ],
+  "rows": [
+    {
+      "id": "structural-swap-adjacent-lines-004",
+      "passed": true,
+      "model_valid": true,
+      "exit_code": 0,
+      "usage": {
+        "input": 1300,
+        "output": 241,
+        "cacheRead": 3200,
+        "cacheWrite": 0,
+        "totalTokens": 4741,
+        "estimated_cost_usd": 0.0004115,
+        "provider_turns": 3
+      },
+      "tools": [
+        "source_search",
+        "source_edit"
+      ],
+      "seconds": 13.925,
+      "source_hash": "3279674d856a3e1209dc38c188257ed016c3b2f0cbf92b5987d6477140172dd2",
+      "expected_hash": "3279674d856a3e1209dc38c188257ed016c3b2f0cbf92b5987d6477140172dd2"
+    },
+    {
+      "id": "structural-remove-case-label-007",
+      "passed": true,
+      "model_valid": true,
+      "exit_code": 0,
+      "usage": {
+        "input": 997,
+        "output": 176,
+        "cacheRead": 2944,
+        "cacheWrite": 0,
+        "totalTokens": 4117,
+        "estimated_cost_usd": 0.00032586999999999997,
+        "provider_turns": 3
+      },
+      "tools": [
+        "source_search",
+        "source_edit"
+      ],
+      "seconds": 14.981,
+      "source_hash": "18960e833b8870e9b2fff1f0de0a74251fca9f1020dac9eee82b19a6ed08e56f",
+      "expected_hash": "18960e833b8870e9b2fff1f0de0a74251fca9f1020dac9eee82b19a6ed08e56f"
+    },
+    {
+      "id": "multi-composite-multi-edit-004",
+      "passed": true,
+      "model_valid": true,
+      "exit_code": 0,
+      "usage": {
+        "input": 2929,
+        "output": 1090,
+        "cacheRead": 13760,
+        "cacheWrite": 0,
+        "totalTokens": 17779,
+        "estimated_cost_usd": 0.00139715,
+        "provider_turns": 7
+      },
+      "tools": [
+        "source_search",
+        "source_search",
+        "source_search",
+        "source_edit_batch",
+        "source_edit",
+        "source_edit",
+        "source_edit",
+        "source_edit",
+        "source_edit",
+        "source_edit"
+      ],
+      "seconds": 39.398,
+      "source_hash": "6133b6fb3476c2230fc56a1ac916bc260de98c6b5d24325acca50db410b12247",
+      "expected_hash": "6133b6fb3476c2230fc56a1ac916bc260de98c6b5d24325acca50db410b12247"
+    },
+    {
+      "id": "multi-composite-multi-edit-012",
+      "passed": true,
+      "model_valid": true,
+      "exit_code": 0,
+      "usage": {
+        "input": 2124,
+        "output": 515,
+        "cacheRead": 5440,
+        "cacheWrite": 0,
+        "totalTokens": 8079,
+        "estimated_cost_usd": 0.0007393,
+        "provider_turns": 4
+      },
+      "tools": [
+        "source_search",
+        "source_search",
+        "source_search",
+        "source_search",
+        "source_search",
+        "source_edit_batch"
+      ],
+      "seconds": 17.685,
+      "source_hash": "2c77de848565dc69a405d8bcaf00eb132d1611f0fbb31ca3f8c4495f81002904",
+      "expected_hash": "2c77de848565dc69a405d8bcaf00eb132d1611f0fbb31ca3f8c4495f81002904"
+    }
+  ],
+  "scope": "Reuses four v6 holdout tasks for development; not independent validation."
+}

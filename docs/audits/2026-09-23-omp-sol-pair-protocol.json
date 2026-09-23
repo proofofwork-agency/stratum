@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "native_omp_model_plugin_pair",
+  "model": "openrouter/openai/gpt-6-sol",
+  "omp_version": "18.2.0",
+  "thinking": "low",
+  "max_output_tokens": 2048,
+  "same_tools": "read,grep",
+  "system_prompt": "Answer the user using the available file search tools. Read source evidence before answering. Keep the final answer short. Do not modify files.",
+  "provider_cache": "observed, not controlled",
+  "tasks": [
+    {
+      "id": "fix-preflight",
+      "prompt": "In stratum/oracle/fix.py, which three Docker run flags in _preflight disable image pulling, networking, and writes to the container root filesystem? Reply with only the three flags.",
+      "must": [
+        "--pull=never",
+        "--network=none",
+        "--read-only"
+      ]
+    },
+    {
+      "id": "compiler-witness",
+      "prompt": "In stratum/compiler.py, what exact expression sets witness_cap in research? Reply with only the expression.",
+      "must": [
+        "min(1000, budget // 4)"
+      ]
+    },
+    {
+      "id": "adapter-cwd",
+      "prompt": "In stratum/coding.py, which directory is passed as cwd when the model adapter command runs? Reply with the variable name only.",
+      "must": [
+        "directory"
+      ]
+    }
+  ],
+  "order": [
+    [
+      "fix-preflight",
+      "off"
+    ],
+    [
+      "fix-preflight",
+      "on"
+    ],
+    [
+      "compiler-witness",
+      "on"
+    ],
+    [
+      "compiler-witness",
+      "off"
+    ],
+    [
+      "adapter-cwd",
+      "off"
+    ],
+    [
+      "adapter-cwd",
+      "on"
+    ]
+  ],
+  "failure_policy": "No retries or substitutions; retain errors and incomplete usage."
+}

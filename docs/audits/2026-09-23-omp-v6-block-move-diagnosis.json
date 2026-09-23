@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "same_v7_holdout_failure_reused_diagnostic_not_independent",
+  "wheel_sha256": "12d5e44e26e0e0a53affed268b4613d67c36b7be96e4395bc9fe56d66672dd5a",
+  "row": {
+    "task": "structural-move-distant-block-003",
+    "arm": "on",
+    "success": true,
+    "exit_code": 0,
+    "status": "verified_candidate",
+    "model_valid": true,
+    "grade": {
+      "passed": true,
+      "actual_manifest": {
+        "env-api-keys.ts": "2d5cdbb2d0b064c5e2e9876596fd5a258ec3046acf7da481b9d53f335df25590"
+      },
+      "expected_manifest": {
+        "env-api-keys.ts": "2d5cdbb2d0b064c5e2e9876596fd5a258ec3046acf7da481b9d53f335df25590"
+      }
+    },
+    "usage": {
+      "input": 5755,
+      "output": 959,
+      "cacheRead": 4800,
+      "cacheWrite": 0,
+      "totalTokens": 11514,
+      "estimated_cost_usd": 0.0014867499999999998,
+      "provider_turns": 3
+    },
+    "tool_calls": [
+      "source_read",
+      "source_edit_batch"
+    ],
+    "elapsed_seconds": 24.339,
+    "raw": [
+      ".stratum/omp-v6-block-move-diagnosis/structural-move-distant-block-003/on/coding-runs/212c18ff97ba63bee694527196496f9281e9b7ecab9f2e8fd11a1a12652de9e1/agent-events-1.jsonl"
+    ],
+    "state": ".stratum/omp-v6-block-move-diagnosis/structural-move-distant-block-003/on/stdout.json"
+  }
+}

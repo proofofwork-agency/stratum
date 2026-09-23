@@ -1,0 +1,17 @@
+off ok 5 sec 57.465 tools 12 models {('openai-codex', 'gpt-6-astra')} {"input": 38258, "output": 769, "cacheRead": 52608, "cacheWrite": 0, "totalTokens": 91635, "uncached_in_plus_out": 39027, "cost": 0.473638, "calls": 17, "peak_ctx": 6710, "mean_ctx": 5345.1, "total_mismatch": 0, "extra_usage_fields": []}
+on ok 5 sec 41.245 tools 8 models {('openai-codex', 'gpt-6-astra')} {"input": 33568, "output": 410, "cacheRead": 31616, "cacheWrite": 0, "totalTokens": 65594, "uncached_in_plus_out": 33978, "cost": 0.387796, "calls": 13, "peak_ctx": 6828, "mean_ctx": 5014.2, "total_mismatch": 0, "extra_usage_fields": []}
+totalTokens 91635 65594 -28.42
+cost 0.473638 0.387796 -18.12
+uncached_in_plus_out 39027 33978 -12.94
+cacheRead 52608 31616 -39.9
+peak_ctx 6710 6828 1.76
+calls 17 13 -23.53
+time 57.465 41.245 -28.23
+per task (tokens off,on | sec off,on):
+   adapter-cwd 22308 27448 | 13.032 15.712
+   catalog-commands 15602 9535 | 9.482 5.963
+   compiler-witness 9491 9471 | 6.457 5.969
+   docker-security 22023 9461 | 15.711 7.864
+   fix-preflight 22211 9679 | 12.783 5.737
+time sign p 0.375 tokens sign p 0.375
+order: [['fix-preflight', 'off'], ['fix-preflight', 'on'], ['compiler-witness', 'on'], ['compiler-witness', 'off'], ['adapter-cwd', 'off'], ['adapter-cwd', 'on'], ['docker-security', 'on'], ['docker-security', 'off'], ['catalog-commands', 'off'], ['catalog-commands', 'on']]

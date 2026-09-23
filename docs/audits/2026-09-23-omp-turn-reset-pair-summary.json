@@ -1,0 +1,40 @@
+{
+  "persistent": {
+    "turns": 21,
+    "passed": 21,
+    "elapsed_seconds": 206.663,
+    "tool_calls": 18,
+    "usage": {
+      "input": 57772,
+      "output": 675,
+      "cacheRead": 1209088,
+      "cacheWrite": 0,
+      "totalTokens": 1267535,
+      "estimated_cost_usd": 0.045275939999999994,
+      "provider_turns": 39
+    }
+  },
+  "reset": {
+    "turns": 21,
+    "passed": 21,
+    "elapsed_seconds": 168.645,
+    "tool_calls": 21,
+    "usage": {
+      "input": 61849,
+      "output": 776,
+      "cacheRead": 188160,
+      "cacheWrite": 0,
+      "totalTokens": 250785,
+      "estimated_cost_usd": 0.015310149999999998,
+      "provider_turns": 42
+    }
+  },
+  "changes_pct": {
+    "logical_tokens": -80.21,
+    "estimated_cost": -66.18,
+    "elapsed_seconds": -18.4,
+    "uncached_input_plus_output": 7.15
+  },
+  "scope": "Synthetic read-only independent per-turn file questions plus three explicit named-file recall questions. Same OMP process per arm, new_session before later reset-arm turns; both use GLM-5.3-Flash. Reuses earlier source task content; not a fresh holdout, not representative multi-turn coding or implicit memory.",
+  "conclusion": "Reset per turn strongly reduces logical context and measured time in this narrow independent-task session; explicit file facts are recoverable by rereading. This does not prove quality on dependent coding sessions or global 50-60% reduction."
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "native_omp_active_retrieval_pair",
+  "model": "openrouter/openai/gpt-6-sol",
+  "thinking": "low",
+  "max_output_tokens": 2048,
+  "omp_version": "18.2.0",
+  "task": "compiler-witness",
+  "prompt": "In stratum/compiler.py, what exact expression sets witness_cap in research? Use an available search tool before answering. Reply with only the expression.",
+  "expected": "min(1000, budget // 4)",
+  "system_prompt": "Answer using the available search tool. Keep the final answer short. Do not modify files.",
+  "order": [
+    "on",
+    "off"
+  ],
+  "on_tools": "stratum_research/stratum_expand through native OMP plugin; no builtin tools",
+  "off_tools": "read,grep builtins; no extension",
+  "failure_policy": "Retain all provider calls, errors, and wall time. No retries.",
+  "cache": "observed, not controlled"
+}

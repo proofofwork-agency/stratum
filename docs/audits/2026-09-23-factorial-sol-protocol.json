@@ -1,0 +1,1060 @@
+{
+  "frozen_at": "2026-09-22T22:52:18.870541+00:00",
+  "definition_hash": "3174d8fc7d4b86011048f6311e03ffcbf4159dc3bf5a0972f723cace614ca337",
+  "definition": {
+    "version": 1,
+    "tasks": [
+      {
+        "id": "py-clamp-control",
+        "language": "python",
+        "objective": "Clamp value to the inclusive [low, high] interval. Bounds are ordered finite numbers.",
+        "entry": "api.py",
+        "files": {
+          "api.py": "def run(x):\n    return min(x[\"low\"], max(x[\"high\"], x[\"value\"]))\n"
+        },
+        "writable": [
+          "api.py"
+        ],
+        "reference": {
+          "api.py": "def run(x):\n    return max(x[\"low\"], min(x[\"high\"], x[\"value\"]))\n"
+        },
+        "smoke": [
+          {
+            "input": {
+              "value": 4,
+              "low": 0,
+              "high": 10
+            },
+            "expected": 4
+          }
+        ],
+        "heldout": [
+          {
+            "input": {
+              "value": -20,
+              "low": -2,
+              "high": 3
+            },
+            "expected": -2
+          },
+          {
+            "input": {
+              "value": -2,
+              "low": -2,
+              "high": 3
+            },
+            "expected": -2
+          },
+          {
+            "input": {
+              "value": 0,
+              "low": -2,
+              "high": 3
+            },
+            "expected": 0
+          },
+          {
+            "input": {
+              "value": 3,
+              "low": -2,
+              "high": 3
+            },
+            "expected": 3
+          },
+          {
+            "input": {
+              "value": 20,
+              "low": -2,
+              "high": 3
+            },
+            "expected": 3
+          }
+        ],
+        "tags": [
+          "short-control"
+        ]
+      },
+      {
+        "id": "ts-unique-control",
+        "language": "typescript",
+        "objective": "Return unique strings in first-occurrence order, case sensitive; do not sort them.",
+        "entry": "api.ts",
+        "files": {
+          "api.ts": "export function run(xs: string[]) { return [...new Set(xs)].sort(); }\n"
+        },
+        "writable": [
+          "api.ts"
+        ],
+        "reference": {
+          "api.ts": "export function run(xs: string[]) { return [...new Set(xs)]; }\n"
+        },
+        "smoke": [
+          {
+            "input": [
+              "b",
+              "a",
+              "b"
+            ],
+            "expected": [
+              "b",
+              "a"
+            ]
+          }
+        ],
+        "heldout": [
+          {
+            "input": [],
+            "expected": []
+          },
+          {
+            "input": [
+              "A",
+              "a",
+              "A",
+              ""
+            ],
+            "expected": [
+              "A",
+              "a",
+              ""
+            ]
+          },
+          {
+            "input": [
+              "z",
+              "y",
+              "x"
+            ],
+            "expected": [
+              "z",
+              "y",
+              "x"
+            ]
+          }
+        ],
+        "tags": [
+          "short-control"
+        ]
+      },
+      {
+        "id": "py-invoice",
+        "language": "python",
+        "objective": "Invoice cents: round each nonnegative decimal unit price to cents, half up, then multiply by integer quantity and sum. Apply tax basis points to subtotal, rounded half up. Return subtotal and total as integer cents.",
+        "entry": "api.py",
+        "files": {
+          "money.py": "def cents(price):\n    return int(float(price) * 100)\n",
+          "api.py": "from money import cents\ndef run(x):\n    subtotal = sum(cents(i[\"price\"]) for i in x[\"items\"])\n    return {\"subtotal\": subtotal, \"total\": subtotal + subtotal * x[\"tax_bps\"] // 10000}\n"
+        },
+        "writable": [
+          "money.py",
+          "api.py"
+        ],
+        "reference": {
+          "money.py": "from decimal import Decimal, ROUND_HALF_UP\ndef cents(price):\n    return int((Decimal(price) * 100).quantize(Decimal(\"1\"), rounding=ROUND_HALF_UP))\n",
+          "api.py": "from money import cents\ndef run(x):\n    subtotal = sum(cents(i[\"price\"]) * i[\"qty\"] for i in x[\"items\"])\n    return {\"subtotal\": subtotal, \"total\": subtotal + (subtotal * x[\"tax_bps\"] + 5000) // 10000}\n"
+        },
+        "smoke": [
+          {
+            "input": {
+              "items": [
+                {
+                  "price": "1.005",
+                  "qty": 2
+                }
+              ],
+              "tax_bps": 500
+            },
+            "expected": {
+              "subtotal": 202,
+              "total": 212
+            }
+          }
+        ],
+        "heldout": [
+          {
+            "input": {
+              "items": [],
+              "tax_bps": 2100
+            },
+            "expected": {
+              "subtotal": 0,
+              "total": 0
+            }
+          },
+          {
+            "input": {
+              "items": [
+                {
+                  "price": "0.10",
+                  "qty": 3
+                },
+                {
+                  "price": "2.675",
+                  "qty": 2
+                }
+              ],
+              "tax_bps": 2100
+            },
+            "expected": {
+              "subtotal": 566,
+              "total": 685
+            }
+          },
+          {
+            "input": {
+              "items": [
+                {
+                  "price": "0.01",
+                  "qty": 1
+                }
+              ],
+              "tax_bps": 5000
+            },
+            "expected": {
+              "subtotal": 1,
+              "total": 2
+            }
+          }
+        ],
+        "tags": [
+          "multi-file"
+        ]
+      },
+      {
+        "id": "py-config-merge",
+        "language": "python",
+        "objective": "Recursively merge base and override dictionaries; lists and scalars replace rather than concatenate. Inputs must not mutate. Return merged plus the unchanged base. Parse merged enabled strings true/false case-insensitively, preserving actual booleans; absence defaults false.",
+        "entry": "api.py",
+        "files": {
+          "merge.py": "def merge(base, override):\n    base.update(override)\n    return base\n",
+          "api.py": "from merge import merge\ndef run(x):\n    out = merge(x[\"base\"], x[\"override\"])\n    out[\"enabled\"] = bool(out.get(\"enabled\", False))\n    return {\"merged\": out, \"base\": x[\"base\"]}\n"
+        },
+        "writable": [
+          "merge.py",
+          "api.py"
+        ],
+        "reference": {
+          "merge.py": "from copy import deepcopy\ndef merge(base, override):\n    out = deepcopy(base)\n    for key, value in override.items():\n        out[key] = merge(out[key], value) if isinstance(out.get(key), dict) and isinstance(value, dict) else deepcopy(value)\n    return out\n",
+          "api.py": "from merge import merge\ndef run(x):\n    out = merge(x[\"base\"], x[\"override\"])\n    value = out.get(\"enabled\", False)\n    out[\"enabled\"] = value.lower() == \"true\" if isinstance(value, str) else value\n    return {\"merged\": out, \"base\": x[\"base\"]}\n"
+        },
+        "smoke": [
+          {
+            "input": {
+              "base": {
+                "db": {
+                  "host": "a",
+                  "port": 3
+                }
+              },
+              "override": {
+                "db": {
+                  "port": 4
+                },
+                "enabled": "false"
+              }
+            },
+            "expected": {
+              "merged": {
+                "db": {
+                  "host": "a",
+                  "port": 4
+                },
+                "enabled": false
+              },
+              "base": {
+                "db": {
+                  "host": "a",
+                  "port": 3
+                }
+              }
+            }
+          }
+        ],
+        "heldout": [
+          {
+            "input": {
+              "base": {
+                "xs": [
+                  1,
+                  2
+                ],
+                "enabled": true
+              },
+              "override": {
+                "xs": []
+              }
+            },
+            "expected": {
+              "merged": {
+                "xs": [],
+                "enabled": true
+              },
+              "base": {
+                "xs": [
+                  1,
+                  2
+                ],
+                "enabled": true
+              }
+            }
+          },
+          {
+            "input": {
+              "base": {},
+              "override": {
+                "enabled": "TRUE"
+              }
+            },
+            "expected": {
+              "merged": {
+                "enabled": true
+              },
+              "base": {}
+            }
+          }
+        ],
+        "tags": [
+          "multi-file"
+        ]
+      },
+      {
+        "id": "py-cursor",
+        "language": "python",
+        "objective": "Return records sorted ascending by unique integer id strictly AFTER cursor (null means start), at most positive limit. next is last returned id only if more matching records remain, else null. Do not mutate records.",
+        "entry": "api.py",
+        "files": {
+          "page.py": "def after(records, cursor):\n    return [r for r in records if cursor is None or r[\"id\"] >= cursor]\n",
+          "api.py": "from page import after\ndef run(x):\n    items = after(x[\"records\"], x[\"cursor\"])[:x[\"limit\"]]\n    return {\"items\": items, \"next\": items[-1][\"id\"] if items else None}\n"
+        },
+        "writable": [
+          "page.py",
+          "api.py"
+        ],
+        "reference": {
+          "page.py": "def after(records, cursor):\n    return sorted((r for r in records if cursor is None or r[\"id\"] > cursor), key=lambda r: r[\"id\"])\n",
+          "api.py": "from page import after\ndef run(x):\n    remaining = after(x[\"records\"], x[\"cursor\"])\n    items = remaining[:x[\"limit\"]]\n    return {\"items\": items, \"next\": items[-1][\"id\"] if len(remaining) > len(items) else None}\n"
+        },
+        "smoke": [
+          {
+            "input": {
+              "records": [
+                {
+                  "id": 3
+                },
+                {
+                  "id": 1
+                },
+                {
+                  "id": 2
+                }
+              ],
+              "cursor": 1,
+              "limit": 2
+            },
+            "expected": {
+              "items": [
+                {
+                  "id": 2
+                },
+                {
+                  "id": 3
+                }
+              ],
+              "next": null
+            }
+          }
+        ],
+        "heldout": [
+          {
+            "input": {
+              "records": [
+                {
+                  "id": 2
+                },
+                {
+                  "id": 1
+                },
+                {
+                  "id": 3
+                }
+              ],
+              "cursor": null,
+              "limit": 1
+            },
+            "expected": {
+              "items": [
+                {
+                  "id": 1
+                }
+              ],
+              "next": 1
+            }
+          },
+          {
+            "input": {
+              "records": [
+                {
+                  "id": 2
+                }
+              ],
+              "cursor": 2,
+              "limit": 10
+            },
+            "expected": {
+              "items": [],
+              "next": null
+            }
+          }
+        ],
+        "tags": [
+          "multi-file"
+        ]
+      },
+      {
+        "id": "py-retry-policy",
+        "language": "python",
+        "objective": "Only HTTP 429 and 500..599 are retryable. Return null for other status codes. Delay is min(cap_ms, base_ms * 2**max(0, attempt-1)), all integer inputs nonnegative except attempt may be negative. Handle attempt 10000 without overflow or giant intermediate integers.",
+        "entry": "api.py",
+        "files": {
+          "policy.py": "def retryable(status):\n    return status >= 400\n",
+          "api.py": "from policy import retryable\ndef run(x):\n    if not retryable(x[\"status\"]):\n        return None\n    return x[\"base_ms\"] * 2 ** x[\"attempt\"]\n"
+        },
+        "writable": [
+          "policy.py",
+          "api.py"
+        ],
+        "reference": {
+          "policy.py": "def retryable(status):\n    return status == 429 or 500 <= status <= 599\n",
+          "api.py": "from policy import retryable\ndef run(x):\n    if not retryable(x[\"status\"]):\n        return None\n    base, cap = x[\"base_ms\"], x[\"cap_ms\"]\n    exponent = max(0, x[\"attempt\"] - 1)\n    if base == 0:\n        return 0\n    if exponent >= cap.bit_length():\n        return cap\n    return min(cap, base << exponent)\n"
+        },
+        "smoke": [
+          {
+            "input": {
+              "status": 500,
+              "base_ms": 100,
+              "cap_ms": 250,
+              "attempt": 3
+            },
+            "expected": 250
+          },
+          {
+            "input": {
+              "status": 404,
+              "base_ms": 100,
+              "cap_ms": 250,
+              "attempt": 1
+            },
+            "expected": null
+          }
+        ],
+        "heldout": [
+          {
+            "input": {
+              "status": 429,
+              "base_ms": 10,
+              "cap_ms": 50,
+              "attempt": -1
+            },
+            "expected": 10
+          },
+          {
+            "input": {
+              "status": 503,
+              "base_ms": 0,
+              "cap_ms": 50,
+              "attempt": 10000
+            },
+            "expected": 0
+          },
+          {
+            "input": {
+              "status": 503,
+              "base_ms": 10,
+              "cap_ms": 50,
+              "attempt": 10000
+            },
+            "expected": 50
+          },
+          {
+            "input": {
+              "status": 600,
+              "base_ms": 10,
+              "cap_ms": 50,
+              "attempt": 1
+            },
+            "expected": null
+          },
+          {
+            "input": {
+              "status": 500,
+              "base_ms": 10,
+              "cap_ms": 0,
+              "attempt": 1
+            },
+            "expected": 0
+          }
+        ],
+        "tags": [
+          "multi-file"
+        ]
+      },
+      {
+        "id": "py-window-decoy",
+        "language": "python",
+        "objective": "Fix the current event window: compare ISO timestamps as UTC instants (Z or explicit offset), include start and exclude end, preserve incoming order, return matching ids. The legacy event_window helper is not the production path.",
+        "entry": "api.py",
+        "files": {
+          "legacy.py": "# event window timestamp UTC start end filter event_window historical implementation\ndef event_window(events, start, end):\n    return [e for e in events if start <= e[\"at\"] <= end]\n",
+          "clock.py": "def instant(value):\n    return value\n",
+          "api.py": "from clock import instant\ndef run(x):\n    return [e[\"id\"] for e in x[\"events\"] if instant(x[\"start\"]) <= instant(e[\"at\"]) <= instant(x[\"end\"])]\n"
+        },
+        "writable": [
+          "clock.py",
+          "api.py"
+        ],
+        "reference": {
+          "clock.py": "from datetime import datetime, timezone\ndef instant(value):\n    return datetime.fromisoformat(value.replace(\"Z\", \"+00:00\")).astimezone(timezone.utc)\n",
+          "api.py": "from clock import instant\ndef run(x):\n    return [e[\"id\"] for e in x[\"events\"] if instant(x[\"start\"]) <= instant(e[\"at\"]) < instant(x[\"end\"])]\n"
+        },
+        "smoke": [
+          {
+            "input": {
+              "start": "2026-01-01T10:00:00Z",
+              "end": "2026-01-01T11:00:00Z",
+              "events": [
+                {
+                  "id": "offset",
+                  "at": "2026-01-01T12:30:00+02:00"
+                },
+                {
+                  "id": "end",
+                  "at": "2026-01-01T11:00:00Z"
+                }
+              ]
+            },
+            "expected": [
+              "offset"
+            ]
+          }
+        ],
+        "heldout": [
+          {
+            "input": {
+              "start": "2026-01-01T00:00:00Z",
+              "end": "2026-01-02T00:00:00Z",
+              "events": [
+                {
+                  "id": "start",
+                  "at": "2025-12-31T19:00:00-05:00"
+                },
+                {
+                  "id": "outside",
+                  "at": "2026-01-02T01:00:00Z"
+                }
+              ]
+            },
+            "expected": [
+              "start"
+            ]
+          }
+        ],
+        "tags": [
+          "multi-file",
+          "misleading-search"
+        ]
+      },
+      {
+        "id": "ts-headers",
+        "language": "typescript",
+        "objective": "Parse headers into lowercase trimmed names mapped to arrays in arrival order. Split on the first colon only; trim values, preserve empty values and subsequent colons; ignore blank lines. Inputs contain valid nonempty header names.",
+        "entry": "api.ts",
+        "files": {
+          "split.ts": "export function split(line: string) { return line.split(\":\").map(x => x.trim()); }\n",
+          "api.ts": "import { split } from \"./split.ts\";\nexport function run(lines: string[]) {\n  const out: Record<string, string[]> = {};\n  for (const line of lines) { const [name, value] = split(line); out[name] = [value]; }\n  return out;\n}\n"
+        },
+        "writable": [
+          "split.ts",
+          "api.ts"
+        ],
+        "reference": {
+          "split.ts": "export function split(line: string) { const i = line.indexOf(\":\"); return [line.slice(0, i).trim().toLowerCase(), line.slice(i + 1).trim()]; }\n",
+          "api.ts": "import { split } from \"./split.ts\";\nexport function run(lines: string[]) {\n  const out: Record<string, string[]> = Object.create(null);\n  for (const line of lines) { if (!line.trim()) continue; const [name, value] = split(line); (out[name] ??= []).push(value); }\n  return out;\n}\n"
+        },
+        "smoke": [
+          {
+            "input": [
+              " X-ID : a ",
+              "x-id:b",
+              "Location: https://a:b"
+            ],
+            "expected": {
+              "x-id": [
+                "a",
+                "b"
+              ],
+              "location": [
+                "https://a:b"
+              ]
+            }
+          }
+        ],
+        "heldout": [
+          {
+            "input": [
+              " ",
+              "A:",
+              "a: :x:"
+            ],
+            "expected": {
+              "a": [
+                "",
+                ":x:"
+              ]
+            }
+          },
+          {
+            "input": [
+              "__proto__: x",
+              "constructor:y"
+            ],
+            "expected": {
+              "__proto__": [
+                "x"
+              ],
+              "constructor": [
+                "y"
+              ]
+            }
+          },
+          {
+            "input": [],
+            "expected": {}
+          }
+        ],
+        "tags": [
+          "multi-file"
+        ]
+      },
+      {
+        "id": "ts-route-match",
+        "language": "typescript",
+        "objective": "Match a route pattern to a URL path by nonempty slash-separated segments, ignoring query and fragment on the URL path. Static segments are case sensitive; :name captures one segment; counts must match. Return captured params or null. Repeated and trailing slashes are ignored; do not decode percent escapes.",
+        "entry": "api.ts",
+        "files": {
+          "segments.ts": "export function segments(path: string) { return path.split(\"/\"); }\n",
+          "api.ts": "import { segments } from \"./segments.ts\";\nexport function run(x: {pattern:string,path:string}) {\n  const p = segments(x.pattern), s = segments(x.path);\n  const out: Record<string,string> = {};\n  for (let i=0; i<p.length; i++) { if (p[i].startsWith(\":\")) out[p[i].slice(1)] = s[i]; else if (p[i] !== s[i]) return null; }\n  return out;\n}\n"
+        },
+        "writable": [
+          "segments.ts",
+          "api.ts"
+        ],
+        "reference": {
+          "segments.ts": "export function segments(path: string) { return path.split(/[?#]/, 1)[0].split(\"/\").filter(Boolean); }\n",
+          "api.ts": "import { segments } from \"./segments.ts\";\nexport function run(x: {pattern:string,path:string}) {\n  const p = segments(x.pattern), s = segments(x.path);\n  if (p.length !== s.length) return null;\n  const out: Record<string,string> = Object.create(null);\n  for (let i=0; i<p.length; i++) { if (p[i].startsWith(\":\")) out[p[i].slice(1)] = s[i]; else if (p[i] !== s[i]) return null; }\n  return out;\n}\n"
+        },
+        "smoke": [
+          {
+            "input": {
+              "pattern": "/users/:id",
+              "path": "//users/42/?a=1"
+            },
+            "expected": {
+              "id": "42"
+            }
+          },
+          {
+            "input": {
+              "pattern": "/a",
+              "path": "/a/b"
+            },
+            "expected": null
+          }
+        ],
+        "heldout": [
+          {
+            "input": {
+              "pattern": "/",
+              "path": "/?x"
+            },
+            "expected": {}
+          },
+          {
+            "input": {
+              "pattern": "/a/:id",
+              "path": "/a"
+            },
+            "expected": null
+          },
+          {
+            "input": {
+              "pattern": "/a/:id",
+              "path": "/a/a%2Fb#x"
+            },
+            "expected": {
+              "id": "a%2Fb"
+            }
+          }
+        ],
+        "tags": [
+          "multi-file"
+        ]
+      },
+      {
+        "id": "ts-offset-page",
+        "language": "typescript",
+        "objective": "Page an array with offset clamped to at least zero and nonnegative integer count. Return items and next offset only when count > 0 and more items remain; otherwise next is null. Never mutate input.",
+        "entry": "api.ts",
+        "files": {
+          "slice.ts": "export function page(xs: unknown[], offset: number, count: number) { return xs.slice(offset, count); }\n",
+          "api.ts": "import { page } from \"./slice.ts\";\nexport function run(x: {items:unknown[],offset:number,count:number}) { return {items:page(x.items,x.offset,x.count), next:x.offset+x.count}; }\n"
+        },
+        "writable": [
+          "slice.ts",
+          "api.ts"
+        ],
+        "reference": {
+          "slice.ts": "export function page(xs: unknown[], offset: number, count: number) { const start = Math.max(0, offset); return xs.slice(start, start + count); }\n",
+          "api.ts": "import { page } from \"./slice.ts\";\nexport function run(x: {items:unknown[],offset:number,count:number}) { const start=Math.max(0,x.offset); const items=page(x.items,start,x.count); return {items, next:x.count>0 && start+items.length<x.items.length ? start+items.length : null}; }\n"
+        },
+        "smoke": [
+          {
+            "input": {
+              "items": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "offset": 2,
+              "count": 2
+            },
+            "expected": {
+              "items": [
+                2,
+                3
+              ],
+              "next": 4
+            }
+          }
+        ],
+        "heldout": [
+          {
+            "input": {
+              "items": [
+                1,
+                2
+              ],
+              "offset": -4,
+              "count": 1
+            },
+            "expected": {
+              "items": [
+                1
+              ],
+              "next": 1
+            }
+          },
+          {
+            "input": {
+              "items": [
+                1,
+                2
+              ],
+              "offset": 0,
+              "count": 0
+            },
+            "expected": {
+              "items": [],
+              "next": null
+            }
+          },
+          {
+            "input": {
+              "items": [],
+              "offset": 10,
+              "count": 2
+            },
+            "expected": {
+              "items": [],
+              "next": null
+            }
+          },
+          {
+            "input": {
+              "items": [
+                1,
+                2
+              ],
+              "offset": 1,
+              "count": 2
+            },
+            "expected": {
+              "items": [
+                2
+              ],
+              "next": null
+            }
+          }
+        ],
+        "tags": [
+          "multi-file"
+        ]
+      },
+      {
+        "id": "ts-version-decoy",
+        "language": "typescript",
+        "objective": "Select the latest dotted nonnegative integer version numerically, ignoring surrounding whitespace; missing trailing components are zeros. Return the original spelling of the first greatest version, or null for an empty list. The legacy latest_version string-sort helper is not the production path.",
+        "entry": "api.ts",
+        "files": {
+          "legacy.ts": "// latest version numeric dotted version comparison latest_version historical implementation\nexport function latest_version(xs: string[]) { return xs.sort().at(-1); }\n",
+          "compare.ts": "export function compare(a: string, b: string) { return a.localeCompare(b); }\n",
+          "api.ts": "import { compare } from \"./compare.ts\";\nexport function run(xs: string[]) { let best: string|null = null; for (const v of xs) if (best===null || compare(v,best)>=0) best=v; return best; }\n"
+        },
+        "writable": [
+          "compare.ts",
+          "api.ts"
+        ],
+        "reference": {
+          "compare.ts": "export function compare(a: string, b: string) { const x=a.trim().split(\".\").map(Number), y=b.trim().split(\".\").map(Number); for(let i=0;i<Math.max(x.length,y.length);i++) { const d=(x[i]??0)-(y[i]??0); if(d) return d; } return 0; }\n",
+          "api.ts": "import { compare } from \"./compare.ts\";\nexport function run(xs: string[]) { let best: string|null = null; for (const v of xs) if (best===null || compare(v,best)>0) best=v; return best; }\n"
+        },
+        "smoke": [
+          {
+            "input": [
+              "1.9",
+              "1.10",
+              "1.10.0"
+            ],
+            "expected": "1.10"
+          }
+        ],
+        "heldout": [
+          {
+            "input": [],
+            "expected": null
+          },
+          {
+            "input": [
+              " 2 ",
+              "2.0",
+              "1.999"
+            ],
+            "expected": " 2 "
+          },
+          {
+            "input": [
+              "0.0.9",
+              "0.0.10",
+              "0.1"
+            ],
+            "expected": "0.1"
+          }
+        ],
+        "tags": [
+          "multi-file",
+          "misleading-search"
+        ]
+      },
+      {
+        "id": "ts-batch-tail",
+        "language": "typescript",
+        "objective": "Split items into contiguous batches preserving order, including the final partial batch. Validate size before looking at items: only positive integers accepted. Invalid size throws RangeError, including with empty items.",
+        "entry": "api.ts",
+        "files": {
+          "size.ts": "export function valid(size: number) { return size >= 0; }\n",
+          "api.ts": "import { valid } from \"./size.ts\";\nexport function run(x: {items:unknown[],size:number}) { if(!x.items.length) return []; if(!valid(x.size)) throw new RangeError(\"size\"); if(x.size===0) return []; const out=[]; for(let i=0;i<x.items.length-x.size;i+=x.size) out.push(x.items.slice(i,i+x.size)); return out; }\n"
+        },
+        "writable": [
+          "size.ts",
+          "api.ts"
+        ],
+        "reference": {
+          "size.ts": "export function valid(size: number) { return Number.isInteger(size) && size > 0; }\n",
+          "api.ts": "import { valid } from \"./size.ts\";\nexport function run(x: {items:unknown[],size:number}) { if(!valid(x.size)) throw new RangeError(\"size\"); const out=[]; for(let i=0;i<x.items.length;i+=x.size) out.push(x.items.slice(i,i+x.size)); return out; }\n"
+        },
+        "smoke": [
+          {
+            "input": {
+              "items": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "size": 2
+            },
+            "expected": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5
+              ]
+            ]
+          },
+          {
+            "input": {
+              "items": [],
+              "size": 0
+            },
+            "error": "RangeError"
+          }
+        ],
+        "heldout": [
+          {
+            "input": {
+              "items": [],
+              "size": 2
+            },
+            "expected": []
+          },
+          {
+            "input": {
+              "items": [
+                1,
+                2
+              ],
+              "size": 2
+            },
+            "expected": [
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          {
+            "input": {
+              "items": [
+                1
+              ],
+              "size": 10
+            },
+            "expected": [
+              [
+                1
+              ]
+            ]
+          },
+          {
+            "input": {
+              "items": [
+                1,
+                2
+              ],
+              "size": 1.5
+            },
+            "error": "RangeError"
+          }
+        ],
+        "tags": [
+          "multi-file"
+        ]
+      }
+    ],
+    "model": "gpt-6-sol",
+    "reasoning_effort": "medium",
+    "transport": "codex-delegator app-server / ChatGPT plan / fresh thread per call",
+    "arms": [
+      "substring-plain",
+      "unified-plain",
+      "substring-locations",
+      "unified-locations"
+    ],
+    "order": [
+      [
+        0,
+        1,
+        3,
+        2
+      ],
+      [
+        1,
+        2,
+        0,
+        3
+      ],
+      [
+        2,
+        3,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        2,
+        1
+      ]
+    ],
+    "budget_bytes": 16000,
+    "max_rounds": 3,
+    "max_adapter_invocations": 144,
+    "timeout_seconds": 180,
+    "task_deadline_seconds": 600,
+    "source_hashes": {
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum/__init__.py": "0833ce3b1ffb04d361c03229971651952abb8fbe0089968b97882af90ef36b96",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum/accounting.py": "99dcfa23a971e2f2330f80edc71a2c7eb97939ed6623adac11618958626d979d",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum/cli.py": "6b844c7ac333f1ef4e0400a3341e6c6a0c0a151ffaf90f1c5042ca95167466d5",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum/codex_adapter.py": "25f262892dfefe7af835626361c31a5ef530acd0c0a0e3cbfdb71b151b15442f",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum/coding.py": "345d22828317465c4ab733f866cad2fa51760cec9e52e631829087822143f8f9",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum/compact.py": "65f74790fdadc30464d723a1bd4588f3e1a905c61a9ae65a3bf4944d29d4e628",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum/compiler.py": "41697b40ea583a7c0137b355dab587e7a49bfc3ef36c387f9c8a70fe8e966d7a",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum/core.py": "797f6ce971f5a9b67f5a9e2d828f63e89b279e77abc60d4bf8208c1e95926f0e",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum/dependencies.py": "da8b19a55913c34e28a4a5130ba82b54c9642bac6a26979c21de203322b9d7e3",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum/lease.py": "33b7d268a44741a861af83c260d18a29c10cf31c243e679959be3f049b68ba74",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum/locations.py": "530ee456d09210811f5799cca1b700401b97e7c80ea662eecbfdbf924ccdad76",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum/model.py": "9f5d6caf04c386421538335621d4bb2fee673514330f4d973c0c50e6fd3efd92",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum/patches.py": "859591702cc08b588b188d619a7285d5adc5343d196fcb751464eb92b6e62ebe",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum/semantic.py": "7d5e33d3f9c83077a0668d398f59269c8e3c38513975f9939165e41ac0f13eda",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum/session.py": "edb110f100246b28604184c657512788e24f98a7557359327e11338e18aa259e",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum/signals.py": "5818ac480be2a3e737e8b3ade4ab31a160c3921a5b30a31221f7e598934dcb87",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum/store.py": "8c9c8f6c1f1aac4757fe2b42dff5685baa3f422d3bba0ab0e9ef85cebf515596",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum/witness.py": "e27470591255335c4088130f5e4375e9b106e0b92069ff9f5fc3ca6ceef70b26",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum/workflow.py": "85e187d1ac8992e8e5db792ee030e026823b2b8ba7b98c608692804d05a04824",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/evals/factorial.py": "6a7f4bde02754c0847e5687695358e2a951962346a6fb5e43274e5fc546a77e9",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/evals/factorial_cases.py": "87ded2948d688d5d63f5ba9281fb0a2875ec2de95b9faa0887792697f8b91309",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/evals/factorial_grader.py": "3852e10b984966c436f4c6d477f4a63a2771048f520a8c6702a83021b933f1a3",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/evals/delegate_adapter.ts": "d64468f773a9e23d4376c6d651f4ed20dcffb2569db95ef5872074cbffbf4e01",
+      "/Users/danillofelanso/projects/proofofworks/ds/stratum/evals/delegate_events.ts": "7b0e09cfb79da4657dc84efb4e67d5f2e37f1acddf120388dc565570c3a7c0f3",
+      "/Users/danillofelanso/projects/proofofworks/opencode/packages/codex-delegator/src/changes.ts": "7c0bac12f269654fdb43671bfaf148f3d622bb9663e74353577094fb34642291",
+      "/Users/danillofelanso/projects/proofofworks/opencode/packages/codex-delegator/src/codex-exec.ts": "65640f5aa91d3e3de64ef771e2c969716c0449e724a61d7c7b8f40be1327de38",
+      "/Users/danillofelanso/projects/proofofworks/opencode/packages/codex-delegator/src/delegator.ts": "6ef4a4843ff5d19c4b795d9c247b375067eeecb8f3cf0ebce9a5ffdf3903bb17",
+      "/Users/danillofelanso/projects/proofofworks/opencode/packages/codex-delegator/src/errors.ts": "00409e7dca05a22b3059d2b1dd59b2b0f22e9309a8c96b7c081f2608d2cda856",
+      "/Users/danillofelanso/projects/proofofworks/opencode/packages/codex-delegator/src/events.ts": "9e09ec561b482073d587688ff685553cba290a7dc82a17037a1a464ff58e28ef",
+      "/Users/danillofelanso/projects/proofofworks/opencode/packages/codex-delegator/src/index.ts": "79dbcb23f2ee0ad817b277e45aeccb233f2ac7890acc3d4fcdfb62a899ccf473",
+      "/Users/danillofelanso/projects/proofofworks/opencode/packages/codex-delegator/src/json-rpc.ts": "cb6b342a9d3b3f7189dd8c34a0105ad2a80376a8ef6ac23f141b13bb54e88d6d",
+      "/Users/danillofelanso/projects/proofofworks/opencode/packages/codex-delegator/src/process.ts": "74e94536b95473d1aa2fc34d2ee27abdab78356b9044da7aa4e70770a03b641e",
+      "/Users/danillofelanso/projects/proofofworks/opencode/packages/codex-delegator/src/redaction.ts": "6d568253cd6034b236199fd19e970414bce2439f956088659afee2632756dd9e",
+      "/Users/danillofelanso/projects/proofofworks/opencode/packages/codex-delegator/src/store.ts": "c601263aa9538bb2d8c8879052c93216e3d255912b8d2a0b15ea80e17d363bd3",
+      "/Users/danillofelanso/projects/proofofworks/opencode/packages/codex-delegator/src/types.ts": "98834f217cf09c64de89d9940f25daff625ca5fe71f48dbe7f241f3ddb89e104",
+      "/Users/danillofelanso/projects/proofofworks/opencode/packages/codex-delegator/src/usage.ts": "dc3cd83a50a6202f5b86999733d445bcc302924d8fe6f0e906df0100dfd44780",
+      "/Users/danillofelanso/projects/proofofworks/opencode/packages/codex-delegator/src/worktree.ts": "c1a8a7d40fb345ded11a22867c6458395c83472b62f63025726b15ce2a81b661",
+      "/Users/danillofelanso/projects/proofofworks/opencode/packages/codex-delegator/package.json": "8e338e07ec3e06eee18034f7521fcd6e5b960677c710cdae145493412ad11ba1"
+    },
+    "acceptance": "Observed smoke pass AND all parent-owned heldout assertions pass AND original and tested candidate bytes/modes unchanged.",
+    "abstention": "Explicit abstain action; counted as an unsuccessful task, not dropped.",
+    "quality_gate": "Zero paired success losses versus substring-plain, including short controls. No equivalence or population claim from N=12.",
+    "primary": "All-attempt reported input + output divided by verified successful tasks; also paired task totals, success, calls and end-to-end latency.",
+    "default_gate": "Complete 48-run study, complete usage, no transport/tool contamination, zero paired success losses, at least 10% lower all-attempt tokens per success. Candidate default only, human-readable review before any change.",
+    "cache": "No cache-flush/control in this transport. Stratify receipts as zero observed hits / observed hits / unknown; mixed tasks remain mixed. Fresh thread is NOT proof of cold provider cache.",
+    "failure_policy": "Every failed/ambiguous run retained. No retry or task revision under this freeze. Interrupted started runs require reconciliation.",
+    "limits": [
+      "Authored compact fixtures, not independently selected real-repo benchmark",
+      "Misleading legacy-code fixtures are not guaranteed to mislead first retrieval; first evidence is recorded",
+      "Node type stripping executes TypeScript but does not type-check it",
+      "Tests hidden from prompts, not OS-inaccessible to same-user code",
+      "Subscription usage is not marginal dollar billing; internal provider requests and exact model snapshot unknown",
+      "All arms fresh-compile; no additional compaction/autoclear factor",
+      "No native Pi comparison; no 50% or 80% general efficiency claim"
+    ]
+  }
+}

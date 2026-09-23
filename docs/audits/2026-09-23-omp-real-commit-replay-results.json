@@ -1,0 +1,315 @@
+{
+  "schema": 1,
+  "protocol": "docs/audits/2026-09-23-omp-real-commit-replay-protocol.json",
+  "rows": [
+    {
+      "task": "find-read-only",
+      "arm": "omp",
+      "success": false,
+      "exit_code": 0,
+      "status": "omp_completed",
+      "model_valid": true,
+      "usage": {
+        "input": 4139,
+        "output": 401,
+        "cacheRead": 20928,
+        "cacheWrite": 0,
+        "totalTokens": 25468,
+        "estimated_cost_usd": 0.00144919,
+        "provider_turns": 7
+      },
+      "tool_calls": [
+        "bash",
+        "bash",
+        "read",
+        "edit",
+        "bash",
+        "bash"
+      ],
+      "elapsed_seconds": 29.422,
+      "grade": {
+        "passed": false,
+        "exact_paths": true,
+        "actual_manifest": {
+          "packages/coding-agent/src/task/read-only-policy.ts": "89cd49e7eb0947e7e7e15cbbdae29b5b7c9a9eed025cf08ff10418af92c46d66"
+        },
+        "expected_manifest": {
+          "packages/coding-agent/src/task/read-only-policy.ts": "cf9d9b49c24069b3601b5ca96848d90149a5534b874c1dde781abc0308502b29"
+        }
+      },
+      "candidate_path": "/var/folders/86/ttb_ll0s2h7dvx62qjf758km0000gn/T/stratum-commit-find-read-only-omp-zfth49gw"
+    },
+    {
+      "task": "find-read-only",
+      "arm": "stratum",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "usage": {
+        "input": 2145,
+        "output": 185,
+        "cacheRead": 2304,
+        "cacheWrite": 0,
+        "totalTokens": 4634,
+        "estimated_cost_usd": 0.00048337,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "source_read",
+        "source_edit"
+      ],
+      "elapsed_seconds": 13.953,
+      "grade": {
+        "passed": true,
+        "exact_paths": true,
+        "actual_manifest": {
+          "packages/coding-agent/src/task/read-only-policy.ts": "cf9d9b49c24069b3601b5ca96848d90149a5534b874c1dde781abc0308502b29"
+        },
+        "expected_manifest": {
+          "packages/coding-agent/src/task/read-only-policy.ts": "cf9d9b49c24069b3601b5ca96848d90149a5534b874c1dde781abc0308502b29"
+        }
+      },
+      "candidate_path": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-real-commit-replay/find-read-only/stratum/coding-runs/25ad497d5d8423ef28c12565acb225083dbf9ac8b01ae89569fb5fad605e4d8b/workspace"
+    },
+    {
+      "task": "account-pool-bom",
+      "arm": "omp",
+      "success": true,
+      "exit_code": 0,
+      "status": "omp_completed",
+      "model_valid": true,
+      "usage": {
+        "input": 2031,
+        "output": 305,
+        "cacheRead": 16512,
+        "cacheWrite": 0,
+        "totalTokens": 18848,
+        "estimated_cost_usd": 0.0009525099999999999,
+        "provider_turns": 5
+      },
+      "tool_calls": [
+        "bash",
+        "read",
+        "edit",
+        "bash"
+      ],
+      "elapsed_seconds": 21.871,
+      "grade": {
+        "passed": true,
+        "exact_paths": true,
+        "actual_manifest": {
+          "packages/ai/src/auth-broker/discover.ts": "666f7daeff4b1e2c875d6681913f286e20efd5f9d6678bda35d6bf0a27ea39f4"
+        },
+        "expected_manifest": {
+          "packages/ai/src/auth-broker/discover.ts": "666f7daeff4b1e2c875d6681913f286e20efd5f9d6678bda35d6bf0a27ea39f4"
+        }
+      },
+      "candidate_path": "/var/folders/86/ttb_ll0s2h7dvx62qjf758km0000gn/T/stratum-commit-account-pool-bom-omp-wbdfbqhg"
+    },
+    {
+      "task": "account-pool-bom",
+      "arm": "stratum",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "usage": {
+        "input": 1455,
+        "output": 309,
+        "cacheRead": 7680,
+        "cacheWrite": 0,
+        "totalTokens": 9444,
+        "estimated_cost_usd": 0.00060315,
+        "provider_turns": 6
+      },
+      "tool_calls": [
+        "source_search",
+        "source_read",
+        "source_search",
+        "source_excerpt",
+        "source_edit"
+      ],
+      "elapsed_seconds": 36.926,
+      "grade": {
+        "passed": true,
+        "exact_paths": true,
+        "actual_manifest": {
+          "packages/ai/src/auth-broker/discover.ts": "666f7daeff4b1e2c875d6681913f286e20efd5f9d6678bda35d6bf0a27ea39f4"
+        },
+        "expected_manifest": {
+          "packages/ai/src/auth-broker/discover.ts": "666f7daeff4b1e2c875d6681913f286e20efd5f9d6678bda35d6bf0a27ea39f4"
+        }
+      },
+      "candidate_path": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-real-commit-replay/account-pool-bom/stratum/coding-runs/25ad497d5d8423ef28c12565acb225083dbf9ac8b01ae89569fb5fad605e4d8b/workspace"
+    },
+    {
+      "task": "session-tail-assistant",
+      "arm": "omp",
+      "success": false,
+      "exit_code": 0,
+      "status": "omp_completed",
+      "model_valid": true,
+      "usage": {
+        "input": 7124,
+        "output": 921,
+        "cacheRead": 47680,
+        "cacheWrite": 0,
+        "totalTokens": 55725,
+        "estimated_cost_usd": 0.0029595,
+        "provider_turns": 8
+      },
+      "tool_calls": [
+        "bash",
+        "read",
+        "read",
+        "read",
+        "read",
+        "bash",
+        "edit",
+        "bash"
+      ],
+      "elapsed_seconds": 41.233,
+      "grade": {
+        "passed": false,
+        "exact_paths": true,
+        "actual_manifest": {
+          "packages/coding-agent/src/session/session-listing.ts": "0d55e3904825f4274d2c883de8dadfbb080f79111dcc672dd2d6f08718eefc4b"
+        },
+        "expected_manifest": {
+          "packages/coding-agent/src/session/session-listing.ts": "0835b4f9ca4eee0fc430530b7fd92d3dd4ad0d6bcdf9383301f4174762213725"
+        }
+      },
+      "candidate_path": "/var/folders/86/ttb_ll0s2h7dvx62qjf758km0000gn/T/stratum-commit-session-tail-assistant-omp-4zgeuzjh"
+    },
+    {
+      "task": "session-tail-assistant",
+      "arm": "stratum",
+      "success": false,
+      "exit_code": 1,
+      "status": "repair_budget_exhausted",
+      "model_valid": true,
+      "usage": {
+        "input": 8492,
+        "output": 1477,
+        "cacheRead": 35008,
+        "cacheWrite": 0,
+        "totalTokens": 44977,
+        "estimated_cost_usd": 0.00306254,
+        "provider_turns": 10
+      },
+      "tool_calls": [
+        "source_read",
+        "source_search",
+        "source_search",
+        "source_excerpt",
+        "source_excerpt",
+        "source_excerpt",
+        "source_search",
+        "source_excerpt",
+        "source_excerpt",
+        "source_edit",
+        "source_edit"
+      ],
+      "elapsed_seconds": 52.664,
+      "grade": {
+        "passed": false,
+        "exact_paths": true,
+        "actual_manifest": {
+          "packages/coding-agent/src/session/session-listing.ts": "cc0914904025c79f710aaaa4c69d9588492b8f48378189835702bc0ff478998b"
+        },
+        "expected_manifest": {
+          "packages/coding-agent/src/session/session-listing.ts": "0835b4f9ca4eee0fc430530b7fd92d3dd4ad0d6bcdf9383301f4174762213725"
+        }
+      },
+      "candidate_path": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-real-commit-replay/session-tail-assistant/stratum/coding-runs/25ad497d5d8423ef28c12565acb225083dbf9ac8b01ae89569fb5fad605e4d8b/workspace"
+    },
+    {
+      "task": "lsp-abort-and-local-stdin",
+      "arm": "omp",
+      "success": false,
+      "exit_code": 0,
+      "status": "omp_completed",
+      "model_valid": true,
+      "usage": {
+        "input": 13683,
+        "output": 2250,
+        "cacheRead": 123136,
+        "cacheWrite": 0,
+        "totalTokens": 139069,
+        "estimated_cost_usd": 0.006871529999999999,
+        "provider_turns": 12
+      },
+      "tool_calls": [
+        "bash",
+        "bash",
+        "bash",
+        "read",
+        "edit",
+        "edit",
+        "bash",
+        "bash",
+        "bash",
+        "bash",
+        "bash"
+      ],
+      "elapsed_seconds": 84.365,
+      "grade": {
+        "passed": false,
+        "exact_paths": true,
+        "actual_manifest": {
+          "packages/metaharness/agent/omp_local.py": "fa486938f958acf465c03afb5cf301b510394bc922a0f80eca10094bd0dab36e",
+          "packages/coding-agent/src/lsp/client.ts": "dbff794460587437a120ab9dc83d9e8fbc5e38e34483ff8ce2d3becdd4a4908e"
+        },
+        "expected_manifest": {
+          "packages/metaharness/agent/omp_local.py": "8919afc1c78a858b55339fd4fc4fd1a1fc7472368baec08a8c6850981547ce90",
+          "packages/coding-agent/src/lsp/client.ts": "4758209a47d54ef0d121d130766c20cd64ddc2af127edbc0c8a5af0d8dc8e31b"
+        }
+      },
+      "candidate_path": "/var/folders/86/ttb_ll0s2h7dvx62qjf758km0000gn/T/stratum-commit-lsp-abort-and-local-stdin-omp-2o8y4vq5"
+    },
+    {
+      "task": "lsp-abort-and-local-stdin",
+      "arm": "stratum",
+      "success": false,
+      "exit_code": 1,
+      "status": "repair_budget_exhausted",
+      "model_valid": true,
+      "usage": {
+        "input": 7573,
+        "output": 1918,
+        "cacheRead": 21760,
+        "cacheWrite": 0,
+        "totalTokens": 31251,
+        "estimated_cost_usd": 0.0027477499999999998,
+        "provider_turns": 7
+      },
+      "tool_calls": [
+        "source_search",
+        "source_read",
+        "source_excerpt",
+        "source_search",
+        "source_excerpt",
+        "source_search",
+        "source_edit",
+        "source_excerpt",
+        "source_edit",
+        "source_edit_batch"
+      ],
+      "elapsed_seconds": 51.488,
+      "grade": {
+        "passed": false,
+        "exact_paths": true,
+        "actual_manifest": {
+          "packages/metaharness/agent/omp_local.py": "25c4f3e0bf16d7d92949c17726f46d75c3ba8477b2463b2fab8704b52cada0a1",
+          "packages/coding-agent/src/lsp/client.ts": "f37a6bde8b05468e240b82144e30273f95259cff6805b02ecb6e66d0bbbf779a"
+        },
+        "expected_manifest": {
+          "packages/metaharness/agent/omp_local.py": "8919afc1c78a858b55339fd4fc4fd1a1fc7472368baec08a8c6850981547ce90",
+          "packages/coding-agent/src/lsp/client.ts": "4758209a47d54ef0d121d130766c20cd64ddc2af127edbc0c8a5af0d8dc8e31b"
+        }
+      },
+      "candidate_path": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-real-commit-replay/lsp-abort-and-local-stdin/stratum/coding-runs/25ad497d5d8423ef28c12565acb225083dbf9ac8b01ae89569fb5fad605e4d8b/workspace"
+    }
+  ]
+}

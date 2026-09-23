@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "real_commit_replay_posthoc_review",
+  "frozen_protocol_unchanged": true,
+  "strict_totals": {
+    "omp": {
+      "exact_passed": 1,
+      "tasks": 4,
+      "tokens_all_attempts": 239110,
+      "seconds_all_attempts": 176.891
+    },
+    "stratum": {
+      "exact_passed": 2,
+      "tasks": 4,
+      "tokens_all_attempts": 90306,
+      "seconds_all_attempts": 155.031
+    }
+  },
+  "manual_notes": [
+    {
+      "task": "find-read-only",
+      "finding": "OMP inserted find at a different set position; Bun behavior probe on both candidate patches returned [true,true,false,false] for find, read+find, hub and empty tools. Strict OMP failure is a byte-order false negative.",
+      "confidence": "verified_behavior_probe"
+    },
+    {
+      "task": "account-pool-bom",
+      "finding": "Both candidate files byte-match the original fix commit.",
+      "confidence": "exact"
+    },
+    {
+      "task": "session-tail-assistant",
+      "finding": "Both candidate patches add countAssistantMarkers(suffix) when withStatus is true. A historical repository replay passed all ten original session-status and adjacent title-index tests for the after-commit baseline, OMP candidate, and Stratum candidate.",
+      "confidence": "verified_targeted_integration",
+      "evidence": "2026-09-23-omp-session-integration-replay.json"
+    },
+    {
+      "task": "lsp-abort-and-local-stdin",
+      "finding": "Historical LSP integration replay confirms the abort regression: Stratum v13e passed 120/122 tests, failed two caller-abort tests, and produced one unhandled assertion error. OMP passed 122/122. Experimental v16 also passed 122/122 on this reused task. Only client.ts was exercised, not the paired Python file. All patches still differ from original commit bytes.",
+      "confidence": "verified_lsp_integration_only",
+      "evidence": "2026-09-23-omp-lsp-integration-replay.json"
+    }
+  ],
+  "limitation": "No pooled 62.2% token figure is a quality-preserving gain because exact outcomes differ and the current Stratum v13e route has a verified LSP regression."
+}

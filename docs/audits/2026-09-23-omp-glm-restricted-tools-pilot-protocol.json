@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "restricted_sdk_standard_tools_development",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "system": "You are a coding assistant. Work only in task/. Read relevant files, make the smallest correct change, run a simple check if useful, then finish briefly. Do not edit files outside task/.",
+  "tools": [
+    "read",
+    "grep",
+    "bash",
+    "edit",
+    "write"
+  ],
+  "transport_sha256": "0f05946d6d66daa863cd3a78a460d2c075e2c7d5ddc81c00e5282645fa505f56",
+  "tasks_sha256": "4a8e0b1274855799d7821f748d1c762fce39d5b186acecaf9aa776ec36cf8778",
+  "task_ids": [
+    "py-ranked-topk",
+    "py-nested-redact",
+    "py-run-lengths",
+    "py-sliding-sums",
+    "py-ipv4-number",
+    "py-range-expression"
+  ],
+  "grading": "Parent-owned hidden cases and unchanged-file gate after each isolated SDK run",
+  "baseline": "Earlier full OMP off arm from omp-glm-final-coding-validation; not a contemporaneous paired run",
+  "status": "Development pilot; one task piloted before this protocol."
+}

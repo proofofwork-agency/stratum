@@ -1,0 +1,480 @@
+{
+  "rows": [
+    {
+      "task": "py-inclusive-union",
+      "arm": "off",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "changed": [
+        "api.py"
+      ],
+      "usage": {
+        "input": 773,
+        "output": 291,
+        "cacheRead": 28672,
+        "cacheWrite": 0,
+        "totalTokens": 29736,
+        "estimated_cost_usd": 0.0011216099999999999
+      },
+      "provider_turns": 5,
+      "elapsed_seconds": 24.008,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-new-coding-validation-v2/py-inclusive-union/off/events.jsonl",
+      "tool_calls": [
+        "bash",
+        "write",
+        "bash",
+        "bash"
+      ]
+    },
+    {
+      "task": "py-inclusive-union",
+      "arm": "on",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "status": "verified_candidate",
+      "usage": {
+        "input": 7283,
+        "output": 264,
+        "cacheRead": 6720,
+        "cacheWrite": 0,
+        "totalTokens": 14267,
+        "estimated_cost_usd": 0.0014260499999999999
+      },
+      "provider_turns": 2,
+      "elapsed_seconds": 18.503,
+      "exit_code": 0,
+      "raw": [
+        ".stratum/omp-glm-new-coding-validation-v2/py-inclusive-union/on/coding-runs/1d9845db31d83c0ae71fd32344473cc2fa759b7c7488545711c1782315b3b82a/omp-events-1-draft.jsonl",
+        ".stratum/omp-glm-new-coding-validation-v2/py-inclusive-union/on/coding-runs/1d9845db31d83c0ae71fd32344473cc2fa759b7c7488545711c1782315b3b82a/omp-events-1-review.jsonl"
+      ],
+      "state": ".stratum/omp-glm-new-coding-validation-v2/py-inclusive-union/on/stdout.json",
+      "error": null
+    },
+    {
+      "task": "py-query-multimap",
+      "arm": "on",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "status": "verified_candidate",
+      "usage": {
+        "input": 636,
+        "output": 188,
+        "cacheRead": 13440,
+        "cacheWrite": 0,
+        "totalTokens": 14264,
+        "estimated_cost_usd": 0.0005926
+      },
+      "provider_turns": 2,
+      "elapsed_seconds": 15.528,
+      "exit_code": 0,
+      "raw": [
+        ".stratum/omp-glm-new-coding-validation-v2/py-query-multimap/on/coding-runs/5673596b61e8f1b0e616982cb5698cdb0d5d92bda6fe2eeabe487a5ffe58ac20/omp-events-1-draft.jsonl",
+        ".stratum/omp-glm-new-coding-validation-v2/py-query-multimap/on/coding-runs/5673596b61e8f1b0e616982cb5698cdb0d5d92bda6fe2eeabe487a5ffe58ac20/omp-events-1-review.jsonl"
+      ],
+      "state": ".stratum/omp-glm-new-coding-validation-v2/py-query-multimap/on/stdout.json",
+      "error": null
+    },
+    {
+      "task": "py-query-multimap",
+      "arm": "off",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "changed": [
+        "api.py"
+      ],
+      "usage": {
+        "input": 749,
+        "output": 376,
+        "cacheRead": 28864,
+        "cacheWrite": 0,
+        "totalTokens": 29989,
+        "estimated_cost_usd": 0.0011662699999999999
+      },
+      "provider_turns": 5,
+      "elapsed_seconds": 30.887,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-new-coding-validation-v2/py-query-multimap/off/events.jsonl",
+      "tool_calls": [
+        "bash",
+        "write",
+        "bash",
+        "bash"
+      ]
+    },
+    {
+      "task": "py-bounded-reach",
+      "arm": "off",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "changed": [
+        "api.py"
+      ],
+      "usage": {
+        "input": 953,
+        "output": 528,
+        "cacheRead": 28800,
+        "cacheWrite": 0,
+        "totalTokens": 30281,
+        "estimated_cost_usd": 0.0012709499999999999
+      },
+      "provider_turns": 5,
+      "elapsed_seconds": 22.074,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-new-coding-validation-v2/py-bounded-reach/off/events.jsonl",
+      "tool_calls": [
+        "bash",
+        "write",
+        "bash",
+        "bash"
+      ]
+    },
+    {
+      "task": "py-bounded-reach",
+      "arm": "on",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "status": "verified_candidate",
+      "usage": {
+        "input": 564,
+        "output": 192,
+        "cacheRead": 13440,
+        "cacheWrite": 0,
+        "totalTokens": 14196,
+        "estimated_cost_usd": 0.0005838
+      },
+      "provider_turns": 2,
+      "elapsed_seconds": 15.383,
+      "exit_code": 0,
+      "raw": [
+        ".stratum/omp-glm-new-coding-validation-v2/py-bounded-reach/on/coding-runs/954bdac010f144d6b974b09094308fb0f4b6463d12343bcae7438d6434cc95b6/omp-events-1-draft.jsonl",
+        ".stratum/omp-glm-new-coding-validation-v2/py-bounded-reach/on/coding-runs/954bdac010f144d6b974b09094308fb0f4b6463d12343bcae7438d6434cc95b6/omp-events-1-review.jsonl"
+      ],
+      "state": ".stratum/omp-glm-new-coding-validation-v2/py-bounded-reach/on/stdout.json",
+      "error": null
+    },
+    {
+      "task": "py-unicode-frequency",
+      "arm": "on",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "status": "verified_candidate",
+      "usage": {
+        "input": 494,
+        "output": 117,
+        "cacheRead": 13440,
+        "cacheWrite": 0,
+        "totalTokens": 14051,
+        "estimated_cost_usd": 0.0005358
+      },
+      "provider_turns": 2,
+      "elapsed_seconds": 14.253,
+      "exit_code": 0,
+      "raw": [
+        ".stratum/omp-glm-new-coding-validation-v2/py-unicode-frequency/on/coding-runs/dc2b7111b4a6d98fa49e081f54b50d2fd4e134427072d106cacef208b32a9b5d/omp-events-1-draft.jsonl",
+        ".stratum/omp-glm-new-coding-validation-v2/py-unicode-frequency/on/coding-runs/dc2b7111b4a6d98fa49e081f54b50d2fd4e134427072d106cacef208b32a9b5d/omp-events-1-review.jsonl"
+      ],
+      "state": ".stratum/omp-glm-new-coding-validation-v2/py-unicode-frequency/on/stdout.json",
+      "error": null
+    },
+    {
+      "task": "py-unicode-frequency",
+      "arm": "off",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "changed": [
+        "api.py"
+      ],
+      "usage": {
+        "input": 1010,
+        "output": 516,
+        "cacheRead": 34688,
+        "cacheWrite": 0,
+        "totalTokens": 36214,
+        "estimated_cost_usd": 0.00145014
+      },
+      "provider_turns": 6,
+      "elapsed_seconds": 34.073,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-new-coding-validation-v2/py-unicode-frequency/off/events.jsonl",
+      "tool_calls": [
+        "bash",
+        "write",
+        "bash",
+        "bash",
+        "bash"
+      ]
+    },
+    {
+      "task": "py-rotate-grid",
+      "arm": "off",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "changed": [
+        "api.py"
+      ],
+      "usage": {
+        "input": 661,
+        "output": 415,
+        "cacheRead": 28352,
+        "cacheWrite": 0,
+        "totalTokens": 29428,
+        "estimated_cost_usd": 0.0011572099999999999
+      },
+      "provider_turns": 5,
+      "elapsed_seconds": 27.361,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-new-coding-validation-v2/py-rotate-grid/off/events.jsonl",
+      "tool_calls": [
+        "bash",
+        "write",
+        "bash",
+        "bash"
+      ]
+    },
+    {
+      "task": "py-rotate-grid",
+      "arm": "on",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "status": "verified_candidate",
+      "usage": {
+        "input": 392,
+        "output": 164,
+        "cacheRead": 13440,
+        "cacheWrite": 0,
+        "totalTokens": 13996,
+        "estimated_cost_usd": 0.000544
+      },
+      "provider_turns": 2,
+      "elapsed_seconds": 13.969,
+      "exit_code": 0,
+      "raw": [
+        ".stratum/omp-glm-new-coding-validation-v2/py-rotate-grid/on/coding-runs/9a47156e11490f2f2bd2f1027d704b35f5e14f8367628da67f9533f1d96c03a5/omp-events-1-draft.jsonl",
+        ".stratum/omp-glm-new-coding-validation-v2/py-rotate-grid/on/coding-runs/9a47156e11490f2f2bd2f1027d704b35f5e14f8367628da67f9533f1d96c03a5/omp-events-1-review.jsonl"
+      ],
+      "state": ".stratum/omp-glm-new-coding-validation-v2/py-rotate-grid/on/stdout.json",
+      "error": null
+    },
+    {
+      "task": "py-ledger-rollback",
+      "arm": "on",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "status": "verified_candidate",
+      "usage": {
+        "input": 770,
+        "output": 256,
+        "cacheRead": 13440,
+        "cacheWrite": 0,
+        "totalTokens": 14466,
+        "estimated_cost_usd": 0.0006466999999999999
+      },
+      "provider_turns": 2,
+      "elapsed_seconds": 20.219,
+      "exit_code": 0,
+      "raw": [
+        ".stratum/omp-glm-new-coding-validation-v2/py-ledger-rollback/on/coding-runs/246674d1276ac26e7e4c284b8a42c676b25bf3877dd37db9366c1c220a419cb1/omp-events-1-draft.jsonl",
+        ".stratum/omp-glm-new-coding-validation-v2/py-ledger-rollback/on/coding-runs/246674d1276ac26e7e4c284b8a42c676b25bf3877dd37db9366c1c220a419cb1/omp-events-1-review.jsonl"
+      ],
+      "state": ".stratum/omp-glm-new-coding-validation-v2/py-ledger-rollback/on/stdout.json",
+      "error": null
+    },
+    {
+      "task": "py-ledger-rollback",
+      "arm": "off",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "changed": [
+        "api.py",
+        "ledger.py"
+      ],
+      "usage": {
+        "input": 924,
+        "output": 549,
+        "cacheRead": 35136,
+        "cacheWrite": 0,
+        "totalTokens": 36609,
+        "estimated_cost_usd": 0.0014671799999999998
+      },
+      "provider_turns": 6,
+      "elapsed_seconds": 32.686,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-new-coding-validation-v2/py-ledger-rollback/off/events.jsonl",
+      "tool_calls": [
+        "read",
+        "read",
+        "read",
+        "write",
+        "write",
+        "bash",
+        "bash"
+      ]
+    }
+  ],
+  "protocol": "docs/audits/2026-09-23-omp-glm-new-coding-validation-v2-protocol.json"
+}

@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "protocol": "docs/audits/2026-09-23-omp-result-virtualize-dev-protocol.json",
+  "rows": [
+    {
+      "turn": 1,
+      "task": "structural-swap-adjacent-lines-002",
+      "arm": "ordinary",
+      "passed": true,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "usage": {
+        "input": 3034,
+        "output": 160,
+        "cacheRead": 7616,
+        "cacheWrite": 0,
+        "totalTokens": 10810,
+        "estimated_cost_usd": 0.00076358,
+        "provider_turns": 3
+      },
+      "elapsed_seconds": 7.614,
+      "tool_calls": [
+        "read",
+        "edit"
+      ],
+      "read_result_chars": [
+        929
+      ],
+      "raw": ".stratum/omp-result-virtualize-dev/ordinary/turn-1.json"
+    },
+    {
+      "turn": 1,
+      "task": "structural-swap-adjacent-lines-002",
+      "arm": "virtualized",
+      "passed": true,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "usage": {
+        "input": 690,
+        "output": 134,
+        "cacheRead": 9856,
+        "cacheWrite": 0,
+        "totalTokens": 10680,
+        "estimated_cost_usd": 0.00046617999999999996,
+        "provider_turns": 3
+      },
+      "elapsed_seconds": 10.02,
+      "tool_calls": [
+        "read",
+        "edit"
+      ],
+      "read_result_chars": [
+        760
+      ],
+      "raw": ".stratum/omp-result-virtualize-dev/virtualized/turn-1.json"
+    },
+    {
+      "turn": 2,
+      "task": "structural-swap-sibling-blocks-002",
+      "arm": "virtualized",
+      "passed": true,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "usage": {
+        "input": 1683,
+        "output": 456,
+        "cacheRead": 18112,
+        "cacheWrite": 0,
+        "totalTokens": 20251,
+        "estimated_cost_usd": 0.00102381,
+        "provider_turns": 5
+      },
+      "elapsed_seconds": 18.122,
+      "tool_calls": [
+        "bash",
+        "bash",
+        "bash",
+        "bash"
+      ],
+      "read_result_chars": [],
+      "raw": ".stratum/omp-result-virtualize-dev/virtualized/turn-2.json"
+    },
+    {
+      "turn": 2,
+      "task": "structural-swap-sibling-blocks-002",
+      "arm": "ordinary",
+      "passed": true,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "usage": {
+        "input": 1332,
+        "output": 271,
+        "cacheRead": 17984,
+        "cacheWrite": 0,
+        "totalTokens": 19587,
+        "estimated_cost_usd": 0.00087482,
+        "provider_turns": 5
+      },
+      "elapsed_seconds": 25.655,
+      "tool_calls": [
+        "bash",
+        "bash",
+        "bash",
+        "bash"
+      ],
+      "read_result_chars": [],
+      "raw": ".stratum/omp-result-virtualize-dev/ordinary/turn-2.json"
+    }
+  ]
+}

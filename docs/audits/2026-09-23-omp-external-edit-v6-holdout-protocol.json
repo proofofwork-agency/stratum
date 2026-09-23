@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "kind": "external_omp_edit_v6_untouched_holdout",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "archive_sha256": "50cff5a60072d57e3d4443bfe8b1281d6d7d6d37cffb7a263511a7d53c303644",
+  "wheel_sha256": "12d5e44e26e0e0a53affed268b4613d67c36b7be96e4395bc9fe56d66672dd5a",
+  "product_script_sha256": "cecce2a28c1d73eb945b4aa63b3985cde39a208dac51a611ec757b65ea057fff",
+  "pair_runner_sha256": "f00d7277fdc771053f320e573742b5ca9f4c2cabebd4d8c35a8f4cded044bc66",
+  "holdout_runner_sha256": "f6ede7e995db44116247c986e8f17091929eb88b0362d7ead1b1224ac9638beb",
+  "task_ids": [
+    "identifier-identifier-multi-edit-007",
+    "duplicate-duplicate-line-flip-003",
+    "structural-swap-adjacent-lines-004",
+    "structural-swap-sibling-blocks-012",
+    "structural-duplicate-block-004",
+    "structural-remove-case-label-007",
+    "multi-composite-multi-edit-004",
+    "multi-composite-multi-edit-012"
+  ],
+  "order": [
+    [
+      "identifier-identifier-multi-edit-007",
+      "off"
+    ],
+    [
+      "identifier-identifier-multi-edit-007",
+      "on"
+    ],
+    [
+      "duplicate-duplicate-line-flip-003",
+      "on"
+    ],
+    [
+      "duplicate-duplicate-line-flip-003",
+      "off"
+    ],
+    [
+      "structural-swap-adjacent-lines-004",
+      "off"
+    ],
+    [
+      "structural-swap-adjacent-lines-004",
+      "on"
+    ],
+    [
+      "structural-swap-sibling-blocks-012",
+      "on"
+    ],
+    [
+      "structural-swap-sibling-blocks-012",
+      "off"
+    ],
+    [
+      "structural-duplicate-block-004",
+      "off"
+    ],
+    [
+      "structural-duplicate-block-004",
+      "on"
+    ],
+    [
+      "structural-remove-case-label-007",
+      "on"
+    ],
+    [
+      "structural-remove-case-label-007",
+      "off"
+    ],
+    [
+      "multi-composite-multi-edit-004",
+      "off"
+    ],
+    [
+      "multi-composite-multi-edit-004",
+      "on"
+    ],
+    [
+      "multi-composite-multi-edit-012",
+      "on"
+    ],
+    [
+      "multi-composite-multi-edit-012",
+      "off"
+    ]
+  ],
+  "task_manifest": [
+    {
+      "id": "identifier-identifier-multi-edit-007",
+      "difficulty": "hard",
+      "mutation": "identifier-multi-edit",
+      "source": "openai-responses.ts",
+      "input_sha256": "bdea295ef0463e97d27f35450541896283620e0b448a83e5dc4525448ad5690e",
+      "expected_sha256": "693becbfadd85bd3fcafb0cecd0ee7dce1f0b2ca3764697b2fa43aff4e0343a1",
+      "input_bytes": 13592,
+      "input_lines": 392,
+      "prompt_sha256": "b47ba6ffcf4c0ffab6fe948cf1ad803aacf547606083511cd1f31e161aaf6dce"
+    },
+    {
+      "id": "duplicate-duplicate-line-flip-003",
+      "difficulty": "hard",
+      "mutation": "duplicate-line-flip",
+      "source": "validation.ts",
+      "input_sha256": "77534d5ab2f32e95629b0a0d2e026eb3f6e8aff6fe3895c93660773039be452f",
+      "expected_sha256": "55ae3a874f75921f67f56953c4c2788eab6128b2602f48587372788aa0973641",
+      "input_bytes": 9232,
+      "input_lines": 317,
+      "prompt_sha256": "d9bddf21b8be2b462c57759df001c27b27c0a2a29a8743e2bf70b087aea5808b"
+    },
+    {
+      "id": "structural-swap-adjacent-lines-004",
+      "difficulty": "hard",
+      "mutation": "swap-adjacent-lines",
+      "source": "compat.ts",
+      "input_sha256": "2d5d866d0497f0ef52eb0b527d8f2b1a56bda3f0c3654fda0b9c80f4ac764362",
+      "expected_sha256": "3279674d856a3e1209dc38c188257ed016c3b2f0cbf92b5987d6477140172dd2",
+      "input_bytes": 10910,
+      "input_lines": 328,
+      "prompt_sha256": "8184a6823234fa5cbf9261ba3271323cf25be7ce42dac8eac331560a7f3ae766"
+    },
+    {
+      "id": "structural-swap-sibling-blocks-012",
+      "difficulty": "nightmare",
+      "mutation": "swap-sibling-blocks",
+      "source": "index.ts",
+      "input_sha256": "5902f1cf8c0ad57253a7b8a65e0409b534c2b42f45553fe0d5592905a85601e7",
+      "expected_sha256": "e7bf1237afa2f59871581dfffa622c9d2bf1fb54128f7a954f3231713fa03a64",
+      "input_bytes": 21703,
+      "input_lines": 662,
+      "prompt_sha256": "93f8c5cba9f16f19e757e2eed5db6f2c115b7d2f4fe5b40d9f05b40d80a32d84"
+    },
+    {
+      "id": "structural-duplicate-block-004",
+      "difficulty": "nightmare",
+      "mutation": "duplicate-block",
+      "source": "ssh.ts",
+      "input_sha256": "5028c5a262998efd7b15da60b39d9dd77ffaf89da58c861f0dac33094e8c738b",
+      "expected_sha256": "a5d992c2e305ee28e33a67df1288fb4cee79b6a464f34927b1aadf5f82ee302d",
+      "input_bytes": 8247,
+      "input_lines": 247,
+      "prompt_sha256": "8a961b112d9cc8647ddf7e9b7747bd7b18b6d186a490701210f892979629fc6b"
+    },
+    {
+      "id": "structural-remove-case-label-007",
+      "difficulty": "hard",
+      "mutation": "remove-case-label",
+      "source": "branch-summarization.ts",
+      "input_sha256": "fab94b5adcd358933ce206d8eed07c947a6bf91275d3c45aea62be6850c9f856",
+      "expected_sha256": "18960e833b8870e9b2fff1f0de0a74251fca9f1020dac9eee82b19a6ed08e56f",
+      "input_bytes": 12802,
+      "input_lines": 392,
+      "prompt_sha256": "a2862f604aca63c6e3b80c2d87b8050b3394d889d67fdb26eedd784f3ed3bf62"
+    },
+    {
+      "id": "multi-composite-multi-edit-004",
+      "difficulty": "nightmare",
+      "mutation": "composite-multi-edit",
+      "source": "snake.ts",
+      "input_sha256": "0d73854c64e4c98ac0554c959832588a7d9eb56a95762221a6607b202f18e84d",
+      "expected_sha256": "6133b6fb3476c2230fc56a1ac916bc260de98c6b5d24325acca50db410b12247",
+      "input_bytes": 10111,
+      "input_lines": 343,
+      "prompt_sha256": "4d25da4c471c93fa2df38b93f8832c5634c217ef64214d0f0c961a25585381f1"
+    },
+    {
+      "id": "multi-composite-multi-edit-012",
+      "difficulty": "nightmare",
+      "mutation": "composite-multi-edit",
+      "source": "clipboard-image.ts",
+      "input_sha256": "56469d1bd27ba5368174a2fa665a59323f6831033967a2f66cd2390100395aa7",
+      "expected_sha256": "2c77de848565dc69a405d8bcaf00eb132d1611f0fbb31ca3f8c4495f81002904",
+      "input_bytes": 8277,
+      "input_lines": 306,
+      "prompt_sha256": "10341f9c8c1a3ff588c99d4b24ac0517f511cabe66ccc6b09c839dccef467c3d"
+    }
+  ],
+  "on": "Installed v6 Stratum wheel guarded OMP SDK agent; parent Docker exact-file oracle",
+  "off": "Full OMP 18.2.9 CLI, read/bash/edit/write; identical model and fixture prompt",
+  "grading": "Exact expected output bytes and no extra source files; all attempts retained.",
+  "primary": "Quality parity and all-attempt logical tokens including cache reads. Input, output, cache, cost and wall time separately.",
+  "scope": "Eight previously unused external single-file edit precision tasks, not representative persistent multi-repo sessions."
+}

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "kind": "fresh_five_turn_external_persistent_coding_holdout",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "archive_sha256": "50cff5a60072d57e3d4443bfe8b1281d6d7d6d37cffb7a263511a7d53c303644",
+  "wheel_sha256": "4aa6bb1f9bd460113beb1b02dfd1f4b824cbc167a0118c68a8dcd7f61be0b3a3",
+  "product_script_sha256": "5733956353dc96b7b14c2e9ebd1fbb1fb849563970d9f83395322ffc97809313",
+  "session_runner_sha256": "08227a460bf1ba6375bb3383cd3a363697827f99ad665da5df607c6e6be17661",
+  "holdout_runner_sha256": "018529a75d59fe22b40e088ff35718bc845ebc2ea0a0e3e235f958e18fb00e4e",
+  "task_ids": [
+    "structural-swap-if-else-008",
+    "structural-move-distant-block-004",
+    "structural-move-distant-block-003",
+    "structural-wrap-redundant-if-014",
+    "multi-composite-multi-edit-002"
+  ],
+  "task_manifest": [
+    {
+      "id": "structural-swap-if-else-008",
+      "source": "output-accumulator.ts",
+      "difficulty": "hard",
+      "input_sha256": "31a9804b97bfc19b86ec231697b28d39827189b1f7b3999f4fd94a3b45dfce4a",
+      "expected_sha256": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+      "input_bytes": 6423,
+      "prompt_sha256": "0d53ea6014cd977dfe1368e827c27e790e5f8dac003bb98b959ee15b170eebf3"
+    },
+    {
+      "id": "structural-move-distant-block-004",
+      "source": "test-theme-colors.ts",
+      "difficulty": "hard",
+      "input_sha256": "a9279403f2603102780150318766c79eecc767a3277f5dd38c64e31c62540556",
+      "expected_sha256": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488",
+      "input_bytes": 8214,
+      "prompt_sha256": "d4a832c29efe8644e73d2582ff6608e103364b0547ace8013b4752c7e09bc599"
+    },
+    {
+      "id": "structural-move-distant-block-003",
+      "source": "env-api-keys.ts",
+      "difficulty": "medium",
+      "input_sha256": "0b268683f0aff81a6b245e9b508f77f59cea64d3d6b899190c7b3614be7aac51",
+      "expected_sha256": "2d5cdbb2d0b064c5e2e9876596fd5a258ec3046acf7da481b9d53f335df25590",
+      "input_bytes": 7744,
+      "prompt_sha256": "d0f16230dacbfd62d0c3cbccc0752f18095cdeefa08299585ac554e2c62648af"
+    },
+    {
+      "id": "structural-wrap-redundant-if-014",
+      "source": "rpc-process.ts",
+      "difficulty": "medium",
+      "input_sha256": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+      "expected_sha256": "fb8a1187864e930417272ede0d0ca85bb59a4f836c1b782ae48f7b3935de18c3",
+      "input_bytes": 6011,
+      "prompt_sha256": "86ba65bf076040f28a5481b129c98f5c4864a055c21caaafa6db905b077fc30d"
+    },
+    {
+      "id": "multi-composite-multi-edit-002",
+      "source": "ls.ts",
+      "difficulty": "medium",
+      "input_sha256": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164",
+      "expected_sha256": "405fdfa9fdccb00907c81ad67bfe250d691f169d19f53f80e65142cca99960b1",
+      "input_bytes": 8721,
+      "prompt_sha256": "30ba182be925e585f66ed9c146e4b8fa45270d09bc2d8bdbea5aa12516591a32"
+    }
+  ],
+  "off": "One persistent OMP RPC process with read/bash/edit/write across five user turns; no session save.",
+  "on": "Five installed Stratum v7 code runs on one evolving repo, fresh bounded context each turn, Docker exact-file oracle, explicit promotion.",
+  "grading": "Each turn exact expected target bytes, all other tracked files unchanged; all attempts retained.",
+  "meter": "All assistant message_end usage including cache reads; input/output/cache/cost/turns/time separately.",
+  "scope": "Five previously unused external edits on distinct files in one repo. Two hard, three medium; not complex multi-file repair."
+}

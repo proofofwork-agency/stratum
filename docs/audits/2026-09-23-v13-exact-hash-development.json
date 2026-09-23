@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "kind": "reused_task_development",
+  "script_sha256": "52799f1edba8c20612d757b44cd85c2d46566dda287433b400f1aabbeca142aa",
+  "rows": [
+    {
+      "task": "multi-composite-multi-edit-005",
+      "passed": true,
+      "tokens": 2870,
+      "cost": 0.00041394,
+      "seconds": 12.14,
+      "tools": [
+        "source_edit_batch"
+      ],
+      "model_valid": true,
+      "exit_code": 0
+    },
+    {
+      "task": "identifier-identifier-multi-edit-002",
+      "passed": true,
+      "tokens": 5547,
+      "cost": 0.00037109999999999997,
+      "seconds": 17.913,
+      "tools": [
+        "source_search",
+        "source_edit_batch",
+        "source_search"
+      ],
+      "model_valid": true,
+      "exit_code": 0
+    },
+    {
+      "task": "multi-composite-multi-edit-004",
+      "passed": true,
+      "tokens": 9105,
+      "cost": 0.0007540099999999999,
+      "seconds": 24.886,
+      "tools": [
+        "source_read",
+        "source_search",
+        "source_search",
+        "source_search",
+        "source_edit_batch",
+        "source_edit_batch"
+      ],
+      "model_valid": true,
+      "exit_code": 0
+    },
+    {
+      "task": "identifier-identifier-multi-edit-007",
+      "passed": true,
+      "tokens": 5534,
+      "cost": 0.00052909,
+      "seconds": 16.897,
+      "tools": [
+        "source_search",
+        "source_edit_batch",
+        "source_search"
+      ],
+      "model_valid": true,
+      "exit_code": 0
+    }
+  ]
+}

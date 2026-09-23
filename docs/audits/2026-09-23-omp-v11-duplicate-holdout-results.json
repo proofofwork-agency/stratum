@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "protocol": "docs/audits/2026-09-23-omp-v11-duplicate-holdout-protocol.json",
+  "rows": [
+    {
+      "task": "theme-duplicate",
+      "arm": "off",
+      "success": true,
+      "exit_code": 0,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "theme.ts": "ed7831c65049b270b3b6221d9ee5bf143940e143ac7ed6bd69d3c5fa84b0ef16"
+        },
+        "expected_manifest": {
+          "theme.ts": "ed7831c65049b270b3b6221d9ee5bf143940e143ac7ed6bd69d3c5fa84b0ef16"
+        }
+      },
+      "usage": {
+        "input": 3802,
+        "output": 150,
+        "cacheRead": 9920,
+        "cacheWrite": 0,
+        "totalTokens": 13872,
+        "estimated_cost_usd": 0.0009429,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "bash",
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 9.669,
+      "raw": ".stratum/omp-v11-duplicate-holdout/theme-duplicate/off/events.jsonl"
+    },
+    {
+      "task": "theme-duplicate",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "theme.ts": "ed7831c65049b270b3b6221d9ee5bf143940e143ac7ed6bd69d3c5fa84b0ef16"
+        },
+        "expected_manifest": {
+          "theme.ts": "ed7831c65049b270b3b6221d9ee5bf143940e143ac7ed6bd69d3c5fa84b0ef16"
+        }
+      },
+      "usage": {
+        "input": 2179,
+        "output": 180,
+        "cacheRead": 3840,
+        "cacheWrite": 0,
+        "totalTokens": 6199,
+        "estimated_cost_usd": 0.00053205,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "source_search",
+        "source_excerpt",
+        "source_remove_duplicate"
+      ],
+      "elapsed_seconds": 20.573,
+      "raw": [
+        ".stratum/omp-v11-duplicate-holdout/theme-duplicate/on/coding-runs/c27d06e2fbe75b918764ff3e9f56022315358b96004ecccd5bd1f8fa94325f00/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-v11-duplicate-holdout/theme-duplicate/on/stdout.json"
+    },
+    {
+      "task": "format-duplicate",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "format.ts": "26506dda8b2f707f5eb65761b61111033a1f2e71df1893919b8f20fa569e6614"
+        },
+        "expected_manifest": {
+          "format.ts": "26506dda8b2f707f5eb65761b61111033a1f2e71df1893919b8f20fa569e6614"
+        }
+      },
+      "usage": {
+        "input": 1321,
+        "output": 182,
+        "cacheRead": 5312,
+        "cacheWrite": 0,
+        "totalTokens": 6815,
+        "estimated_cost_usd": 0.00044850999999999995,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "source_search",
+        "source_excerpt",
+        "source_remove_duplicate"
+      ],
+      "elapsed_seconds": 21.555,
+      "raw": [
+        ".stratum/omp-v11-duplicate-holdout/format-duplicate/on/coding-runs/2cfc34bdc55b7044ff0531e278664b6d9978c19b70ec4c6b5b9f214a379e956d/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-v11-duplicate-holdout/format-duplicate/on/stdout.json"
+    },
+    {
+      "task": "format-duplicate",
+      "arm": "off",
+      "success": false,
+      "exit_code": 0,
+      "model_valid": true,
+      "grade": {
+        "passed": false,
+        "actual_manifest": {
+          "format.ts": "2374e5ea32f75f3d495e24074d2c06596ab3f2ad9651bb60bf879e50f461b74b"
+        },
+        "expected_manifest": {
+          "format.ts": "26506dda8b2f707f5eb65761b61111033a1f2e71df1893919b8f20fa569e6614"
+        }
+      },
+      "usage": {
+        "input": 4157,
+        "output": 276,
+        "cacheRead": 10048,
+        "cacheWrite": 0,
+        "totalTokens": 14481,
+        "estimated_cost_usd": 0.00106299,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "bash",
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 14.898,
+      "raw": ".stratum/omp-v11-duplicate-holdout/format-duplicate/off/events.jsonl"
+    },
+    {
+      "task": "client-duplicate",
+      "arm": "off",
+      "success": true,
+      "exit_code": 0,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "client.ts": "54c3b4f104a2455d6f1af62b14f790838f3f26c4370e136299b433a06c4b43de"
+        },
+        "expected_manifest": {
+          "client.ts": "54c3b4f104a2455d6f1af62b14f790838f3f26c4370e136299b433a06c4b43de"
+        }
+      },
+      "usage": {
+        "input": 690,
+        "output": 172,
+        "cacheRead": 13184,
+        "cacheWrite": 0,
+        "totalTokens": 14046,
+        "estimated_cost_usd": 0.00058502,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "bash",
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 17.027,
+      "raw": ".stratum/omp-v11-duplicate-holdout/client-duplicate/off/events.jsonl"
+    },
+    {
+      "task": "client-duplicate",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "client.ts": "54c3b4f104a2455d6f1af62b14f790838f3f26c4370e136299b433a06c4b43de"
+        },
+        "expected_manifest": {
+          "client.ts": "54c3b4f104a2455d6f1af62b14f790838f3f26c4370e136299b433a06c4b43de"
+        }
+      },
+      "usage": {
+        "input": 763,
+        "output": 146,
+        "cacheRead": 3456,
+        "cacheWrite": 0,
+        "totalTokens": 4365,
+        "estimated_cost_usd": 0.00029113,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "source_search",
+        "source_remove_duplicate"
+      ],
+      "elapsed_seconds": 16.783,
+      "raw": [
+        ".stratum/omp-v11-duplicate-holdout/client-duplicate/on/coding-runs/bc15dab1f967dfde1e3f2b543fd347b27adaf3c54993c6ef3aacd40e4eee2a7c/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-v11-duplicate-holdout/client-duplicate/on/stdout.json"
+    }
+  ]
+}

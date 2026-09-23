@@ -1,0 +1,564 @@
+{
+  "schema": 1,
+  "protocol": "docs/audits/2026-09-23-omp-persistent-edit-v7-holdout-protocol.json",
+  "rows": [
+    {
+      "turn": 1,
+      "task": "structural-swap-if-else-008",
+      "arm": "off",
+      "success": true,
+      "model_valid": true,
+      "first_user_present": true,
+      "history_count": 8,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "env-api-keys.ts": "0b268683f0aff81a6b245e9b508f77f59cea64d3d6b899190c7b3614be7aac51",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164",
+          "test-theme-colors.ts": "a9279403f2603102780150318766c79eecc767a3277f5dd38c64e31c62540556"
+        },
+        "expected_manifest": {
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "test-theme-colors.ts": "a9279403f2603102780150318766c79eecc767a3277f5dd38c64e31c62540556",
+          "env-api-keys.ts": "0b268683f0aff81a6b245e9b508f77f59cea64d3d6b899190c7b3614be7aac51",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164"
+        },
+        "target_passed": true
+      },
+      "usage": {
+        "input": 6484,
+        "output": 315,
+        "cacheRead": 17408,
+        "cacheWrite": 0,
+        "totalTokens": 24207,
+        "estimated_cost_usd": 0.00165234,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "bash",
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 21.038,
+      "raw": ".stratum/omp-persistent-edit-v7-holdout/off/turn-1.json"
+    },
+    {
+      "turn": 1,
+      "task": "structural-swap-if-else-008",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "promoted": "applied",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "env-api-keys.ts": "0b268683f0aff81a6b245e9b508f77f59cea64d3d6b899190c7b3614be7aac51",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164",
+          "test-theme-colors.ts": "a9279403f2603102780150318766c79eecc767a3277f5dd38c64e31c62540556"
+        },
+        "expected_manifest": {
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "test-theme-colors.ts": "a9279403f2603102780150318766c79eecc767a3277f5dd38c64e31c62540556",
+          "env-api-keys.ts": "0b268683f0aff81a6b245e9b508f77f59cea64d3d6b899190c7b3614be7aac51",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164"
+        },
+        "target_passed": true
+      },
+      "candidate_grade": {
+        "passed": true,
+        "actual_manifest": {
+          "env-api-keys.ts": "0b268683f0aff81a6b245e9b508f77f59cea64d3d6b899190c7b3614be7aac51",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164",
+          "test-theme-colors.ts": "a9279403f2603102780150318766c79eecc767a3277f5dd38c64e31c62540556"
+        },
+        "expected_manifest": {
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "test-theme-colors.ts": "a9279403f2603102780150318766c79eecc767a3277f5dd38c64e31c62540556",
+          "env-api-keys.ts": "0b268683f0aff81a6b245e9b508f77f59cea64d3d6b899190c7b3614be7aac51",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164"
+        },
+        "target_passed": true
+      },
+      "usage": {
+        "input": 5207,
+        "output": 296,
+        "cacheRead": 768,
+        "cacheWrite": 0,
+        "totalTokens": 6271,
+        "estimated_cost_usd": 0.0009520900000000001,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "source_edit"
+      ],
+      "elapsed_seconds": 14.163,
+      "raw": [
+        ".stratum/omp-persistent-edit-v7-holdout/on/turn-1/coding-runs/162592393b1a63f351220215b8e4593200d3bc81a45acebe79fb7e5eb9df4dd4/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-persistent-edit-v7-holdout/on/turn-1/stdout.json"
+    },
+    {
+      "turn": 2,
+      "task": "structural-move-distant-block-004",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "promoted": "applied",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "env-api-keys.ts": "0b268683f0aff81a6b245e9b508f77f59cea64d3d6b899190c7b3614be7aac51",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488"
+        },
+        "expected_manifest": {
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488",
+          "env-api-keys.ts": "0b268683f0aff81a6b245e9b508f77f59cea64d3d6b899190c7b3614be7aac51",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164"
+        },
+        "target_passed": true
+      },
+      "candidate_grade": {
+        "passed": true,
+        "actual_manifest": {
+          "env-api-keys.ts": "0b268683f0aff81a6b245e9b508f77f59cea64d3d6b899190c7b3614be7aac51",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488"
+        },
+        "expected_manifest": {
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488",
+          "env-api-keys.ts": "0b268683f0aff81a6b245e9b508f77f59cea64d3d6b899190c7b3614be7aac51",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164"
+        },
+        "target_passed": true
+      },
+      "usage": {
+        "input": 1637,
+        "output": 435,
+        "cacheRead": 2688,
+        "cacheWrite": 0,
+        "totalTokens": 4760,
+        "estimated_cost_usd": 0.00054369,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "source_edit_batch"
+      ],
+      "elapsed_seconds": 16.89,
+      "raw": [
+        ".stratum/omp-persistent-edit-v7-holdout/on/turn-2/coding-runs/abba6b66dd144b68e33760aed3ab3faf8b21aab115157d937c49950195a798a6/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-persistent-edit-v7-holdout/on/turn-2/stdout.json"
+    },
+    {
+      "turn": 2,
+      "task": "structural-move-distant-block-004",
+      "arm": "off",
+      "success": true,
+      "model_valid": true,
+      "first_user_present": true,
+      "history_count": 24,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "env-api-keys.ts": "0b268683f0aff81a6b245e9b508f77f59cea64d3d6b899190c7b3614be7aac51",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488"
+        },
+        "expected_manifest": {
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488",
+          "env-api-keys.ts": "0b268683f0aff81a6b245e9b508f77f59cea64d3d6b899190c7b3614be7aac51",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164"
+        },
+        "target_passed": true
+      },
+      "usage": {
+        "input": 2142,
+        "output": 746,
+        "cacheRead": 59136,
+        "cacheWrite": 0,
+        "totalTokens": 62024,
+        "estimated_cost_usd": 0.00246838,
+        "provider_turns": 8
+      },
+      "tool_calls": [
+        "bash",
+        "read",
+        "read",
+        "edit",
+        "edit",
+        "bash",
+        "bash"
+      ],
+      "elapsed_seconds": 40.006,
+      "raw": ".stratum/omp-persistent-edit-v7-holdout/off/turn-2.json"
+    },
+    {
+      "turn": 3,
+      "task": "structural-move-distant-block-003",
+      "arm": "off",
+      "success": true,
+      "model_valid": true,
+      "first_user_present": true,
+      "history_count": 44,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "env-api-keys.ts": "2d5cdbb2d0b064c5e2e9876596fd5a258ec3046acf7da481b9d53f335df25590",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488"
+        },
+        "expected_manifest": {
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488",
+          "env-api-keys.ts": "2d5cdbb2d0b064c5e2e9876596fd5a258ec3046acf7da481b9d53f335df25590",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164"
+        },
+        "target_passed": true
+      },
+      "usage": {
+        "input": 3963,
+        "output": 1531,
+        "cacheRead": 101760,
+        "cacheWrite": 0,
+        "totalTokens": 107254,
+        "estimated_cost_usd": 0.00441275,
+        "provider_turns": 10
+      },
+      "tool_calls": [
+        "bash",
+        "read",
+        "read",
+        "edit",
+        "read",
+        "edit",
+        "edit",
+        "bash",
+        "bash"
+      ],
+      "elapsed_seconds": 43.908,
+      "raw": ".stratum/omp-persistent-edit-v7-holdout/off/turn-3.json"
+    },
+    {
+      "turn": 3,
+      "task": "structural-move-distant-block-003",
+      "arm": "on",
+      "success": false,
+      "exit_code": 1,
+      "status": "abstained",
+      "promoted": null,
+      "model_valid": true,
+      "grade": {
+        "passed": false,
+        "actual_manifest": {
+          "env-api-keys.ts": "0b268683f0aff81a6b245e9b508f77f59cea64d3d6b899190c7b3614be7aac51",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488"
+        },
+        "expected_manifest": {
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488",
+          "env-api-keys.ts": "2d5cdbb2d0b064c5e2e9876596fd5a258ec3046acf7da481b9d53f335df25590",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164"
+        },
+        "target_passed": false
+      },
+      "candidate_grade": {
+        "passed": false,
+        "actual_manifest": {
+          "env-api-keys.ts": "cfcb6e31e8002d36d726fc07a3591d7cc6a1a7b808dd70cbd3cee12857e0558a",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488"
+        },
+        "expected_manifest": {
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488",
+          "env-api-keys.ts": "2d5cdbb2d0b064c5e2e9876596fd5a258ec3046acf7da481b9d53f335df25590",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164"
+        },
+        "target_passed": false
+      },
+      "usage": {
+        "input": 13509,
+        "output": 1614,
+        "cacheRead": 6912,
+        "cacheWrite": 0,
+        "totalTokens": 22035,
+        "estimated_cost_usd": 0.00304071,
+        "provider_turns": 5
+      },
+      "tool_calls": [
+        "source_edit_batch",
+        "source_search",
+        "source_excerpt"
+      ],
+      "elapsed_seconds": 48.028,
+      "raw": [
+        ".stratum/omp-persistent-edit-v7-holdout/on/turn-3/coding-runs/1728579e44002f68eacad9cd63c6f172ce7e829e559da2cf0cec99fd5a593420/agent-events-1.jsonl",
+        ".stratum/omp-persistent-edit-v7-holdout/on/turn-3/coding-runs/1728579e44002f68eacad9cd63c6f172ce7e829e559da2cf0cec99fd5a593420/agent-events-2.jsonl"
+      ],
+      "state": ".stratum/omp-persistent-edit-v7-holdout/on/turn-3/stdout.json"
+    },
+    {
+      "turn": 4,
+      "task": "structural-wrap-redundant-if-014",
+      "arm": "on",
+      "success": false,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "promoted": null,
+      "model_valid": true,
+      "grade": {
+        "passed": false,
+        "actual_manifest": {
+          "env-api-keys.ts": "0b268683f0aff81a6b245e9b508f77f59cea64d3d6b899190c7b3614be7aac51",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488"
+        },
+        "expected_manifest": {
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488",
+          "env-api-keys.ts": "2d5cdbb2d0b064c5e2e9876596fd5a258ec3046acf7da481b9d53f335df25590",
+          "rpc-process.ts": "fb8a1187864e930417272ede0d0ca85bb59a4f836c1b782ae48f7b3935de18c3",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164"
+        },
+        "target_passed": false
+      },
+      "candidate_grade": {
+        "passed": false,
+        "actual_manifest": {
+          "env-api-keys.ts": "0b268683f0aff81a6b245e9b508f77f59cea64d3d6b899190c7b3614be7aac51",
+          "rpc-process.ts": "fb8a1187864e930417272ede0d0ca85bb59a4f836c1b782ae48f7b3935de18c3",
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488"
+        },
+        "expected_manifest": {
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488",
+          "env-api-keys.ts": "2d5cdbb2d0b064c5e2e9876596fd5a258ec3046acf7da481b9d53f335df25590",
+          "rpc-process.ts": "fb8a1187864e930417272ede0d0ca85bb59a4f836c1b782ae48f7b3935de18c3",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164"
+        },
+        "target_passed": true
+      },
+      "usage": {
+        "input": 2156,
+        "output": 247,
+        "cacheRead": 3392,
+        "cacheWrite": 0,
+        "totalTokens": 5795,
+        "estimated_cost_usd": 0.00054866,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "source_edit"
+      ],
+      "elapsed_seconds": 15.407,
+      "raw": [
+        ".stratum/omp-persistent-edit-v7-holdout/on/turn-4/coding-runs/7ad64508506142a69f9c52a40334847a88c5ca6ea22277017c3959109426163a/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-persistent-edit-v7-holdout/on/turn-4/stdout.json"
+    },
+    {
+      "turn": 4,
+      "task": "structural-wrap-redundant-if-014",
+      "arm": "off",
+      "success": true,
+      "model_valid": true,
+      "first_user_present": true,
+      "history_count": 50,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "env-api-keys.ts": "2d5cdbb2d0b064c5e2e9876596fd5a258ec3046acf7da481b9d53f335df25590",
+          "rpc-process.ts": "fb8a1187864e930417272ede0d0ca85bb59a4f836c1b782ae48f7b3935de18c3",
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488"
+        },
+        "expected_manifest": {
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488",
+          "env-api-keys.ts": "2d5cdbb2d0b064c5e2e9876596fd5a258ec3046acf7da481b9d53f335df25590",
+          "rpc-process.ts": "fb8a1187864e930417272ede0d0ca85bb59a4f836c1b782ae48f7b3935de18c3",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164"
+        },
+        "target_passed": true
+      },
+      "usage": {
+        "input": 821,
+        "output": 244,
+        "cacheRead": 36928,
+        "cacheWrite": 0,
+        "totalTokens": 37993,
+        "estimated_cost_usd": 0.0013529899999999999,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 15.268,
+      "raw": ".stratum/omp-persistent-edit-v7-holdout/off/turn-4.json"
+    },
+    {
+      "turn": 5,
+      "task": "multi-composite-multi-edit-002",
+      "arm": "off",
+      "success": true,
+      "model_valid": true,
+      "first_user_present": true,
+      "history_count": 60,
+      "grade": {
+        "passed": true,
+        "actual_manifest": {
+          "env-api-keys.ts": "2d5cdbb2d0b064c5e2e9876596fd5a258ec3046acf7da481b9d53f335df25590",
+          "rpc-process.ts": "fb8a1187864e930417272ede0d0ca85bb59a4f836c1b782ae48f7b3935de18c3",
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "ls.ts": "405fdfa9fdccb00907c81ad67bfe250d691f169d19f53f80e65142cca99960b1",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488"
+        },
+        "expected_manifest": {
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488",
+          "env-api-keys.ts": "2d5cdbb2d0b064c5e2e9876596fd5a258ec3046acf7da481b9d53f335df25590",
+          "rpc-process.ts": "fb8a1187864e930417272ede0d0ca85bb59a4f836c1b782ae48f7b3935de18c3",
+          "ls.ts": "405fdfa9fdccb00907c81ad67bfe250d691f169d19f53f80e65142cca99960b1"
+        },
+        "target_passed": true
+      },
+      "usage": {
+        "input": 1328,
+        "output": 591,
+        "cacheRead": 66624,
+        "cacheWrite": 0,
+        "totalTokens": 68543,
+        "estimated_cost_usd": 0.0024934199999999997,
+        "provider_turns": 5
+      },
+      "tool_calls": [
+        "bash",
+        "bash",
+        "bash",
+        "bash"
+      ],
+      "elapsed_seconds": 23.451,
+      "raw": ".stratum/omp-persistent-edit-v7-holdout/off/turn-5.json"
+    },
+    {
+      "turn": 5,
+      "task": "multi-composite-multi-edit-002",
+      "arm": "on",
+      "success": false,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "promoted": null,
+      "model_valid": true,
+      "grade": {
+        "passed": false,
+        "actual_manifest": {
+          "env-api-keys.ts": "0b268683f0aff81a6b245e9b508f77f59cea64d3d6b899190c7b3614be7aac51",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "ls.ts": "25028e74fc3591b97598dec956a6363bdad0e6cebdfdb8d40b12ddd9034f9164",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488"
+        },
+        "expected_manifest": {
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488",
+          "env-api-keys.ts": "2d5cdbb2d0b064c5e2e9876596fd5a258ec3046acf7da481b9d53f335df25590",
+          "rpc-process.ts": "fb8a1187864e930417272ede0d0ca85bb59a4f836c1b782ae48f7b3935de18c3",
+          "ls.ts": "405fdfa9fdccb00907c81ad67bfe250d691f169d19f53f80e65142cca99960b1"
+        },
+        "target_passed": false
+      },
+      "candidate_grade": {
+        "passed": false,
+        "actual_manifest": {
+          "env-api-keys.ts": "0b268683f0aff81a6b245e9b508f77f59cea64d3d6b899190c7b3614be7aac51",
+          "rpc-process.ts": "0d0721bdb17cc582b7abaa75860874099fb6bc51db242672c7f5ea0dc798e223",
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "ls.ts": "405fdfa9fdccb00907c81ad67bfe250d691f169d19f53f80e65142cca99960b1",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488"
+        },
+        "expected_manifest": {
+          "output-accumulator.ts": "5bf7795ba43423b5456885fb5f7dc3b55e762014378588765da6ed2d459b6515",
+          "test-theme-colors.ts": "237c64d33f976778ef107826f6c25df50d3924856794b30c7cbfd550e132a488",
+          "env-api-keys.ts": "2d5cdbb2d0b064c5e2e9876596fd5a258ec3046acf7da481b9d53f335df25590",
+          "rpc-process.ts": "fb8a1187864e930417272ede0d0ca85bb59a4f836c1b782ae48f7b3935de18c3",
+          "ls.ts": "405fdfa9fdccb00907c81ad67bfe250d691f169d19f53f80e65142cca99960b1"
+        },
+        "target_passed": true
+      },
+      "usage": {
+        "input": 3723,
+        "output": 496,
+        "cacheRead": 3008,
+        "cacheWrite": 0,
+        "totalTokens": 7227,
+        "estimated_cost_usd": 0.0008966899999999999,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "source_search",
+        "source_search",
+        "source_search",
+        "source_search",
+        "source_edit_batch"
+      ],
+      "elapsed_seconds": 28.952,
+      "raw": [
+        ".stratum/omp-persistent-edit-v7-holdout/on/turn-5/coding-runs/98456f874ac85773d389b41df790a40561411dfa0951bba46e5162c55f1377ff/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-persistent-edit-v7-holdout/on/turn-5/stdout.json"
+    }
+  ],
+  "validity": {
+    "status": "failed_quality_with_downstream_evaluator_contamination",
+    "genuine_product_failure_turn": 3,
+    "turn_3_product_status": "abstained",
+    "affected_turns": [
+      4,
+      5
+    ],
+    "reason": "The evaluator refused promotion of later verified target candidates because its cumulative grade included the earlier failed file. All runs and provider usage remain recorded, but full five-turn product quality and time comparison is invalid beyond turn 3.",
+    "claim": "v7 prefetch did not pass this holdout; v6 remains the current product."
+  }
+}

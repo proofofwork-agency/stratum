@@ -1,0 +1,444 @@
+{
+ "off": {
+  "input": 9618,
+  "output": 1189,
+  "cacheRead": 186240,
+  "cacheWrite": 0,
+  "totalTokens": 197047,
+  "uncached_in_plus_out": 10807,
+  "cost": 0.007624,
+  "calls": 34,
+  "peak_ctx": 8502,
+  "mean_ctx": 5760.5,
+  "total_mismatch": 0,
+  "extra_usage_fields": [
+   "reasoningTokens"
+  ],
+  "passed_rows": 10,
+  "sum_elapsed": 157.203,
+  "row_tokens": 197047,
+  "row_tools": 24,
+  "cumulative_last": true
+ },
+ "on": {
+  "input": 0,
+  "output": 0,
+  "cacheRead": 0,
+  "cacheWrite": 0,
+  "totalTokens": 0,
+  "uncached_in_plus_out": 0,
+  "cost": 0.0,
+  "calls": 0,
+  "peak_ctx": 0,
+  "mean_ctx": 0,
+  "total_mismatch": 0,
+  "extra_usage_fields": [],
+  "passed_rows": 10,
+  "sum_elapsed": 12.37,
+  "row_tokens": 0,
+  "row_tools": 0,
+  "cumulative_last": true
+ }
+}
+{
+ "off": [
+  {
+   "turn": 1,
+   "tokens": 10458,
+   "calls": 3,
+   "tools": [
+    "read",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 3610
+  },
+  {
+   "turn": 2,
+   "tokens": 11644,
+   "calls": 3,
+   "tools": [
+    "read",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 3976
+  },
+  {
+   "turn": 3,
+   "tokens": 12742,
+   "calls": 3,
+   "tools": [
+    "read",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 4355
+  },
+  {
+   "turn": 4,
+   "tokens": 14082,
+   "calls": 3,
+   "tools": [
+    "read",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 4833
+  },
+  {
+   "turn": 5,
+   "tokens": 15329,
+   "calls": 3,
+   "tools": [
+    "read",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 5214
+  },
+  {
+   "turn": 6,
+   "tokens": 23078,
+   "calls": 4,
+   "tools": [
+    "read",
+    "read",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 6029
+  },
+  {
+   "turn": 7,
+   "tokens": 19019,
+   "calls": 3,
+   "tools": [
+    "read",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 6465
+  },
+  {
+   "turn": 8,
+   "tokens": 20438,
+   "calls": 3,
+   "tools": [
+    "read",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 6949
+  },
+  {
+   "turn": 9,
+   "tokens": 21700,
+   "calls": 3,
+   "tools": [
+    "read",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 7333
+  },
+  {
+   "turn": 10,
+   "tokens": 48557,
+   "calls": 6,
+   "tools": [
+    "read",
+    "read",
+    "bash",
+    "read",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 8502
+  }
+ ],
+ "on": [
+  {
+   "turn": 1,
+   "tokens": 0,
+   "calls": 0,
+   "event_files": 0,
+   "status": "verified_candidate",
+   "rounds": 0,
+   "round_usage_tokens": 0,
+   "model_tokens_field": 0,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 0,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  },
+  {
+   "turn": 2,
+   "tokens": 0,
+   "calls": 0,
+   "event_files": 0,
+   "status": "verified_candidate",
+   "rounds": 0,
+   "round_usage_tokens": 0,
+   "model_tokens_field": 0,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 0,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  },
+  {
+   "turn": 3,
+   "tokens": 0,
+   "calls": 0,
+   "event_files": 0,
+   "status": "verified_candidate",
+   "rounds": 0,
+   "round_usage_tokens": 0,
+   "model_tokens_field": 0,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 0,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  },
+  {
+   "turn": 4,
+   "tokens": 0,
+   "calls": 0,
+   "event_files": 0,
+   "status": "verified_candidate",
+   "rounds": 0,
+   "round_usage_tokens": 0,
+   "model_tokens_field": 0,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 0,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  },
+  {
+   "turn": 5,
+   "tokens": 0,
+   "calls": 0,
+   "event_files": 0,
+   "status": "verified_candidate",
+   "rounds": 0,
+   "round_usage_tokens": 0,
+   "model_tokens_field": 0,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 0,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  },
+  {
+   "turn": 6,
+   "tokens": 0,
+   "calls": 0,
+   "event_files": 0,
+   "status": "verified_candidate",
+   "rounds": 0,
+   "round_usage_tokens": 0,
+   "model_tokens_field": 0,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 0,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  },
+  {
+   "turn": 7,
+   "tokens": 0,
+   "calls": 0,
+   "event_files": 0,
+   "status": "verified_candidate",
+   "rounds": 0,
+   "round_usage_tokens": 0,
+   "model_tokens_field": 0,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 0,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  },
+  {
+   "turn": 8,
+   "tokens": 0,
+   "calls": 0,
+   "event_files": 0,
+   "status": "verified_candidate",
+   "rounds": 0,
+   "round_usage_tokens": 0,
+   "model_tokens_field": 0,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 0,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  },
+  {
+   "turn": 9,
+   "tokens": 0,
+   "calls": 0,
+   "event_files": 0,
+   "status": "verified_candidate",
+   "rounds": 0,
+   "round_usage_tokens": 0,
+   "model_tokens_field": 0,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 0,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  },
+  {
+   "turn": 10,
+   "tokens": 0,
+   "calls": 0,
+   "event_files": 0,
+   "status": "verified_candidate",
+   "rounds": 0,
+   "round_usage_tokens": 0,
+   "model_tokens_field": 0,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 0,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  }
+ ]
+}
+totalTokens 197047 0 -100.0
+cost 0.007624 0.0 -100.0
+sum_elapsed 157.203 12.37 -92.13
+uncached_in_plus_out 10807 0 -100.0
+cacheRead 186240 0 -100.0
+peak_ctx 8502 0 -100.0
+mean_ctx 5760.5 0 -100.0
+calls 34 0 -100.0
+per-turn time diffs on-off: [-8.6, -4.1, -6.1, -4.5, -4.6, -82.0, -5.2, -4.9, -10.0, -14.8] sign p 0.001953125 wilcoxon (0.001953125, 0)
+per-turn token diffs on-off: [-10458, -11644, -12742, -14082, -15329, -23078, -19019, -20438, -21700, -48557] sign p 0.001953125 wilcoxon (0.001953125, 0)
+REGRADE final repo off /var/folders/86/ttb_ll0s2h7dvx62qjf758km0000gn/T/stratum-persistent-off-z9g0q7h4 10 / 10 {'tool-override.ts': True, 'uuid.ts': True, 'image.ts': True, 'index.ts': True, 'rpc-demo.ts': True, 'provider-retry.ts': True, 'extension-input.ts': True, 'mime.ts': True, 'input-transform-streaming.ts': True, 'interactive-shell.ts': True}
+REGRADE final repo on /var/folders/86/ttb_ll0s2h7dvx62qjf758km0000gn/T/stratum-persistent-on-muhryoeq 10 / 10 {'tool-override.ts': True, 'uuid.ts': True, 'image.ts': True, 'index.ts': True, 'rpc-demo.ts': True, 'provider-retry.ts': True, 'extension-input.ts': True, 'mime.ts': True, 'input-transform-streaming.ts': True, 'interactive-shell.ts': True}

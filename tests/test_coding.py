@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 import os
 import subprocess
+import shutil
 
 from stratum.coding import CodingRun, manifest, prepare_edits, safe_path, permissions
 from stratum.compiler import Compiler
@@ -117,7 +118,9 @@ print(json.dumps(out))
             "from pathlib import Path; Path('verify.py').write_text('pass'); print(json.dumps({'action':'abstain'}))",
         ]):
             result = self.runner.run(self.spec(code), self.root, f'protected-{i}')
-            self.assertEqual(result['status'], 'failed', result)
+            self.assertEqual(result['status'], 'failed' if i == 0 else 'abstained', result)
+            if i == 1:
+                self.assertEqual((Path(result['candidate']) / 'verify.py').read_text(), VERIFIER)
             self.assertEqual((self.root / 'verify.py').read_text(), VERIFIER)
 
     def test_modified_original_and_modified_candidate_cannot_be_promoted(self):
@@ -154,6 +157,15 @@ print(json.dumps(out))
         result = self.runner.run(self.spec(), self.root, 'already')
         self.assertEqual(result['status'], 'already_passes')
         self.assertEqual(result['rounds'], [])
+
+    def test_require_edit_checks_objective_when_smoke_already_passes(self):
+        (self.root / 'arithmetic.py').write_text('def add(a, b):\n    return a+b if b>=0 else a-b\n')
+        code = "print(json.dumps({'action':'edit','edits':[{'path':'arithmetic.py','version':p['state']['current_versions']['arithmetic.py'],'find':'return a+b if b>=0 else a-b','replace':'return a+b'}]}))"
+        result = self.runner.run(self.spec(code, require_edit=True), self.root, 'require-edit')
+        self.assertEqual(result['status'], 'verified_candidate', result)
+        self.assertTrue(result['receipts'][0]['passed'])
+        self.assertEqual(len(result['rounds']), 1)
+        self.assertIn('return a+b\n', (Path(result['candidate']) / 'arithmetic.py').read_text())
 
     def test_edit_preconditions_new_files_and_paths(self):
         current = digest((self.root / 'arithmetic.py').read_bytes())
@@ -257,7 +269,7 @@ print(json.dumps(out))
                 self.runner.promote('read-race')
         self.assertIn('return a - b', (self.root/'arithmetic.py').read_text())
 
-    def test_excluded_regular_files_are_not_copied_and_symlink_mutation_is_recorded(self):
+    def test_excluded_regular_files_and_adapter_cwd_cannot_mutate_candidate(self):
         (self.root/'.pytest_cache').write_text('not a directory')
         result = self.runner.run(self.spec(), self.root, 'excluded')
         self.assertEqual(result['status'], 'verified_candidate', result)
@@ -265,7 +277,7 @@ print(json.dumps(out))
         code = "from pathlib import Path; Path('arithmetic.py').unlink(); Path('arithmetic.py').symlink_to('verify.py'); print(json.dumps({'action':'abstain'}))"
         result = self.runner.run(self.spec(code), self.root, 'symlink')
         self.assertEqual(result['status'], 'failed')
-        self.assertTrue(result['patch_incomplete'])
+        self.assertFalse((Path(result['candidate']) / 'arithmetic.py').is_symlink())
         self.assertTrue(self.runner.run(self.spec(code), self.root, 'symlink')['historical_record'])
 
     def test_invalid_settings_and_visible_database_rejected(self):
@@ -279,19 +291,33 @@ print(json.dumps(out))
         finally:
             store.close()
 
+    @unittest.skipUnless(shutil.which('docker'), 'Docker unavailable')
     def test_cli_code_status_and_apply_end_to_end(self):
-        spec = self.base/'spec.json'
-        spec.write_text(dump(self.spec()))
-        argv = [sys.executable, '-m', 'stratum.cli', '--db', str(self.base/'cli.sqlite')]
-        result = subprocess.run([*argv,'code',str(spec),'--root',str(self.root),'--run','cli'],capture_output=True,text=True)
-        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
-        self.assertEqual(json.loads(result.stdout)['status'], 'verified_candidate')
-        result = subprocess.run([*argv,'status','cli'],capture_output=True,text=True)
-        self.assertEqual(json.loads(result.stdout)['freshness'], 'not_revalidated')
-        result = subprocess.run([*argv,'apply-candidate','cli'],capture_output=True,text=True)
-        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
-        self.assertEqual(json.loads(result.stdout)['status'], 'applied')
-        self.assertIn('return a + b', (self.root/'arithmetic.py').read_text())
+        shared = Path(__file__).resolve().parents[1] / '.stratum'
+        shared.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='stratum-cli-docker-', dir=shared) as temporary:
+            base = Path(temporary)
+            root = base / 'repo'
+            root.mkdir()
+            (root / 'arithmetic.py').write_text('def add(a, b):\n    return a - b\n')
+            (root / 'verify.py').write_text(VERIFIER)
+            spec = base/'spec.json'
+            spec.write_text(dump(self.spec(timeout=90)))
+            catalog = base/'catalog.json'
+            catalog.write_text(dump({'module': 'arithmetic', 'function': 'add',
+                                     'cases': [{'args': [3, 2], 'kwargs': {}, 'expected': 5},
+                                               {'args': [-1, 1], 'kwargs': {}, 'expected': 0}]}))
+            argv = [sys.executable, '-m', 'stratum.cli', '--db', str(base/'cli.sqlite')]
+            result = subprocess.run([*argv,'code',str(spec),'--root',str(root),'--run','cli',
+                                     '--catalog', str(catalog)],capture_output=True,text=True)
+            self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+            self.assertEqual(json.loads(result.stdout)['status'], 'verified_candidate')
+            result = subprocess.run([*argv,'status','cli'],capture_output=True,text=True)
+            self.assertEqual(json.loads(result.stdout)['freshness'], 'not_revalidated')
+            result = subprocess.run([*argv,'apply-candidate','cli'],capture_output=True,text=True)
+            self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+            self.assertEqual(json.loads(result.stdout)['status'], 'applied')
+            self.assertIn('return a + b', (root/'arithmetic.py').read_text())
 
     def test_total_input_budget_stops_before_inference(self):
         result = self.runner.run(self.spec(total_input_budget=1), self.root, 'total-cap')

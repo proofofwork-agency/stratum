@@ -1,0 +1,521 @@
+{
+  "rows": [
+    {
+      "task": "py-ranked-topk",
+      "arm": "off",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "changed": [
+        "api.py"
+      ],
+      "usage": {
+        "input": 6128,
+        "output": 243,
+        "cacheRead": 22656,
+        "cacheWrite": 0,
+        "totalTokens": 29027,
+        "estimated_cost_usd": 0.0017203799999999999
+      },
+      "provider_turns": 5,
+      "elapsed_seconds": 26.119,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-final-coding-validation/py-ranked-topk/off/events.jsonl",
+      "tool_calls": [
+        "bash",
+        "write",
+        "bash",
+        "bash"
+      ]
+    },
+    {
+      "task": "py-ranked-topk",
+      "arm": "on",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "status": "verified_candidate",
+      "usage": {
+        "input": 7214,
+        "output": 142,
+        "cacheRead": 6720,
+        "cacheWrite": 0,
+        "totalTokens": 14076,
+        "estimated_cost_usd": 0.0013547
+      },
+      "provider_turns": 2,
+      "elapsed_seconds": 9.79,
+      "exit_code": 0,
+      "raw": [
+        ".stratum/omp-glm-final-coding-validation/py-ranked-topk/on/coding-runs/bb604e1d3bbfd42d91b580396140d6f5046cde3404b1619bb63c8ec8596d94f7/omp-events-1-draft.jsonl",
+        ".stratum/omp-glm-final-coding-validation/py-ranked-topk/on/coding-runs/bb604e1d3bbfd42d91b580396140d6f5046cde3404b1619bb63c8ec8596d94f7/omp-events-1-review.jsonl"
+      ],
+      "state": ".stratum/omp-glm-final-coding-validation/py-ranked-topk/on/stdout.json",
+      "error": null
+    },
+    {
+      "task": "py-nested-redact",
+      "arm": "on",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "status": "verified_candidate",
+      "usage": {
+        "input": 559,
+        "output": 196,
+        "cacheRead": 13440,
+        "cacheWrite": 0,
+        "totalTokens": 14195,
+        "estimated_cost_usd": 0.0005850499999999999
+      },
+      "provider_turns": 2,
+      "elapsed_seconds": 16.26,
+      "exit_code": 0,
+      "raw": [
+        ".stratum/omp-glm-final-coding-validation/py-nested-redact/on/coding-runs/8678a91448354d86ffd419ba761f1db2623934d3c7afbc7dbab2309f24d42389/omp-events-1-draft.jsonl",
+        ".stratum/omp-glm-final-coding-validation/py-nested-redact/on/coding-runs/8678a91448354d86ffd419ba761f1db2623934d3c7afbc7dbab2309f24d42389/omp-events-1-review.jsonl"
+      ],
+      "state": ".stratum/omp-glm-final-coding-validation/py-nested-redact/on/stdout.json",
+      "error": null
+    },
+    {
+      "task": "py-nested-redact",
+      "arm": "off",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "changed": [
+        "api.py"
+      ],
+      "usage": {
+        "input": 1255,
+        "output": 697,
+        "cacheRead": 34880,
+        "cacheWrite": 0,
+        "totalTokens": 36832,
+        "estimated_cost_usd": 0.0015831499999999997
+      },
+      "provider_turns": 6,
+      "elapsed_seconds": 32.372,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-final-coding-validation/py-nested-redact/off/events.jsonl",
+      "tool_calls": [
+        "read",
+        "read",
+        "write",
+        "bash",
+        "bash",
+        "bash"
+      ]
+    },
+    {
+      "task": "py-run-lengths",
+      "arm": "off",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "changed": [
+        "api.py"
+      ],
+      "usage": {
+        "input": 741,
+        "output": 434,
+        "cacheRead": 28544,
+        "cacheWrite": 0,
+        "totalTokens": 29719,
+        "estimated_cost_usd": 0.00118447
+      },
+      "provider_turns": 5,
+      "elapsed_seconds": 26.958,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-final-coding-validation/py-run-lengths/off/events.jsonl",
+      "tool_calls": [
+        "bash",
+        "write",
+        "bash",
+        "bash"
+      ]
+    },
+    {
+      "task": "py-run-lengths",
+      "arm": "on",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "status": "verified_candidate",
+      "usage": {
+        "input": 7145,
+        "output": 90,
+        "cacheRead": 6720,
+        "cacheWrite": 0,
+        "totalTokens": 13955,
+        "estimated_cost_usd": 0.00131835
+      },
+      "provider_turns": 2,
+      "elapsed_seconds": 16.525,
+      "exit_code": 0,
+      "raw": [
+        ".stratum/omp-glm-final-coding-validation/py-run-lengths/on/coding-runs/063a7c34a1e484763875bfc5bc297cd2d158a29ec85ff9786f032f8317bcefb5/omp-events-1-draft.jsonl",
+        ".stratum/omp-glm-final-coding-validation/py-run-lengths/on/coding-runs/063a7c34a1e484763875bfc5bc297cd2d158a29ec85ff9786f032f8317bcefb5/omp-events-1-review.jsonl"
+      ],
+      "state": ".stratum/omp-glm-final-coding-validation/py-run-lengths/on/stdout.json",
+      "error": null
+    },
+    {
+      "task": "py-sliding-sums",
+      "arm": "on",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "status": "verified_candidate",
+      "usage": {
+        "input": 490,
+        "output": 150,
+        "cacheRead": 13440,
+        "cacheWrite": 0,
+        "totalTokens": 14080,
+        "estimated_cost_usd": 0.0005517
+      },
+      "provider_turns": 2,
+      "elapsed_seconds": 11.791,
+      "exit_code": 0,
+      "raw": [
+        ".stratum/omp-glm-final-coding-validation/py-sliding-sums/on/coding-runs/c0786a86e6fe1b1f341028c67a2f696a8ce5288472fccd4fe3fc4d75fec69992/omp-events-1-draft.jsonl",
+        ".stratum/omp-glm-final-coding-validation/py-sliding-sums/on/coding-runs/c0786a86e6fe1b1f341028c67a2f696a8ce5288472fccd4fe3fc4d75fec69992/omp-events-1-review.jsonl"
+      ],
+      "state": ".stratum/omp-glm-final-coding-validation/py-sliding-sums/on/stdout.json",
+      "error": null
+    },
+    {
+      "task": "py-sliding-sums",
+      "arm": "off",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "changed": [
+        "api.py"
+      ],
+      "usage": {
+        "input": 6161,
+        "output": 207,
+        "cacheRead": 22720,
+        "cacheWrite": 0,
+        "totalTokens": 29088,
+        "estimated_cost_usd": 0.0017092499999999998
+      },
+      "provider_turns": 5,
+      "elapsed_seconds": 22.644,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-final-coding-validation/py-sliding-sums/off/events.jsonl",
+      "tool_calls": [
+        "bash",
+        "edit",
+        "bash",
+        "bash"
+      ]
+    },
+    {
+      "task": "py-ipv4-number",
+      "arm": "off",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "changed": [
+        "api.py",
+        "parse.py"
+      ],
+      "usage": {
+        "input": 1332,
+        "output": 890,
+        "cacheRead": 41024,
+        "cacheWrite": 0,
+        "totalTokens": 43246,
+        "estimated_cost_usd": 0.0018755199999999999
+      },
+      "provider_turns": 7,
+      "elapsed_seconds": 47.654,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-final-coding-validation/py-ipv4-number/off/events.jsonl",
+      "tool_calls": [
+        "bash",
+        "bash",
+        "write",
+        "edit",
+        "bash",
+        "bash"
+      ]
+    },
+    {
+      "task": "py-ipv4-number",
+      "arm": "on",
+      "success": false,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "status": "failed",
+      "usage": {
+        "input": 8399,
+        "output": 1052,
+        "cacheRead": 20544,
+        "cacheWrite": 0,
+        "totalTokens": 29995,
+        "estimated_cost_usd": 0.00240217
+      },
+      "provider_turns": 4,
+      "elapsed_seconds": 47.987,
+      "exit_code": 1,
+      "raw": [
+        ".stratum/omp-glm-final-coding-validation/py-ipv4-number/on/coding-runs/9f1e686adcd2c8f8b3d7690dd49f0bcac10502f6c3623a71de832fbaf37838f7/omp-events-1-draft.jsonl",
+        ".stratum/omp-glm-final-coding-validation/py-ipv4-number/on/coding-runs/9f1e686adcd2c8f8b3d7690dd49f0bcac10502f6c3623a71de832fbaf37838f7/omp-events-1-review.jsonl",
+        ".stratum/omp-glm-final-coding-validation/py-ipv4-number/on/coding-runs/9f1e686adcd2c8f8b3d7690dd49f0bcac10502f6c3623a71de832fbaf37838f7/omp-events-2-draft.jsonl"
+      ],
+      "state": ".stratum/omp-glm-final-coding-validation/py-ipv4-number/on/stdout.json",
+      "error": "Coding model adapter failed; inspect candidate response log"
+    },
+    {
+      "task": "py-range-expression",
+      "arm": "on",
+      "success": false,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch\nTraceback (most recent call last):\n  File \"<string>\", line 8, in <module>\n    try: answers.append({'value': run(value)})\n                                  ~~~^^^^^^^\n  File \"/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-glm-final-coding-validation/py-range-expression/on/coding-runs/1965c5e65b8eb3f407e0d49baf4ac6edd6b9d1f08c8d1be6be8e05605ebadcb7/workspace/api.py\", line 2, in run\n    return [int(part) for part in text.split(\",\") if part]\n            ~~~^^^^^^\nValueError: invalid literal for int() with base 10: '  '\n"
+        },
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch\nTraceback (most recent call last):\n  File \"<string>\", line 8, in <module>\n    try: answers.append({'value': run(value)})\n                                  ~~~^^^^^^^\n  File \"/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-glm-final-coding-validation/py-range-expression/on/coding-runs/1965c5e65b8eb3f407e0d49baf4ac6edd6b9d1f08c8d1be6be8e05605ebadcb7/workspace/api.py\", line 2, in run\n    return [int(part) for part in text.split(\",\") if part]\n            ~~~^^^^^^\nValueError: invalid literal for int() with base 10: '0-0'\n"
+        },
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch\nTraceback (most recent call last):\n  File \"<string>\", line 8, in <module>\n    try: answers.append({'value': run(value)})\n                                  ~~~^^^^^^^\n  File \"/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-glm-final-coding-validation/py-range-expression/on/coding-runs/1965c5e65b8eb3f407e0d49baf4ac6edd6b9d1f08c8d1be6be8e05605ebadcb7/workspace/api.py\", line 2, in run\n    return [int(part) for part in text.split(\",\") if part]\n            ~~~^^^^^^\nValueError: invalid literal for int() with base 10: ' 1-3'\n"
+        }
+      ],
+      "status": "failed",
+      "usage": {
+        "input": 213,
+        "output": 231,
+        "cacheRead": 6720,
+        "cacheWrite": 0,
+        "totalTokens": 7164,
+        "estimated_cost_usd": 0.00034904999999999995
+      },
+      "provider_turns": 1,
+      "elapsed_seconds": 7.507,
+      "exit_code": 1,
+      "raw": [
+        ".stratum/omp-glm-final-coding-validation/py-range-expression/on/coding-runs/1965c5e65b8eb3f407e0d49baf4ac6edd6b9d1f08c8d1be6be8e05605ebadcb7/omp-events-1-draft.jsonl"
+      ],
+      "state": ".stratum/omp-glm-final-coding-validation/py-range-expression/on/stdout.json",
+      "error": "Coding model adapter failed; inspect candidate response log"
+    },
+    {
+      "task": "py-range-expression",
+      "arm": "off",
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "changed": [
+        "api.py"
+      ],
+      "usage": {
+        "input": 906,
+        "output": 411,
+        "cacheRead": 28800,
+        "cacheWrite": 0,
+        "totalTokens": 30117,
+        "estimated_cost_usd": 0.0012054
+      },
+      "provider_turns": 5,
+      "elapsed_seconds": 50.905,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-final-coding-validation/py-range-expression/off/events.jsonl",
+      "tool_calls": [
+        "read",
+        "bash",
+        "bash",
+        "write",
+        "bash"
+      ]
+    }
+  ],
+  "protocol": "docs/audits/2026-09-23-omp-glm-final-coding-validation-protocol.json"
+}

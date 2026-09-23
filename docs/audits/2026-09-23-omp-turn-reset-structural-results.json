@@ -1,0 +1,469 @@
+{
+  "schema": 1,
+  "protocol": "docs/audits/2026-09-23-omp-turn-reset-structural-protocol.json",
+  "rows": [
+    {
+      "turn": 1,
+      "task": "identifier-identifier-multi-edit-006",
+      "arm": "persistent",
+      "passed": true,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": true,
+      "usage": {
+        "input": 6122,
+        "output": 204,
+        "cacheRead": 7936,
+        "cacheWrite": 0,
+        "totalTokens": 14262,
+        "estimated_cost_usd": 0.00125838,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "bash",
+        "bash",
+        "bash"
+      ],
+      "elapsed_seconds": 16.728,
+      "raw": ".stratum/omp-turn-reset-structural/persistent/turn-01.json"
+    },
+    {
+      "turn": 1,
+      "task": "identifier-identifier-multi-edit-006",
+      "arm": "reset",
+      "passed": true,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": true,
+      "usage": {
+        "input": 3275,
+        "output": 197,
+        "cacheRead": 14848,
+        "cacheWrite": 0,
+        "totalTokens": 18320,
+        "estimated_cost_usd": 0.00103519,
+        "provider_turns": 5
+      },
+      "tool_calls": [
+        "bash",
+        "read",
+        "bash",
+        "edit"
+      ],
+      "elapsed_seconds": 14.131,
+      "raw": ".stratum/omp-turn-reset-structural/reset/turn-01.json"
+    },
+    {
+      "turn": 2,
+      "task": "structural-move-distant-block-006",
+      "arm": "reset",
+      "passed": true,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": true,
+      "usage": {
+        "input": 901,
+        "output": 281,
+        "cacheRead": 13376,
+        "cacheWrite": 0,
+        "totalTokens": 14558,
+        "estimated_cost_usd": 0.00067693,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "bash",
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 26.207,
+      "raw": ".stratum/omp-turn-reset-structural/reset/turn-02.json"
+    },
+    {
+      "turn": 2,
+      "task": "structural-move-distant-block-006",
+      "arm": "persistent",
+      "passed": true,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": true,
+      "usage": {
+        "input": 786,
+        "output": 227,
+        "cacheRead": 11904,
+        "cacheWrite": 0,
+        "totalTokens": 12917,
+        "estimated_cost_usd": 0.0005885199999999999,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 11.977,
+      "raw": ".stratum/omp-turn-reset-structural/persistent/turn-02.json"
+    },
+    {
+      "turn": 3,
+      "task": "structural-remove-case-label-002",
+      "arm": "persistent",
+      "passed": false,
+      "model_valid": true,
+      "grade": {
+        "passed": false,
+        "target_exact": false,
+        "others_unchanged": true
+      },
+      "cumulative_passed": false,
+      "usage": {
+        "input": 631,
+        "output": 104,
+        "cacheRead": 13952,
+        "cacheWrite": 0,
+        "totalTokens": 14687,
+        "estimated_cost_usd": 0.0005652099999999999,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 6.855,
+      "raw": ".stratum/omp-turn-reset-structural/persistent/turn-03.json"
+    },
+    {
+      "turn": 3,
+      "task": "structural-remove-case-label-002",
+      "arm": "reset",
+      "passed": false,
+      "model_valid": true,
+      "grade": {
+        "passed": false,
+        "target_exact": false,
+        "others_unchanged": true
+      },
+      "cumulative_passed": false,
+      "usage": {
+        "input": 640,
+        "output": 146,
+        "cacheRead": 13248,
+        "cacheWrite": 0,
+        "totalTokens": 14034,
+        "estimated_cost_usd": 0.00056644,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "bash",
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 7.985,
+      "raw": ".stratum/omp-turn-reset-structural/reset/turn-03.json"
+    },
+    {
+      "turn": 4,
+      "task": "structural-swap-adjacent-lines-002",
+      "arm": "reset",
+      "passed": true,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": false,
+      "usage": {
+        "input": 998,
+        "output": 135,
+        "cacheRead": 10240,
+        "cacheWrite": 0,
+        "totalTokens": 11373,
+        "estimated_cost_usd": 0.0005244,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 18.279,
+      "raw": ".stratum/omp-turn-reset-structural/reset/turn-04.json"
+    },
+    {
+      "turn": 4,
+      "task": "structural-swap-adjacent-lines-002",
+      "arm": "persistent",
+      "passed": true,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": false,
+      "usage": {
+        "input": 704,
+        "output": 151,
+        "cacheRead": 15424,
+        "cacheWrite": 0,
+        "totalTokens": 16279,
+        "estimated_cost_usd": 0.00064382,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 7.487,
+      "raw": ".stratum/omp-turn-reset-structural/persistent/turn-04.json"
+    },
+    {
+      "turn": 5,
+      "task": "structural-swap-if-else-002",
+      "arm": "persistent",
+      "passed": true,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": false,
+      "usage": {
+        "input": 760,
+        "output": 176,
+        "cacheRead": 17280,
+        "cacheWrite": 0,
+        "totalTokens": 18216,
+        "estimated_cost_usd": 0.0007204,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 6.38,
+      "raw": ".stratum/omp-turn-reset-structural/persistent/turn-05.json"
+    },
+    {
+      "turn": 5,
+      "task": "structural-swap-if-else-002",
+      "arm": "reset",
+      "passed": true,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": false,
+      "usage": {
+        "input": 677,
+        "output": 185,
+        "cacheRead": 9856,
+        "cacheWrite": 0,
+        "totalTokens": 10718,
+        "estimated_cost_usd": 0.00048973,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "bash",
+        "edit"
+      ],
+      "elapsed_seconds": 7.787,
+      "raw": ".stratum/omp-turn-reset-structural/reset/turn-05.json"
+    },
+    {
+      "turn": 6,
+      "task": "structural-swap-sibling-blocks-002",
+      "arm": "reset",
+      "passed": true,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": false,
+      "usage": {
+        "input": 5922,
+        "output": 2538,
+        "cacheRead": 45440,
+        "cacheWrite": 0,
+        "totalTokens": 53900,
+        "estimated_cost_usd": 0.0035204999999999998,
+        "provider_turns": 9
+      },
+      "tool_calls": [
+        "bash",
+        "read",
+        "bash",
+        "bash",
+        "bash",
+        "read",
+        "read",
+        "bash"
+      ],
+      "elapsed_seconds": 92.671,
+      "raw": ".stratum/omp-turn-reset-structural/reset/turn-06.json"
+    },
+    {
+      "turn": 6,
+      "task": "structural-swap-sibling-blocks-002",
+      "arm": "persistent",
+      "passed": true,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": false,
+      "usage": {
+        "input": 1423,
+        "output": 585,
+        "cacheRead": 19648,
+        "cacheWrite": 0,
+        "totalTokens": 21656,
+        "estimated_cost_usd": 0.00109539,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 11.012,
+      "raw": ".stratum/omp-turn-reset-structural/persistent/turn-06.json"
+    },
+    {
+      "turn": 7,
+      "task": "structural-wrap-redundant-if-002",
+      "arm": "persistent",
+      "passed": true,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": false,
+      "usage": {
+        "input": 2793,
+        "output": 1273,
+        "cacheRead": 24704,
+        "cacheWrite": 0,
+        "totalTokens": 28770,
+        "estimated_cost_usd": 0.00179657,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 21.114,
+      "raw": ".stratum/omp-turn-reset-structural/persistent/turn-07.json"
+    },
+    {
+      "turn": 7,
+      "task": "structural-wrap-redundant-if-002",
+      "arm": "reset",
+      "passed": true,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": false,
+      "usage": {
+        "input": 3591,
+        "output": 1429,
+        "cacheRead": 28992,
+        "cacheWrite": 0,
+        "totalTokens": 34012,
+        "estimated_cost_usd": 0.00212291,
+        "provider_turns": 6
+      },
+      "tool_calls": [
+        "read",
+        "edit",
+        "bash",
+        "bash",
+        "read"
+      ],
+      "elapsed_seconds": 30.79,
+      "raw": ".stratum/omp-turn-reset-structural/reset/turn-07.json"
+    },
+    {
+      "turn": 8,
+      "task": "structural-swap-sibling-blocks-014",
+      "arm": "reset",
+      "passed": true,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": false,
+      "usage": {
+        "input": 1208,
+        "output": 391,
+        "cacheRead": 14080,
+        "cacheWrite": 0,
+        "totalTokens": 15679,
+        "estimated_cost_usd": 0.0007991,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "read",
+        "bash",
+        "edit"
+      ],
+      "elapsed_seconds": 14.192,
+      "raw": ".stratum/omp-turn-reset-structural/reset/turn-08.json"
+    },
+    {
+      "turn": 8,
+      "task": "structural-swap-sibling-blocks-014",
+      "arm": "persistent",
+      "passed": true,
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": false,
+      "usage": {
+        "input": 1079,
+        "output": 361,
+        "cacheRead": 31424,
+        "cacheWrite": 0,
+        "totalTokens": 32864,
+        "estimated_cost_usd": 0.00128507,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 10.892,
+      "raw": ".stratum/omp-turn-reset-structural/persistent/turn-08.json"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "kind": "omp_external_cross_language_duplicate_repair",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "wheel_sha256": "ba8120fb738b790427651056eeef3f608b7aa9655e2de661e846c637c0232498",
+  "product_script_sha256": "bcb2d93602f13bc426c7fbbb6ed4eb750cb250df576bf89539a71da2b56917a9",
+  "helper_sha256": "dd3190b82bd36cc34bcd2bdb51b092645d3704efee1e9f912a07cfdf0603e318",
+  "parser_sha256": "00c7bc88714a579bd2bd7a45db1936f8470aab8164de474541a7b42a431c74ac",
+  "pair_runner_sha256": "f00d7277fdc771053f320e573742b5ca9f4c2cabebd4d8c35a8f4cded044bc66",
+  "holdout_runner_sha256": "6f0445d1424048283e1af34ef562703679c7aec491fc64548c56cc8843ac9e49",
+  "order": [
+    [
+      "registry-go-duplicate",
+      "off"
+    ],
+    [
+      "registry-go-duplicate",
+      "on"
+    ],
+    [
+      "builder-go-duplicate",
+      "on"
+    ],
+    [
+      "builder-go-duplicate",
+      "off"
+    ],
+    [
+      "socket-ts-duplicate",
+      "off"
+    ],
+    [
+      "socket-ts-duplicate",
+      "on"
+    ]
+  ],
+  "task_manifest": [
+    {
+      "id": "registry-go-duplicate",
+      "source": "registry.go",
+      "source_sha256": "f4c6821e4d4d38a67485b0916be37ce935e1b1e8ee820cb3336139b0913a77d5",
+      "input_sha256": "4ea88c880027035c911681a57ec65d16820ba37eef2bd5834c2a83242786fc9a",
+      "prompt_sha256": "bfdd4820590f4fe930744fdb2d5861418c071132b974e99b5e84d097dde1d6e3"
+    },
+    {
+      "id": "builder-go-duplicate",
+      "source": "builder.go",
+      "source_sha256": "73de2469a8c1f93f5d109fa3eb3232570a1ca686f6f0440993eafeea76cd4351",
+      "input_sha256": "1918241c69b370c43029422cec2f5150a416a85110a68976e4a3905e081de356",
+      "prompt_sha256": "8944d2915e24ba0516a29e5c4c61ecfcc9a16d3fb876605d53445a6474256e58"
+    },
+    {
+      "id": "socket-ts-duplicate",
+      "source": "socket.ts",
+      "source_sha256": "6a5cd01a6d875db95449e34d8488ed5a4523f0ab77fc4cf87cd0bb46fd478f45",
+      "input_sha256": "96f63cae8bc2794341b77b44ad5a99472ede099a8fb79121ecfa7e8c8348e968",
+      "prompt_sha256": "e064240346e7b48406bda882dc908b031bb0adb50213c8f8927db3e208d31a74"
+    }
+  ],
+  "off": "Full OMP 18.2.9 read/bash/edit/write",
+  "on": "Installed routed v11b wheel, guarded source_remove_duplicate, parent Docker exact-file oracle",
+  "grading": "Exact original external source bytes and no extra candidate files; all attempts counted.",
+  "scope": "Three new injected duplicate-block repairs in external Go and TypeScript sources; focused operation holdout, not global workload."
+}

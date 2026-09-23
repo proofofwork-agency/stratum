@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "historical_session_integration_replay",
+  "commit": "6d3857fda56f7283044d5fb1dc5eb594fe0937a4",
+  "tests": [
+    "packages/coding-agent/test/session/session-status.test.ts",
+    "packages/coding-agent/test/session/recent-sessions-title-index.test.ts"
+  ],
+  "historical_after_commit_baseline": {"passed": 10, "failed": 0, "seconds": 0.206},
+  "omp_candidate": {"passed": 10, "failed": 0, "seconds": 0.205},
+  "stratum_v13e_candidate": {"passed": 10, "failed": 0, "seconds": 0.199},
+  "method": "Archive the historical after-commit repository, overlay each generated session-listing.ts candidate separately, run the original commit's session-status tests plus the adjacent title-index tests, then restore the original file.",
+  "limits": "These ten tests cover the historical regression and adjacent listing behavior, not all possible session-listing behavior. Both candidates remain byte-different from the original commit.",
+  "raw_logs": ".stratum/omp-session-integration/{baseline,omp,stratum}.log"
+}

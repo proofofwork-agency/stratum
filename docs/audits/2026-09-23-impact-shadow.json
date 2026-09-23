@@ -1,0 +1,16 @@
+{
+  "schema": "stratum.impact-shadow-audit/1",
+  "plan_sha256": "f30319e684e3059ec394823553a5051621c805c8628e9c85157fb2080772e448",
+  "changed_file": "stratum/oracle/fix.py",
+  "changed_sha256": "81ea41d9171286ea924b9f44b132245c72c2a63b0c9c1f90cf47b5e458953956",
+  "planned_tests": 184,
+  "priority_tests": 8,
+  "priority_passed": true,
+  "full_tests_run": 184,
+  "full_passed": true,
+  "passed": true,
+  "first_failure": null,
+  "elapsed_seconds": 25.129124,
+  "command": "stratum-impact --repo . --changed stratum/oracle/fix.py --output PLAN; stratum-impact-verify --repo . --plan PLAN --output RECEIPT --timeout 180",
+  "boundary": "Trusted repository only. The priority phase copies repository files, but external services, shared temporary paths and host processes are not isolated. The full suite runs on the original checkout; no OS sandbox is provided."
+}

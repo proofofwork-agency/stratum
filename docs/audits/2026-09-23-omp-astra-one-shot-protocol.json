@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "single_authorized_native_omp_plugin_test",
+  "authorized_model_default": "openai-codex/gpt-6-astra:high",
+  "sessions": 1,
+  "built_in_tools": "disabled",
+  "plugin": "integrations/omp.ts",
+  "task": "In stratum/oracle/fix.py, find the Docker run flags in _preflight that disable image pulling, networking, and writes to the container root filesystem. Use stratum_research. Reply with only the three flags.",
+  "expected": [
+    "--pull=never",
+    "--network=none",
+    "--read-only"
+  ],
+  "rule": "One OMP invocation only; retain errors and reported usage; no retry."
+}

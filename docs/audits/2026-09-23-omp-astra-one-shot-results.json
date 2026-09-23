@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "single_authorized_native_omp_plugin_test",
+  "protocol": "docs/audits/2026-09-23-omp-astra-one-shot-protocol.json",
+  "raw": ".stratum/omp-astra-one-shot.jsonl",
+  "provider_messages": [
+    {
+      "provider": "openai-codex",
+      "model": "gpt-6-astra",
+      "stop_reason": "toolUse",
+      "error": null
+    },
+    {
+      "provider": "openai-codex",
+      "model": "gpt-6-astra",
+      "stop_reason": "toolUse",
+      "error": null
+    },
+    {
+      "provider": "openai-codex",
+      "model": "gpt-6-astra",
+      "stop_reason": "stop",
+      "error": null
+    }
+  ],
+  "tools": [
+    "stratum_research",
+    "stratum_research"
+  ],
+  "answer": "--pull=never\n--network=none\n--read-only",
+  "correct": true,
+  "plugin_used": true,
+  "usage": {
+    "input": 7656,
+    "output": 152,
+    "cacheRead": 13952,
+    "cacheWrite": 0,
+    "totalTokens": 21760,
+    "reported_cost_usd": 0.098112
+  },
+  "provider_calls": 3,
+  "sessions": 1,
+  "plugin_tool_succeeded": false,
+  "plugin_tool_errors": [
+    "signal?.addEventListener is not a function. (In 'signal?.addEventListener(\"abort\", abort, { once: !0 })', 'signal?.addEventListener' is undefined)",
+    "signal?.addEventListener is not a function. (In 'signal?.addEventListener(\"abort\", abort, { once: !0 })', 'signal?.addEventListener' is undefined)"
+  ],
+  "correct_from_successful_plugin_evidence": false
+}

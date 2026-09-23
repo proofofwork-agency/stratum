@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "kind": "distinct_authored_python_coding_holdout_require_edit",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "omp_version": "18.2.9",
+  "task_file_sha256": "4a8e0b1274855799d7821f748d1c762fce39d5b186acecaf9aa776ec36cf8778",
+  "adapter_sha256": "7e84ee5befddb360b416702b8c4f5e604e63df0ead93e33e77564d73d3c69e96",
+  "coding_sha256": "ec2f52947c109db9eaaf4d5ffed1e8771cccb5bf83111e9b042de6896477dd67",
+  "grader_sha256": "3852e10b984966c436f4c6d477f4a63a2771048f520a8c6702a83021b933f1a3",
+  "tasks": [
+    {
+      "id": "py-ranked-topk",
+      "objective": "Given {\"rows\": records with unique string id and numeric score, \"k\": nonnegative integer}, return the first k records sorted by descending score then ascending id. Return new lists and do not mutate input records or their order.",
+      "files": {
+        "api.py": "def run(x):\n    rows = x[\"rows\"]\n    rows.sort(key=lambda r: r[\"score\"])\n    return rows[:x[\"k\"]]\n"
+      },
+      "writable": [
+        "api.py"
+      ],
+      "smoke": [
+        {
+          "input": {
+            "rows": [
+              {
+                "id": "b",
+                "score": 2
+              },
+              {
+                "id": "a",
+                "score": 2
+              },
+              {
+                "id": "c",
+                "score": 3
+              }
+            ],
+            "k": 2
+          },
+          "expected": [
+            {
+              "id": "c",
+              "score": 3
+            },
+            {
+              "id": "a",
+              "score": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-nested-redact",
+      "objective": "Deep-copy a JSON-like dict/list tree. For any dictionary key whose spelling casefolds to password, secret, or token, replace its entire value with \"***\". Recurse into all other values. Preserve list order and ordinary scalar values; do not mutate input.",
+      "files": {
+        "api.py": "def run(value):\n    if isinstance(value, dict):\n        return {k: (\"***\" if k == \"password\" else v) for k, v in value.items()}\n    return value\n"
+      },
+      "writable": [
+        "api.py"
+      ],
+      "smoke": [
+        {
+          "input": {
+            "password": "p",
+            "user": "u"
+          },
+          "expected": {
+            "password": "***",
+            "user": "u"
+          }
+        }
+      ]
+    },
+    {
+      "id": "py-run-lengths",
+      "objective": "Run-length encode a string as a list of [character,count] pairs for consecutive equal Unicode characters. Preserve case and order. Empty input returns []; never merge separated runs of the same character.",
+      "files": {
+        "api.py": "def run(text):\n    return [[ch, text.count(ch)] for ch in sorted(set(text))]\n"
+      },
+      "writable": [
+        "api.py"
+      ],
+      "smoke": [
+        {
+          "input": "aaabb",
+          "expected": [
+            [
+              "a",
+              3
+            ],
+            [
+              "b",
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-sliding-sums",
+      "objective": "Given {\"values\": integers, \"width\": positive integer}, return sums of every contiguous window of exactly width values, left to right. If width exceeds the array length return []. Do not mutate values.",
+      "files": {
+        "api.py": "def run(x):\n    xs, width = x[\"values\"], x[\"width\"]\n    return [sum(xs[i:i+width]) for i in range(len(xs)-width)]\n"
+      },
+      "writable": [
+        "api.py"
+      ],
+      "smoke": [
+        {
+          "input": {
+            "values": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "width": 2
+          },
+          "expected": [
+            3,
+            5,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-ipv4-number",
+      "objective": "Convert a dotted IPv4 string to its unsigned 32-bit integer. Require exactly four decimal components, each 0..255, with no sign and no leading zero unless the component is 0. Return null for invalid input. Leading/trailing whitespace is invalid.",
+      "files": {
+        "parse.py": "def octets(text):\n    return [int(part) for part in text.split(\".\")]\n",
+        "api.py": "from parse import octets\ndef run(text):\n    return sum(part << (8 * i) for i, part in enumerate(octets(text)))\n"
+      },
+      "writable": [
+        "api.py",
+        "parse.py"
+      ],
+      "smoke": [
+        {
+          "input": "1.2.3.4",
+          "expected": 16909060
+        }
+      ]
+    },
+    {
+      "id": "py-range-expression",
+      "objective": "Parse a comma-separated range expression of nonnegative integers. Each trimmed item is either N or A-B with A<=B; expand inclusive endpoints, deduplicate, and return sorted integers. An empty or whitespace-only expression returns []. Inputs follow this grammar.",
+      "files": {
+        "api.py": "def run(text):\n    return [int(part) for part in text.split(\",\") if part]\n"
+      },
+      "writable": [
+        "api.py"
+      ],
+      "smoke": [
+        {
+          "input": "3-5, 1, 4",
+          "expected": [
+            1,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  ],
+  "order": [
+    [
+      "py-ranked-topk",
+      "off"
+    ],
+    [
+      "py-ranked-topk",
+      "on"
+    ],
+    [
+      "py-nested-redact",
+      "on"
+    ],
+    [
+      "py-nested-redact",
+      "off"
+    ],
+    [
+      "py-run-lengths",
+      "off"
+    ],
+    [
+      "py-run-lengths",
+      "on"
+    ],
+    [
+      "py-sliding-sums",
+      "on"
+    ],
+    [
+      "py-sliding-sums",
+      "off"
+    ],
+    [
+      "py-ipv4-number",
+      "off"
+    ],
+    [
+      "py-ipv4-number",
+      "on"
+    ],
+    [
+      "py-range-expression",
+      "on"
+    ],
+    [
+      "py-range-expression",
+      "off"
+    ]
+  ],
+  "system_prompt_off": "Edit only task/ source files to satisfy the objective. You may run python task/smoke.py. Do not edit smoke.py. Keep run(x) and final answer short.",
+  "on": "stratum code + OMP direct adapter --review and require_edit; max two model rounds; parent Docker smoke oracle",
+  "off": "OMP read,bash,edit,write with visible same smoke.py; up to 3m",
+  "grading": "After each run, parent applies hidden cases and exact unchanged-file gate",
+  "primary": "All-attempt total tokens at unchanged verified hidden success; sum elapsed and model turns also reported.",
+  "cache": "Provider cache uncontrolled; report cached tokens separately.",
+  "scope": "Six new authored Python JSON-callable functions. Not external repository work."
+}

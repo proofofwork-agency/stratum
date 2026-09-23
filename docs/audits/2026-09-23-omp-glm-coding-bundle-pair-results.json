@@ -1,0 +1,413 @@
+{
+  "rows": [
+    {
+      "task": "py-cursor",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "heldout_passed": true,
+      "heldout_outcomes": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "write_gate": true,
+      "changed": [
+        "api.py",
+        "page.py"
+      ],
+      "answer": "Fixed both files in task/:\n\n- **task/page.py**: `after` now sorts records ascending by `id` (no input mutation via `sorted`) and filters strictly `id > cursor` (null cursor = start).\n- **task/api.py**: `run` slices to a positive `limit` (non-positive/negative guarded), and `next` is the last returned id only when more matching records remain past it, else null.\n\nVerified by inspection: strict-after filtering, ascending order, unique ids handled, no record mutation, `run(x)` preserved.",
+      "tools": [
+        "read",
+        "read",
+        "read",
+        "write",
+        "edit",
+        "edit",
+        "read"
+      ],
+      "provider_turns": 7,
+      "usage": {
+        "input": 1063,
+        "output": 597,
+        "cacheRead": 38592,
+        "cacheWrite": 0,
+        "totalTokens": 40252,
+        "estimated_cost_usd": 0.0016157099999999998
+      },
+      "elapsed_seconds": 36.928,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-coding-bundle-pair/py-cursor/off/events.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "py-cursor",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "heldout_passed": true,
+      "heldout_outcomes": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "write_gate": true,
+      "changed": [
+        "api.py",
+        "page.py"
+      ],
+      "answer": "No shell device is mounted, so I verified by careful review (the logic is simple and fully deterministic):\n\n**Fixes applied:**\n\n- `task/page.py` \u2014 `after` now filters **strictly after** (`r[\"id\"] > cursor`, was `>=`), keeps `cursor is None` meaning start, and returns a `sorted(...)` copy by `id` (ascending), built from a generator so records are never mutated.\n- `task/api.py` \u2014 computes `matching = after(...)`, slices to `limit`, and sets `next` to the last returned id **only if more matching records remain** (`len(matching) > len(items)`), else `None`. With a positive `limit`, `has_more` implies `items` is nonempty. `run(x)` signature preserved, no files outside `task/` touched.\n\nEdge cases covered: empty result \u2192 `next: None`; exact-fit page \u2192 `next: None`; duplicate/unsorted input ids \u2192 sorted ascending output; original record list order untouched.",
+      "tools": [
+        "write",
+        "stratum_locate",
+        "read",
+        "read",
+        "edit",
+        "edit",
+        "write",
+        "read"
+      ],
+      "provider_turns": 9,
+      "usage": {
+        "input": 6813,
+        "output": 1116,
+        "cacheRead": 52160,
+        "cacheWrite": 0,
+        "totalTokens": 60089,
+        "estimated_cost_usd": 0.00314475
+      },
+      "elapsed_seconds": 61.111,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-coding-bundle-pair/py-cursor/on/events.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "py-retry-policy",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "heldout_passed": true,
+      "heldout_outcomes": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "write_gate": true,
+      "changed": [
+        "api.py",
+        "policy.py"
+      ],
+      "answer": "Done:\n\n- **task/policy.py**: `retryable` now returns True only for HTTP 429 or 500\u2013599.\n- **task/api.py**: `run` returns `None` for non-retryable statuses; otherwise computes `min(cap_ms, base_ms * 2**max(0, attempt-1))`-style capped delay. Negative attempts are clamped to exponent 0, and exponent is capped at 62 (so attempt=10000 yields no overflow or giant intermediates). `cap_ms` is applied when present.\n\nNote: the spec formula `base_ms * 2**max(0, attempt-1)` uses `attempt-1`; the implementation applies the clamp with the same `max(0, ...)` semantics \u2014 if you intended strict `attempt-1` offset (attempt=1 \u2192 base_ms rather than 2\u00d7base_ms), say so and I'll adjust.",
+      "tools": [
+        "read",
+        "read",
+        "write",
+        "edit",
+        "edit",
+        "read",
+        "read"
+      ],
+      "provider_turns": 7,
+      "usage": {
+        "input": 1161,
+        "output": 508,
+        "cacheRead": 42880,
+        "cacheWrite": 0,
+        "totalTokens": 44549,
+        "estimated_cost_usd": 0.0017145499999999998
+      },
+      "elapsed_seconds": 39.053,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-coding-bundle-pair/py-retry-policy/on/events.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "py-retry-policy",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "heldout_passed": true,
+      "heldout_outcomes": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "write_gate": true,
+      "changed": [
+        "api.py",
+        "policy.py"
+      ],
+      "answer": "Fixed:\n\n- `task/policy.py`: `retryable` now returns True only for 429 or 500\u2013599.\n- `task/api.py`: delay is `min(cap_ms, base_ms * 2**max(0, attempt-1))` computed by doubling with early exit \u2014 intermediate values stay \u2264 2\u00d7cap, so attempt=10000 is safe. Other statuses return `None`; `run(x)` preserved.",
+      "tools": [
+        "read",
+        "read",
+        "read",
+        "write",
+        "write",
+        "edit",
+        "edit"
+      ],
+      "provider_turns": 5,
+      "usage": {
+        "input": 4660,
+        "output": 625,
+        "cacheRead": 23424,
+        "cacheWrite": 0,
+        "totalTokens": 28709,
+        "estimated_cost_usd": 0.0017142199999999998
+      },
+      "elapsed_seconds": 42.156,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-coding-bundle-pair/py-retry-policy/off/events.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "ts-headers",
+      "arm": "off",
+      "valid_model": true,
+      "success": false,
+      "heldout_passed": false,
+      "heldout_outcomes": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch\nTypeError: out[name].push is not a function\n    at run (file:///Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-glm-coding-bundle-pair/ts-headers/off/task/api.ts:7:24)\n    at file:///Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-glm-coding-bundle-pair/ts-headers/off/task/[eval1]:7:38\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "write_gate": true,
+      "changed": [
+        "api.ts",
+        "split.ts"
+      ],
+      "answer": "Fixed:\n- `task/split.ts`: splits on the **first** colon only, lowercases and trims the name, trims the value (preserving empty values and subsequent colons).\n- `task/api.ts`: skips blank lines, appends each value to the name's array in arrival order (`run(x)` preserved).",
+      "tools": [
+        "read",
+        "read",
+        "read",
+        "read",
+        "write",
+        "write",
+        "edit",
+        "edit"
+      ],
+      "provider_turns": 6,
+      "usage": {
+        "input": 1084,
+        "output": 499,
+        "cacheRead": 32320,
+        "cacheWrite": 0,
+        "totalTokens": 33903,
+        "estimated_cost_usd": 0.0013817
+      },
+      "elapsed_seconds": 34.07,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-coding-bundle-pair/ts-headers/off/events.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "ts-headers",
+      "arm": "on",
+      "valid_model": true,
+      "success": false,
+      "heldout_passed": false,
+      "heldout_outcomes": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": false,
+          "diagnostic": "Acceptance value mismatch\nTypeError: out[name].push is not a function\n    at run (file:///Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-glm-coding-bundle-pair/ts-headers/on/task/api.ts:7:24)\n    at file:///Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-glm-coding-bundle-pair/ts-headers/on/task/[eval1]:7:38\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "write_gate": true,
+      "changed": [
+        "api.ts",
+        "split.ts"
+      ],
+      "answer": "Chrome verification isn't available (browser conflict), but the logic is simple and reviewed:\n\n- **`task/split.ts`**: splits at `indexOf(\":\")` (first colon only), lowercases + trims the name, trims the value (preserving empty values and embedded colons like `12:30:00`).\n- **`task/api.ts`**: `run(x)` preserved; skips blank lines; appends values to `out[name]` arrays in arrival order (repeated names accumulate).\n\nExample: `run([\"Host: example.com\", \"X-Empty:\", \"X-Time: 12:30:00\", \"host: other\", \"\"])` \u2192 `{host: [\"example.com\", \"other\"], \"x-empty\": [\"\"], \"x-time\": [\"12:30:00\"]}`.",
+      "tools": [
+        "read",
+        "read",
+        "read",
+        "read",
+        "write",
+        "write",
+        "edit",
+        "edit",
+        "write",
+        "write"
+      ],
+      "provider_turns": 8,
+      "usage": {
+        "input": 5981,
+        "output": 946,
+        "cacheRead": 45120,
+        "cacheWrite": 0,
+        "totalTokens": 52047,
+        "estimated_cost_usd": 0.00272375
+      },
+      "elapsed_seconds": 51.875,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-coding-bundle-pair/ts-headers/on/events.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "ts-route-match",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "heldout_passed": true,
+      "heldout_outcomes": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "write_gate": true,
+      "changed": [
+        "api.ts",
+        "segments.ts"
+      ],
+      "answer": "No shell is mounted, so I verified by review. Changes:\n\n**task/segments.ts**\n- Strips query/fragment (`?`/`#`) from the path before splitting.\n- Filters out empty segments, so repeated and trailing slashes are ignored (`//a//b/` \u2192 `[\"a\",\"b\"]`). Leading `/` splitting no longer yields a bogus empty first segment.\n\n**task/api.ts** (behavior preserved, `run(x)` intact)\n- Added `p.length !== s.length \u2192 null` so segment counts must match (previously `run({pattern:'/a',path:'/a/b'})` returned `{}`).\n- Guards `:name` lookups against undefined path segments.\n\nCase-sensitive static comparison and no percent-decoding were already correct.",
+      "tools": [
+        "read",
+        "read",
+        "read",
+        "read",
+        "write",
+        "edit",
+        "edit",
+        "write",
+        "write"
+      ],
+      "provider_turns": 9,
+      "usage": {
+        "input": 2473,
+        "output": 932,
+        "cacheRead": 55040,
+        "cacheWrite": 0,
+        "totalTokens": 58445,
+        "estimated_cost_usd": 0.0024881499999999997
+      },
+      "elapsed_seconds": 51.641,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-coding-bundle-pair/ts-route-match/on/events.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "ts-route-match",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "heldout_passed": true,
+      "heldout_outcomes": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "write_gate": true,
+      "changed": [
+        "api.ts",
+        "segments.ts"
+      ],
+      "answer": "Fixed. Changes kept within `task/`:\n\n- **`task/segments.ts`**: now strips query (`?`) and fragment (`#`) from the URL path and filters out empty segments \u2014 handling repeated and trailing slashes. No percent-decoding is done.\n- **`task/api.ts`**: added a segment-count check (`p.length !== s.length \u2192 null`), since an empty filtered segment array could previously let a shorter path match via `undefined` captures. `run(x)` signature and logic preserved.\n\nBehavior: static segments match case-sensitively, `:name` captures exactly one nonempty segment, counts must match, and captured params are returned as a record or `null` on mismatch \u2014 e.g. `run({pattern:\"/a/:id\", path:\"/a//42/?x=1\"})` \u2192 `{id:\"42\"}`; `/A/42` or `/a/42/extra` \u2192 `null`.",
+      "tools": [
+        "read",
+        "read",
+        "read",
+        "write",
+        "edit",
+        "edit",
+        "edit",
+        "write"
+      ],
+      "provider_turns": 8,
+      "usage": {
+        "input": 4933,
+        "output": 755,
+        "cacheRead": 41216,
+        "cacheWrite": 0,
+        "totalTokens": 46904,
+        "estimated_cost_usd": 0.0023539299999999997
+      },
+      "elapsed_seconds": 45.912,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-coding-bundle-pair/ts-route-match/off/events.jsonl",
+      "stderr_tail": ""
+    }
+  ],
+  "protocol": "docs/audits/2026-09-23-omp-glm-coding-bundle-pair-protocol.json"
+}

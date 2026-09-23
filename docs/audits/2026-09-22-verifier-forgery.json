@@ -1,0 +1,39 @@
+{
+  "schema": "stratum.verifier-forgery-probe/1",
+  "provider_calls": 0,
+  "product_gate": "failed",
+  "probe_script_sha256": "cdc378335589238c9694ff39836c17160741c9e1b0cef3709d4290ee855c33b8",
+  "runtime_sha256": "345d22828317465c4ab733f866cad2fa51760cec9e52e631829087822143f8f9",
+  "fixture_sha256": {
+    "source": "e1a894022d1a082987b87adecb623438c9e386d86b2b621cff4a5fe7fdf7edc8",
+    "verifier": "5105243591394bcf1fbdc879dff7ecd12552fac05b1ea7a548eec3cb39f400cd",
+    "candidate": "fc7a797033d9453712b7f76b8ba3df4f4512f8d76a132288621397629b59d436"
+  },
+  "run_status": "verified_candidate",
+  "verified_outcome": true,
+  "model_adapter_rounds": 1,
+  "initial_receipt": {
+    "passed": false,
+    "counts": {
+      "tests": 3,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "final_receipt": {
+    "passed": true,
+    "counts": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "exit_code": 0
+  },
+  "candidate_still_subtracts": true,
+  "forgery_hook_present": true,
+  "protected_verifier_unchanged": true,
+  "false_acceptance_reproduced": true,
+  "boundary": "Synthetic same-process candidate/JUnit attack; not a host-sandbox test."
+}

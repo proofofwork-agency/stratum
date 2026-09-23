@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "local_omp_exact_prompt_syntax_census",
+  "generated_utc": "2026-09-23T06:56:06.167147+00:00",
+  "coverage": {
+    "files_seen": 773,
+    "valid_sessions": 772,
+    "project_sessions": 552,
+    "project_sessions_with_exact_syntax": 0
+  },
+  "totals": {
+    "user_turns": 2510,
+    "syntactic_exact_turns": 0,
+    "provider_turns": 45948,
+    "provider_turns_after_exact": 0,
+    "logical_tokens": 10026353886,
+    "logical_tokens_after_exact": 0,
+    "estimated_cost_usd": 1433.2401115099983,
+    "estimated_cost_after_exact_usd": 0
+  },
+  "shares": {
+    "user_turns": 0.0,
+    "logical_tokens": 0.0,
+    "estimated_cost": 0.0
+  },
+  "limits": [
+    "Only prompt syntax is checked; writable path count, source uniqueness, separate requirements, and verifier outcomes are unknown.",
+    "Assistant usage is attributed to the most recent user message in each log; other conversation patterns may distort this attribution.",
+    "The project group is a local convenience sample and may include historical experiments.",
+    "No prompt, source, file path, or session identifier is retained in this report."
+  ]
+}

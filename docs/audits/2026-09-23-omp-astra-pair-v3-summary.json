@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "kind": "native_omp_astra_retrieval_pair_xdev_summary",
+  "protocol": "docs/audits/2026-09-23-omp-astra-pair-v3-protocol.json",
+  "results": "docs/audits/2026-09-23-omp-astra-pair-v3-results.json",
+  "on": {
+    "successes": 5,
+    "runs": 5,
+    "wall_seconds": 41.245,
+    "provider_turns": 13,
+    "tool_calls": 8,
+    "tool_response_bytes": 15647,
+    "tool_errors": [
+      {
+        "task": "adapter-cwd",
+        "tool": "read"
+      }
+    ],
+    "usage": {
+      "input": 33568,
+      "output": 410,
+      "cacheRead": 31616,
+      "cacheWrite": 0,
+      "totalTokens": 65594,
+      "estimated_cost_usd": 0.38779600000000003
+    }
+  },
+  "off": {
+    "successes": 5,
+    "runs": 5,
+    "wall_seconds": 57.465,
+    "provider_turns": 17,
+    "tool_calls": 12,
+    "tool_response_bytes": 24488,
+    "tool_errors": [
+      {
+        "task": "fix-preflight",
+        "tool": "grep"
+      },
+      {
+        "task": "docker-security",
+        "tool": "grep"
+      }
+    ],
+    "usage": {
+      "input": 38258,
+      "output": 769,
+      "cacheRead": 52608,
+      "cacheWrite": 0,
+      "totalTokens": 91635,
+      "estimated_cost_usd": 0.47363800000000006
+    }
+  },
+  "relative_on_vs_off": {
+    "reported_total_tokens": -0.2842,
+    "new_input_plus_output": -0.1294,
+    "cache_read_tokens": -0.399,
+    "estimated_cost": -0.1812,
+    "wall_time": -0.2823,
+    "provider_turns": -0.2353,
+    "tool_calls": -0.3333
+  },
+  "paired": [
+    {
+      "task": "fix-preflight",
+      "on_success": true,
+      "off_success": true,
+      "on_tokens": 9679,
+      "off_tokens": 22211,
+      "on_seconds": 5.737,
+      "off_seconds": 12.783,
+      "on_tools": [
+        "stratum_research"
+      ],
+      "off_tools": [
+        "grep",
+        "read",
+        "grep"
+      ]
+    },
+    {
+      "task": "compiler-witness",
+      "on_success": true,
+      "off_success": true,
+      "on_tokens": 9471,
+      "off_tokens": 9491,
+      "on_seconds": 5.969,
+      "off_seconds": 6.457,
+      "on_tools": [
+        "stratum_research"
+      ],
+      "off_tools": [
+        "grep"
+      ]
+    },
+    {
+      "task": "adapter-cwd",
+      "on_success": true,
+      "off_success": true,
+      "on_tokens": 27448,
+      "off_tokens": 22308,
+      "on_seconds": 15.712,
+      "off_seconds": 13.032,
+      "on_tools": [
+        "stratum_research",
+        "read",
+        "stratum_research",
+        "stratum_research"
+      ],
+      "off_tools": [
+        "grep",
+        "read",
+        "grep"
+      ]
+    },
+    {
+      "task": "docker-security",
+      "on_success": true,
+      "off_success": true,
+      "on_tokens": 9461,
+      "off_tokens": 22023,
+      "on_seconds": 7.864,
+      "off_seconds": 15.711,
+      "on_tools": [
+        "stratum_research"
+      ],
+      "off_tools": [
+        "grep",
+        "read",
+        "grep"
+      ]
+    },
+    {
+      "task": "catalog-commands",
+      "on_success": true,
+      "off_success": true,
+      "on_tokens": 9535,
+      "off_tokens": 15602,
+      "on_seconds": 5.963,
+      "off_seconds": 9.482,
+      "on_tools": [
+        "stratum_research"
+      ],
+      "off_tools": [
+        "grep",
+        "read"
+      ]
+    }
+  ],
+  "limitations": [
+    "Five authored source questions from the development repository; small sample and not independent production work.",
+    "OMP tool surfaces differ by design: on has read plus Stratum research/expand and xd:// compact mounting; off has read plus grep.",
+    "Provider cache hits and network latency were observed but not experimentally controlled.",
+    "OMP cost is an estimate, not a billing invoice.",
+    "The earlier --no-tools V2 run is retained separately and is not pooled with V3."
+  ]
+}

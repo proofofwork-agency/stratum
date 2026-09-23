@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "kind": "single_arm_xdev_prompt_probe",
+  "model": "openai-codex/gpt-6-astra",
+  "thinking": "high",
+  "omp_version": "18.2.9",
+  "task": "compiler-witness",
+  "prompt": "In stratum/compiler.py, what exact expression sets witness_cap in research? Use Stratum research for evidence. Reply with only that expression.",
+  "system_prompt": "Answer from source evidence using an available search tool. Keep the final answer short. Do not modify files.",
+  "tools": "read,stratum_research,stratum_expand",
+  "goal": "Enable OMP xd:// mounting via read and compare first-turn usage to direct extension tools.",
+  "attempts": 1
+}

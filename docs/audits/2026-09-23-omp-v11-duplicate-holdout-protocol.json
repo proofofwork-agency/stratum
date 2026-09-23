@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "kind": "omp_external_source_duplicate_repair",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "wheel_sha256": "be0cfc46108a73e2be60bfa3d17d5e13020b1bd1b439c1aab37b0da8b87886de",
+  "product_script_sha256": "cf19f84b290cc78d08a77573c93ba7fc840429d3faf5f1e3da1a8d46d1912750",
+  "helper_sha256": "dd3190b82bd36cc34bcd2bdb51b092645d3704efee1e9f912a07cfdf0603e318",
+  "parser_sha256": "00c7bc88714a579bd2bd7a45db1936f8470aab8164de474541a7b42a431c74ac",
+  "pair_runner_sha256": "f00d7277fdc771053f320e573742b5ca9f4c2cabebd4d8c35a8f4cded044bc66",
+  "holdout_runner_sha256": "0083f0460ae605ced8a72789e2c7ffc6ed25a6cba98d636db3cfcafdf207e2ac",
+  "order": [
+    [
+      "theme-duplicate",
+      "off"
+    ],
+    [
+      "theme-duplicate",
+      "on"
+    ],
+    [
+      "format-duplicate",
+      "on"
+    ],
+    [
+      "format-duplicate",
+      "off"
+    ],
+    [
+      "client-duplicate",
+      "off"
+    ],
+    [
+      "client-duplicate",
+      "on"
+    ]
+  ],
+  "task_manifest": [
+    {
+      "id": "theme-duplicate",
+      "source": "theme.ts",
+      "source_sha256": "ed7831c65049b270b3b6221d9ee5bf143940e143ac7ed6bd69d3c5fa84b0ef16",
+      "input_sha256": "58b0dce607a38f1b4a477dafdc5eee10703ff89a4f1ac18b1ee87ff345f1cdc4",
+      "prompt_sha256": "cd17788a69cb3c486a7c57d89d9d777fc3c5fd7deff135db9e55f750dc3f929a"
+    },
+    {
+      "id": "format-duplicate",
+      "source": "format.ts",
+      "source_sha256": "26506dda8b2f707f5eb65761b61111033a1f2e71df1893919b8f20fa569e6614",
+      "input_sha256": "a0aa9b18d980111319cb8a1d56efcf895b9f921599d1b35b61c362a12b4d0bd8",
+      "prompt_sha256": "8b7ed5f83b9f28ee421f161f5b0a66319d1d40deb822c7f1dd8aee80ed5da856"
+    },
+    {
+      "id": "client-duplicate",
+      "source": "client.ts",
+      "source_sha256": "54c3b4f104a2455d6f1af62b14f790838f3f26c4370e136299b433a06c4b43de",
+      "input_sha256": "2e546ea101627cb11ab8155b6b12b6729b5bc0e061824367480cb50283e6f5b7",
+      "prompt_sha256": "7d8ea631ef3d6490f814369a118c97573cea315d9bc22190a8f8dbede66fe4ca"
+    }
+  ],
+  "off": "Full OMP 18.2.9 read/bash/edit/write",
+  "on": "Installed v11 wheel, guarded source_remove_duplicate, parent Docker exact-file oracle",
+  "grading": "Exact original external source bytes and no extra candidate files; all attempts counted.",
+  "scope": "Three new injected duplicate-block repairs in external OMP TypeScript sources; focused operation holdout, not global workload."
+}

@@ -1,0 +1,470 @@
+{
+  "protocol": "docs/audits/2026-09-23-omp-glm-direct-product-pilot-v4-protocol.json",
+  "rows": [
+    {
+      "task": "py-clamp-control",
+      "status": "verified_candidate",
+      "verified_outcome": true,
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "rounds": 1,
+      "usage": [
+        {
+          "cacheRead": 13440,
+          "cacheWrite": 0,
+          "input": 388,
+          "output": 172,
+          "totalTokens": 14000
+        }
+      ],
+      "raw_event_usage": [
+        {
+          "input": 193,
+          "output": 59,
+          "cacheRead": 6720,
+          "cacheWrite": 0,
+          "totalTokens": 6972,
+          "reasoningTokens": 21,
+          "cost": {
+            "input": 2.895e-05,
+            "output": 2.95e-05,
+            "cacheRead": 0.0002016,
+            "cacheWrite": 0,
+            "total": 0.00026005
+          }
+        },
+        {
+          "input": 195,
+          "output": 113,
+          "cacheRead": 6720,
+          "cacheWrite": 0,
+          "totalTokens": 7028,
+          "reasoningTokens": 29,
+          "cost": {
+            "input": 2.925e-05,
+            "output": 5.65e-05,
+            "cacheRead": 0.0002016,
+            "cacheWrite": 0,
+            "total": 0.00028735
+          }
+        }
+      ],
+      "total_tokens": 14000,
+      "elapsed_seconds": 16.125,
+      "exit_code": 0,
+      "raw_events": [
+        ".stratum/omp-glm-direct-product-pilot-v4/py-clamp-control/coding-runs/dfa8320827b364a847c82d0eddd2b296d84b95341a249c048e5b27f5fb7a9e73/omp-events-1-draft.jsonl",
+        ".stratum/omp-glm-direct-product-pilot-v4/py-clamp-control/coding-runs/dfa8320827b364a847c82d0eddd2b296d84b95341a249c048e5b27f5fb7a9e73/omp-events-1-review.jsonl"
+      ],
+      "stdout": ".stratum/omp-glm-direct-product-pilot-v4/py-clamp-control/stdout.json",
+      "stderr": ".stratum/omp-glm-direct-product-pilot-v4/py-clamp-control/stderr.txt"
+    },
+    {
+      "task": "py-invoice",
+      "status": "verified_candidate",
+      "verified_outcome": true,
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "rounds": 2,
+      "usage": [
+        {
+          "cacheRead": 13440,
+          "cacheWrite": 0,
+          "input": 638,
+          "output": 276,
+          "totalTokens": 14354
+        },
+        {
+          "cacheRead": 13440,
+          "cacheWrite": 0,
+          "input": 864,
+          "output": 383,
+          "totalTokens": 14687
+        }
+      ],
+      "raw_event_usage": [
+        {
+          "input": 269,
+          "output": 206,
+          "cacheRead": 6720,
+          "cacheWrite": 0,
+          "totalTokens": 7195,
+          "reasoningTokens": 67,
+          "cost": {
+            "input": 4.035e-05,
+            "output": 0.000103,
+            "cacheRead": 0.0002016,
+            "cacheWrite": 0,
+            "total": 0.00034495
+          }
+        },
+        {
+          "input": 369,
+          "output": 70,
+          "cacheRead": 6720,
+          "cacheWrite": 0,
+          "totalTokens": 7159,
+          "reasoningTokens": 63,
+          "cost": {
+            "input": 5.535e-05,
+            "output": 3.5e-05,
+            "cacheRead": 0.0002016,
+            "cacheWrite": 0,
+            "total": 0.00029195
+          }
+        },
+        {
+          "input": 314,
+          "output": 315,
+          "cacheRead": 6720,
+          "cacheWrite": 0,
+          "totalTokens": 7349,
+          "reasoningTokens": 89,
+          "cost": {
+            "input": 4.71e-05,
+            "output": 0.00015749999999999998,
+            "cacheRead": 0.0002016,
+            "cacheWrite": 0,
+            "total": 0.0004062
+          }
+        },
+        {
+          "input": 550,
+          "output": 68,
+          "cacheRead": 6720,
+          "cacheWrite": 0,
+          "totalTokens": 7338,
+          "reasoningTokens": 61,
+          "cost": {
+            "input": 8.25e-05,
+            "output": 3.4e-05,
+            "cacheRead": 0.0002016,
+            "cacheWrite": 0,
+            "total": 0.0003181
+          }
+        }
+      ],
+      "total_tokens": 29041,
+      "elapsed_seconds": 38.142,
+      "exit_code": 0,
+      "raw_events": [
+        ".stratum/omp-glm-direct-product-pilot-v4/py-invoice/coding-runs/689a9edf92515883af81d5e30baeb3fed991add96575fac71ef9908bf6409739/omp-events-1-draft.jsonl",
+        ".stratum/omp-glm-direct-product-pilot-v4/py-invoice/coding-runs/689a9edf92515883af81d5e30baeb3fed991add96575fac71ef9908bf6409739/omp-events-1-review.jsonl",
+        ".stratum/omp-glm-direct-product-pilot-v4/py-invoice/coding-runs/689a9edf92515883af81d5e30baeb3fed991add96575fac71ef9908bf6409739/omp-events-2-draft.jsonl",
+        ".stratum/omp-glm-direct-product-pilot-v4/py-invoice/coding-runs/689a9edf92515883af81d5e30baeb3fed991add96575fac71ef9908bf6409739/omp-events-2-review.jsonl"
+      ],
+      "stdout": ".stratum/omp-glm-direct-product-pilot-v4/py-invoice/stdout.json",
+      "stderr": ".stratum/omp-glm-direct-product-pilot-v4/py-invoice/stderr.txt"
+    },
+    {
+      "task": "py-config-merge",
+      "status": "verified_candidate",
+      "verified_outcome": true,
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "rounds": 1,
+      "usage": [
+        {
+          "cacheRead": 13440,
+          "cacheWrite": 0,
+          "input": 810,
+          "output": 369,
+          "totalTokens": 14619
+        }
+      ],
+      "raw_event_usage": [
+        {
+          "input": 278,
+          "output": 325,
+          "cacheRead": 6720,
+          "cacheWrite": 0,
+          "totalTokens": 7323,
+          "reasoningTokens": 19,
+          "cost": {
+            "input": 4.17e-05,
+            "output": 0.0001625,
+            "cacheRead": 0.0002016,
+            "cacheWrite": 0,
+            "total": 0.0004058
+          }
+        },
+        {
+          "input": 532,
+          "output": 44,
+          "cacheRead": 6720,
+          "cacheWrite": 0,
+          "totalTokens": 7296,
+          "reasoningTokens": 37,
+          "cost": {
+            "input": 7.98e-05,
+            "output": 2.2e-05,
+            "cacheRead": 0.0002016,
+            "cacheWrite": 0,
+            "total": 0.0003034
+          }
+        }
+      ],
+      "total_tokens": 14619,
+      "elapsed_seconds": 18.356,
+      "exit_code": 0,
+      "raw_events": [
+        ".stratum/omp-glm-direct-product-pilot-v4/py-config-merge/coding-runs/d010351e1c73aa16b5f73176f7a5869f9f4040f173f9ef8738bedf728048fa33/omp-events-1-draft.jsonl",
+        ".stratum/omp-glm-direct-product-pilot-v4/py-config-merge/coding-runs/d010351e1c73aa16b5f73176f7a5869f9f4040f173f9ef8738bedf728048fa33/omp-events-1-review.jsonl"
+      ],
+      "stdout": ".stratum/omp-glm-direct-product-pilot-v4/py-config-merge/stdout.json",
+      "stderr": ".stratum/omp-glm-direct-product-pilot-v4/py-config-merge/stderr.txt"
+    },
+    {
+      "task": "py-window-decoy",
+      "status": "verified_candidate",
+      "verified_outcome": true,
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "rounds": 1,
+      "usage": [
+        {
+          "cacheRead": 13440,
+          "cacheWrite": 0,
+          "input": 883,
+          "output": 639,
+          "totalTokens": 14962
+        }
+      ],
+      "raw_event_usage": [
+        {
+          "input": 254,
+          "output": 489,
+          "cacheRead": 6720,
+          "cacheWrite": 0,
+          "totalTokens": 7463,
+          "reasoningTokens": 78,
+          "cost": {
+            "input": 3.81e-05,
+            "output": 0.0002445,
+            "cacheRead": 0.0002016,
+            "cacheWrite": 0,
+            "total": 0.00048419999999999995
+          }
+        },
+        {
+          "input": 629,
+          "output": 150,
+          "cacheRead": 6720,
+          "cacheWrite": 0,
+          "totalTokens": 7499,
+          "reasoningTokens": 143,
+          "cost": {
+            "input": 9.434999999999999e-05,
+            "output": 7.5e-05,
+            "cacheRead": 0.0002016,
+            "cacheWrite": 0,
+            "total": 0.00037095
+          }
+        }
+      ],
+      "total_tokens": 14962,
+      "elapsed_seconds": 27.002,
+      "exit_code": 0,
+      "raw_events": [
+        ".stratum/omp-glm-direct-product-pilot-v4/py-window-decoy/coding-runs/24222998d9de45955c88dfc46c67073c6aac4c23b3a46b2c9542b1ddb550eab3/omp-events-1-draft.jsonl",
+        ".stratum/omp-glm-direct-product-pilot-v4/py-window-decoy/coding-runs/24222998d9de45955c88dfc46c67073c6aac4c23b3a46b2c9542b1ddb550eab3/omp-events-1-review.jsonl"
+      ],
+      "stdout": ".stratum/omp-glm-direct-product-pilot-v4/py-window-decoy/stdout.json",
+      "stderr": ".stratum/omp-glm-direct-product-pilot-v4/py-window-decoy/stderr.txt"
+    },
+    {
+      "task": "py-cursor",
+      "status": "verified_candidate",
+      "verified_outcome": true,
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "rounds": 1,
+      "usage": [
+        {
+          "cacheRead": 13440,
+          "cacheWrite": 0,
+          "input": 656,
+          "output": 512,
+          "totalTokens": 14608
+        }
+      ],
+      "raw_event_usage": [
+        {
+          "input": 277,
+          "output": 157,
+          "cacheRead": 6720,
+          "cacheWrite": 0,
+          "totalTokens": 7154,
+          "reasoningTokens": 18,
+          "cost": {
+            "input": 4.155e-05,
+            "output": 7.85e-05,
+            "cacheRead": 0.0002016,
+            "cacheWrite": 0,
+            "total": 0.00032165
+          }
+        },
+        {
+          "input": 379,
+          "output": 355,
+          "cacheRead": 6720,
+          "cacheWrite": 0,
+          "totalTokens": 7454,
+          "reasoningTokens": 205,
+          "cost": {
+            "input": 5.685e-05,
+            "output": 0.0001775,
+            "cacheRead": 0.0002016,
+            "cacheWrite": 0,
+            "total": 0.00043595
+          }
+        }
+      ],
+      "total_tokens": 14608,
+      "elapsed_seconds": 24.563,
+      "exit_code": 0,
+      "raw_events": [
+        ".stratum/omp-glm-direct-product-pilot-v4/py-cursor/coding-runs/26d7c3f335ab2bb15fa890593dd163c3a57dbb893e5976d3ffef2b69ef46cb1e/omp-events-1-draft.jsonl",
+        ".stratum/omp-glm-direct-product-pilot-v4/py-cursor/coding-runs/26d7c3f335ab2bb15fa890593dd163c3a57dbb893e5976d3ffef2b69ef46cb1e/omp-events-1-review.jsonl"
+      ],
+      "stdout": ".stratum/omp-glm-direct-product-pilot-v4/py-cursor/stdout.json",
+      "stderr": ".stratum/omp-glm-direct-product-pilot-v4/py-cursor/stderr.txt"
+    },
+    {
+      "task": "py-retry-policy",
+      "status": "verified_candidate",
+      "verified_outcome": true,
+      "success": true,
+      "heldout": [
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        },
+        {
+          "passed": true,
+          "diagnostic": ""
+        }
+      ],
+      "rounds": 1,
+      "usage": [
+        {
+          "cacheRead": 13440,
+          "cacheWrite": 0,
+          "input": 732,
+          "output": 690,
+          "totalTokens": 14862
+        }
+      ],
+      "raw_event_usage": [
+        {
+          "input": 293,
+          "output": 307,
+          "cacheRead": 6720,
+          "cacheWrite": 0,
+          "totalTokens": 7320,
+          "reasoningTokens": 102,
+          "cost": {
+            "input": 4.395e-05,
+            "output": 0.0001535,
+            "cacheRead": 0.0002016,
+            "cacheWrite": 0,
+            "total": 0.00039904999999999997
+          }
+        },
+        {
+          "input": 439,
+          "output": 383,
+          "cacheRead": 6720,
+          "cacheWrite": 0,
+          "totalTokens": 7542,
+          "reasoningTokens": 275,
+          "cost": {
+            "input": 6.585e-05,
+            "output": 0.0001915,
+            "cacheRead": 0.0002016,
+            "cacheWrite": 0,
+            "total": 0.00045894999999999996
+          }
+        }
+      ],
+      "total_tokens": 14862,
+      "elapsed_seconds": 26.111,
+      "exit_code": 0,
+      "raw_events": [
+        ".stratum/omp-glm-direct-product-pilot-v4/py-retry-policy/coding-runs/20194500906ab32ee05c5b582fb55f391ca62f614e151a95eb0cfc82e11be0e3/omp-events-1-draft.jsonl",
+        ".stratum/omp-glm-direct-product-pilot-v4/py-retry-policy/coding-runs/20194500906ab32ee05c5b582fb55f391ca62f614e151a95eb0cfc82e11be0e3/omp-events-1-review.jsonl"
+      ],
+      "stdout": ".stratum/omp-glm-direct-product-pilot-v4/py-retry-policy/stdout.json",
+      "stderr": ".stratum/omp-glm-direct-product-pilot-v4/py-retry-policy/stderr.txt"
+    }
+  ]
+}

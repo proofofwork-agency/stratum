@@ -1,0 +1,369 @@
+{
+ "off": {
+  "input": 14155,
+  "output": 3102,
+  "cacheRead": 148608,
+  "cacheWrite": 0,
+  "totalTokens": 165865,
+  "uncached_in_plus_out": 17257,
+  "cost": 0.008132,
+  "calls": 26,
+  "peak_ctx": 11096,
+  "mean_ctx": 6260.1,
+  "total_mismatch": 0,
+  "extra_usage_fields": [
+   "reasoningTokens"
+  ],
+  "passed_rows": 8,
+  "sum_elapsed": 129.171,
+  "row_tokens": 165865,
+  "row_tools": 18,
+  "cumulative_last": true
+ },
+ "on": {
+  "input": 24620,
+  "output": 3552,
+  "cacheRead": 36928,
+  "cacheWrite": 0,
+  "totalTokens": 65100,
+  "uncached_in_plus_out": 28172,
+  "cost": 0.006577,
+  "calls": 30,
+  "peak_ctx": 4733,
+  "mean_ctx": 2051.6,
+  "total_mismatch": 0,
+  "extra_usage_fields": [
+   "reasoningTokens"
+  ],
+  "passed_rows": 8,
+  "sum_elapsed": 177.943,
+  "row_tokens": 65100,
+  "row_tools": 21,
+  "cumulative_last": true
+ }
+}
+{
+ "off": [
+  {
+   "turn": 1,
+   "tokens": 14201,
+   "calls": 4,
+   "tools": [
+    "bash",
+    "bash",
+    "bash"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 3746
+  },
+  {
+   "turn": 2,
+   "tokens": 12863,
+   "calls": 3,
+   "tools": [
+    "read",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 4479
+  },
+  {
+   "turn": 3,
+   "tokens": 19933,
+   "calls": 4,
+   "tools": [
+    "read",
+    "edit",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 5166
+  },
+  {
+   "turn": 4,
+   "tokens": 16709,
+   "calls": 3,
+   "tools": [
+    "read",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 5732
+  },
+  {
+   "turn": 5,
+   "tokens": 18617,
+   "calls": 3,
+   "tools": [
+    "read",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 6399
+  },
+  {
+   "turn": 6,
+   "tokens": 22033,
+   "calls": 3,
+   "tools": [
+    "read",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 7714
+  },
+  {
+   "turn": 7,
+   "tokens": 28899,
+   "calls": 3,
+   "tools": [
+    "read",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 10265
+  },
+  {
+   "turn": 8,
+   "tokens": 32610,
+   "calls": 3,
+   "tools": [
+    "read",
+    "edit"
+   ],
+   "models": [
+    [
+     "zai",
+     "glm-5.3-flash"
+    ]
+   ],
+   "ctx_peak": 11096
+  }
+ ],
+ "on": [
+  {
+   "turn": 1,
+   "tokens": 4421,
+   "calls": 3,
+   "event_files": 1,
+   "status": "verified_candidate",
+   "rounds": 1,
+   "round_usage_tokens": 4421,
+   "model_tokens_field": 4421,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 1595,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  },
+  {
+   "turn": 2,
+   "tokens": 8374,
+   "calls": 3,
+   "event_files": 1,
+   "status": "verified_candidate",
+   "rounds": 1,
+   "round_usage_tokens": 8374,
+   "model_tokens_field": 8374,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 3506,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  },
+  {
+   "turn": 3,
+   "tokens": 10852,
+   "calls": 7,
+   "event_files": 2,
+   "status": "verified_candidate",
+   "rounds": 2,
+   "round_usage_tokens": 10852,
+   "model_tokens_field": 10852,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 1828,
+   "receipts_passed": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "turn": 4,
+   "tokens": 6405,
+   "calls": 4,
+   "event_files": 1,
+   "status": "verified_candidate",
+   "rounds": 1,
+   "round_usage_tokens": 6405,
+   "model_tokens_field": 6405,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 1855,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  },
+  {
+   "turn": 5,
+   "tokens": 6886,
+   "calls": 3,
+   "event_files": 1,
+   "status": "verified_candidate",
+   "rounds": 1,
+   "round_usage_tokens": 6886,
+   "model_tokens_field": 6886,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 2796,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  },
+  {
+   "turn": 6,
+   "tokens": 8438,
+   "calls": 4,
+   "event_files": 1,
+   "status": "verified_candidate",
+   "rounds": 1,
+   "round_usage_tokens": 8438,
+   "model_tokens_field": 8438,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 2747,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  },
+  {
+   "turn": 7,
+   "tokens": 11305,
+   "calls": 3,
+   "event_files": 1,
+   "status": "verified_candidate",
+   "rounds": 1,
+   "round_usage_tokens": 11305,
+   "model_tokens_field": 11305,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 4733,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  },
+  {
+   "turn": 8,
+   "tokens": 8419,
+   "calls": 3,
+   "event_files": 1,
+   "status": "verified_candidate",
+   "rounds": 1,
+   "round_usage_tokens": 8419,
+   "model_tokens_field": 8419,
+   "local_compile": null,
+   "plan_cases": [
+    "expected_hash",
+    "expected_size"
+   ],
+   "plan_expected_is_answer_hash": true,
+   "max_rounds": 2,
+   "ctx_peak": 3540,
+   "receipts_passed": [
+    false,
+    true
+   ]
+  }
+ ]
+}
+totalTokens 165865 65100 -60.75
+cost 0.008132 0.006577 -19.12
+sum_elapsed 129.171 177.943 37.76
+uncached_in_plus_out 17257 28172 63.25
+cacheRead 148608 36928 -75.15
+peak_ctx 11096 4733 -57.34
+mean_ctx 6260.1 2051.6 -67.23
+calls 26 30 15.38
+per-turn time diffs on-off: [-5.9, 6.4, 21.6, 5.6, 13.9, 12.1, 1.7, -6.6] sign p 0.2890625 wilcoxon (0.1953125, 28.0)
+per-turn token diffs on-off: [-9780, -4489, -9081, -10304, -11731, -13595, -17594, -24191] sign p 0.0078125 wilcoxon (0.0078125, 0)
+REGRADE final repo off /var/folders/86/ttb_ll0s2h7dvx62qjf758km0000gn/T/stratum-persistent-off-by7750r5 8 / 8 {'first-time-setup.ts': True, 'rpc-process.ts': True, 'cli.ts': True, 'footer.ts': True, 'rpc-demo.ts': True, 'write.ts': True, 'edit.ts': True, 'session-selector-search.ts': True}
+REGRADE final repo on /var/folders/86/ttb_ll0s2h7dvx62qjf758km0000gn/T/stratum-persistent-on-kgi0wi1m 8 / 8 {'first-time-setup.ts': True, 'rpc-process.ts': True, 'cli.ts': True, 'footer.ts': True, 'rpc-demo.ts': True, 'write.ts': True, 'edit.ts': True, 'session-selector-search.ts': True}

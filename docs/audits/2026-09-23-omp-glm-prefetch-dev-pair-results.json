@@ -1,0 +1,488 @@
+{
+  "rows": [
+    {
+      "task": "pi-projection",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "```ts\nmessages = await config.transformContext(messages, signal);\n```",
+      "errors": [],
+      "tools": [
+        "grep"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 444,
+        "output": 58,
+        "cacheRead": 9600,
+        "cacheWrite": 0,
+        "totalTokens": 10102,
+        "estimated_cost_usd": 0.00038359999999999995
+      },
+      "elapsed_seconds": 10.816,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-prefetch-dev-pair/pi-projection-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "pi-projection",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "`messages = await config.transformContext(messages, signal)`",
+      "errors": [],
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 5459,
+        "output": 13,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 5472,
+        "estimated_cost_usd": 0.00082535
+      },
+      "elapsed_seconds": 5.545,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-prefetch-dev-pair/pi-projection-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "pi-compaction",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "`settings.reserveTokens`",
+      "errors": [],
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 500,
+        "output": 7,
+        "cacheRead": 4928,
+        "cacheWrite": 0,
+        "totalTokens": 5435,
+        "estimated_cost_usd": 0.00022634
+      },
+      "elapsed_seconds": 2.66,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-prefetch-dev-pair/pi-compaction-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "pi-compaction",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "`settings.reserveTokens`",
+      "errors": [],
+      "tools": [
+        "grep"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 235,
+        "output": 46,
+        "cacheRead": 9600,
+        "cacheWrite": 0,
+        "totalTokens": 9881,
+        "estimated_cost_usd": 0.00034624999999999993
+      },
+      "elapsed_seconds": 6.941,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-prefetch-dev-pair/pi-compaction-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "pi-extension",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "`context_with_system`",
+      "errors": [],
+      "tools": [
+        "grep"
+      ],
+      "provider_turns": 2,
+      "usage": {
+        "input": 1142,
+        "output": 47,
+        "cacheRead": 9600,
+        "cacheWrite": 0,
+        "totalTokens": 10789,
+        "estimated_cost_usd": 0.0004827999999999999
+      },
+      "elapsed_seconds": 9.97,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-prefetch-dev-pair/pi-extension-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "pi-extension",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "`context_with_system`",
+      "errors": [],
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 593,
+        "output": 7,
+        "cacheRead": 4928,
+        "cacheWrite": 0,
+        "totalTokens": 5528,
+        "estimated_cost_usd": 0.00024029
+      },
+      "elapsed_seconds": 3.153,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-prefetch-dev-pair/pi-extension-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "omp-summary",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "```ts\nconst SUMMARY_CACHE_MAX = 48;\n```",
+      "errors": [],
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 620,
+        "output": 14,
+        "cacheRead": 4928,
+        "cacheWrite": 0,
+        "totalTokens": 5562,
+        "estimated_cost_usd": 0.00024784
+      },
+      "elapsed_seconds": 5.699,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-prefetch-dev-pair/omp-summary-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "omp-summary",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "`const SUMMARY_CACHE_MAX = 48;`",
+      "errors": [],
+      "tools": [
+        "grep",
+        "grep"
+      ],
+      "provider_turns": 3,
+      "usage": {
+        "input": 2598,
+        "output": 113,
+        "cacheRead": 14528,
+        "cacheWrite": 0,
+        "totalTokens": 17239,
+        "estimated_cost_usd": 0.00088204
+      },
+      "elapsed_seconds": 35.581,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-prefetch-dev-pair/omp-summary-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "omp-fresh-read",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "`Bun.hash(code)`",
+      "errors": [],
+      "tools": [
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "read",
+        "grep"
+      ],
+      "provider_turns": 7,
+      "usage": {
+        "input": 14570,
+        "output": 320,
+        "cacheRead": 67968,
+        "cacheWrite": 0,
+        "totalTokens": 82858,
+        "estimated_cost_usd": 0.00438454
+      },
+      "elapsed_seconds": 52.045,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-prefetch-dev-pair/omp-fresh-read-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "omp-fresh-read",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "`Bun.hash(code)` (line 89)",
+      "errors": [],
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 673,
+        "output": 13,
+        "cacheRead": 4928,
+        "cacheWrite": 0,
+        "totalTokens": 5614,
+        "estimated_cost_usd": 0.00025529
+      },
+      "elapsed_seconds": 11.446,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-prefetch-dev-pair/omp-fresh-read-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "plan-tier",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "`changed_test_file`",
+      "errors": [],
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 618,
+        "output": 7,
+        "cacheRead": 4928,
+        "cacheWrite": 0,
+        "totalTokens": 5553,
+        "estimated_cost_usd": 0.00024404
+      },
+      "elapsed_seconds": 11.043,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-prefetch-dev-pair/plan-tier-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "plan-tier",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "`changed_test_file`",
+      "errors": [],
+      "tools": [
+        "grep",
+        "grep",
+        "grep"
+      ],
+      "provider_turns": 4,
+      "usage": {
+        "input": 20651,
+        "output": 113,
+        "cacheRead": 34880,
+        "cacheWrite": 0,
+        "totalTokens": 55644,
+        "estimated_cost_usd": 0.00420055
+      },
+      "elapsed_seconds": 12.505,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-prefetch-dev-pair/plan-tier-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "plan-order",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "unknown",
+      "errors": [],
+      "tools": [
+        "grep",
+        "grep"
+      ],
+      "provider_turns": 3,
+      "usage": {
+        "input": 1309,
+        "output": 58,
+        "cacheRead": 14464,
+        "cacheWrite": 0,
+        "totalTokens": 15831,
+        "estimated_cost_usd": 0.00065927
+      },
+      "elapsed_seconds": 12.554,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-prefetch-dev-pair/plan-order-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "plan-order",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "`unknown`",
+      "errors": [],
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 556,
+        "output": 8,
+        "cacheRead": 4928,
+        "cacheWrite": 0,
+        "totalTokens": 5492,
+        "estimated_cost_usd": 0.00023524
+      },
+      "elapsed_seconds": 5.504,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-prefetch-dev-pair/plan-order-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "doctor-boundary",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "`SCHEMA`",
+      "errors": [],
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 649,
+        "output": 6,
+        "cacheRead": 4928,
+        "cacheWrite": 0,
+        "totalTokens": 5583,
+        "estimated_cost_usd": 0.00024819
+      },
+      "elapsed_seconds": 5.461,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-prefetch-dev-pair/doctor-boundary-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "doctor-boundary",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "`SCHEMA` \u2014 defined as `SCHEMA = \"stratum.doctor/1\"` (stratum/stratum/doctor/check.py:16).",
+      "errors": [],
+      "tools": [
+        "grep",
+        "grep",
+        "read",
+        "grep"
+      ],
+      "provider_turns": 5,
+      "usage": {
+        "input": 814,
+        "output": 161,
+        "cacheRead": 24832,
+        "cacheWrite": 0,
+        "totalTokens": 25807,
+        "estimated_cost_usd": 0.0009475599999999999
+      },
+      "elapsed_seconds": 19.216,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-prefetch-dev-pair/doctor-boundary-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "doctor-required",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "`all(item[\"passed\"] for item in checks if item[\"required\"])`",
+      "errors": [],
+      "tools": [
+        "grep",
+        "grep",
+        "grep"
+      ],
+      "provider_turns": 4,
+      "usage": {
+        "input": 18113,
+        "output": 133,
+        "cacheRead": 36928,
+        "cacheWrite": 0,
+        "totalTokens": 55174,
+        "estimated_cost_usd": 0.0038912899999999995
+      },
+      "elapsed_seconds": 14.042,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-prefetch-dev-pair/doctor-required-off.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "doctor-required",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "`all(item[\"passed\"] for item in checks if item[\"required\"])`",
+      "errors": [],
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 583,
+        "output": 18,
+        "cacheRead": 4928,
+        "cacheWrite": 0,
+        "totalTokens": 5529,
+        "estimated_cost_usd": 0.00024429
+      },
+      "elapsed_seconds": 5.769,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-prefetch-dev-pair/doctor-required-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "impact-hash",
+      "arm": "on",
+      "valid_model": true,
+      "success": true,
+      "answer": "`sha256(canonical(plan))`",
+      "errors": [],
+      "tools": [],
+      "provider_turns": 1,
+      "usage": {
+        "input": 644,
+        "output": 10,
+        "cacheRead": 4928,
+        "cacheWrite": 0,
+        "totalTokens": 5582,
+        "estimated_cost_usd": 0.00024943999999999997
+      },
+      "elapsed_seconds": 5.527,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-prefetch-dev-pair/impact-hash-on.jsonl",
+      "stderr_tail": ""
+    },
+    {
+      "task": "impact-hash",
+      "arm": "off",
+      "valid_model": true,
+      "success": true,
+      "answer": "`sha256(canonical(plan))`",
+      "errors": [],
+      "tools": [
+        "grep",
+        "grep",
+        "grep",
+        "read",
+        "grep",
+        "read",
+        "read",
+        "read",
+        "read",
+        "grep"
+      ],
+      "provider_turns": 11,
+      "usage": {
+        "input": 14651,
+        "output": 479,
+        "cacheRead": 134400,
+        "cacheWrite": 0,
+        "totalTokens": 149530,
+        "estimated_cost_usd": 0.00646915
+      },
+      "elapsed_seconds": 47.588,
+      "exit_code": 0,
+      "raw": ".stratum/omp-glm-prefetch-dev-pair/impact-hash-off.jsonl",
+      "stderr_tail": ""
+    }
+  ],
+  "protocol": "docs/audits/2026-09-23-omp-glm-prefetch-dev-pair-protocol.json"
+}

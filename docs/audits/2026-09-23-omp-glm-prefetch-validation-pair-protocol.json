@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "kind": "native_omp_glm_prefetch_validation_pair_source_only",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "omp_version": "18.2.9",
+  "plugin_sha256": "ae5bbf757ce87cd7fc538e5d825111dcb70bd41362db141f35cf2d7d7de8a94e",
+  "core_sha256": {
+    "integrations/bridge.mjs": "cb7846a0e63e078ae6bc4acf5b2049c9be58ae86cae3e8b54b77403074efa7f8",
+    "stratum/locate.py": "50f2d5cae9a454e75f435723cbc18adbe698af0917294217327e85e0a9ed4f4e",
+    "stratum/cli.py": "5859caa34f4b5b89785a09add20a0451cfb7a95c6b35619d077c4563eb126e73"
+  },
+  "system_prompt": "Answer from source evidence using an available search tool. Keep the final answer short. Do not modify files.",
+  "workspace": "/Users/danillofelanso/projects/proofofworks/ds",
+  "on": "OMP read/grep plus Stratum research/expand/locate and pre-turn extractive source prefetch",
+  "off": "OMP read and grep built-ins only; extension disabled",
+  "sources": {
+    "stratum": "/Users/danillofelanso/projects/proofofworks/ds/stratum/stratum",
+    "pi": "/Users/danillofelanso/projects/proofofworks/ds/pi",
+    "omp": "/Users/danillofelanso/projects/proofofworks/ds/oh-my-pi"
+  },
+  "source_sha256": {
+    "pi-event-sink": "c3d99a5b0f24d1e7fde41cbeb2cd7a2f3559aa3e9c1df975abef21d7e0ecd189",
+    "pi-image-estimate": "16973a169a6f5dc1b7a35875d0c9a186da5bbf53dd850dd64fe292d34b50b8b0",
+    "pi-clear-cache": "ba9af64db7ff81df6c94193613f3447bf110497698eb118b379f32af12cff075",
+    "pi-error-result": "c3d99a5b0f24d1e7fde41cbeb2cd7a2f3559aa3e9c1df975abef21d7e0ecd189",
+    "omp-grep-timeout": "8f6171abc727fcdfba9d09630e6f9db65fcd7b8922562ff4d22ca8325e390014",
+    "omp-grep-cap": "8f6171abc727fcdfba9d09630e6f9db65fcd7b8922562ff4d22ca8325e390014",
+    "omp-profile-limit": "1771510bef56527bc94c81952f6fe52039dd43060c2bef71fd2ccf0511301b43",
+    "omp-raw-limit": "1771510bef56527bc94c81952f6fe52039dd43060c2bef71fd2ccf0511301b43",
+    "stratum-dependencies": "da8b19a55913c34e28a4a5130ba82b54c9642bac6a26979c21de203322b9d7e3",
+    "stratum-locks": "8c9c8f6c1f1aac4757fe2b42dff5685baa3f422d3bba0ab0e9ef85cebf515596",
+    "stratum-stopwords": "797f6ce971f5a9b67f5a9e2d828f63e89b279e77abc60d4bf8208c1e95926f0e",
+    "stratum-witness-grade": "e27470591255335c4088130f5e4375e9b106e0b92069ff9f5fc3ca6ceef70b26",
+    "find-pi-event-sink": "c3d99a5b0f24d1e7fde41cbeb2cd7a2f3559aa3e9c1df975abef21d7e0ecd189",
+    "find-omp-grep-timeout": "8f6171abc727fcdfba9d09630e6f9db65fcd7b8922562ff4d22ca8325e390014",
+    "find-stratum-dependencies": "da8b19a55913c34e28a4a5130ba82b54c9642bac6a26979c21de203322b9d7e3",
+    "find-omp-prose-summary": "64a692b59d3d4a8396a915653a4524f589efb0bcf7aeacacaf899f75b12d11a8"
+  },
+  "tasks": [
+    {
+      "id": "pi-event-sink",
+      "scope": "pi",
+      "path": "packages/agent/src/agent-loop.ts",
+      "prompt": "In pi/packages/agent/src/agent-loop.ts, what exact exported type name denotes the callback receiving AgentEvent? Reply with the name only.",
+      "must": [
+        "AgentEventSink"
+      ]
+    },
+    {
+      "id": "pi-image-estimate",
+      "scope": "pi",
+      "path": "packages/coding-agent/src/core/compaction/compaction.ts",
+      "prompt": "In pi/packages/coding-agent/src/core/compaction/compaction.ts, what integer literal is assigned to ESTIMATED_IMAGE_CHARS? Reply with the literal only.",
+      "must": [
+        "4800"
+      ]
+    },
+    {
+      "id": "pi-clear-cache",
+      "scope": "pi",
+      "path": "packages/coding-agent/src/core/extensions/loader.ts",
+      "prompt": "In pi/packages/coding-agent/src/core/extensions/loader.ts, what exported function name clears the extension cache? Reply with the name only.",
+      "must": [
+        "clearExtensionCache"
+      ]
+    },
+    {
+      "id": "pi-error-result",
+      "scope": "pi",
+      "path": "packages/agent/src/agent-loop.ts",
+      "prompt": "In pi/packages/agent/src/agent-loop.ts, what function name constructs an error tool result from a message? Reply with the name only.",
+      "must": [
+        "createErrorToolResult"
+      ]
+    },
+    {
+      "id": "omp-grep-timeout",
+      "scope": "omp",
+      "path": "packages/coding-agent/src/tools/grep.ts",
+      "prompt": "In oh-my-pi/packages/coding-agent/src/tools/grep.ts, what exact integer literal is assigned to SEARCH_GREP_TIMEOUT_MS? Reply with the literal only.",
+      "must": [
+        "30_000"
+      ]
+    },
+    {
+      "id": "omp-grep-cap",
+      "scope": "omp",
+      "path": "packages/coding-agent/src/tools/grep.ts",
+      "prompt": "In oh-my-pi/packages/coding-agent/src/tools/grep.ts, what integer literal is assigned to INTERNAL_TOTAL_CAP? Reply with the literal only.",
+      "must": [
+        "2000"
+      ]
+    },
+    {
+      "id": "omp-profile-limit",
+      "scope": "omp",
+      "path": "packages/coding-agent/src/tools/read.ts",
+      "prompt": "In oh-my-pi/packages/coding-agent/src/tools/read.ts, what exact expression is assigned to MAX_PROFILE_SUMMARY_BYTES? Reply with the expression only.",
+      "must": [
+        "32 * 1024 * 1024"
+      ]
+    },
+    {
+      "id": "omp-raw-limit",
+      "scope": "omp",
+      "path": "packages/coding-agent/src/tools/read.ts",
+      "prompt": "In oh-my-pi/packages/coding-agent/src/tools/read.ts, which constant is assigned to MAX_ARTIFACT_RAW_INLINE_BYTES? Reply with the constant name only.",
+      "must": [
+        "DEFAULT_MAX_BYTES"
+      ]
+    },
+    {
+      "id": "stratum-dependencies",
+      "scope": "stratum",
+      "path": "dependencies.py",
+      "prompt": "In stratum/dependencies.py, what class name handles Python dependency collection? Reply with the name only.",
+      "must": [
+        "PythonDependencies"
+      ]
+    },
+    {
+      "id": "stratum-locks",
+      "scope": "stratum",
+      "path": "store.py",
+      "prompt": "In stratum/store.py, which Bun lockfile name appears in LOCKS? Reply with the filename only.",
+      "must": [
+        "bun.lock"
+      ]
+    },
+    {
+      "id": "stratum-stopwords",
+      "scope": "stratum",
+      "path": "core.py",
+      "prompt": "In stratum/core.py, what uppercase constant names the word stop set? Reply with the name only.",
+      "must": [
+        "STOP"
+      ]
+    },
+    {
+      "id": "stratum-witness-grade",
+      "scope": "stratum",
+      "path": "witness.py",
+      "prompt": "In stratum/witness.py, what exact grade string does match_source_value return for a matching source excerpt? Reply with the string only.",
+      "must": [
+        "current_source_excerpt"
+      ]
+    },
+    {
+      "id": "find-pi-event-sink",
+      "scope": "pi",
+      "path": "packages/agent/src/agent-loop.ts",
+      "prompt": "In the pi repository, which source file declares AgentEventSink? Reply with its full repository-relative path only.",
+      "must": [
+        "packages/agent/src/agent-loop.ts"
+      ]
+    },
+    {
+      "id": "find-omp-grep-timeout",
+      "scope": "omp",
+      "path": "packages/coding-agent/src/tools/grep.ts",
+      "prompt": "In the oh-my-pi repository, which source file declares SEARCH_GREP_TIMEOUT_MS? Reply with its full repository-relative path only.",
+      "must": [
+        "packages/coding-agent/src/tools/grep.ts"
+      ]
+    },
+    {
+      "id": "find-stratum-dependencies",
+      "scope": "stratum",
+      "path": "dependencies.py",
+      "prompt": "In the Stratum Python package, which source file defines PythonDependencies? Reply with its package-relative path only.",
+      "must": [
+        "dependencies.py"
+      ]
+    },
+    {
+      "id": "find-omp-prose-summary",
+      "scope": "omp",
+      "path": "packages/coding-agent/src/tools/read-summary.ts",
+      "prompt": "In the oh-my-pi repository, which source file defines isProseSummaryPath? Reply with its full repository-relative path only.",
+      "must": [
+        "packages/coding-agent/src/tools/read-summary.ts"
+      ]
+    }
+  ],
+  "order": [
+    [
+      "pi-event-sink",
+      "off"
+    ],
+    [
+      "pi-event-sink",
+      "on"
+    ],
+    [
+      "pi-image-estimate",
+      "on"
+    ],
+    [
+      "pi-image-estimate",
+      "off"
+    ],
+    [
+      "pi-clear-cache",
+      "off"
+    ],
+    [
+      "pi-clear-cache",
+      "on"
+    ],
+    [
+      "pi-error-result",
+      "on"
+    ],
+    [
+      "pi-error-result",
+      "off"
+    ],
+    [
+      "omp-grep-timeout",
+      "off"
+    ],
+    [
+      "omp-grep-timeout",
+      "on"
+    ],
+    [
+      "omp-grep-cap",
+      "on"
+    ],
+    [
+      "omp-grep-cap",
+      "off"
+    ],
+    [
+      "omp-profile-limit",
+      "off"
+    ],
+    [
+      "omp-profile-limit",
+      "on"
+    ],
+    [
+      "omp-raw-limit",
+      "on"
+    ],
+    [
+      "omp-raw-limit",
+      "off"
+    ],
+    [
+      "stratum-dependencies",
+      "off"
+    ],
+    [
+      "stratum-dependencies",
+      "on"
+    ],
+    [
+      "stratum-locks",
+      "on"
+    ],
+    [
+      "stratum-locks",
+      "off"
+    ],
+    [
+      "stratum-stopwords",
+      "off"
+    ],
+    [
+      "stratum-stopwords",
+      "on"
+    ],
+    [
+      "stratum-witness-grade",
+      "on"
+    ],
+    [
+      "stratum-witness-grade",
+      "off"
+    ],
+    [
+      "find-pi-event-sink",
+      "off"
+    ],
+    [
+      "find-pi-event-sink",
+      "on"
+    ],
+    [
+      "find-omp-grep-timeout",
+      "on"
+    ],
+    [
+      "find-omp-grep-timeout",
+      "off"
+    ],
+    [
+      "find-stratum-dependencies",
+      "off"
+    ],
+    [
+      "find-stratum-dependencies",
+      "on"
+    ],
+    [
+      "find-omp-prose-summary",
+      "on"
+    ],
+    [
+      "find-omp-prose-summary",
+      "off"
+    ]
+  ],
+  "task_file_sha256": "871336f9675a75597cdca7e9844ca5fb810f501ee3f7ca3f28be5df4f4e3156f",
+  "grading": "Exact required strings in final answer; every attempt retained",
+  "cache": "Observed provider cache receipts; no controlled cache flush",
+  "primary": "Correct tasks and all-attempt reported total tokens; also input+output, estimated cost, tool turns and wall time."
+}

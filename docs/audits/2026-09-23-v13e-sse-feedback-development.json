@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "sse_wrapper_feedback_development",
+  "fixture_reused_after_three_arm_holdout": true,
+  "without_structured_feedback": {
+    "status": "failed",
+    "tokens_accounted": 43943,
+    "rounds": 2,
+    "elapsed_seconds": 274.665,
+    "grade_passed": false
+  },
+  "with_bounded_feedback": {
+    "status": "failed",
+    "tokens_accounted": 0,
+    "rounds": 1,
+    "elapsed_seconds": 174.474,
+    "grade_passed": false
+  },
+  "scope": "Development only; the feedback run timed out during its first provider call, and zero accounted tokens do not mean zero tokens were consumed."
+}

@@ -1,0 +1,42 @@
+{
+  "ordinary": {
+    "turns": 21,
+    "passed": 21,
+    "seconds": 121.959,
+    "tool_calls": 18,
+    "usage": {
+      "input": 56586,
+      "output": 713,
+      "cacheRead": 1210752,
+      "cacheWrite": 0,
+      "totalTokens": 1268051,
+      "estimated_cost_usd": 0.04516696,
+      "provider_turns": 39
+    },
+    "recall_reads": 0
+  },
+  "virtualized": {
+    "turns": 21,
+    "passed": 21,
+    "seconds": 143.532,
+    "tool_calls": 21,
+    "usage": {
+      "input": 24255,
+      "output": 800,
+      "cacheRead": 486336,
+      "cacheWrite": 0,
+      "totalTokens": 511391,
+      "estimated_cost_usd": 0.01862833,
+      "provider_turns": 42
+    },
+    "recall_reads": 3
+  },
+  "changes_pct": {
+    "logical_tokens": -59.67,
+    "estimated_cost": -58.76,
+    "seconds": 17.69,
+    "uncached_input_plus_output": -56.27
+  },
+  "scope": "Development reuse of authored independent source tasks, 18 full reads and 3 late named-file recall questions, OMP persistent session both arms. Not representative command-heavy coding or implicit memory.",
+  "conclusion": "Immediate read-result shortening meets 50-60% logical reduction with exact answers here but time/cost must be checked; no global quality claim."
+}

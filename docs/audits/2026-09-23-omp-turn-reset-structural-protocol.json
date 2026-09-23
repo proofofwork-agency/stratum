@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "kind": "omp_persistent_vs_turn_reset_structural_edit_pair",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "archive_sha256": "50cff5a60072d57e3d4443bfe8b1281d6d7d6d37cffb7a263511a7d53c303644",
+  "runner_sha256": "b175f1cb057c79d5c7c7510b5111275c4db67c2ea63043cad9c0b11790e09fd8",
+  "rpc_client_sha256": "49fc3495d05279a8daeaf90fa64f5f6b6953eea1328c1e33345275714ca7b3a0",
+  "system_sha256": "ee5e4721ea775199be9792c6b558c91350304bccb6fd671f57942974d35b7ca5",
+  "tasks": [
+    {
+      "id": "identifier-identifier-multi-edit-006",
+      "file": "first-time-setup.ts",
+      "prompt_sha256": "d0bda049334e4384ecea31673a8f096fb50d15db9531988c0460e4950e72b148",
+      "source_sha256": "237824afbc4f4d285657d13f0ffd5cb5764cf6cc49ee3d34a279fb9dd68a7bad",
+      "expected_sha256": "45b19846ee56e4ad7469b82feb8ab589d3a26a0e61cbb7cc6087d3ff0fd25f5e"
+    },
+    {
+      "id": "structural-move-distant-block-006",
+      "file": "rpc-process.ts",
+      "prompt_sha256": "5572268dcb29599f11c0ef2e49565e9de39ee9dfc7dd4e3822af460157afb5ae",
+      "source_sha256": "aa38015b2a060dd5679cc29b8ed6cc9c6ec237521045d012dcf191ea60d87b60",
+      "expected_sha256": "fb8a1187864e930417272ede0d0ca85bb59a4f836c1b782ae48f7b3935de18c3"
+    },
+    {
+      "id": "structural-remove-case-label-002",
+      "file": "cli.ts",
+      "prompt_sha256": "5fb41106c0780872535af218286313cd22fc53f520c9e119ad859750a2943510",
+      "source_sha256": "fee3cc080917644547f7d10a8bd91855858251ead54c510e2ef429d16ed53af9",
+      "expected_sha256": "fdb6681c9534c97081fa5023b8aefba7be71845434e31630bab7e0ce0409611e"
+    },
+    {
+      "id": "structural-swap-adjacent-lines-002",
+      "file": "footer.ts",
+      "prompt_sha256": "c178f235a9d8730134a30b96718e52ed9a4be34814dd8504157a52c89c0770eb",
+      "source_sha256": "c683148dacb61381e06f33ed676f208f0533c5da86f486371a61082d16f4f640",
+      "expected_sha256": "6b390036284c3818c1f1f6e33274c8bd8b4062d1f6eb25bdad34abb58c2f669a"
+    },
+    {
+      "id": "structural-swap-if-else-002",
+      "file": "rpc-demo.ts",
+      "prompt_sha256": "f0b3a02125c013b24a3996ff061150cdba43fd99662d842c54b853a3479aa2c2",
+      "source_sha256": "ca1c782ca6fa50c622ee3cbb6bae5514236c05a123b713ca37e0dc84c40df6a4",
+      "expected_sha256": "2b410ba403dcc6cfe41090cc4e00d4e404f11328a8a856cbc22bb89ac4e649fb"
+    },
+    {
+      "id": "structural-swap-sibling-blocks-002",
+      "file": "write.ts",
+      "prompt_sha256": "882f97303ac4a91f3cf9754d9f3c76949453d86e5f1ce399ab7a555fe29101c2",
+      "source_sha256": "3c4c80ab450397e17dd950bb315b9580546529edce8bc87dff3cc1190c16d383",
+      "expected_sha256": "5d3f8d8aaf8ac2c84e4b1a64277448d53a7411967f98dc38d42e8b671a0426e7"
+    },
+    {
+      "id": "structural-wrap-redundant-if-002",
+      "file": "edit.ts",
+      "prompt_sha256": "eee0543aacfabe87400b125917616c376d74f14414d8ddd2977e61d32b3a3ff4",
+      "source_sha256": "33f76ba05144a992a89a9d140b0337f1ae02033b07968e37f83a157f2b7560be",
+      "expected_sha256": "dea02f2400f279bc2573e29105a431ce6d272f0424363dcdcba5cef73220a0a3"
+    },
+    {
+      "id": "structural-swap-sibling-blocks-014",
+      "file": "session-selector-search.ts",
+      "prompt_sha256": "e82c268bd55424b01591012218e268f8b3b06056ba3dfcd1d6f71a81a356e8b6",
+      "source_sha256": "a2be0fac0ef2226c434b15c3a53622ca523c93802058a7020098092c45ba21b5",
+      "expected_sha256": "0697c74991384ce1041d2bceccddeabc4c82c1f4e7d697e7a6ca3bda9071c13c"
+    }
+  ],
+  "arms": [
+    "persistent",
+    "reset"
+  ],
+  "order": [
+    [
+      0,
+      "persistent"
+    ],
+    [
+      0,
+      "reset"
+    ],
+    [
+      1,
+      "reset"
+    ],
+    [
+      1,
+      "persistent"
+    ],
+    [
+      2,
+      "persistent"
+    ],
+    [
+      2,
+      "reset"
+    ],
+    [
+      3,
+      "reset"
+    ],
+    [
+      3,
+      "persistent"
+    ],
+    [
+      4,
+      "persistent"
+    ],
+    [
+      4,
+      "reset"
+    ],
+    [
+      5,
+      "reset"
+    ],
+    [
+      5,
+      "persistent"
+    ],
+    [
+      6,
+      "persistent"
+    ],
+    [
+      6,
+      "reset"
+    ],
+    [
+      7,
+      "reset"
+    ],
+    [
+      7,
+      "persistent"
+    ]
+  ],
+  "grading": "Exact target bytes and all other files unchanged after each turn; cumulative repo state. Count every provider turn, attempt, tool call and reset time.",
+  "scope": "Development reuse of eight previously measured independent single-file structural edits. Tests context boundary with full OMP tools, not implicit memory, multi-file coding, or global workload."
+}

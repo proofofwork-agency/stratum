@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "v19_ten_turn_persistent_exact_edit_summary",
+  "protocol": "2026-09-23-omp-v19-persistent-exact-protocol.json",
+  "results": "2026-09-23-omp-v19-persistent-exact-results.json",
+  "arms": {
+    "off": {
+      "turns": 10,
+      "passed": 10,
+      "cumulative_passed": true,
+      "logical_tokens": 197047,
+      "estimated_cost_usd": 0.0076244,
+      "elapsed_seconds": 157.203,
+      "model_tool_calls": 24,
+      "deterministic_verified": 0
+    },
+    "on": {
+      "turns": 10,
+      "passed": 10,
+      "cumulative_passed": true,
+      "logical_tokens": 0,
+      "estimated_cost_usd": 0,
+      "elapsed_seconds": 12.37,
+      "model_tool_calls": 0,
+      "deterministic_verified": 10
+    }
+  },
+  "savings_percent": {
+    "logical_tokens": 100.0,
+    "estimated_cost": 100.0,
+    "elapsed_time": 92.13
+  },
+  "limits": "All ten previously unused fixtures whose prompt has complete, unique fenced old/new replacements. Selection used syntax and current source only, without looking at expected outputs. Both arms reached the exact expected bytes in all ten turns. This is a narrow exact-edit task class, not representative global OMP token reduction. The tested wheel preceded the additional requirements/size guard, which does not activate for this task set."
+}

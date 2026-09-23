@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "kind": "omp_multiturn_context_development",
+  "model": "zai/glm-5.3-flash",
+  "thinking": "low",
+  "omp_version": "18.2.9",
+  "system_prompt": "Answer from source evidence using an available search tool. Keep the final answer short. Do not modify files.",
+  "tasks": [
+    {
+      "id": "event-sink",
+      "prompt": "In pi/packages/agent/src/agent-loop.ts, what exported type names the AgentEvent callback? Reply with the name only.",
+      "must": [
+        "AgentEventSink"
+      ]
+    },
+    {
+      "id": "grep-timeout",
+      "prompt": "In oh-my-pi/packages/coding-agent/src/tools/grep.ts, what exact integer literal is assigned to SEARCH_GREP_TIMEOUT_MS? Reply with the literal only.",
+      "must": [
+        "30_000"
+      ]
+    },
+    {
+      "id": "witness-grade",
+      "prompt": "In stratum/witness.py, what exact grade string identifies a matching source excerpt? Reply with the string only.",
+      "must": [
+        "current_source_excerpt"
+      ]
+    },
+    {
+      "id": "raw-limit",
+      "prompt": "In oh-my-pi/packages/coding-agent/src/tools/read.ts, which constant is assigned to MAX_ARTIFACT_RAW_INLINE_BYTES? Reply with the constant name only.",
+      "must": [
+        "DEFAULT_MAX_BYTES"
+      ]
+    },
+    {
+      "id": "image-estimate",
+      "prompt": "In pi/packages/coding-agent/src/core/compaction/compaction.ts, what integer literal is assigned to ESTIMATED_IMAGE_CHARS? Reply with the literal only.",
+      "must": [
+        "4800"
+      ]
+    },
+    {
+      "id": "recall-first",
+      "prompt": "What exact type name did you report in the first turn? Reply with the name only.",
+      "must": [
+        "AgentEventSink"
+      ]
+    },
+    {
+      "id": "bun-lock",
+      "prompt": "In stratum/store.py, which Bun lockfile name appears in LOCKS? Reply with the filename only.",
+      "must": [
+        "bun.lock"
+      ]
+    },
+    {
+      "id": "recall-pair",
+      "prompt": "Give the two exact answers you gave for the grep timeout and source-excerpt grade, separated by a comma.",
+      "must": [
+        "30_000",
+        "current_source_excerpt"
+      ]
+    }
+  ],
+  "arms": [
+    "baseline",
+    "prefetch",
+    "prefetch_elide"
+  ],
+  "order": [
+    [
+      0,
+      "baseline"
+    ],
+    [
+      0,
+      "prefetch"
+    ],
+    [
+      0,
+      "prefetch_elide"
+    ],
+    [
+      1,
+      "prefetch"
+    ],
+    [
+      1,
+      "prefetch_elide"
+    ],
+    [
+      1,
+      "baseline"
+    ],
+    [
+      2,
+      "prefetch_elide"
+    ],
+    [
+      2,
+      "baseline"
+    ],
+    [
+      2,
+      "prefetch"
+    ],
+    [
+      3,
+      "baseline"
+    ],
+    [
+      3,
+      "prefetch"
+    ],
+    [
+      3,
+      "prefetch_elide"
+    ],
+    [
+      4,
+      "prefetch"
+    ],
+    [
+      4,
+      "prefetch_elide"
+    ],
+    [
+      4,
+      "baseline"
+    ],
+    [
+      5,
+      "prefetch_elide"
+    ],
+    [
+      5,
+      "baseline"
+    ],
+    [
+      5,
+      "prefetch"
+    ],
+    [
+      6,
+      "baseline"
+    ],
+    [
+      6,
+      "prefetch"
+    ],
+    [
+      6,
+      "prefetch_elide"
+    ],
+    [
+      7,
+      "prefetch"
+    ],
+    [
+      7,
+      "prefetch_elide"
+    ],
+    [
+      7,
+      "baseline"
+    ]
+  ],
+  "plugin_sha256": "4d3140bc245b175f64bbf56a22b0c37fac3b1c42c756d94509bd50c93b0d3068",
+  "core_sha256": {
+    "integrations/bridge.mjs": "cb7846a0e63e078ae6bc4acf5b2049c9be58ae86cae3e8b54b77403074efa7f8",
+    "stratum/locate.py": "50f2d5cae9a454e75f435723cbc18adbe698af0917294217327e85e0a9ed4f4e",
+    "stratum/cli.py": "5859caa34f4b5b89785a09add20a0451cfb7a95c6b35619d077c4563eb126e73"
+  },
+  "db": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/omp-glm-prefetch-validation-pair/evidence.sqlite",
+  "cache": "Provider cache uncontrolled; report cache read/write separately",
+  "grading": "Exact required strings in final assistant text, all attempts retained",
+  "primary": "Quality and all-attempt total model tokens across eight turns. Compare prefetch and prefetch_elide to isolate context elision."
+}

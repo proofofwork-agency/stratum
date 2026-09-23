@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "kind": "local_omp_user_turn_tool_profile_census",
+  "generated_utc": "2026-09-23T07:37:47.664312+00:00",
+  "coverage": {
+    "files_seen": 794,
+    "valid_sessions_with_user_turns": 792,
+    "project_sessions": 551
+  },
+  "all_project": {
+    "attributed_logical_tokens": 9990643017,
+    "lanes": {
+      "command_or_edit": {
+        "user_turns": 1671,
+        "provider_turns": 42515,
+        "logical_tokens": 9583113034,
+        "uncached_input_output": 198522892,
+        "cache_read": 9381465723,
+        "estimated_cost_usd": 1251.132128,
+        "tool_calls": 47374,
+        "share_of_attributed_logical_tokens": 0.959209
+      },
+      "tool_free": {
+        "user_turns": 408,
+        "provider_turns": 444,
+        "logical_tokens": 84153068,
+        "uncached_input_output": 11264739,
+        "cache_read": 72661335,
+        "estimated_cost_usd": 16.023468,
+        "tool_calls": 0,
+        "share_of_attributed_logical_tokens": 0.008423
+      },
+      "source_only": {
+        "user_turns": 116,
+        "provider_turns": 294,
+        "logical_tokens": 27000451,
+        "uncached_input_output": 3288108,
+        "cache_read": 23657217,
+        "estimated_cost_usd": 5.203156,
+        "tool_calls": 492,
+        "share_of_attributed_logical_tokens": 0.002703
+      },
+      "other_tools": {
+        "user_turns": 310,
+        "provider_turns": 2354,
+        "logical_tokens": 296376464,
+        "uncached_input_output": 13755611,
+        "cache_read": 278144373,
+        "estimated_cost_usd": 157.454076,
+        "tool_calls": 4349,
+        "share_of_attributed_logical_tokens": 0.029665
+      }
+    }
+  },
+  "top_ten_sessions": {
+    "attributed_logical_tokens": 6520170176,
+    "lanes": {
+      "command_or_edit": {
+        "user_turns": 903,
+        "provider_turns": 19803,
+        "logical_tokens": 6347783321,
+        "uncached_input_output": 111347270,
+        "cache_read": 6236436051,
+        "estimated_cost_usd": 742.337908,
+        "tool_calls": 20501,
+        "share_of_attributed_logical_tokens": 0.973561
+      },
+      "tool_free": {
+        "user_turns": 159,
+        "provider_turns": 172,
+        "logical_tokens": 65304847,
+        "uncached_input_output": 7303119,
+        "cache_read": 58001728,
+        "estimated_cost_usd": 11.503811,
+        "tool_calls": 0,
+        "share_of_attributed_logical_tokens": 0.010016
+      },
+      "source_only": {
+        "user_turns": 54,
+        "provider_turns": 100,
+        "logical_tokens": 17756717,
+        "uncached_input_output": 1025793,
+        "cache_read": 16730924,
+        "estimated_cost_usd": 3.436991,
+        "tool_calls": 156,
+        "share_of_attributed_logical_tokens": 0.002723
+      },
+      "other_tools": {
+        "user_turns": 126,
+        "provider_turns": 233,
+        "logical_tokens": 89325291,
+        "uncached_input_output": 4306155,
+        "cache_read": 85019136,
+        "estimated_cost_usd": 10.951209,
+        "tool_calls": 239,
+        "share_of_attributed_logical_tokens": 0.0137
+      }
+    }
+  },
+  "limits": [
+    "Assistant usage is attributed to the most recent user message in each file; sessions without a preceding user message are omitted.",
+    "A read-only tool profile does not prove a user turn is independent of prior context or safe to reset.",
+    "A command or edit tool call does not prove the task cannot be optimized by other means.",
+    "Local convenience sample with historical experiments; no prompts, source, paths, or session IDs retained."
+  ]
+}

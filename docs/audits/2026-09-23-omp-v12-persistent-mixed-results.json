@@ -1,0 +1,357 @@
+{
+  "schema": 1,
+  "protocol": "docs/audits/2026-09-23-omp-v12-persistent-mixed-protocol.json",
+  "rows": [
+    {
+      "turn": 1,
+      "task": "structural-swap-if-else-001",
+      "arm": "off",
+      "success": true,
+      "model_valid": true,
+      "first_user_present": true,
+      "history_count": 6,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": true,
+      "usage": {
+        "input": 5067,
+        "output": 287,
+        "cacheRead": 5760,
+        "cacheWrite": 0,
+        "totalTokens": 11114,
+        "estimated_cost_usd": 0.00107635,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 9.632,
+      "raw": ".stratum/omp-v12-persistent-mixed/off/turn-1.json"
+    },
+    {
+      "turn": 1,
+      "task": "structural-swap-if-else-001",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "promoted": "applied",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "candidate_grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": true,
+      "usage": {
+        "input": 3338,
+        "output": 339,
+        "cacheRead": 3328,
+        "cacheWrite": 0,
+        "totalTokens": 7005,
+        "estimated_cost_usd": 0.00077004,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "source_read",
+        "source_edit_batch"
+      ],
+      "elapsed_seconds": 17.139,
+      "raw": [
+        ".stratum/omp-v12-persistent-mixed/on/turn-1/coding-runs/162592393b1a63f351220215b8e4593200d3bc81a45acebe79fb7e5eb9df4dd4/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-v12-persistent-mixed/on/turn-1/stdout.json"
+    },
+    {
+      "turn": 2,
+      "task": "structural-wrap-redundant-if-001",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "promoted": "applied",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "candidate_grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": true,
+      "usage": {
+        "input": 2876,
+        "output": 553,
+        "cacheRead": 6912,
+        "cacheWrite": 0,
+        "totalTokens": 10341,
+        "estimated_cost_usd": 0.00091526,
+        "provider_turns": 6
+      },
+      "tool_calls": [
+        "source_read",
+        "source_edit",
+        "source_read",
+        "source_edit"
+      ],
+      "elapsed_seconds": 28.069,
+      "raw": [
+        ".stratum/omp-v12-persistent-mixed/on/turn-2/coding-runs/abba6b66dd144b68e33760aed3ab3faf8b21aab115157d937c49950195a798a6/agent-events-1.jsonl",
+        ".stratum/omp-v12-persistent-mixed/on/turn-2/coding-runs/abba6b66dd144b68e33760aed3ab3faf8b21aab115157d937c49950195a798a6/agent-events-2.jsonl"
+      ],
+      "state": ".stratum/omp-v12-persistent-mixed/on/turn-2/stdout.json"
+    },
+    {
+      "turn": 2,
+      "task": "structural-wrap-redundant-if-001",
+      "arm": "off",
+      "success": true,
+      "model_valid": true,
+      "first_user_present": true,
+      "history_count": 12,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": true,
+      "usage": {
+        "input": 749,
+        "output": 188,
+        "cacheRead": 12288,
+        "cacheWrite": 0,
+        "totalTokens": 13225,
+        "estimated_cost_usd": 0.0005749899999999999,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "read",
+        "edit"
+      ],
+      "elapsed_seconds": 9.685,
+      "raw": ".stratum/omp-v12-persistent-mixed/off/turn-2.json"
+    },
+    {
+      "turn": 3,
+      "task": "multi-composite-multi-edit-005",
+      "arm": "off",
+      "success": true,
+      "model_valid": true,
+      "first_user_present": true,
+      "history_count": 19,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": true,
+      "usage": {
+        "input": 754,
+        "output": 204,
+        "cacheRead": 14272,
+        "cacheWrite": 0,
+        "totalTokens": 15230,
+        "estimated_cost_usd": 0.0006432599999999999,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "read",
+        "edit",
+        "edit"
+      ],
+      "elapsed_seconds": 9.315,
+      "raw": ".stratum/omp-v12-persistent-mixed/off/turn-3.json"
+    },
+    {
+      "turn": 3,
+      "task": "multi-composite-multi-edit-005",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "promoted": "applied",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "candidate_grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": true,
+      "usage": {
+        "input": 2418,
+        "output": 249,
+        "cacheRead": 2560,
+        "cacheWrite": 0,
+        "totalTokens": 5227,
+        "estimated_cost_usd": 0.000564,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "source_read",
+        "source_edit_batch"
+      ],
+      "elapsed_seconds": 18.31,
+      "raw": [
+        ".stratum/omp-v12-persistent-mixed/on/turn-3/coding-runs/1728579e44002f68eacad9cd63c6f172ce7e829e559da2cf0cec99fd5a593420/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-v12-persistent-mixed/on/turn-3/stdout.json"
+    },
+    {
+      "turn": 4,
+      "task": "structural-move-distant-block-002",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "promoted": "applied",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "candidate_grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": true,
+      "usage": {
+        "input": 3039,
+        "output": 643,
+        "cacheRead": 8320,
+        "cacheWrite": 0,
+        "totalTokens": 12002,
+        "estimated_cost_usd": 0.00102695,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "source_read",
+        "source_edit",
+        "source_edit"
+      ],
+      "elapsed_seconds": 22.494,
+      "raw": [
+        ".stratum/omp-v12-persistent-mixed/on/turn-4/coding-runs/7ad64508506142a69f9c52a40334847a88c5ca6ea22277017c3959109426163a/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-v12-persistent-mixed/on/turn-4/stdout.json"
+    },
+    {
+      "turn": 4,
+      "task": "structural-move-distant-block-002",
+      "arm": "off",
+      "success": true,
+      "model_valid": true,
+      "first_user_present": true,
+      "history_count": 27,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": true,
+      "usage": {
+        "input": 1602,
+        "output": 527,
+        "cacheRead": 23360,
+        "cacheWrite": 0,
+        "totalTokens": 25489,
+        "estimated_cost_usd": 0.0012046,
+        "provider_turns": 4
+      },
+      "tool_calls": [
+        "read",
+        "edit",
+        "edit"
+      ],
+      "elapsed_seconds": 16.727,
+      "raw": ".stratum/omp-v12-persistent-mixed/off/turn-4.json"
+    },
+    {
+      "turn": 5,
+      "task": "identifier-identifier-multi-edit-002",
+      "arm": "off",
+      "success": true,
+      "model_valid": true,
+      "first_user_present": true,
+      "history_count": 33,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": true,
+      "usage": {
+        "input": 386,
+        "output": 119,
+        "cacheRead": 20480,
+        "cacheWrite": 0,
+        "totalTokens": 20985,
+        "estimated_cost_usd": 0.0007317999999999999,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "bash",
+        "bash"
+      ],
+      "elapsed_seconds": 5.444,
+      "raw": ".stratum/omp-v12-persistent-mixed/off/turn-5.json"
+    },
+    {
+      "turn": 5,
+      "task": "identifier-identifier-multi-edit-002",
+      "arm": "on",
+      "success": true,
+      "exit_code": 0,
+      "status": "verified_candidate",
+      "promoted": "applied",
+      "model_valid": true,
+      "grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "candidate_grade": {
+        "passed": true,
+        "target_exact": true,
+        "others_unchanged": true
+      },
+      "cumulative_passed": true,
+      "usage": {
+        "input": 673,
+        "output": 166,
+        "cacheRead": 3072,
+        "cacheWrite": 0,
+        "totalTokens": 3911,
+        "estimated_cost_usd": 0.00027611,
+        "provider_turns": 3
+      },
+      "tool_calls": [
+        "source_search",
+        "source_edit_batch"
+      ],
+      "elapsed_seconds": 11.403,
+      "raw": [
+        ".stratum/omp-v12-persistent-mixed/on/turn-5/coding-runs/98456f874ac85773d389b41df790a40561411dfa0951bba46e5162c55f1377ff/agent-events-1.jsonl"
+      ],
+      "state": ".stratum/omp-v12-persistent-mixed/on/turn-5/stdout.json"
+    }
+  ]
+}

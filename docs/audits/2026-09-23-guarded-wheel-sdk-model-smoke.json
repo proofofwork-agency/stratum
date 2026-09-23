@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "wheel_sha256": "0c99c9757d5b313c7e24b20428dd2cd5685e3e9d77cbc7275c8a55683dd3d96a",
+  "model": "zai/glm-5.3-flash",
+  "status": "applied",
+  "source_unchanged_before_promotion": true,
+  "docker_oracle_passed": true,
+  "applied_paths": [
+    "arithmetic.py"
+  ],
+  "model_tokens": 2392,
+  "tool_calls": [
+    "source_read",
+    "source_edit"
+  ],
+  "provider_turns": 3,
+  "raw_events": "/Users/danillofelanso/projects/proofofworks/ds/stratum/.stratum/guarded-wheel-sdk-smoke/coding-runs/914ba1839e258c97495521e2abaf51500ffab4907e4bb8352b701c0aefe8a078/agent-events-1.jsonl",
+  "local_test": "Clean wheel Python 3.14 environment; parent-owned Docker oracle; installed guarded SDK script."
+}

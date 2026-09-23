@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import shutil
 import sys
 
 from .compiler import Compiler
@@ -97,6 +98,25 @@ def main():
     expand.add_argument("--start", type=int)
     expand.add_argument("--end", type=int)
     expand.add_argument("--scope", action="append")
+    locate_cmd = sub.add_parser("locate", help="Bounded literal search in one fresh indexed file")
+    locate_cmd.add_argument("scope")
+    locate_cmd.add_argument("path")
+    locate_cmd.add_argument("literal")
+    locate_cmd.add_argument("--budget", type=int, default=4000)
+    locate_cmd.add_argument("--context", type=int, default=2)
+    locate_cmd.add_argument("--limit", type=int, default=5)
+    prefetch_cmd = sub.add_parser("prefetch", help="Bounded source excerpts for one named indexed file")
+    prefetch_cmd.add_argument("scope")
+    prefetch_cmd.add_argument("path")
+    prefetch_cmd.add_argument("query")
+    prefetch_cmd.add_argument("--budget", type=int, default=2400)
+    discover_cmd = sub.add_parser("discover", help="Find indexed declarations of a named symbol")
+    discover_cmd.add_argument("scope")
+    discover_cmd.add_argument("query")
+    bundle_cmd = sub.add_parser("bundle", help="Read one indexed source and direct local imports")
+    bundle_cmd.add_argument("scope")
+    bundle_cmd.add_argument("path")
+    bundle_cmd.add_argument("--budget", type=int, default=3500)
     ingest = sub.add_parser("ingest")
     ingest.add_argument("scope")
     ingest.add_argument("uri")
@@ -113,11 +133,17 @@ def main():
     code.add_argument("spec")
     code.add_argument("--root", required=True)
     code.add_argument("--run", required=True)
-    fix = sub.add_parser("fix", help="Run the coding harness with an explicit writable surface and verifier")
+    code_checks = code.add_mutually_exclusive_group(required=True)
+    code_checks.add_argument("--catalog", help="Parent-owned Python oracle catalog outside the project")
+    code_checks.add_argument("--plan", help="Parent-owned Docker command cases outside the project")
+    code.add_argument("--image", help="Docker image for --catalog; --plan owns its image")
+    code.add_argument("--oracle-timeout", type=int, default=60)
+    fix = sub.add_parser("fix", help="Repair a Python function with the parent-owned Docker oracle")
     fix.add_argument("objective")
     fix.add_argument("--root", required=True)
     fix.add_argument("--write", action="append", required=True)
     fix.add_argument("--run", required=True)
+    fix.add_argument("--catalog", required=True, help="Parent-owned oracle catalog outside the project")
     fix.add_argument("--requirement", action="append", default=[])
     fix.add_argument("--model", help="Model for the existing-login Codex transport")
     fix.add_argument("--model-config", help="Explicit JSON HTTP adapter config; overrides the CLI transport")
@@ -129,7 +155,8 @@ def main():
     fix.add_argument("--edit-format", choices=['substring','unified'], default='substring', help='Experimental unified hunks require visible source lines')
     fix.add_argument("--failure-context", action='store_true', help='Experimental retrieval from versioned verification locations')
     fix.add_argument("--timeout", type=int, default=200)
-    fix.add_argument("--verify", nargs=argparse.REMAINDER, required=True, help="Trusted verifier argv, last option; include {report}")
+    fix.add_argument("--oracle-timeout", type=int, default=60)
+    fix.add_argument("--image", default="python:3.12-slim")
     status = sub.add_parser("status", help="Inspect a historical coding-run receipt; does not rerun verification")
     status.add_argument("run")
     report = sub.add_parser('report', help='Show coding outcome, budgets and usage; unknown costs stay unknown')
@@ -138,6 +165,30 @@ def main():
     promote.add_argument("run")
     sub.add_parser("serve")
     args = parser.parse_args()
+    if args.action == "fix":
+        from .oracle.fix import main as oracle_fix_main
+        if args.semantic:
+            parser.error("Semantic retrieval is unavailable for Docker oracle repair")
+        forwarded = [args.objective, "--root", args.root, "--catalog", args.catalog,
+                     "--run", args.run, "--db", args.db, "--meter", args.meter,
+                     "--budget", str(args.budget), "--max-rounds", str(args.max_rounds),
+                     "--max-response-bytes", str(args.max_response_bytes),
+                     "--dependency-depth", str(args.dependency_depth),
+                     "--edit-format", args.edit_format, "--timeout", str(args.timeout),
+                     "--oracle-timeout", str(args.oracle_timeout), "--image", args.image]
+        for path in args.write:
+            forwarded.extend(["--write", path])
+        for requirement in args.requirement:
+            forwarded.extend(["--requirement", requirement])
+        if args.model:
+            forwarded.extend(["--model", args.model])
+        if args.model_config:
+            forwarded.extend(["--model-config", args.model_config])
+        if args.total_input_budget is not None:
+            forwarded.extend(["--total-input-budget", str(args.total_input_budget)])
+        if args.failure_context:
+            forwarded.append("--failure-context")
+        raise SystemExit(oracle_fix_main(forwarded))
     store = Store(args.db)
     try:
         retriever = None
@@ -155,6 +206,19 @@ def main():
                 result = result["request"]
         elif args.action == "expand":
             result = compiler.expand(args.ref, args.budget, args.start, args.end, args.scope)
+        elif args.action == "locate":
+            from .locate import locate
+            result = locate(store, args.scope, args.path, args.literal,
+                            budget=args.budget, context=args.context, limit=args.limit)
+        elif args.action == "prefetch":
+            from .locate import prefetch
+            result = prefetch(store, args.scope, args.path, args.query, budget=args.budget)
+        elif args.action == "discover":
+            from .locate import discover
+            result = discover(store, args.scope, args.query)
+        elif args.action == "bundle":
+            from .locate import bundle
+            result = bundle(store, args.scope, args.path, budget=args.budget)
         elif args.action == "ingest":
             with store.db:
                 result = {"version": store.ingest(args.scope, args.uri, Path(args.file).read_text())}
@@ -163,21 +227,60 @@ def main():
         elif args.action == "session":
             result = Session(compiler).run(json.loads(Path(args.spec).read_text()), Path(args.root), args.id)
         elif args.action == "code":
-            result = CodingRun(compiler).run(json.loads(Path(args.spec).read_text()), Path(args.root), args.run)
-        elif args.action == "fix":
-            adapter = [sys.executable, "-m", "stratum.codex_adapter"]
-            if args.model:
-                adapter.extend(["--model", args.model])
-            if args.model_config:
-                adapter = [sys.executable, "-m", "stratum.model", str(Path(args.model_config).resolve())]
-            spec = {"objective": args.objective, "writable": args.write, "requirements": args.requirement,
-                    "adapter": adapter, "verifier": args.verify, "budget": args.budget,
-                    "max_rounds": args.max_rounds, "timeout": args.timeout}
-            spec.update(max_response_bytes=args.max_response_bytes, dependency_depth=args.dependency_depth)
-            spec.update(edit_format=args.edit_format, failure_context=args.failure_context)
-            if args.total_input_budget is not None:
-                spec['total_input_budget'] = args.total_input_budget
-            result = CodingRun(compiler).run(spec, Path(args.root), args.run)
+            if args.catalog:
+                from .oracle.fix import _preflight
+                from .oracle.docker_verify import _catalog
+                image = args.image or "python:3.12-slim"
+                root, catalog = _preflight(Path(args.root), Path(args.catalog), image, store.path.parent)
+                verifier = [sys.executable, "-I", "-m", "stratum.oracle.docker_verify",
+                            "--catalog", str(catalog), "--report", "{report}",
+                            "--image", image, "--timeout", str(args.oracle_timeout)]
+                min_tests = len(_catalog(catalog)["cases"])
+                boundary = "docker_oracle_v1"
+            else:
+                from .oracle.docker_cases import preflight
+                if args.image is not None:
+                    raise StratumError("--image applies only to --catalog; --plan owns its image")
+                root, plan, plan_data = preflight(Path(args.root), Path(args.plan), store.path.parent)
+                verifier = [sys.executable, "-I", "-m", "stratum.oracle.docker_cases",
+                            "--plan", str(plan), "--report", "{report}",
+                            "--timeout", str(args.oracle_timeout)]
+                min_tests = len(plan_data["cases"])
+                boundary = "docker_cases_v1"
+            if Path(args.spec).resolve(strict=True).is_relative_to(root):
+                raise StratumError("Coding spec must be outside the project directory")
+            if not 1 <= args.oracle_timeout <= 3600:
+                raise StratumError("Oracle timeout must be 1..3600 seconds")
+            spec = json.loads(Path(args.spec).read_text())
+            if not isinstance(spec, dict):
+                raise StratumError("Coding spec must be a JSON object")
+            if type(spec.get("timeout", 180)) is not int or spec.get("timeout", 180) < args.oracle_timeout + 15:
+                raise StratumError("Coding timeout must leave at least 15 seconds for Docker cleanup")
+            if "agent_model" in spec:
+                if "adapter" in spec or "agent" in spec:
+                    raise StratumError("Agent mode cannot specify a second adapter or agent command")
+                executable = shutil.which("bun")
+                if not executable or Path(executable).resolve().is_relative_to(root):
+                    raise StratumError("Installed Bun executable must be outside candidate source")
+                agent_script = Path(__file__).with_name("omp_guarded.mjs")
+                if not agent_script.is_file():
+                    raise StratumError("Installed guarded OMP SDK script is missing")
+                spec["agent"] = [executable, str(agent_script)]
+                spec.setdefault("require_edit", True)
+            else:
+                adapter = spec.get("adapter")
+                if not isinstance(adapter, list) or not adapter or not all(isinstance(part, str) for part in adapter):
+                    raise StratumError("Coding adapter must be trusted argv")
+                executable = shutil.which(adapter[0])
+                if not executable or Path(executable).resolve().is_relative_to(root):
+                    raise StratumError("Coding adapter executable must be outside candidate source")
+                if "-m" in adapter and any(part.startswith("stratum.") for part in adapter):
+                    if "-I" not in adapter[:adapter.index("-m")]:
+                        raise StratumError("Installed Stratum module adapters require Python -I")
+            spec["verifier"] = verifier
+            spec["min_tests"] = min_tests
+            spec["verification_boundary"] = boundary
+            result = CodingRun(compiler).run(spec, root, args.run)
         elif args.action in {"status", "report"}:
             CodingRun(compiler)
             row = store.db.execute("SELECT state FROM coding_runs WHERE id=?", (args.run,)).fetchone()
@@ -187,6 +290,9 @@ def main():
             if args.action == 'report':
                 result = coding_report(result)
         elif args.action == "apply-candidate":
+            row = store.db.execute("SELECT state FROM coding_runs WHERE id=?", (args.run,)).fetchone()
+            if not row or json.loads(row[0]).get("verification_boundary") not in {"docker_oracle_v1", "docker_cases_v1"}:
+                raise StratumError("Only a candidate verified by a parent-owned Docker oracle can be applied")
             result = CodingRun(compiler).promote(args.run)
         else:
             serve(store, compiler)

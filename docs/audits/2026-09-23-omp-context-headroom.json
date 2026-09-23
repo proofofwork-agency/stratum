@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "local_omp_cache_read_cap_arithmetic_headroom",
+  "generated_utc": "2026-09-23T06:59:55.605378+00:00",
+  "coverage": {
+    "files_seen": 773,
+    "project_sessions": 552
+  },
+  "totals": {
+    "provider_turns": 45948,
+    "cache_read_tokens": 9790564808,
+    "logical_tokens": 10026353886
+  },
+  "hypothetical_caps": {
+    "8000": {
+      "excess_cache_read_tokens": 9430809920,
+      "share_of_all_logical_tokens": 0.940602
+    },
+    "16000": {
+      "excess_cache_read_tokens": 9073484488,
+      "share_of_all_logical_tokens": 0.904964
+    },
+    "32000": {
+      "excess_cache_read_tokens": 8374039852,
+      "share_of_all_logical_tokens": 0.835203
+    },
+    "64000": {
+      "excess_cache_read_tokens": 7072066443,
+      "share_of_all_logical_tokens": 0.705348
+    },
+    "96000": {
+      "excess_cache_read_tokens": 5923584157,
+      "share_of_all_logical_tokens": 0.590801
+    },
+    "128000": {
+      "excess_cache_read_tokens": 4939493959,
+      "share_of_all_logical_tokens": 0.492651
+    }
+  },
+  "limits": [
+    "This subtracts each observed cache-read count above a cap and assumes zero retries, zero quality loss, unchanged uncached tokens and zero cache disruption; those assumptions are untested and generally unrealistic.",
+    "Provider-reported cache-read tokens are not identical to old tool-result tokens; this is only theoretical headroom, not a measured saving.",
+    "The local project sample may include historical experiments; no prompt or source content is retained."
+  ]
+}

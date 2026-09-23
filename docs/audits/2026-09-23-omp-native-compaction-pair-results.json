@@ -1,0 +1,1342 @@
+{
+  "schema": 1,
+  "protocol": "docs/audits/2026-09-23-omp-native-compaction-pair-protocol.json",
+  "rows": [
+    {
+      "turn": 1,
+      "task": "source-01",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "618f5e59b3aeddb07332a20ca6de68f8ea7573b41182e72f4f00d234ab01e41b",
+      "expected_sha256": "618f5e59b3aeddb07332a20ca6de68f8ea7573b41182e72f4f00d234ab01e41b",
+      "usage": {
+        "input": 7423,
+        "output": 34,
+        "cacheRead": 4480,
+        "cacheWrite": 0,
+        "totalTokens": 11937,
+        "estimated_cost_usd": 0.00126485,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 10.999
+    },
+    {
+      "turn": 1,
+      "task": "source-01",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "618f5e59b3aeddb07332a20ca6de68f8ea7573b41182e72f4f00d234ab01e41b",
+      "expected_sha256": "618f5e59b3aeddb07332a20ca6de68f8ea7573b41182e72f4f00d234ab01e41b",
+      "usage": {
+        "input": 2947,
+        "output": 36,
+        "cacheRead": 8960,
+        "cacheWrite": 0,
+        "totalTokens": 11943,
+        "estimated_cost_usd": 0.00072885,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 8.831
+    },
+    {
+      "turn": 2,
+      "task": "source-02",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "28d3feddfac4837d3f8b76b010af9f62b13dd3f24983a37dd99fde05a585fd13",
+      "expected_sha256": "28d3feddfac4837d3f8b76b010af9f62b13dd3f24983a37dd99fde05a585fd13",
+      "usage": {
+        "input": 2957,
+        "output": 38,
+        "cacheRead": 14720,
+        "cacheWrite": 0,
+        "totalTokens": 17715,
+        "estimated_cost_usd": 0.0009041499999999999,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 8.686
+    },
+    {
+      "turn": 2,
+      "task": "source-02",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "28d3feddfac4837d3f8b76b010af9f62b13dd3f24983a37dd99fde05a585fd13",
+      "expected_sha256": "28d3feddfac4837d3f8b76b010af9f62b13dd3f24983a37dd99fde05a585fd13",
+      "usage": {
+        "input": 2949,
+        "output": 36,
+        "cacheRead": 14720,
+        "cacheWrite": 0,
+        "totalTokens": 17705,
+        "estimated_cost_usd": 0.0009019499999999999,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 8.654
+    },
+    {
+      "turn": 3,
+      "task": "source-03",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "d3a9b6d45fc928c81b59eb590adb761890939e6e65680499da327f771b782b73",
+      "expected_sha256": "d3a9b6d45fc928c81b59eb590adb761890939e6e65680499da327f771b782b73",
+      "usage": {
+        "input": 2963,
+        "output": 35,
+        "cacheRead": 20480,
+        "cacheWrite": 0,
+        "totalTokens": 23478,
+        "estimated_cost_usd": 0.00107635,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 8.75
+    },
+    {
+      "turn": 3,
+      "task": "source-03",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "d3a9b6d45fc928c81b59eb590adb761890939e6e65680499da327f771b782b73",
+      "expected_sha256": "d3a9b6d45fc928c81b59eb590adb761890939e6e65680499da327f771b782b73",
+      "usage": {
+        "input": 2911,
+        "output": 37,
+        "cacheRead": 20544,
+        "cacheWrite": 0,
+        "totalTokens": 23492,
+        "estimated_cost_usd": 0.00107147,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 8.805
+    },
+    {
+      "turn": 4,
+      "task": "source-04",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "ff799256fbee34fdca49edf597c882d6451e6398d9a51301cb5b2f52ff699775",
+      "expected_sha256": "ff799256fbee34fdca49edf597c882d6451e6398d9a51301cb5b2f52ff699775",
+      "usage": {
+        "input": 2928,
+        "output": 38,
+        "cacheRead": 26304,
+        "cacheWrite": 0,
+        "totalTokens": 29270,
+        "estimated_cost_usd": 0.00124732,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 8.974
+    },
+    {
+      "turn": 4,
+      "task": "source-04",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "ff799256fbee34fdca49edf597c882d6451e6398d9a51301cb5b2f52ff699775",
+      "expected_sha256": "ff799256fbee34fdca49edf597c882d6451e6398d9a51301cb5b2f52ff699775",
+      "usage": {
+        "input": 2912,
+        "output": 36,
+        "cacheRead": 26304,
+        "cacheWrite": 0,
+        "totalTokens": 29252,
+        "estimated_cost_usd": 0.00124392,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 9.486
+    },
+    {
+      "turn": 5,
+      "task": "source-05",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "a5a7658b509733f76aee9bcff8a8b1aeb8b74c4a94321441b72236e1b7dc6c38",
+      "expected_sha256": "a5a7658b509733f76aee9bcff8a8b1aeb8b74c4a94321441b72236e1b7dc6c38",
+      "usage": {
+        "input": 2928,
+        "output": 36,
+        "cacheRead": 32064,
+        "cacheWrite": 0,
+        "totalTokens": 35028,
+        "estimated_cost_usd": 0.0014191199999999998,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 8.722
+    },
+    {
+      "turn": 5,
+      "task": "source-05",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "a5a7658b509733f76aee9bcff8a8b1aeb8b74c4a94321441b72236e1b7dc6c38",
+      "expected_sha256": "a5a7658b509733f76aee9bcff8a8b1aeb8b74c4a94321441b72236e1b7dc6c38",
+      "usage": {
+        "input": 2948,
+        "output": 38,
+        "cacheRead": 32064,
+        "cacheWrite": 0,
+        "totalTokens": 35050,
+        "estimated_cost_usd": 0.00142312,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 8.759
+    },
+    {
+      "turn": 6,
+      "task": "source-06",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "1fd0580fb4b2f73b103ad706b2b3094ae25770d72ddbca0dd04440921d431305",
+      "expected_sha256": "1fd0580fb4b2f73b103ad706b2b3094ae25770d72ddbca0dd04440921d431305",
+      "usage": {
+        "input": 2966,
+        "output": 38,
+        "cacheRead": 37824,
+        "cacheWrite": 0,
+        "totalTokens": 40828,
+        "estimated_cost_usd": 0.00159862,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 12.506
+    },
+    {
+      "turn": 6,
+      "task": "source-06",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "1fd0580fb4b2f73b103ad706b2b3094ae25770d72ddbca0dd04440921d431305",
+      "expected_sha256": "1fd0580fb4b2f73b103ad706b2b3094ae25770d72ddbca0dd04440921d431305",
+      "usage": {
+        "input": 2942,
+        "output": 36,
+        "cacheRead": 37824,
+        "cacheWrite": 0,
+        "totalTokens": 40802,
+        "estimated_cost_usd": 0.0015940199999999998,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 16
+      },
+      "elapsed_seconds": 6.71
+    },
+    {
+      "turn": 7,
+      "task": "source-07",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "b6d58b4230ea3ae7afbb22f2913be331931bf14550c19c2e8eec0c789338616f",
+      "expected_sha256": "b6d58b4230ea3ae7afbb22f2913be331931bf14550c19c2e8eec0c789338616f",
+      "usage": {
+        "input": 2954,
+        "output": 35,
+        "cacheRead": 43584,
+        "cacheWrite": 0,
+        "totalTokens": 46573,
+        "estimated_cost_usd": 0.0017681199999999998,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 11.607
+    },
+    {
+      "turn": 7,
+      "task": "source-07",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "b6d58b4230ea3ae7afbb22f2913be331931bf14550c19c2e8eec0c789338616f",
+      "expected_sha256": "b6d58b4230ea3ae7afbb22f2913be331931bf14550c19c2e8eec0c789338616f",
+      "usage": {
+        "input": 2982,
+        "output": 37,
+        "cacheRead": 43584,
+        "cacheWrite": 0,
+        "totalTokens": 46603,
+        "estimated_cost_usd": 0.0017733199999999997,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 4.384
+    },
+    {
+      "turn": 8,
+      "task": "source-08",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "9a2be375859e5b706491fa8de67dd2fd18ffad5187e1fddf112622d6c09a5071",
+      "expected_sha256": "9a2be375859e5b706491fa8de67dd2fd18ffad5187e1fddf112622d6c09a5071",
+      "usage": {
+        "input": 2932,
+        "output": 38,
+        "cacheRead": 49408,
+        "cacheWrite": 0,
+        "totalTokens": 52378,
+        "estimated_cost_usd": 0.0019410399999999998,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 8.959
+    },
+    {
+      "turn": 8,
+      "task": "source-08",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "9a2be375859e5b706491fa8de67dd2fd18ffad5187e1fddf112622d6c09a5071",
+      "expected_sha256": "9a2be375859e5b706491fa8de67dd2fd18ffad5187e1fddf112622d6c09a5071",
+      "usage": {
+        "input": 2964,
+        "output": 36,
+        "cacheRead": 49344,
+        "cacheWrite": 0,
+        "totalTokens": 52344,
+        "estimated_cost_usd": 0.0019429199999999999,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 8.634
+    },
+    {
+      "turn": 9,
+      "task": "source-09",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "ad2b61d3de84bed09793efd670097561a2d81a36af2ff74c94f47beba871389a",
+      "expected_sha256": "ad2b61d3de84bed09793efd670097561a2d81a36af2ff74c94f47beba871389a",
+      "usage": {
+        "input": 2980,
+        "output": 39,
+        "cacheRead": 55104,
+        "cacheWrite": 0,
+        "totalTokens": 58123,
+        "estimated_cost_usd": 0.0021196199999999996,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 18
+      },
+      "elapsed_seconds": 8.79
+    },
+    {
+      "turn": 9,
+      "task": "source-09",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "ad2b61d3de84bed09793efd670097561a2d81a36af2ff74c94f47beba871389a",
+      "expected_sha256": "ad2b61d3de84bed09793efd670097561a2d81a36af2ff74c94f47beba871389a",
+      "usage": {
+        "input": 17663,
+        "output": 41,
+        "cacheRead": 32064,
+        "cacheWrite": 0,
+        "totalTokens": 49768,
+        "estimated_cost_usd": 0.0036318699999999997,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "auto_compaction_start": 1,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "auto_compaction_end": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 18
+      },
+      "elapsed_seconds": 6.116
+    },
+    {
+      "turn": 10,
+      "task": "source-10",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "904ed21ab0eb87c61cbe2b4a6f9abbab40db21a448b1420ed147ad3b48536f34",
+      "expected_sha256": "904ed21ab0eb87c61cbe2b4a6f9abbab40db21a448b1420ed147ad3b48536f34",
+      "usage": {
+        "input": 20494,
+        "output": 36,
+        "cacheRead": 26624,
+        "cacheWrite": 0,
+        "totalTokens": 47154,
+        "estimated_cost_usd": 0.0038908199999999997,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 17.158
+    },
+    {
+      "turn": 10,
+      "task": "source-10",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "904ed21ab0eb87c61cbe2b4a6f9abbab40db21a448b1420ed147ad3b48536f34",
+      "expected_sha256": "904ed21ab0eb87c61cbe2b4a6f9abbab40db21a448b1420ed147ad3b48536f34",
+      "usage": {
+        "input": 2936,
+        "output": 34,
+        "cacheRead": 60928,
+        "cacheWrite": 0,
+        "totalTokens": 63898,
+        "estimated_cost_usd": 0.00228524,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 8.582
+    },
+    {
+      "turn": 11,
+      "task": "source-11",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "28619eaeeb9e80d5d7af47116ccf313da35a859c12580038bd736ea5f403ba5d",
+      "expected_sha256": "28619eaeeb9e80d5d7af47116ccf313da35a859c12580038bd736ea5f403ba5d",
+      "usage": {
+        "input": 2943,
+        "output": 35,
+        "cacheRead": 66688,
+        "cacheWrite": 0,
+        "totalTokens": 69666,
+        "estimated_cost_usd": 0.0024595899999999993,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 8.78
+    },
+    {
+      "turn": 11,
+      "task": "source-11",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "28619eaeeb9e80d5d7af47116ccf313da35a859c12580038bd736ea5f403ba5d",
+      "expected_sha256": "28619eaeeb9e80d5d7af47116ccf313da35a859c12580038bd736ea5f403ba5d",
+      "usage": {
+        "input": 2969,
+        "output": 37,
+        "cacheRead": 49920,
+        "cacheWrite": 0,
+        "totalTokens": 52926,
+        "estimated_cost_usd": 0.00196145,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 8.903
+    },
+    {
+      "turn": 12,
+      "task": "source-12",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "db77a8de0df7932e73ba5f1894c5f2bc1ebd27b65e9c25ccb396a76a5f54eedd",
+      "expected_sha256": "db77a8de0df7932e73ba5f1894c5f2bc1ebd27b65e9c25ccb396a76a5f54eedd",
+      "usage": {
+        "input": 17878,
+        "output": 35,
+        "cacheRead": 32384,
+        "cacheWrite": 0,
+        "totalTokens": 50297,
+        "estimated_cost_usd": 0.0036707199999999997,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "auto_compaction_start": 1,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "auto_compaction_end": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 7.28
+    },
+    {
+      "turn": 12,
+      "task": "source-12",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "db77a8de0df7932e73ba5f1894c5f2bc1ebd27b65e9c25ccb396a76a5f54eedd",
+      "expected_sha256": "db77a8de0df7932e73ba5f1894c5f2bc1ebd27b65e9c25ccb396a76a5f54eedd",
+      "usage": {
+        "input": 2950,
+        "output": 33,
+        "cacheRead": 72448,
+        "cacheWrite": 0,
+        "totalTokens": 75431,
+        "estimated_cost_usd": 0.0026324399999999998,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 6.117
+    },
+    {
+      "turn": 13,
+      "task": "source-13",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "f1523b0c2f51356eab4d0796ee1d1f5868063326b2f3a679ca2cdda890762527",
+      "expected_sha256": "f1523b0c2f51356eab4d0796ee1d1f5868063326b2f3a679ca2cdda890762527",
+      "usage": {
+        "input": 2952,
+        "output": 35,
+        "cacheRead": 78208,
+        "cacheWrite": 0,
+        "totalTokens": 81195,
+        "estimated_cost_usd": 0.0028065399999999997,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 6.081
+    },
+    {
+      "turn": 13,
+      "task": "source-13",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "f1523b0c2f51356eab4d0796ee1d1f5868063326b2f3a679ca2cdda890762527",
+      "expected_sha256": "f1523b0c2f51356eab4d0796ee1d1f5868063326b2f3a679ca2cdda890762527",
+      "usage": {
+        "input": 20494,
+        "output": 37,
+        "cacheRead": 27136,
+        "cacheWrite": 0,
+        "totalTokens": 47667,
+        "estimated_cost_usd": 0.003906679999999999,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 14
+      },
+      "elapsed_seconds": 7.186
+    },
+    {
+      "turn": 14,
+      "task": "source-14",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "fa2fb0afd45e0942ee23cc7b2d15fbaca370c17848633a77e39832cf9cb9ac54",
+      "expected_sha256": "fa2fb0afd45e0942ee23cc7b2d15fbaca370c17848633a77e39832cf9cb9ac54",
+      "usage": {
+        "input": 2970,
+        "output": 36,
+        "cacheRead": 50432,
+        "cacheWrite": 0,
+        "totalTokens": 53438,
+        "estimated_cost_usd": 0.0019764599999999998,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 6.785
+    },
+    {
+      "turn": 14,
+      "task": "source-14",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "fa2fb0afd45e0942ee23cc7b2d15fbaca370c17848633a77e39832cf9cb9ac54",
+      "expected_sha256": "fa2fb0afd45e0942ee23cc7b2d15fbaca370c17848633a77e39832cf9cb9ac54",
+      "usage": {
+        "input": 2960,
+        "output": 34,
+        "cacheRead": 83968,
+        "cacheWrite": 0,
+        "totalTokens": 86962,
+        "estimated_cost_usd": 0.0029800399999999998,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 11
+      },
+      "elapsed_seconds": 9.611
+    },
+    {
+      "turn": 15,
+      "task": "source-15",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "71a87f9db46d45d3cd8557520496c80a8466e4d49cd5f077c82cf9750bc854e0",
+      "expected_sha256": "71a87f9db46d45d3cd8557520496c80a8466e4d49cd5f077c82cf9750bc854e0",
+      "usage": {
+        "input": 2966,
+        "output": 36,
+        "cacheRead": 89728,
+        "cacheWrite": 0,
+        "totalTokens": 92730,
+        "estimated_cost_usd": 0.0031547399999999996,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 6.297
+    },
+    {
+      "turn": 15,
+      "task": "source-15",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "71a87f9db46d45d3cd8557520496c80a8466e4d49cd5f077c82cf9750bc854e0",
+      "expected_sha256": "71a87f9db46d45d3cd8557520496c80a8466e4d49cd5f077c82cf9750bc854e0",
+      "usage": {
+        "input": 17878,
+        "output": 38,
+        "cacheRead": 32896,
+        "cacheWrite": 0,
+        "totalTokens": 50812,
+        "estimated_cost_usd": 0.0036875799999999998,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "auto_compaction_start": 1,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "auto_compaction_end": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 7.531
+    },
+    {
+      "turn": 16,
+      "task": "source-16",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "e1cbbff20eaef98aafdf8cd4d0422f8af547bf0c95deb0df74b6527123617a70",
+      "expected_sha256": "e1cbbff20eaef98aafdf8cd4d0422f8af547bf0c95deb0df74b6527123617a70",
+      "usage": {
+        "input": 20504,
+        "output": 38,
+        "cacheRead": 27648,
+        "cacheWrite": 0,
+        "totalTokens": 48190,
+        "estimated_cost_usd": 0.00392404,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 16
+      },
+      "elapsed_seconds": 6.927
+    },
+    {
+      "turn": 16,
+      "task": "source-16",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "e1cbbff20eaef98aafdf8cd4d0422f8af547bf0c95deb0df74b6527123617a70",
+      "expected_sha256": "e1cbbff20eaef98aafdf8cd4d0422f8af547bf0c95deb0df74b6527123617a70",
+      "usage": {
+        "input": 2914,
+        "output": 36,
+        "cacheRead": 95552,
+        "cacheWrite": 0,
+        "totalTokens": 98502,
+        "estimated_cost_usd": 0.0033216599999999997,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 13
+      },
+      "elapsed_seconds": 7.543
+    },
+    {
+      "turn": 17,
+      "task": "source-17",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "6d22ffb8e61ad1386216b4a52e1126825bc11000a4ca8b78c1657f8f034810b2",
+      "expected_sha256": "6d22ffb8e61ad1386216b4a52e1126825bc11000a4ca8b78c1657f8f034810b2",
+      "usage": {
+        "input": 2925,
+        "output": 36,
+        "cacheRead": 101312,
+        "cacheWrite": 0,
+        "totalTokens": 104273,
+        "estimated_cost_usd": 0.00349611,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 10.469
+    },
+    {
+      "turn": 17,
+      "task": "source-17",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "6d22ffb8e61ad1386216b4a52e1126825bc11000a4ca8b78c1657f8f034810b2",
+      "expected_sha256": "6d22ffb8e61ad1386216b4a52e1126825bc11000a4ca8b78c1657f8f034810b2",
+      "usage": {
+        "input": 2919,
+        "output": 38,
+        "cacheRead": 51008,
+        "cacheWrite": 0,
+        "totalTokens": 53965,
+        "estimated_cost_usd": 0.00198709,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 8.0
+    },
+    {
+      "turn": 18,
+      "task": "source-18",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "6196a6cb8f8afd9c3d10efe6c0abe4e173b6f4f969d71918c04c1b54d1db7e94",
+      "expected_sha256": "6196a6cb8f8afd9c3d10efe6c0abe4e173b6f4f969d71918c04c1b54d1db7e94",
+      "usage": {
+        "input": 17905,
+        "output": 37,
+        "cacheRead": 33408,
+        "cacheWrite": 0,
+        "totalTokens": 51350,
+        "estimated_cost_usd": 0.00370649,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "auto_compaction_start": 1,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "auto_compaction_end": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 8.595
+    },
+    {
+      "turn": 18,
+      "task": "source-18",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "6196a6cb8f8afd9c3d10efe6c0abe4e173b6f4f969d71918c04c1b54d1db7e94",
+      "expected_sha256": "6196a6cb8f8afd9c3d10efe6c0abe4e173b6f4f969d71918c04c1b54d1db7e94",
+      "usage": {
+        "input": 2936,
+        "output": 35,
+        "cacheRead": 107072,
+        "cacheWrite": 0,
+        "totalTokens": 110043,
+        "estimated_cost_usd": 0.0036700599999999993,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 9.389
+    },
+    {
+      "turn": 19,
+      "task": "recall-backup-01",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "04deed9d0699549bee8a5e5ce4fb8568f0438be80580536cab84df003a2b9323",
+      "expected_sha256": "04deed9d0699549bee8a5e5ce4fb8568f0438be80580536cab84df003a2b9323",
+      "usage": {
+        "input": 82,
+        "output": 41,
+        "cacheRead": 56384,
+        "cacheWrite": 0,
+        "totalTokens": 56507,
+        "estimated_cost_usd": 0.0017243199999999997,
+        "provider_turns": 1
+      },
+      "tool_calls": [],
+      "event_types": {
+        "message_end": 2,
+        "turn_end": 1,
+        "turn_start": 1,
+        "agent_start": 1,
+        "message_start": 2,
+        "agent_end": 1,
+        "message_update": 43
+      },
+      "elapsed_seconds": 4.895
+    },
+    {
+      "turn": 19,
+      "task": "recall-backup-01",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "04deed9d0699549bee8a5e5ce4fb8568f0438be80580536cab84df003a2b9323",
+      "expected_sha256": "04deed9d0699549bee8a5e5ce4fb8568f0438be80580536cab84df003a2b9323",
+      "usage": {
+        "input": 21304,
+        "output": 39,
+        "cacheRead": 27392,
+        "cacheWrite": 0,
+        "totalTokens": 48735,
+        "estimated_cost_usd": 0.00403686,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 19.628
+    },
+    {
+      "turn": 20,
+      "task": "recall-backup-09",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "644e0c0d10196a17fb02a006f6d61c2d1e7dfac5304a6823a049a074601085e9",
+      "expected_sha256": "644e0c0d10196a17fb02a006f6d61c2d1e7dfac5304a6823a049a074601085e9",
+      "usage": {
+        "input": 276,
+        "output": 43,
+        "cacheRead": 51520,
+        "cacheWrite": 0,
+        "totalTokens": 51839,
+        "estimated_cost_usd": 0.0016085,
+        "provider_turns": 2
+      },
+      "tool_calls": [
+        "read"
+      ],
+      "event_types": {
+        "message_end": 4,
+        "turn_end": 2,
+        "turn_start": 2,
+        "agent_start": 1,
+        "tool_execution_start": 1,
+        "message_start": 4,
+        "agent_end": 1,
+        "tool_execution_end": 1,
+        "message_update": 12
+      },
+      "elapsed_seconds": 8.862
+    },
+    {
+      "turn": 20,
+      "task": "recall-backup-09",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "644e0c0d10196a17fb02a006f6d61c2d1e7dfac5304a6823a049a074601085e9",
+      "expected_sha256": "644e0c0d10196a17fb02a006f6d61c2d1e7dfac5304a6823a049a074601085e9",
+      "usage": {
+        "input": 87,
+        "output": 30,
+        "cacheRead": 56448,
+        "cacheWrite": 0,
+        "totalTokens": 56565,
+        "estimated_cost_usd": 0.0017214899999999998,
+        "provider_turns": 1
+      },
+      "tool_calls": [],
+      "event_types": {
+        "message_end": 2,
+        "turn_end": 1,
+        "turn_start": 1,
+        "agent_start": 1,
+        "message_start": 2,
+        "agent_end": 1,
+        "message_update": 28
+      },
+      "elapsed_seconds": 5.278
+    },
+    {
+      "turn": 21,
+      "task": "recall-backup-18",
+      "arm": "default",
+      "passed": true,
+      "answer_sha256": "6fc0baf40622d36ce15d3497870d01eb32f450798380617c3d054ab3cd96c8c6",
+      "expected_sha256": "6fc0baf40622d36ce15d3497870d01eb32f450798380617c3d054ab3cd96c8c6",
+      "usage": {
+        "input": 81,
+        "output": 13,
+        "cacheRead": 56512,
+        "cacheWrite": 0,
+        "totalTokens": 56606,
+        "estimated_cost_usd": 0.00171401,
+        "provider_turns": 1
+      },
+      "tool_calls": [],
+      "event_types": {
+        "message_end": 2,
+        "turn_end": 1,
+        "turn_start": 1,
+        "agent_start": 1,
+        "message_start": 2,
+        "agent_end": 1,
+        "message_update": 11
+      },
+      "elapsed_seconds": 4.482
+    },
+    {
+      "turn": 21,
+      "task": "recall-backup-18",
+      "arm": "early",
+      "passed": true,
+      "answer_sha256": "6fc0baf40622d36ce15d3497870d01eb32f450798380617c3d054ab3cd96c8c6",
+      "expected_sha256": "6fc0baf40622d36ce15d3497870d01eb32f450798380617c3d054ab3cd96c8c6",
+      "usage": {
+        "input": 43,
+        "output": 27,
+        "cacheRead": 25984,
+        "cacheWrite": 0,
+        "totalTokens": 26054,
+        "estimated_cost_usd": 0.0007994699999999999,
+        "provider_turns": 1
+      },
+      "tool_calls": [],
+      "event_types": {
+        "message_end": 2,
+        "turn_end": 1,
+        "turn_start": 1,
+        "agent_start": 1,
+        "message_start": 2,
+        "agent_end": 1,
+        "message_update": 26
+      },
+      "elapsed_seconds": 2.529
+    }
+  ]
+}
