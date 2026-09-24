@@ -21,8 +21,11 @@ import argparse
 import json
 import os
 import random
+import re
 import subprocess
 import sys
+import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
@@ -30,8 +33,62 @@ STRATUM = HERE.parents[2]
 BENCH = STRATUM.parent / ".bench"
 
 
+def boot_time() -> int | None:
+    """Host boot epoch seconds; macOS sysctl, with a Linux test/DEV fallback."""
+    try:
+        output = subprocess.check_output(["sysctl", "kern.boottime"], text=True, stderr=subprocess.DEVNULL)
+        match = re.search(r"\bsec\s*=\s*(\d+)", output)
+        if match:
+            return int(match.group(1))
+    except (OSError, subprocess.CalledProcessError):
+        pass
+    try:
+        for line in Path("/proc/stat").read_text().splitlines():
+            if line.startswith("btime "):
+                return int(line.split()[1])
+    except OSError:
+        pass
+    return None
+
+
+def sample_clock(wall=None, monotonic=None, boot=None) -> dict:
+    """Injected callables make sleep/restart decisions deterministic in tests."""
+    wall_seconds = (wall or time.time)()
+    return {"wall_utc": datetime.fromtimestamp(wall_seconds, timezone.utc).isoformat(),
+            "wall_seconds": wall_seconds, "monotonic_seconds": (monotonic or time.monotonic)(),
+            "boot_epoch_seconds": (boot or boot_time)()}
+
+
+def interruption_reason(before: dict, after: dict, threshold: float) -> str | None:
+    b0, b1 = before["boot_epoch_seconds"], after["boot_epoch_seconds"]
+    if b0 is not None and b1 is not None and b0 != b1:
+        return "host rebooted during run"
+    drift = (after["wall_seconds"] - before["wall_seconds"]) - (after["monotonic_seconds"] - before["monotonic_seconds"])
+    return f"host slept or wall clock jumped: drift {drift:.1f}s > {threshold:.1f}s" if drift > threshold else None
+
+
+def record_interruption(run_dir: Path, before: dict, after: dict, reason: str, threshold: float) -> None:
+    """Keep the runner's result evidence but make the attempt score as infrastructure."""
+    run_dir.mkdir(parents=True, exist_ok=True)
+    receipt = {"reason": reason, "threshold_seconds": threshold, "before": before, "after": after}
+    (run_dir / "batch-interruption.json").write_text(json.dumps(receipt, indent=1))
+    result_path = run_dir / "result.json"
+    if result_path.exists():
+        result = json.loads(result_path.read_text())
+        result["batch_interruption"] = receipt | {"original_passed": result.get("passed"),
+                                                  "original_failure_class": (result.get("grade") or {}).get("failure_class")}
+        result["passed"] = False
+        result.setdefault("grade", {})["failure_class"] = "infra_error"
+        result["grade"]["passed"] = False
+        temp = result_path.with_suffix(".json.tmp")
+        temp.write_text(json.dumps(result, indent=1))
+        temp.replace(result_path)
+
+
 def infra_failure(run_dir: Path) -> bool:
     """Protocol §9: the runner died without a result, or the run ended in an infrastructure error."""
+    if (run_dir / "batch-interruption.json").exists():
+        return True
     result = run_dir / "result.json"
     if not result.exists():
         return True
@@ -57,7 +114,11 @@ def main() -> int:
     ap.add_argument("--screen", action="store_true", help="held-out screen: sealed inputs allowed behind the unlock record")
     ap.add_argument("--infra-retries", type=int, default=0, choices=(0, 1),
                     help="protocol §9: retry a run once after an infrastructure failure")
+    ap.add_argument("--sleep-drift-seconds", type=float, default=120,
+                    help="stop and mark infrastructure if wall minus monotonic drift exceeds this threshold")
     a = ap.parse_args()
+    if a.sleep_drift_seconds <= 0:
+        raise SystemExit("--sleep-drift-seconds must be positive")
     if not a.task and not a.sequence:
         raise SystemExit("Nothing to run: give --task and/or --sequence")
     for t in a.task + a.sequence:
@@ -114,10 +175,19 @@ def main() -> int:
                    "--max-cost-usd", scale(a.max_cost_usd), "--wall-cap-seconds", scale(a.wall_cap_seconds),
                    "--oracle-cap-seconds", a.oracle_cap_seconds, "--min-free-bytes", a.min_free_bytes]
             started += 1
+            before = sample_clock()
             print(f"=== start {run_id}", flush=True)
             proc = subprocess.run(cmd, cwd=STRATUM, capture_output=True, text=True)
+            after = sample_clock()
+            clock_receipt = {"before": before, "after": after, "threshold_seconds": a.sleep_drift_seconds}
+            run_dir.mkdir(parents=True, exist_ok=True)
+            (run_dir / "batch-clock.json").write_text(json.dumps(clock_receipt, indent=1))
             tail = (proc.stdout.strip().splitlines() or [""])[-1]
             print(f"=== end {run_id} rc={proc.returncode} {tail}", flush=True)
+            reason = interruption_reason(before, after, a.sleep_drift_seconds)
+            if reason:
+                record_interruption(run_dir, before, after, reason, a.sleep_drift_seconds)
+                print(f"INFRASTRUCTURE INTERRUPTED {run_id}: {reason}; applying the existing infra-retry rule", flush=True)
             if proc.returncode:
                 print(proc.stderr[-1500:], flush=True)
                 failures.append(run_id)

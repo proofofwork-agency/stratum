@@ -611,21 +611,64 @@ def sequence_failure_class(issue_grades: list[dict[str, Any]]) -> str | None:
     return (failed.get("failure_class") or "test_fail") if failed else None
 
 
+ORACLE_OUTPUT_LIMIT = 2 * 1024 * 1024
+
+
+def retain_oracle_output(run_dir: Path, oracle: str | list[str], stdout: bytes | str | None,
+                         stderr: bytes | str | None, exit_code: int | None, seconds: float,
+                         *, executed: bool = True) -> dict[str, Any]:
+    """Keep at most 2 MiB across both streams, preserving each stream's head and tail."""
+    run_dir.mkdir(parents=True, exist_ok=True)
+    raw = [x.encode() if isinstance(x, str) else x or b"" for x in (stdout, stderr)]
+    # Reserve half for each stream, then give unused capacity to the other.
+    budgets = [min(len(x), ORACLE_OUTPUT_LIMIT // 2) for x in raw]
+    spare = ORACLE_OUTPUT_LIMIT - sum(budgets)
+    for i in (0, 1):
+        extra = min(spare, len(raw[i]) - budgets[i])
+        budgets[i] += extra
+        spare -= extra
+    streams = {}
+    for name, data, budget in zip(("stdout", "stderr"), raw, budgets):
+        truncated = len(data) > budget
+        if truncated:
+            head = budget // 2
+            kept = data[:head] + data[-(budget - head):]
+        else:
+            kept = data
+        (run_dir / f"oracle.{name}").write_bytes(kept)
+        streams[name] = {"original_bytes": len(data), "kept_bytes": len(kept), "truncated": truncated,
+                         "head_bytes": budget // 2 if truncated else len(kept),
+                         "tail_bytes": budget - budget // 2 if truncated else 0}
+    meta = {"command": oracle, "executed": executed, "exit_code": exit_code, "seconds": seconds, "streams": streams}
+    (run_dir / "oracle.meta.json").write_text(json.dumps(meta, indent=1))
+    return {"oracle_exit": exit_code, "seconds": seconds, "oracle_output": streams,
+            "oracle_command": oracle, "oracle_executed": executed}
+
+
+def oracle_inventory(run_dir: Path) -> list[dict[str, Any]]:
+    """Inventory retained grade receipts after grade workspaces have been removed."""
+    return [{"path": str(p.relative_to(run_dir)), "sha256": sha(p), "bytes": p.stat().st_size}
+            for p in sorted(run_dir.rglob("oracle.*")) if p.is_file()]
+
+
 def grade_patch(task: dict[str, Any], bundle: Path, prepared: Path, patch_file: Path,
                 run_dir: Path, timeout: float) -> dict[str, Any]:
     started = time.monotonic()
     grade_root = run_dir / "grade"
     sub, prepend, extra_env = task_layout(task)
     grade_dir = grade_root / sub if sub else grade_root
+    oracle_for_receipt = task["oracle_cmd"]
     try:
         clone_bytes(prepared, grade_root)
         if patch_file.stat().st_size:
             checked = command(["git", "apply", "--check", str(patch_file)], grade_dir, check=False)
             if checked.returncode:
-                return {"passed": False, "failure_class": "patch_apply_fail", "detail": checked.stderr[-2000:], "seconds": time.monotonic() - started}
+                receipt = retain_oracle_output(run_dir, task["oracle_cmd"], b"", b"", None, time.monotonic() - started, executed=False)
+                return {"passed": False, "failure_class": "patch_apply_fail", "detail": checked.stderr[-2000:], **receipt}
             applied = command(["git", "apply", str(patch_file)], grade_dir, check=False)
             if applied.returncode:
-                return {"passed": False, "failure_class": "patch_apply_fail", "detail": applied.stderr[-2000:], "seconds": time.monotonic() - started}
+                receipt = retain_oracle_output(run_dir, task["oracle_cmd"], b"", b"", None, time.monotonic() - started, executed=False)
+                return {"passed": False, "failure_class": "patch_apply_fail", "detail": applied.stderr[-2000:], **receipt}
         for item in task.get("oracle_files", []):
             rel = safe_rel(item if isinstance(item, str) else item["path"])
             src = bundle / "oracle" / rel
@@ -638,22 +681,27 @@ def grade_patch(task: dict[str, Any], bundle: Path, prepared: Path, patch_file: 
             # `<bundle` as an input redirect and every run fails. Substitute the real bundle path.
             import shlex
             oracle = oracle.replace("<bundle>", shlex.quote(str(bundle)))
+        oracle_for_receipt = oracle
         grade_env = os.environ.copy()
         grade_env.update(extra_env)
         if prepend:
             grade_env["PATH"] = os.pathsep.join([str(grade_root / rel) for rel in prepend] + [grade_env.get("PATH", "")])
         if isinstance(oracle, str):
-            proc = subprocess.run(oracle, cwd=grade_dir, shell=True, text=True, capture_output=True, timeout=timeout, env=grade_env)
+            proc = subprocess.run(oracle, cwd=grade_dir, shell=True, capture_output=True, timeout=timeout, env=grade_env)
         else:
-            proc = subprocess.run(oracle, cwd=grade_dir, text=True, capture_output=True, timeout=timeout, env=grade_env)
-        (run_dir / "oracle.stdout").write_text(proc.stdout)
-        (run_dir / "oracle.stderr").write_text(proc.stderr)
+            proc = subprocess.run(oracle, cwd=grade_dir, capture_output=True, timeout=timeout, env=grade_env)
+        receipt = retain_oracle_output(run_dir, oracle, proc.stdout, proc.stderr, proc.returncode, time.monotonic() - started)
         return {"passed": proc.returncode == 0, "failure_class": None if proc.returncode == 0 else "test_fail",
-                "oracle_exit": proc.returncode, "seconds": time.monotonic() - started}
-    except subprocess.TimeoutExpired:
-        return {"passed": False, "failure_class": "timeout", "seconds": time.monotonic() - started}
+                **receipt}
+    except subprocess.TimeoutExpired as exc:
+        receipt = retain_oracle_output(run_dir, oracle_for_receipt, exc.stdout, exc.stderr, None, time.monotonic() - started)
+        return {"passed": False, "failure_class": "timeout", **receipt}
     except Exception as exc:
-        return {"passed": False, "failure_class": "infra_error", "detail": str(exc), "seconds": time.monotonic() - started}
+        try:
+            receipt = retain_oracle_output(run_dir, task["oracle_cmd"], b"", b"", None, time.monotonic() - started, executed=False)
+        except Exception:
+            receipt = {"seconds": time.monotonic() - started, "oracle_executed": False}
+        return {"passed": False, "failure_class": "infra_error", "detail": str(exc), **receipt}
     finally:
         force_rmtree(grade_root)
 
@@ -901,8 +949,11 @@ def run(args: argparse.Namespace) -> None:
             issue_dir = run_dir / f"grade-issue-{i:02d}"
             issue_dir.mkdir()
             snapshot = run_dir / f"issue-{i:02d}.patch"
-            snapshot_grade = grade_patch(issue, issue_bundle, prepared, snapshot, issue_dir,
-                                         args.oracle_cap_seconds) if snapshot.exists() else {"passed": False, "failure_class": "not_reached", "detail": "Issue not reached"}
+            if snapshot.exists():
+                snapshot_grade = grade_patch(issue, issue_bundle, prepared, snapshot, issue_dir, args.oracle_cap_seconds)
+            else:
+                receipt = retain_oracle_output(issue_dir, issue["oracle_cmd"], b"", b"", None, 0, executed=False)
+                snapshot_grade = {"passed": False, "failure_class": "not_reached", "detail": "Issue not reached", **receipt}
             final_grade = grade_patch(issue, issue_bundle, prepared, final_patch, issue_dir / "final",
                                       args.oracle_cap_seconds)
             issue_records = [r for r in capture.records if r.get("issue_id") == issue["id"]]
@@ -933,12 +984,11 @@ def run(args: argparse.Namespace) -> None:
               "stop_reason": capture.stop_reason, "model_error": model_error,
               "orphan_processes_killed": len(orphans),
               "context_window": context_window, "base_tree": base_tree,
-              "manifest_sha256": sha(manifest_path)}
+              "manifest_sha256": sha(manifest_path), "oracle_artifacts": oracle_inventory(run_dir)}
     try:
         write_new(run_dir / "result.json", result)
     finally:
-        for discard in (neutral_dir, run_dir / "grade", state_dir, archive_dir,
-                        *(run_dir / f"grade-issue-{i:02d}" for i in range(len(tasks)))):
+        for discard in (neutral_dir, run_dir / "grade", state_dir, archive_dir):
             if discard and discard.exists():
                 force_rmtree(discard)
     print(json.dumps({"run_id": run_id, "task_id": result["task_id"], "arm": arm["name"], "passed": result["passed"],

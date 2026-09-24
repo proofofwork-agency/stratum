@@ -70,6 +70,25 @@ export function appendOnlyModel(model: { id?: string; provider?: string } | unde
 	return /anthropic|claude|fable|opus|sonnet|haiku/.test(id);
 }
 
+export function archiveReadback(toolName: string, input: Record<string, unknown>, dir: string): string | undefined {
+	const root = dir.endsWith("/") ? dir : `${dir}/`;
+	if (toolName === "read") {
+		const path = input.path;
+		return typeof path === "string" && path.startsWith(root) ? path : undefined;
+	}
+	if (toolName === "bash") {
+		const command = input.command;
+		if (typeof command !== "string" || !command.includes(root)) return undefined;
+		return /(?:^|[;&|\s])(?:cat|sed|head|tail|awk|grep|rg|less|more)\s/.test(command) ? command : undefined;
+	}
+	return undefined;
+}
+
+export function newCheckpointDecisions(before: Record<string, unknown>, after: Record<string, { kind: string; chars?: number }>) {
+	return Object.entries(after).filter(([id]) => !(id in before)).map(([id, decision]) =>
+		({ id, kind: decision.kind, chars: decision.chars ?? null }));
+}
+
 function textOf(content: unknown): string {
 	if (!Array.isArray(content)) return "";
 	return content.map((b: { type?: string; text?: string }) => (b?.type === "text" ? (b.text ?? "") : "")).join("\n");
@@ -216,7 +235,10 @@ export default function stratumContext(pi: ExtensionAPI) {
 					log({ kind: "error", where: "persist", error: "state not persisted; checkpoint rolled back" });
 				}
 			}
-			log({ kind: "context", ...result.stats, committed: result.checkpointCommitted });
+			const newDecisions = result.checkpointCommitted
+				? newCheckpointDecisions(JSON.parse(before).decisions ?? {}, state.decisions) : [];
+			log({ kind: "context", ...result.stats, committed: result.checkpointCommitted,
+				...(result.checkpointCommitted ? { newDecisions } : {}) });
 			return { messages: result.messages as unknown as typeof event.messages };
 		} catch (error) {
 			log({ kind: "error", where: "context", error: String(error) });
@@ -332,6 +354,18 @@ export default function stratumContext(pi: ExtensionAPI) {
 			}
 		});
 	}
+
+	pi.on("tool_result", (event, ctx) => {
+		try {
+			if (event.toolName !== "read" && event.toolName !== "bash") return undefined;
+			setup(ctx);
+			const access = archive && archiveReadback(event.toolName, (event.input ?? {}) as Record<string, unknown>, archive.dir);
+			if (access) log({ kind: "archive_readback", tool: event.toolName, access });
+		} catch {
+			// telemetry only
+		}
+		return undefined;
+	});
 
 	if (mode !== "full" && !tailGuardOn) return;
 

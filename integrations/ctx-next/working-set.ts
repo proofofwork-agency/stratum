@@ -77,6 +77,8 @@ export type DecisionKind = "written-view" | "aged-result" | "earlier-task" | "ol
 
 export interface Decision {
 	kind: DecisionKind;
+	/** Original content characters covered by this decision (before the stub). */
+	chars?: number;
 	/** Replacement text for results. */
 	stub?: string;
 	/** Replacement arguments for tool calls. */
@@ -322,7 +324,7 @@ export function applyWorkingSet(
 							: aged
 								? `[stratum: aged ${label} result (${text.length} chars, ${age} steps old); ${where}]`
 								: `[stratum: ${label} result from an earlier task (${text.length} chars); ${where}]`;
-						return { kind: written ? "written-view" : aged ? "aged-result" : "earlier-task", stub, archive: [stored.path] };
+						return { kind: written ? "written-view" : aged ? "aged-result" : "earlier-task", chars: text.length, stub, archive: [stored.path] };
 					},
 				});
 			} else if (m.role === "assistant" && Array.isArray(m.content)) {
@@ -350,7 +352,7 @@ export function applyWorkingSet(
 								const first = v.split("\n", 1)[0].slice(0, 80);
 								out[k] = `[stratum: ${v.length}-char argument elided after use (sha ${sha(v)}, began ${JSON.stringify(first)}); exact text: read ${stored.path}:1-${stored.lines}]`;
 							}
-							return { kind: "old-args", args: out, archive: paths };
+							return { kind: "old-args", chars: big.reduce((n, [, v]) => n + v.length, 0), args: out, archive: paths };
 						},
 					});
 				}

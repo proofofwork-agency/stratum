@@ -23,6 +23,7 @@ else:
 def bench(tmp_path, monkeypatch):
     monkeypatch.setattr(B, "BENCH", tmp_path / "bench")
     monkeypatch.setattr(B, "STRATUM", tmp_path)
+    monkeypatch.setattr(B, "boot_time", lambda: 123)
     (tmp_path / "bench" / "runs").mkdir(parents=True)
     arm = tmp_path / "arm.json"
     arm.write_text(json.dumps({"name": "stratum", "variant": "v2"}))
@@ -95,3 +96,45 @@ def test_resume_skips_a_completed_valid_run(bench):
     (rd / "result.json").write_text(json.dumps({"passed": False, "grade": {"failure_class": "test_fail"}}))
     assert bench["run"]([]) == 0
     assert bench["started"] == []
+
+
+def test_clock_guard_uses_injected_clocks():
+    first = B.sample_clock(lambda: 1000.0, lambda: 10.0, lambda: 123)
+    normal = B.sample_clock(lambda: 1010.0, lambda: 20.0, lambda: 123)
+    sleep = B.sample_clock(lambda: 1200.0, lambda: 20.0, lambda: 123)
+    reboot = B.sample_clock(lambda: 1010.0, lambda: 20.0, lambda: 124)
+    assert B.interruption_reason(first, normal, 120) is None
+    assert "slept" in B.interruption_reason(first, sleep, 120)
+    assert "rebooted" in B.interruption_reason(first, reboot, 120)
+
+
+def test_sleep_marks_result_infrastructure_and_retries_in_order(bench, monkeypatch, capsys):
+    samples = iter([{"wall_seconds": 1000.0, "monotonic_seconds": 10.0, "boot_epoch_seconds": 123},
+                    {"wall_seconds": 1200.0, "monotonic_seconds": 20.0, "boot_epoch_seconds": 123},
+                    {"wall_seconds": 1210.0, "monotonic_seconds": 30.0, "boot_epoch_seconds": 123},
+                    {"wall_seconds": 1220.0, "monotonic_seconds": 40.0, "boot_epoch_seconds": 123}])
+    monkeypatch.setattr(B, "sample_clock", lambda: next(samples))
+    assert bench["run"]([None, None]) == 0
+    assert bench["started"] == ["b-t1-v2-r0", "b-t1-v2-r0-retry1"]
+    rd = bench["runs"] / "b-t1-v2-r0"
+    assert (rd / "batch-clock.json").exists() and (rd / "batch-interruption.json").exists()
+    result = json.loads((rd / "result.json").read_text())
+    assert result["grade"]["failure_class"] == "infra_error" and result["passed"] is False
+    assert result["batch_interruption"]["original_passed"] is True
+    assert B.infra_failure(rd) is True
+    assert B.infra_failure(bench["runs"] / "b-t1-v2-r0-retry1") is False
+    lines = capsys.readouterr().out.splitlines()
+    assert "=== start b-t1-v2-r0" in lines
+    assert any(line.startswith("=== end b-t1-v2-r0 rc=0 {\"run_id\":") for line in lines)
+
+
+def test_double_sleep_drops_pair_after_one_retry(bench, monkeypatch, capsys):
+    samples = iter([{"wall_seconds": 1000.0, "monotonic_seconds": 10.0, "boot_epoch_seconds": 123},
+                    {"wall_seconds": 1200.0, "monotonic_seconds": 20.0, "boot_epoch_seconds": 123},
+                    {"wall_seconds": 1210.0, "monotonic_seconds": 30.0, "boot_epoch_seconds": 123},
+                    {"wall_seconds": 1410.0, "monotonic_seconds": 40.0, "boot_epoch_seconds": 123}])
+    monkeypatch.setattr(B, "sample_clock", lambda: next(samples))
+    assert bench["run"]([None, None]) == 1
+    assert bench["started"] == ["b-t1-v2-r0", "b-t1-v2-r0-retry1"]
+    assert B.infra_failure(bench["runs"] / "b-t1-v2-r0-retry1") is True
+    assert json.loads(capsys.readouterr().out.splitlines()[-1])["infra_incomplete"] == ["b-t1-v2-r0"]

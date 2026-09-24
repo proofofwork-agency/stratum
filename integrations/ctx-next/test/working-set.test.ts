@@ -110,8 +110,10 @@ describe("P2 checkpoint eviction", () => {
 
 	test("evicts a view only when the file was WRITTEN later; re-reads do not supersede", () => {
 		const arch = memArchive();
-		const out = applyWorkingSet(session(), newState(), EAGER, arch);
+		const state = newState();
+		const out = applyWorkingSet(session(), state, EAGER, arch);
 		expect(out.checkpointCommitted).toBe(true);
+		expect(Object.values(state.decisions).some(d => d.kind === "written-view" && (d.chars ?? 0) > 1200)).toBe(true);
 		const texts = out.messages.map(m => JSON.stringify(m.content));
 		expect(texts[2]).toContain("earlier view of read src/a.ts");
 		expect(texts[2]).toMatch(/read \/arch\/\d+\.txt:1-301/);
