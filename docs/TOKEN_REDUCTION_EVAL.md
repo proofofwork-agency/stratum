@@ -12,6 +12,13 @@
 > No result here supports a global or heavy-coding reduction claim. New claims come only from
 > the multi-language held-out Heavy Coding Gate v1 (`docs/proposals/heavy-coding-gate-v1-draft.md`).
 
+## Stratum 1.0 (2026-09-25)
+
+1.0 is the release of the context extension ([`extension/`](../extension/), [changelog](../CHANGELOG.md)). Its token evidence is the two screens below. Its core is the screened stratum-v2 bundle.
+- The 1.0 additions are the issue boundary, requirement hits and the stability changes.
+- Their evidence is DEV only: pilots on burned screen-2 sequences against historical controls, and a release check against concurrent vanilla runs ([1.0 DEV validation](proposals/stratum-1.0-dev-validation.md)).
+- None of it is a held-out result, and none of it supports a general reduction claim.
+
 ## Heavy Coding Gate v1 held-out screen (2026-09-23)
 
 The first held-out result under a frozen, pre-registered protocol ([results](proposals/heavy-coding-gate-v1-screen-results.md), [protocol](proposals/heavy-coding-gate-v1-screen-protocol.md)):
@@ -45,7 +52,7 @@ subprocess, freshness, scope, budget and cancellation checks pass with
 `bun integrations/smoke.mjs omp <installed-package-path> prefetch`.
 
 Configure `STRATUM_DB`, `STRATUM_SCOPES` and `STRATUM_PYTHON` as in the
-[README](../README.md#the-python-package-v1-harness-and-retrieval-plugins). If the prompt uses a different prefix
+[README](../README.md#the-python-package-v1). If the prompt uses a different prefix
 from the indexed scope, set an alias, for example
 `STRATUM_PREFETCH_PREFIXES='{"oh-my-pi":"omp"}'`. The prefix must still map to
 an allowed indexed scope. Use OMP's normal `read` tool with the extension so
