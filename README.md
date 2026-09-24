@@ -1,22 +1,41 @@
 # Stratum
 
-**A local context runtime for LLM coding agents.** Stratum is an extension for the oh-my-pi (OMP) coding agent. It tries to cut what the agent re-reads and re-sends to the model by doing work locally.
+**A local context runtime for LLM coding agents.** Stratum is an extension for the oh-my-pi (OMP) coding agent. On every model call, it decides what the agent re-sends. It replaces old, bulky tool output with short stubs that point to an exact copy on disk, and it trims long command output as it arrives. It also does small lookups locally, such as the test command, the tests that cover an edited file, and the requirement documents behind a task, so the model spends fewer turns on them.
 
-> **Status, 2026-09-24: experimental research software. Neither pre-registered held-out screen confirmed a token reduction at equal quality.**
+> **Status, 2026-09-25: Stratum 1.0, the first stable release of the context extension.** "Stable" means a fixed, tested configuration. It fails open on every error and keeps its state per session. It does not mean a proven saving.
 >
-> - **Held-out single tasks (primary endpoint): no reduction.** In Heavy Coding Gate v1, screen 1 (5 sealed tasks in TypeScript, Python, Rust, C# and Go × 2 repeats, model GLM-5.3-flash), stratum-v2 used **1.121×** the total tokens of vanilla OMP. The task-cluster bootstrap 95% interval for the change runs from −23.9% to +36.1%. Quality was equal. The pre-registered outcome is **"no reduction"**, and the 60–80% target is not met.
-> - **Long sessions in screen 1 (secondary endpoint): a large saving on 4 pairs.** Over 2 sealed three-issue sequences × 2 repeats, from 2 repositories, stratum-v2 used **0.477×** the tokens and **0.317×** the wall time, and every issue passed in both arms. This evidence was small and secondary.
-> - **Long sessions in screen 2 (confirmatory primary endpoint): "quality regression".** The screen ran 6 new sealed three-issue sequences × 2 repeats, from 4 repositories in C#, TypeScript and Python.
->   - stratum-v2 used **0.689×** the tokens of vanilla (bootstrap 95% interval −42% … −14%) and 0.769× the cost.
->   - Wall time was 0.954×, so no speed-up was shown.
->   - On one sequence, stratum-v2 passed one issue fewer than vanilla (3 vs 4). The pre-registered gate allows no sequence to lose issues, so the saving is **not confirmed at equal quality**.
->   - Over all sequences, stratum-v2 passed 28 of 36 issues and vanilla 27.
+> - **Long multi-issue sessions: fewer tokens and lower cost, not confirmed at equal quality.**
+>   - The source is the pre-registered screen 2: 6 sealed three-issue sequences × 2 repeats, from 4 repositories in C#, TypeScript and Python, on GLM-5.3-flash.
+>   - The screened core of 1.0 (stratum-v2) used **0.689×** the tokens of vanilla OMP (bootstrap 95% interval −42% … −14%) and **0.769×** the cost. Wall time was 0.954×, so no speed-up was shown.
+>   - It passed 28 of 36 issues against vanilla's 27. It passed one issue fewer on one sequence, so the pre-registered outcome is **"quality regression"**. See the [post hoc calibration](docs/proposals/long-session-gate-screen2-results.md#calibration-of-the-quality-gate-post-hoc-cannot-change-the-outcome) of that gate.
+> - **Single tasks: no reduction.** In screen 1 (5 sealed tasks × 2 repeats), stratum-v2 used **1.121×** the tokens of vanilla (−24% … +36%). Quality was equal.
+> - **The 60–80% token target was not met** in either screen.
+> - **What 1.0 adds** to the screened core has DEV evidence only. That covers the issue boundary, requirement hits and the stability changes. See [what 1.0 adds](#what-10-adds-to-the-screened-core) and the [1.0 DEV validation](docs/proposals/stratum-1.0-dev-validation.md).
 >
-> Sources: [screen-1 results](docs/proposals/heavy-coding-gate-v1-screen-results.md) · [screen-1 protocol](docs/proposals/heavy-coding-gate-v1-screen-protocol.md) · [screen-2 results](docs/proposals/long-session-gate-screen2-results.md) · [screen-2 protocol](docs/proposals/long-session-gate-screen2-protocol.md)
+> Sources: [screen-1 results](docs/proposals/heavy-coding-gate-v1-screen-results.md) · [screen-2 results](docs/proposals/long-session-gate-screen2-results.md) · [changelog](CHANGELOG.md)
+
+## Quick start
+
+You need OMP and ripgrep (`rg`) on PATH. The release was tested with OMP 18.2.9 and Bun 1.3.14. There is no build step: OMP loads the TypeScript entry point directly.
+
+```sh
+omp -e /absolute/path/to/stratum/extension/index.ts
+```
+
+- **No environment variables needed.** The recommended configuration is the default.
+- **To switch it off** without removing `-e`, set `STRATUM_CTX=off`.
+- **To see what it did,** read `stratum-ctx/telemetry.jsonl` in the session's artifacts directory. When OMP gives no artifacts directory, the files go to `<cwd>/.stratum-ctx/`, which is added to `.git/info/exclude`. The first record gives the version, the effective configuration and any configuration warnings.
+- **Every setting** is listed under [Configuration](#configuration).
 
 ## What Stratum is
 
-Stratum is a local context runtime for LLM coding agents. Its current form, **stratum-v2**, is an OMP extension ([`integrations/ctx/`](integrations/ctx/)) that decides what the agent re-sends to the model on every call. It leaves recent history intact and replaces old, bulky tool output with short stubs that point to an exact copy on disk. It trims long command output when that output arrives, and it does small jobs locally, such as finding the test command or the tests that cover an edited file, so the model doesn't spend turns on them. The repository also holds the earlier Python harness ([`stratum/`](stratum/)): a local evidence index, retrieval plugins for Pi and OMP, and a verified edit/test runner.
+The product is the OMP extension in [`extension/`](extension/) (1.0).
+
+Two research snapshots stay in the repository unchanged, because frozen evaluation manifests hash their files:
+- [`integrations/ctx/`](integrations/ctx/) is stratum-v2, the treatment the two held-out screens measured;
+- [`integrations/ctx-next/`](integrations/ctx-next/) is the v3 pilot treatment.
+
+The repository also holds the earlier Python harness ([`stratum/`](stratum/), 0.1.0): a local evidence index, retrieval plugins for Pi and OMP, and a verified edit/test runner. The extension does not use it.
 
 ## Why "Stratum"
 
@@ -54,26 +73,27 @@ Solid arrows show what every call contains. Dotted arrows show which technique a
 
 ### Where it hooks into OMP
 
-The extension registers handlers on four OMP extension events ([`integrations/ctx/index.ts`](integrations/ctx/index.ts)). Every handler fails open: after any error, the host's original data passes through unchanged.
+The extension registers handlers on four OMP extension events ([`extension/index.ts`](extension/index.ts)). Every handler fails open: after any error, the host's original data passes through unchanged. All state (archive, sticky decisions, telemetry, which files got hints) is kept per OMP session and keyed by the session id. The runtime of a session is re-established when OMP switches sessions. A new process restores a session's decisions from its state file.
 
-| OMP event | Handler | Switch | What it does |
+| OMP event | Handler | Switch (1.0 default) | What it does |
 |---|---|---|---|
-| `before_agent_start` | Repo card, briefing, nudge | `STRATUM_CTX_CARD`, `STRATUM_CTX_BRIEFING`, `STRATUM_CTX_PARALLEL` | Once per session, adds a hidden (not displayed) message with the repo card, plus the lexical briefing if it is on. Appends the fixed batching nudge to the system prompt. Also collects task terms for P3. |
-| `context` | Working set (P1 + P2) | `STRATUM_CTX_MODE` = `p1`, `p1p2` or `full` | Before each provider call, rewrites the message list. Applies the sticky stub decisions and commits a new checkpoint only when it pays for itself. Skipped for append-only (Claude-family) models. |
-| `before_provider_request` | Prefix slimming | `STRATUM_CTX_SLIM` | Removes whole lines or sections that document capabilities absent from the session, from tool descriptions and plain-string system prompts. |
+| `before_agent_start` | Repo card, requirement hits, briefing, nudge | `STRATUM_CTX_CARD` (on), `STRATUM_CTX_SPECHITS` (on), `STRATUM_CTX_BRIEFING` (off), `STRATUM_CTX_PARALLEL` (on) | Once per session, adds a hidden (not displayed) message with the repo card. For every task, it adds the requirement-hits pointer when a requirement document mentions the task's identifiers. Appends the fixed batching nudge to the system prompt. Also collects task terms for P3. |
+| `context` | Working set (P1 + P2) | `STRATUM_CTX_MODE` = `off`, `p1`, `p1p2` or `full` (full) | Before each provider call, rewrites the message list. Applies the sticky stub decisions and commits a new checkpoint only when it pays for itself. Skipped for append-only (Claude-family) models. |
+| `before_provider_request` | Prefix slimming | `STRATUM_CTX_SLIM` (on) | Removes whole lines or sections that document capabilities absent from the session, from tool descriptions and plain-string system prompts. |
 | `before_provider_request` | Prefix telemetry | Always on | Logs where each request first differs from the previous one, to check prefix-cache stability. It changes nothing. |
-| `tool_result` (edit, write) | Test hint | `STRATUM_CTX_TESTHINT` | Appends one line naming the package and the likely-relevant test files. |
+| `tool_result` (edit, write) | Test hint | `STRATUM_CTX_TESTHINT` (on) | Appends one line naming the package and the likely-relevant test files. |
 | `tool_result` (bash) | P3 projection | `STRATUM_CTX_MODE=full` | Output longer than 6,000 characters is archived and cut down to failures, summaries, and the first and last lines. |
+| `tool_result` (read, bash) | Archive read-back telemetry | Always on | Logs when the agent reads an archived copy back. It changes nothing. |
 
 ```mermaid
 sequenceDiagram
     participant O as OMP agent loop
-    participant S as Stratum ctx extension
+    participant S as Stratum extension
     participant D as Archive on disk
     participant M as Model provider
     participant T as Tools
     O->>S: before_agent_start (task prompt)
-    S-->>O: hidden repo card, batching nudge
+    S-->>O: hidden repo card (first task), requirement hits (each task), batching nudge
     loop every model call
         O->>S: context (full message history)
         S->>D: write exact copies (only when a checkpoint commits)
@@ -92,15 +112,19 @@ sequenceDiagram
 
 ## The techniques
 
-Screen 1 tested these techniques as one bundle, so it doesn't show which component caused which effect ([results](docs/proposals/heavy-coding-gate-v1-screen-results.md)). Under **Evidence**, each entry lists what was measured for that component alone, if anything, and where. The parameter values come from the code.
+The screens tested these techniques as one bundle, so they don't show which component caused which effect ([screen-1 results](docs/proposals/heavy-coding-gate-v1-screen-results.md), [screen-2 results](docs/proposals/long-session-gate-screen2-results.md)). Under **Evidence**, each entry lists what was measured for that component alone, if anything, and where. The parameter values come from the code. Every technique described here is on in 1.0 unless its heading says otherwise.
 
-### P1: reasoning handling ([`working-set.ts`](integrations/ctx/working-set.ts))
+### P1: reasoning handling ([`working-set.ts`](extension/working-set.ts))
 
 - **What:** replayed reasoning ("thinking" blocks) is kept on every call. Thinking blocks are removed only when a P2 checkpoint commits, and then only from assistant turns before the protected tail (the last 10 assistant turns). The cutoff stays in place afterwards.
 - **Why:** replayed reasoning is 16.4% of history cost in the vanilla DEV runs ([v3 measurements](docs/proposals/v3-local-offload-measurements.md)).
-- **Safety:** reasoning is never stripped on an ordinary call. The design cites external evidence that dropping it hurts multi-step tool use ([research synthesis](docs/proposals/stratum-v2-research-synthesis.md), decision D4). Clearing happens only where the cache is rebuilt anyway. Cleared reasoning isn't archived, so it can't be recovered.
+- **Safety:**
+  - Reasoning is never stripped on an ordinary call. The design cites external evidence that dropping it hurts multi-step tool use ([research synthesis](docs/proposals/stratum-v2-research-synthesis.md), decision D4).
+  - Clearing happens only where the cache is rebuilt anyway.
+  - Cleared reasoning isn't archived, so it can't be recovered.
+  - In 1.0 the cutoff is anchored to its assistant message, by timestamp and first tool-call id. If OMP compacts or branches the history, the cutoff follows that message. If the message is gone, the cutoff lapses and all reasoning is kept. Whatever the stored state says, the protected tail keeps its reasoning. stratum-v2 stored a bare position, which could strip the wrong turns after a compaction.
 
-### P2: checkpoint eviction ([`working-set.ts`](integrations/ctx/working-set.ts), [`archive.ts`](integrations/ctx/archive.ts))
+### P2: checkpoint eviction ([`working-set.ts`](extension/working-set.ts), [`archive.ts`](extension/archive.ts))
 
 - **What:** three kinds of old items can become stubs:
   - **Written views:** a view (`read`, `grep`, `glob`, …) of a file that was written later.
@@ -108,6 +132,8 @@ Screen 1 tested these techniques as one bundle, so it doesn't show which compone
   - **Old arguments:** string arguments of at least 600 characters in old tool calls, such as edit bodies.
 
   The last 10 assistant turns, and everything after the oldest of them, are never touched. This is the "protect 10 / age-out 10" window chosen on DEV ([protocol §6](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)). Each stub states the item's size and why it was removed, and names `read <archive path>:1-<lines>` for the exact text.
+
+  **Issue boundary** (new in 1.0 defaults). When a new user message starts another task, bulky results and arguments of the earlier tasks no longer need to age. Everything before the new task becomes evictable, except the last assistant turn before it (`boundaryProtectRecent` 1). Their stubs say "result from an earlier task" and keep the exact archive path. Items that are also old or outdated keep those labels.
 - **Why:** these are the largest history-cost categories: file views 43.1%, `grep` results 13.0% and edit arguments 8.5% ([v3 measurements](docs/proposals/v3-local-offload-measurements.md)).
 - **Safety:**
   - Nothing is evicted unless its archive write succeeded.
@@ -115,9 +141,13 @@ Screen 1 tested these techniques as one bundle, so it doesn't show which compone
   - A view counts as outdated only if its file was written later. A re-read doesn't count, because a later read may be only a summary.
   - Decisions are sticky and are taken only at checkpoints that pay for themselves (see [Memory management](#memory-management)).
   - P2 is off for append-only models.
-- **Evidence (DEV only, offline):** replaying the real eviction code over 6 vanilla DEV transcripts saved 18.6% of total tokens with the frozen settings, with 4 checkpoints. That is an upper bound, because a replay can't see the re-reads that eviction would cause ([v3 measurements](docs/proposals/v3-local-offload-measurements.md)). In screen 1, stratum-v2 committed 8 checkpoints over its 10 single-task runs, and uncached input + output rose (ratio 1.503). That is the likely reason cost rose more than tokens ([results](docs/proposals/heavy-coding-gate-v1-screen-results.md)).
+- **Evidence:**
+  - **DEV, offline replay.** Replaying the real eviction code over 6 vanilla DEV transcripts saved 18.6% of total tokens with the frozen settings, with 4 checkpoints. That is an upper bound, because a replay can't see the re-reads that eviction would cause ([v3 measurements](docs/proposals/v3-local-offload-measurements.md)).
+  - **Screen 1.** stratum-v2 committed 8 checkpoints over its 10 single-task runs, and uncached input + output rose (ratio 1.503). That is the likely reason cost rose more than tokens ([results](docs/proposals/heavy-coding-gate-v1-screen-results.md)).
+  - **Screen 2.** No stratum-v2 run read back an evicted output ([results](docs/proposals/long-session-gate-screen2-results.md)).
+  - **Issue boundary, offline replay.** It added +1.6 percentage points of saved tokens on the screen-2 vanilla traces and +4.7 on the screen-1 sequences. It adds nothing on single tasks ([v3 Stage 0](docs/proposals/v3-stage0-findings.md)).
 
-### P3: command-output projection ([`project-log.ts`](integrations/ctx/project-log.ts), [`text.ts`](integrations/ctx/text.ts))
+### P3: command-output projection ([`project-log.ts`](extension/project-log.ts), [`text.ts`](extension/text.ts))
 
 - **What:** P3 applies to `bash` results longer than 6,000 characters (`STRATUM_CTX_LOG_BUDGET`). The output is first normalized: ANSI codes are removed, carriage-return progress rewrites collapsed and trailing whitespace trimmed. The normalized text is archived and then cut down to about the budget:
   - The first 3 and last 12 lines are always kept.
@@ -129,7 +159,7 @@ Screen 1 tested these techniques as one bundle, so it doesn't show which compone
 - **Safety:** every omitted line can be recovered by line number from the archived text. If the archive write fails, the output passes through unchanged. Non-text blocks are kept. The archive holds the normalized output, not the raw bytes, and the header says so.
 - **Evidence:** `bash` results are 5.1% of history cost in the vanilla DEV runs ([v3 measurements](docs/proposals/v3-local-offload-measurements.md)). P3 hasn't been measured on its own.
 
-### Prefix slimming ([`slim.ts`](integrations/ctx/slim.ts), "P4" in the code)
+### Prefix slimming ([`slim.ts`](extension/slim.ts), "P4" in the code)
 
 - **What:** removes only whole lines or sections that document capabilities the session doesn't have:
   - internal URL schemes (`agent://`, `history://`, `local://`, `mcp://`, `issue://`, `pr://`, `omp://`, `memory://`, and `skill://` when there is no skills catalogue);
@@ -141,14 +171,14 @@ Screen 1 tested these techniques as one bundle, so it doesn't show which compone
 - **Safety:** slimming is deterministic, so the prefix is byte-identical on every call. System prompts given as block arrays pass through untouched. Every removal is a whole line, so a plain diff audits it.
 - **Evidence:** slimming hasn't been measured on its own in the results cited here.
 
-### Parallel-batching nudge ([`index.ts`](integrations/ctx/index.ts))
+### Parallel-batching nudge ([`index.ts`](extension/index.ts))
 
 - **What:** appends one fixed sentence to the system prompt, telling the model to batch independent `read`, `grep` and `glob` calls into one response.
 - **Why:** fewer round trips.
 - **Safety:** the sentence is constant, so the prefix stays byte-identical.
 - **Evidence:** GLM-5.3-flash rarely issues several tool calls in one turn. In DEV2b that happened in 0–4 turns per run, with or without the nudge ([protocol §7](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)). The nudge has no demonstrated effect on this model.
 
-### Repo card ([`repo-card.ts`](integrations/ctx/repo-card.ts))
+### Repo card ([`repo-card.ts`](extension/repo-card.ts))
 
 - **What:** before the first model call, the extension injects one hidden message of at most 1,400 characters. It lists build and test commands detected from manifest files:
   - `package.json` scripts, run with bun, pnpm, yarn or npm;
@@ -156,11 +186,13 @@ Screen 1 tested these techniques as one bundle, so it doesn't show which compone
   - `Cargo.toml`, `go.mod`, `.sln`/`.csproj`, and Makefile targets.
 
   It also shows the top-level layout with file counts and the tip "run only the tests relevant to your change first; full suites can be slow".
-- **Why:** it replaces the exploratory turns an agent spends finding test commands and layout.
+
+  1.0 also names directories that usually hold written requirements (tickets, specs, requirements, ADRs, RFCs, design notes, proposals), at the top level or one level under `docs/`, `doc/` or `documentation/`. For example: "written requirements: docs/adr/ (34 files) · docs/tickets/ (70 files) — a task's expected behaviour may be specified here; include these when searching for its key terms."
+- **Why:** it replaces the exploratory turns an agent spends finding test commands and layout. The requirements line exists because of one DEV case: the only lost issue in screen 2. The run that lost it limited its search to `src/` and never read the ticket that specified the behaviour ([screen-2 results](docs/proposals/long-session-gate-screen2-results.md)).
 - **Safety:** nothing is executed, and the card says its commands are not verified. The directory walk is bounded and skips symlinks and dependency directories.
 - **Evidence:** see test hints. The two were ablated together.
 
-### Test hints ([`test-hints.ts`](integrations/ctx/test-hints.ts))
+### Test hints ([`test-hints.ts`](extension/test-hints.ts))
 
 - **What:** after a successful edit or write, the extension finds the edited file's package. That is the nearest directory with a manifest such as `Cargo.toml`, `package.json`, `go.mod`, `pyproject.toml` or `*.csproj`. It then ranks the test files that reference the edited module:
   - tests named after the module;
@@ -188,10 +220,29 @@ flowchart TD
     S --> H["One-line hint appended to the edit result, none if nothing matched"]
 ```
 
-### Lexical briefing ([`briefing.ts`](integrations/ctx/briefing.ts), [`relevance.ts`](integrations/ctx/relevance.ts)): off
+### Requirement hits ([`spec-hits.ts`](extension/spec-hits.ts)), new in 1.0
+
+- **What:** for every task, including each later task in a long session, the extension looks up the task's own identifiers in the requirement directories the repo card found. It then adds one hidden line naming at most 3 documents, for example: `[stratum: requirement docs that mention this task (local text search; unverified): docs/tickets/V2-048.md (PRODUCTION_EVIDENCE_MISSING, append_custody_report, RankingSourceReceipt, +8) · … — if one of them specifies this task, read it before editing.]`
+  - **Search terms:** only compound identifiers taken from the task text (snake_case, camelCase, qualified names, long CONSTANTS, file names). Single words and common built-in names such as `ValueError` are left out.
+  - **Ranking:** documents are ranked by IDF-weighted matches, and a document must share at least two identifiers with the task.
+  - **Ticket ids:** a document whose file name carries a ticket id named in the task, such as `V2-045`, always qualifies.
+- **Why:** the repo card names requirement directories once per session. This names the document for each task. The motivating case is the lost screen-2 issue: in all six runs of it, the issue passed exactly when the run read the ticket that specified it. The one run where the requirements line alone did not help had searched `src/` only.
+- **Safety:**
+  - A single fixed-string ripgrep call, limited to the requirement directories, with a 3 s timeout.
+  - Nothing is executed. The line says it is unverified.
+  - It is appended at the start of the task, so it is cache-safe.
+  - Repositories without requirement directories get nothing.
+- **Evidence (DEV only):** see [the 1.0 DEV validation](docs/proposals/stratum-1.0-dev-validation.md). The motivation is a single issue in a single repository.
+
+### Lexical briefing ([`briefing.ts`](extension/briefing.ts), [`relevance.ts`](extension/relevance.ts)): off
 
 - **What:** searches with ripgrep for identifiers, quoted strings and file names from the task. It then ranks files by IDF and injects a short `path:line: text` list of at most 5 files, 3 lines each and 1,600 characters.
-- **Status:** off in screen 1, because it localized poorly on user-level issue texts ([protocol §6](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)). P3 also uses the term extraction in `relevance.ts`.
+- **Status:** off in screen 1 and in 1.0, because it localized poorly on user-level issue texts ([protocol §6](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)). P3 also uses the term extraction in `relevance.ts`.
+
+### Tail guard ([`tail-guard.ts`](extension/tail-guard.ts)): off, experimental
+
+- **What:** recognises test runs and failing-test names across common runners. When one test keeps failing within a task, or the task passes 40 turns with a failing last run, it appends one step-back note: re-read the task, and search the whole repository, including docs and specs, for the expected behaviour.
+- **Status:** off by default. In the combined v3 DEV pilot, its note fired on never-solved issues and stretched one of them to 224 turns. That run hit its token cap, and the two issues after it got almost no turns ([1.0 DEV validation](docs/proposals/stratum-1.0-dev-validation.md)).
 
 ## Memory management
 
@@ -206,7 +257,7 @@ Stratum keeps three kinds of memory apart:
 - Admission-time changes (P3, test hints) touch only the newest message, before it is first sent.
 - Slimming and the nudge are deterministic, so the prefix is identical on every call.
 - History changes only when a checkpoint commits. Because decisions are sticky, the prompt is append-only again after a checkpoint.
-- A checkpoint commits only if it pays for itself. Let E be the newly evictable tokens, including reasoning that would be cleared. Let B be the tokens from the first changed message to the end, which are re-sent uncached once. Let N be the expected number of future calls, taken as half the assistant turns so far and at least 1. Let r be the price of uncached input divided by the price of a cache read. r is 5 for GLM-5.3-Flash, at $0.15 against $0.03 per 1M tokens ([audit](docs/audits/2026-09-23-claims-integrity/REPORT.md)). The rule in [`working-set.ts`](integrations/ctx/working-set.ts) is:
+- A checkpoint commits only if it pays for itself. Let E be the newly evictable tokens, including reasoning that would be cleared. Let B be the tokens from the first changed message to the end, which are re-sent uncached once. Let N be the expected number of future calls, taken as half the assistant turns so far and at least 1. Let r be the price of uncached input divided by the price of a cache read. r is 5 for GLM-5.3-Flash, at $0.15 against $0.03 per 1M tokens ([audit](docs/audits/2026-09-23-claims-integrity/REPORT.md)). The rule in [`working-set.ts`](extension/working-set.ts) is:
 
   `commit only if N × E > (B − E) × (r − 1), and E ≥ max(6,000 tokens, 15% of the current prompt)`
 
@@ -237,33 +288,49 @@ stateDiagram-v2
     Stub --> Evictable: archive file missing on reload, full text returns
 ```
 
-## Install and use
+## Configuration
 
-### The context extension (stratum-v2)
+Stratum 1.0 needs no configuration. [Quick start](#quick-start) covers installing it. Every setting is an environment variable read once at startup, in [`extension/config.ts`](extension/config.ts).
+- **Flags** accept `on`/`off`, `1`/`0`, `true`/`false` and `yes`/`no`.
+- **Invalid values** fall back to the default. They are listed as `warnings` in the telemetry `start` record, and they never stop the agent.
 
-You need OMP and `rg` (ripgrep) on PATH. Without ripgrep, test hints silently don't appear. There is no build step: OMP loads the TypeScript file, which is how the Gate v1 runner loads it (`--extension`, the long form of `-e`, in OMP 18.2.9). This is the screen-1 configuration:
+| Variable | Meaning | 1.0 default |
+|---|---|---|
+| `STRATUM_CTX` | Master switch; `off` disables every lever | on |
+| `STRATUM_CTX_MODE` | History levers: `off`, `p1` (no eviction), `p1p2` (no P3) or `full` | `full` |
+| `STRATUM_CTX_SLIM` | Prefix slimming | on |
+| `STRATUM_CTX_PARALLEL` | Batching nudge | on |
+| `STRATUM_CTX_CARD` | Repo card, with requirement directories | on |
+| `STRATUM_CTX_TESTHINT` | Test hints after edits | on |
+| `STRATUM_CTX_SPECHITS` | Requirement hits for each task | on |
+| `STRATUM_CTX_BRIEFING` | Lexical source briefing (experimental) | off |
+| `STRATUM_CTX_TAILGUARD` | Failing-tail note: `on` (K = 3) or an integer 2–20 (experimental) | off |
+| `STRATUM_CTX_TAILGUARD_MODE` | `hybrid` or `streak` | `hybrid` |
+| `STRATUM_CTX_ALLOW_REWRITE` | Allow P1/P2 on append-only (Claude-family) models | off |
+| `STRATUM_CTX_LOG_BUDGET` | Characters kept per projected command output (> 500) | 6000 |
+| `STRATUM_CTX_CONFIG` | JSON overrides of the working-set config | none |
+| `STRATUM_CTX_ARCHIVE_DIR` | Directory for the archive, state and telemetry | `<session artifacts>/stratum-ctx`, else `<cwd>/.stratum-ctx` |
+
+`STRATUM_CTX_CONFIG` takes the keys of `WorkingSetConfig` in [`extension/working-set.ts`](extension/working-set.ts), checked against their types.
+- **The 1.0 values** are the screened ones (protect 10, age-out 10, checkpoint threshold 6,000 tokens or 15% of the prompt, price ratio 5), plus `evictAtUserBoundary: true` and `boundaryProtectRecent: 1`.
+- **Counts must be whole numbers.** `null` or `"Infinity"` means "never" for `keepReasoningLast` and `checkpointMinTokens`.
+- **Other providers.** The price ratio 5 is GLM-5.3-flash's: uncached input costs 5 times a cache read. Set `inputToCacheReadPriceRatio` to your provider's ratio.
+
+### Reproducing the screened configuration
+
+Screens 1 and 2 ran stratum-v2, which is kept unchanged in [`integrations/ctx/`](integrations/ctx/). Its `index.ts` matches the frozen sha256 `11450574…` in [screen-1 protocol §10](docs/proposals/heavy-coding-gate-v1-screen-protocol.md). In stratum-v2 every flag defaults to off, so the screens set four of them:
 
 ```sh
 STRATUM_CTX_SLIM=1 STRATUM_CTX_PARALLEL=1 STRATUM_CTX_CARD=1 STRATUM_CTX_TESTHINT=1 \
   omp -e /absolute/path/to/stratum/integrations/ctx/index.ts
 ```
 
-| Variable | Meaning | Default |
-|---|---|---|
-| `STRATUM_CTX_MODE` | `off`, `p1` (no eviction), `p1p2` (no P3) or `full` | `full` |
-| `STRATUM_CTX_SLIM` | `1` = prefix slimming | off |
-| `STRATUM_CTX_PARALLEL` | `1` = batching nudge | off |
-| `STRATUM_CTX_CARD` | `1` = repo card | off |
-| `STRATUM_CTX_TESTHINT` | `1` = test hints | off |
-| `STRATUM_CTX_BRIEFING` | `1` = lexical briefing | off |
-| `STRATUM_CTX_ALLOW_REWRITE` | `1` = allow P1/P2 on append-only models | off |
-| `STRATUM_CTX_LOG_BUDGET` | characters kept per projected command output | 6000 |
-| `STRATUM_CTX_CONFIG` | JSON overrides of the working-set config | none |
-| `STRATUM_CTX_ARCHIVE_DIR` | directory for the archive, state and telemetry | `<session artifacts>/stratum-ctx`, else `<cwd>/.stratum-ctx` |
+The same flags on 1.0 with `STRATUM_CTX_SPECHITS=off` and `STRATUM_CTX_CONFIG='{"evictAtUserBoundary": false}'` come close to stratum-v2. 1.0 still differs in three ways:
+- the requirements line in the repo card;
+- test hints for mirrored test projects (from ctx-next);
+- the anchored reasoning cutoff and the per-session state.
 
-Screen 1 ran `ctx_mode` full with SLIM, PARALLEL, CARD and TESTHINT on, the briefing off, and P2 at the defaults in `working-set.ts` ([protocol §6, §10](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)). The checked-in [`integrations/ctx/index.ts`](integrations/ctx/index.ts) matches the frozen sha256 `11450574…` recorded in protocol §10.
-
-### The Python package: v1 harness and retrieval plugins
+## The Python package (v1)
 
 The package needs Python 3.11+, SQLite with FTS5, and `rg` on PATH. Workflows need POSIX. `stratum-doctor` checks the prerequisites without calling a provider.
 
@@ -304,12 +371,28 @@ For the coding harness (`stratum code`, `stratum fix`, the Docker oracle), sessi
 
 ## Repository map
 
+### `extension/` (Stratum 1.0)
+
+The product: the OMP context extension described above. The entry point is [`index.ts`](extension/index.ts). The modules are:
+- [`config.ts`](extension/config.ts): the environment, 1.0 defaults and validation;
+- [`working-set.ts`](extension/working-set.ts): P1 and P2;
+- [`archive.ts`](extension/archive.ts): the exact archive;
+- [`project-log.ts`](extension/project-log.ts) and [`text.ts`](extension/text.ts): P3;
+- [`slim.ts`](extension/slim.ts): prefix slimming;
+- [`repo-card.ts`](extension/repo-card.ts): the repo card;
+- [`spec-hits.ts`](extension/spec-hits.ts): requirement hits;
+- [`test-hints.ts`](extension/test-hints.ts): test hints;
+- [`relevance.ts`](extension/relevance.ts): term extraction;
+- [`briefing.ts`](extension/briefing.ts) and [`tail-guard.ts`](extension/tail-guard.ts): off by default.
+
+The Bun tests are in [`extension/test/`](extension/test/). Changes are listed in the [changelog](CHANGELOG.md).
+
 ### `integrations/`
 
 | Path | What it is | Status |
 |---|---|---|
-| [`ctx/`](integrations/ctx/) | The stratum-v2 OMP context extension described above: `index.ts`, `working-set.ts`, `archive.ts`, `project-log.ts`, `text.ts`, `relevance.ts`, `slim.ts`, `repo-card.ts`, `test-hints.ts`, `briefing.ts`, with Bun tests | Frozen screen-1 treatment |
-| [`ctx-next/`](integrations/ctx-next/) | Working copy for v3: `ctx` plus mirror-layout test hints and an opt-in separate window for search results (`searchProtectRecent`, `searchAgeOutAfter`, off by default) | DEV only, never screened |
+| [`ctx/`](integrations/ctx/) | stratum-v2, the treatment screens 1 and 2 measured: `index.ts`, `working-set.ts`, `archive.ts`, `project-log.ts`, `text.ts`, `relevance.ts`, `slim.ts`, `repo-card.ts`, `test-hints.ts`, `briefing.ts`, with Bun tests | Frozen research snapshot (hashed by the screen manifests); use `extension/` instead |
+| [`ctx-next/`](integrations/ctx-next/) | The v3 pilot treatment: `ctx` plus mirror-layout test hints, the requirements line, the issue-boundary and activation-gate options, the tail guard and decision telemetry | Frozen research snapshot (hashed by the pilot manifests); its successor is `extension/` |
 | [`ctx.prev/`](integrations/ctx.prev/) | Earlier `ctx` snapshot, without the repo card, test hints, model-awareness and prefix telemetry | Reference only |
 | [`omp.ts`](integrations/omp.ts) | OMP retrieval plugin: `stratum_research`, `stratum_expand` and `stratum_locate` over the Python evidence index | v1 plugin |
 | [`pi.ts`](integrations/pi.ts) | Pi retrieval plugin: `stratum_research` and `stratum_expand` | v1 plugin |
@@ -360,9 +443,10 @@ The ctx extension doesn't use this package. It is the v1 standalone harness (exp
   - `compare_pair.py` and `dev_summary.py` are DEV diagnostics, and `regrade.py` is the disclosed offline regrade.
 
   The harness is macOS-specific (`sandbox-exec`) and expects the `ds/.bench` layout.
-- [`evals/replay/p2replay.ts`](evals/replay/p2replay.ts) replays P2 offline over DEV transcripts.
+- [`evals/gate_v1/pilot_report.py`](evals/gate_v1/pilot_report.py) compares DEV pilots against historical screen-2 controls and applies the pilot stop rule.
+- [`evals/replay/p2replay.ts`](evals/replay/p2replay.ts) replays P2 offline over DEV transcripts. [`evals/replay/decision_replay.ts`](evals/replay/decision_replay.ts) reconstructs the kinds of eviction decisions.
 - The other files in `evals/` are v1-era pilot scripts and receipts, summarized in [`docs/TOKEN_REDUCTION_EVAL.md`](docs/TOKEN_REDUCTION_EVAL.md).
-- `tests/` holds the Python tests. `integrations/ctx/test/` and `integrations/ctx-next/test/` hold the Bun tests.
+- `tests/` holds the Python tests. `extension/test/`, `integrations/ctx/test/` and `integrations/ctx-next/test/` hold the Bun tests.
 
 ## How we test: Heavy Coding Gate v1
 
@@ -428,7 +512,7 @@ The Python tests cover the unlock guard, the frozen screen-1 and screen-2 report
 
 Two other checks cover the v1 harness: the wider Python suite (`.venv/bin/python -m unittest discover -s tests`, or `integrations/check.py` for a JSON receipt) and the [CI workflow](.github/workflows/verify.yml). Neither was re-run for this README.
 
-## Results so far
+## Results
 
 ### Screen 1 (single tasks): held-out and pre-registered
 
@@ -545,6 +629,12 @@ The pre-registered outcome is **"quality regression"**. The quality gate is chec
 - **Failing sequences.** Three sequences were failed by every run of both arms, and they hold 82% of all tokens.
 - **The restart.** The Mac restarted during run 16. The chain was re-invoked once, as the protocol allows, and the interrupted run was retried. Both are disclosed in the results document.
 
+### What 1.0 adds to the screened core
+
+Three things were added to the screened stratum-v2 core for 1.0: the issue boundary, the requirements line and requirement hits, and the stability changes. They were chosen on DEV evidence: offline replays, then live pilots on DEV copies of the burned screen-2 sequences against historical controls, then a release check against concurrent vanilla runs. Each step's decision rule was written down before its results. Details and every run are in the [1.0 DEV validation](docs/proposals/stratum-1.0-dev-validation.md). DEV evidence can't support a general claim.
+
+<!-- 1.0-DEV-RESULTS: filled in from the validation document -->
+
 ### Earlier results (before Gate v1): superseded
 
 Before Gate v1, the project reported large savings from small paired pilots ([token-reduction record](docs/TOKEN_REDUCTION_EVAL.md)). On 2026-09-23, a claims-integrity audit re-checked those numbers against raw per-call data ([audit](docs/audits/2026-09-23-claims-integrity/REPORT.md)). Its binding conclusions:
@@ -563,7 +653,8 @@ Before Gate v1, the project reported large savings from small paired pilots ([to
 - **No single-task reduction on held-out tasks,** and no advantage over RTK (R_tok 1.037 against RTK).
 - **The long-session saving is not confirmed at equal quality.** Screen 2 (12 pairs, 4 repositories) measured 0.689× the tokens, but it failed its pre-registered quality gate on one of six sequences (one issue). See the [results](docs/proposals/long-session-gate-screen2-results.md#calibration-of-the-quality-gate-post-hoc-cannot-change-the-outcome) for a post hoc calibration of that gate. It also showed no speed-up (wall ratio 0.954). Both screens tested the whole bundle, and no component was isolated.
 - **Cost rose more than tokens** on single tasks (cost ratio 1.172, uncached input + output ratio 1.503). The likely reason is that checkpoints re-send part of the prompt uncached.
-- **One model and one host.** Every gate run used GLM-5.3-flash (thinking low) in OMP 18.2.9. On append-only (Claude-family) models, P1 and P2 are switched off by design, so the treatment there is a different bundle that hasn't been measured.
+- **One model and one host.** Every gate run used GLM-5.3-flash (thinking low) in OMP 18.2.9. On append-only (Claude-family) models, P1 and P2 are switched off by design, so the treatment there is a different bundle that hasn't been measured. The checkpoint rule's price ratio (5) is GLM's; other providers should set theirs.
+- **The 1.0 additions are DEV-validated only.** The issue boundary, requirement hits and the stability changes were not part of either held-out screen. Requirement hits rest on one motivating issue in one repository, and they act only in repositories with requirement directories.
 - **High run-to-run variance.** In DEV, single pairs moved ±20–58% on tokens from model behaviour alone.
 - **Ceilings.** The fixed prefix is about 41% of processed tokens on DEV sessions. Eviction tops out around 18–23% in replays, and most turn-saving ideas are capped at ≤4% of turns. Large savings would need fewer turns.
 - **A failing task can loop.** ts-pi-01 took 90 turns in one stratum-v2 run.
@@ -574,25 +665,30 @@ Before Gate v1, the project reported large savings from small paired pilots ([to
   - The model's bash has network egress, which is audited only after the fact.
   - All repositories come from one developer's projects ([screen-2 protocol §8](docs/proposals/long-session-gate-screen2-protocol.md)).
 - **What can't be recovered.** Cleared reasoning isn't archived. P3 archives the normalized output, not the raw bytes.
-- **Portability.** The Gate harness and the RTK adapter assume macOS `sandbox-exec` and the `ds/.bench` layout on the development machine. The ctx extension has no such dependency.
+- **Portability.** The Gate harness and the RTK adapter assume macOS `sandbox-exec` and the `ds/.bench` layout on the development machine. The extension has no such dependency. Without ripgrep on PATH, test hints and requirement hits silently don't appear.
+- **Disk.** The archive keeps exact copies of stubbed and projected outputs for the session's lifetime. Stratum does not prune it. With OMP's artifacts directory it lives and goes with the session. The `<cwd>/.stratum-ctx/` fallback grows until removed.
 
 ## Roadmap
 
-- **Screen 2 is done.** Its outcome is "quality regression" ([results](docs/proposals/long-session-gate-screen2-results.md)). Its six sequences are now development material, not held-out data.
-- **v3, DEV first.** Failing tasks were the costliest part of both screens:
-  - in screen 1, a failing task that kept looping (ts-pi-01);
-  - in screen 2, the three sequences that no run fully solved, which held 82% of all tokens.
+- **1.0 is released.** Its core was measured in two pre-registered held-out screens:
+  - single tasks: no reduction;
+  - long sessions: a saving, not confirmed at equal quality.
 
-  Screen 2 did not confirm a saving at equal quality. v3 first restores per-sequence quality, then looks again at the smaller prompts and lower total tokens seen in long sessions. It targets:
-  - the quality risk;
-  - the uncached re-sends (ratio 1.503);
-  - the failing-task tails.
-
-  Per the v3 measurements, the tokens are in the turns, so v3 aims at fewer turns rather than more eviction. The candidates built so far are in [`integrations/ctx-next/`](integrations/ctx-next/). A Codex review proposed a pre-registered DEV rule for v3: 3 paired repeats per task, no lost passes, ≥10% fewer tokens and no increase in median latency, counting local overhead and cache rebuilds ([v3 measurements](docs/proposals/v3-local-offload-measurements.md)).
-- **After that, a new held-out set.** A general 60–80% claim would need a confirmation set of at least 24 unseen tasks ([screen-1 protocol §5](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)).
+  Its additions have DEV evidence only.
+- **Screen 3 (next): confirm 1.0 on new held-out long sessions.** A [draft protocol](docs/proposals/long-session-gate-screen3-protocol-draft.md) exists. It has a calibrated quality gate, because screen 2's gate had a ~73% false-alarm rate under equal quality. It needs three human decisions before it can be frozen:
+  - which repositories may supply new sequences;
+  - the quality tolerance;
+  - 2 or 3 repeats.
+- **Where the tokens are.** In screen 2, the three issues that no run solved took 55% of all tokens, and their sequences 82%. Trimming history is close to its mechanical ceiling (replays: 18–23% on DEV sessions). Further large savings need fewer turns on tasks the agent cannot solve. The one attempt so far, the tail guard, made that worse and is off.
+- **A 60–80% claim** would need a confirmation set of at least 24 unseen tasks ([screen-1 protocol §5](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)). Nothing measured so far is near that target.
 
 ## Documents
 
+- **Stratum 1.0:**
+  - [changelog](CHANGELOG.md)
+  - [1.0 DEV validation: pilots and release check](docs/proposals/stratum-1.0-dev-validation.md)
+  - [v3 Stage 0: offline candidates](docs/proposals/v3-stage0-findings.md)
+  - [screen-3 protocol draft (not frozen)](docs/proposals/long-session-gate-screen3-protocol-draft.md)
 - **Gate v1:**
   - [screen-1 protocol (frozen)](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)
   - [screen-1 results](docs/proposals/heavy-coding-gate-v1-screen-results.md)

@@ -9,6 +9,29 @@ permissions:
   contents: read
 
 jobs:
+  extension:
+    # Stratum 1.0: the OMP context extension in extension/ (Bun tests; ripgrep for the
+    # repo card, test hints and requirement hits).
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      - name: Install ripgrep on Linux
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ripgrep
+      - name: Install ripgrep on macOS
+        if: runner.os == 'macOS'
+        run: brew install ripgrep
+      - name: Extension tests
+        working-directory: extension
+        run: bun test
+
   local-suite:
     strategy:
       fail-fast: false
