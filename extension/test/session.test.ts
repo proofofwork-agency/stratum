@@ -74,6 +74,16 @@ test("the card is injected once it is needed and not again after the model has s
 	expect((await first(handlers, "before_agent_start", { prompt: "task two" }, ctx))?.message).toBeUndefined();
 });
 
+test("on an append-only (Claude-family) model the card is also injected only once", async () => {
+	const handlers = load();
+	const ctx = { cwd: root, model: { provider: "anthropic", id: "claude-opus-5-5" },
+		sessionManager: { getArtifactsDir: () => join(root, "art"), getSessionId: () => "c" } };
+	const one = await first(handlers, "before_agent_start", { prompt: "task one" }, ctx);
+	expect(one.message.content).toContain("repo card");
+	await runTurn(handlers, ctx, "task one", one.message.content);
+	expect((await first(handlers, "before_agent_start", { prompt: "task two" }, ctx))?.message).toBeUndefined();
+});
+
 test("a resumed session whose history holds the card gets no second card", async () => {
 	const handlers = load();
 	const card = "[stratum repo card: detected locally from manifests; commands are not verified]";

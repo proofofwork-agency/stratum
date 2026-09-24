@@ -316,11 +316,12 @@ export default function stratumContext(pi: ExtensionAPI) {
 		let rt: SessionRuntime | undefined;
 		try {
 			rt = session(ctx);
+			// Before the model guard: append-only models skip the working set but still see the card.
+			if (!rt.cardSeen && Array.isArray(event.messages)) rt.cardSeen = event.messages.some(isCardMessage);
 			if (appendOnlyModel(ctx.model as { id?: string; provider?: string } | undefined, config.allowRewrite)) {
 				log(rt, { kind: "context", skipped: "append-only model" });
 				return undefined;
 			}
-			if (!rt.cardSeen && Array.isArray(event.messages)) rt.cardSeen = event.messages.some(isCardMessage);
 			const before = JSON.stringify(rt.state);
 			let result = applyWorkingSet(event.messages as unknown as Msg[], rt.state, ws, mode === "p1" ? undefined : rt.archive);
 			if (result.checkpointCommitted || result.rebased) {
