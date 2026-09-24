@@ -221,7 +221,20 @@ With the pointer, the agent reached the specification in both runs. Without the 
 
 ## 6. What 1.0 ships
 
-<!-- FILL -->
+| Lever | 1.0 default | Basis |
+|---|---|---|
+| P1 reasoning control, P2 checkpoint eviction, P3 output projection | on (screened settings) | Screens 1 and 2 (bundle) |
+| Batching nudge, repo card, test hints | on | Screens 1 and 2 (bundle); DEV3 ablation for card and hints |
+| Requirement directories in the repo card | on | Motivated by the lost screen-2 issue. It fires only where the directories exist. Sections 1–2: no harm, but no effect on reaching the specification by itself |
+| Requirement hits | on | Section 4 (B2): the rule passed; the hinted tickets were opened in both runs |
+| Prefix slimming | **off** (was on in both screens) | Section 3, M3: it can hide capabilities of a general OMP setup |
+| Issue boundary | **off** (opt-in) | Section 3, M2: it cannot tell a follow-up from a new task. Its mechanical gain in replay was small (+1.6 pp) |
+| Tail guard | **off** (experimental) | Section 1: it stretched a never-solved issue until the token cap |
+| Lexical briefing | off (experimental) | Screen-1 protocol §6: poor localisation |
+
+The release candidate's bytes are the release's bytes: `extension/` at `e070c4d` = tag `v1.0.0`; later commits change only documentation.
+
+<!-- B3-RESULT: section 5 decides whether the tag is made -->
 
 ## 7. Disclosures
 
