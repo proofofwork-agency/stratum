@@ -190,3 +190,94 @@ describe("P2 checkpoint eviction", () => {
 		expect(out.messages[2]).toBe(msgs[2]);
 	});
 });
+
+describe("v3 activation gate (off by default)", () => {
+	test("defaults keep v2 behaviour: no gate, no boundary eviction", () => {
+		expect(DEFAULT_CONFIG.activateAtPromptTokens).toBe(0);
+		expect(DEFAULT_CONFIG.activateAtUserTurn).toBe(0);
+		expect(DEFAULT_CONFIG.evictAtUserBoundary).toBe(false);
+	});
+
+	test("a prompt-size gate blocks commits below the threshold and opens (sticky) above it", () => {
+		const msgs = session();
+		const closed = newState();
+		const r1 = applyWorkingSet(msgs, closed, { ...EAGER, activateAtPromptTokens: 10_000_000 }, memArchive());
+		expect(r1.checkpointCommitted).toBe(false);
+		expect(closed.activated).toBeUndefined();
+		expect(JSON.stringify(r1.messages)).toBe(JSON.stringify(msgs));
+		const open = newState();
+		const r2 = applyWorkingSet(msgs, open, { ...EAGER, activateAtPromptTokens: 1000 }, memArchive());
+		expect(r2.checkpointCommitted).toBe(true);
+		expect(open.activated).toBe(true);
+		expect(validateState(open, () => true).activated).toBe(true);
+	});
+
+	test("a user-turn gate opens only from the Nth user message", () => {
+		const cfg = { ...EAGER, activateAtUserTurn: 2 };
+		const msgs = session();
+		const st = newState();
+		expect(applyWorkingSet(msgs, st, cfg, memArchive()).checkpointCommitted).toBe(false);
+		const two: Msg[] = [...msgs, { role: "user", content: "Next task: also handle negative widths" }];
+		const s = call("bash", { command: "echo next" });
+		two.push(s.a, result(s.id, "bash", "next"));
+		expect(applyWorkingSet(two, st, cfg, memArchive()).checkpointCommitted).toBe(true);
+		expect(st.activated).toBe(true);
+	});
+});
+
+describe("v3 issue-boundary eviction (off by default)", () => {
+	/** Task 1 reads a big file; task 2 starts with a new user message and takes two small steps. */
+	function twoTasks(): { msgs: Msg[]; readId: string } {
+		const msgs: Msg[] = [{ role: "user", content: "Task 1: fix clamp" }];
+		const r = call("read", { path: "src/big.ts" });
+		msgs.push(r.a, result(r.id, "read", big("big", 400)));
+		for (let i = 0; i < 3; i++) {
+			const s = call("bash", { command: `echo t1-${i}` });
+			msgs.push(s.a, result(s.id, "bash", `t1-${i}`));
+		}
+		msgs.push({ role: "user", content: "Task 2: add a changelog entry" });
+		for (let i = 0; i < 2; i++) {
+			const s = call("bash", { command: `echo t2-${i}` });
+			msgs.push(s.a, result(s.id, "bash", `t2-${i}`));
+		}
+		return { msgs, readId: r.id };
+	}
+	// Regular rules alone would evict nothing here: long age-out and a wide protected tail.
+	const LATE: WorkingSetConfig = { ...EAGER, ageOutAfter: 100, protectRecentAssistant: 2 };
+
+	test("without the boundary flag, a young result of an earlier task stays", () => {
+		const { msgs, readId } = twoTasks();
+		const st = newState();
+		applyWorkingSet(msgs, st, LATE, memArchive());
+		expect(st.decisions[`r:${readId}`]).toBeUndefined();
+	});
+
+	test("with the flag, an earlier task's bulky result is stubbed with an honest label", () => {
+		const { msgs, readId } = twoTasks();
+		const st = newState();
+		const out = applyWorkingSet(msgs, st, { ...LATE, evictAtUserBoundary: true, boundaryProtectRecent: 1 }, memArchive());
+		expect(out.checkpointCommitted).toBe(true);
+		expect(st.decisions[`r:${readId}`]?.kind).toBe("earlier-task");
+		const stub = JSON.stringify(out.messages.find(m => m.toolCallId === readId));
+		expect(stub).toContain("result from an earlier task");
+		expect(stub).toContain("exact text: read /arch/");
+	});
+
+	test("the last N turns before the boundary stay protected", () => {
+		const { msgs, readId } = twoTasks();
+		const st = newState();
+		applyWorkingSet(msgs, st, { ...LATE, evictAtUserBoundary: true, boundaryProtectRecent: 4 }, memArchive());
+		expect(st.decisions[`r:${readId}`]).toBeUndefined();
+	});
+
+	test("results of the current task are never boundary-evicted", () => {
+		const { msgs } = twoTasks();
+		const r = call("read", { path: "src/cur.ts" });
+		msgs.push(r.a, result(r.id, "read", big("cur", 400)));
+		const s = call("bash", { command: "echo after" });
+		msgs.push(s.a, result(s.id, "bash", "after"));
+		const st = newState();
+		applyWorkingSet(msgs, st, { ...LATE, evictAtUserBoundary: true, boundaryProtectRecent: 0 }, memArchive());
+		expect(st.decisions[`r:${r.id}`]).toBeUndefined();
+	});
+});

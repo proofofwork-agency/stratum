@@ -129,6 +129,72 @@ export function detectLayout(root: string, maxEntries = 12): string[] {
 	return lines;
 }
 
+const SPEC_NAMES = new Set(["tickets", "ticket", "issues", "specs", "spec", "specifications", "requirements", "adr", "adrs", "decisions", "rfcs", "rfc", "design", "proposals"]);
+const DOC_ROOTS = ["docs", "doc", "documentation"];
+
+function countFiles(dir: string, cap = 2000): number {
+	let count = 0;
+	let visited = 0;
+	const stack = [dir];
+	while (stack.length && count < cap && visited < 5000) {
+		const d = stack.pop()!;
+		let kids: string[] = [];
+		try {
+			kids = readdirSync(d);
+		} catch {
+			continue;
+		}
+		for (const k of kids) {
+			if (++visited >= 5000 || k.startsWith(".")) continue;
+			try {
+				const s = lstatSync(join(d, k));
+				if (s.isSymbolicLink()) continue;
+				if (s.isDirectory()) stack.push(join(d, k));
+				else count++;
+			} catch {
+				// ignore
+			}
+		}
+	}
+	return count;
+}
+
+/**
+ * Directories that usually hold written requirements (tickets, specs, ADRs, RFCs), at the top
+ * level or one level under a docs root. A task's expected behaviour is often specified there
+ * rather than in code; an agent that searches only the source tree can miss it.
+ */
+export function detectSpecDirs(root: string, max = 4): string[] {
+	const out: string[] = [];
+	const consider = (rel: string) => {
+		try {
+			if (!lstatSync(join(root, rel)).isDirectory()) return;
+		} catch {
+			return;
+		}
+		const n = countFiles(join(root, rel));
+		if (n > 0) out.push(`${rel}/ (${n} files)`);
+	};
+	let top: string[] = [];
+	try {
+		top = readdirSync(root).sort();
+	} catch {
+		return [];
+	}
+	for (const e of top) if (SPEC_NAMES.has(e.toLowerCase())) consider(e);
+	for (const d of DOC_ROOTS) {
+		if (!top.includes(d)) continue;
+		let kids: string[] = [];
+		try {
+			kids = readdirSync(join(root, d)).sort();
+		} catch {
+			continue;
+		}
+		for (const k of kids) if (SPEC_NAMES.has(k.toLowerCase())) consider(`${d}/${k}`);
+	}
+	return out.slice(0, max);
+}
+
 export function buildRepoCard(root: string): RepoCard | undefined {
 	const commands = detectCommands(root);
 	const layout = detectLayout(root);
@@ -139,6 +205,8 @@ export function buildRepoCard(root: string): RepoCard | undefined {
 		parts.push("tip: run only the tests relevant to your change first; full suites can be slow.");
 	}
 	if (layout.length) parts.push(`layout: ${layout.join(" · ")}`);
+	const specs = detectSpecDirs(root);
+	if (specs.length) parts.push(`written requirements: ${specs.join(" · ")} — a task's expected behaviour may be specified here; include these when searching for its key terms.`);
 	const text = parts.join("\n");
 	return { commands, layout, text: text.length > 1400 ? `${text.slice(0, 1397)}...` : text };
 }

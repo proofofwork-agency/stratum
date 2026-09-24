@@ -44,6 +44,14 @@ export interface WorkingSetConfig {
 	inputToCacheReadPriceRatio: number;
 	/** Expected future calls = horizonFactor × calls so far (a conservative Lindy estimate). */
 	horizonFactor: number;
+	/** v3 activation gate: P2 may commit only once the prompt reaches this many tokens (0 = no size gate). */
+	activateAtPromptTokens: number;
+	/** v3 activation gate: ...or once the conversation holds at least this many user messages (0 = no turn gate). */
+	activateAtUserTurn: number;
+	/** v3 issue boundary: results and arguments from before the latest user message need no aging. */
+	evictAtUserBoundary: boolean;
+	/** With evictAtUserBoundary: the last N assistant turns before the latest user message stay protected. */
+	boundaryProtectRecent: number;
 }
 
 export const DEFAULT_CONFIG: WorkingSetConfig = {
@@ -59,9 +67,13 @@ export const DEFAULT_CONFIG: WorkingSetConfig = {
 	checkpointMinFraction: 0.15,
 	inputToCacheReadPriceRatio: 5,
 	horizonFactor: 0.5,
+	activateAtPromptTokens: 0,
+	activateAtUserTurn: 0,
+	evictAtUserBoundary: false,
+	boundaryProtectRecent: 3,
 };
 
-export type DecisionKind = "written-view" | "aged-result" | "old-args";
+export type DecisionKind = "written-view" | "aged-result" | "earlier-task" | "old-args";
 
 export interface Decision {
 	kind: DecisionKind;
@@ -80,6 +92,8 @@ export interface WorkingSetState {
 	checkpoints: number;
 	/** Assistant ordinal before which thinking blocks are dropped (set only at checkpoints). */
 	reasoningCutoff?: number;
+	/** v3 activation gate opened (sticky; only set when a gate is configured). */
+	activated?: boolean;
 }
 
 export function newState(): WorkingSetState {
@@ -214,12 +228,47 @@ export function applyWorkingSet(
 		}
 	});
 	const nAssistant = assistantPositions.length;
+
+	// ---- Prompt size: prefer the provider-reported size of the latest call.
+	const lastAssistant = nAssistant ? messages[assistantPositions[nAssistant - 1]] : undefined;
+	const reported = lastAssistant?.usage ? (lastAssistant.usage.input ?? 0) + (lastAssistant.usage.cacheRead ?? 0) + (lastAssistant.usage.cacheWrite ?? 0) : 0;
+	const serialLen = messages.map(m => JSON.stringify(m).length);
+	const totalChars = serialLen.reduce((a, b) => a + b, 0);
+	const promptTokens = reported > 0 ? reported : tok(totalChars);
+	stats.promptTokensEstimate = promptTokens;
+
+	// ---- v3 activation gate (off by default): P2 starts only once the session is long, by
+	// prompt size or by user turns, so short tasks never pay a cache rebuild. Sticky once open.
+	const userIdx: number[] = [];
+	messages.forEach((m, i) => {
+		if (m.role === "user") userIdx.push(i);
+	});
+	const gated = config.activateAtPromptTokens > 0 || config.activateAtUserTurn > 0;
+	if (gated && !state.activated) {
+		const bySize = config.activateAtPromptTokens > 0 && promptTokens >= config.activateAtPromptTokens;
+		const byTurn = config.activateAtUserTurn > 0 && userIdx.length >= config.activateAtUserTurn;
+		if (bySize || byTurn) state.activated = true;
+	}
+	const gateOpen = !gated || state.activated === true;
+
 	const searchProtect = config.searchProtectRecent > 0 ? config.searchProtectRecent : config.protectRecentAssistant;
-	const evictionAllowed = !!archiver && nAssistant > Math.min(config.protectRecentAssistant, searchProtect);
+	const evictionAllowed = !!archiver && gateOpen && nAssistant > Math.min(config.protectRecentAssistant, searchProtect);
 	// Messages from this index on are protected (0 = everything is protected).
 	const protectFrom = (n: number) => (evictionAllowed && nAssistant > n ? assistantPositions[nAssistant - n] : 0);
 	const protectFromMsg = protectFrom(config.protectRecentAssistant);
 	const searchProtectFromMsg = protectFrom(searchProtect);
+
+	// ---- v3 issue boundary (off by default): once a later user message starts a new task,
+	// bulky results and arguments of the earlier tasks need no aging; only the last
+	// `boundaryProtectRecent` assistant turns before that message stay protected.
+	const boundaryIdx = config.evictAtUserBoundary && userIdx.length > 1 ? userIdx[userIdx.length - 1] : -1;
+	let boundaryProtectFromMsg = 0;
+	if (evictionAllowed && boundaryIdx > 0) {
+		const before = assistantPositions.filter(p => p < boundaryIdx);
+		const k = Math.max(0, config.boundaryProtectRecent);
+		boundaryProtectFromMsg = k === 0 ? boundaryIdx : before.length > k ? before[before.length - k] : (before[0] ?? 0);
+	}
+	const boundaryOK = (i: number) => boundaryIdx > 0 && i < boundaryProtectFromMsg;
 
 	// ---- A view is outdated only when the same path was WRITTEN afterwards.
 	// Re-reads do not count: a later read may be only a structural summary.
@@ -240,7 +289,8 @@ export function applyWorkingSet(
 	const candidates: Candidate[] = [];
 	if (evictionAllowed) {
 		messages.forEach((m, i) => {
-			if (i >= Math.max(protectFromMsg, searchProtectFromMsg)) return;
+			const earlier = boundaryOK(i);
+			if (!earlier && i >= Math.max(protectFromMsg, searchProtectFromMsg)) return;
 			if (m.role === "toolResult" && typeof m.toolCallId === "string") {
 				const key = `r:${m.toolCallId}`;
 				if (state.decisions[key]) return;
@@ -249,12 +299,13 @@ export function applyWorkingSet(
 				const c = calls.get(m.toolCallId);
 				if (!c) return;
 				const search = SEARCH_TOOLS.has(c.name);
-				if (i >= (search ? searchProtectFromMsg : protectFromMsg)) return;
-				const written = writtenLater(c);
+				const regular = i < (search ? searchProtectFromMsg : protectFromMsg);
+				if (!regular && !earlier) return;
+				const written = regular ? writtenLater(c) : undefined;
 				const age = nAssistant - 1 - c.assistantIdx;
 				const ageLimit = search && config.searchAgeOutAfter > 0 ? config.searchAgeOutAfter : config.ageOutAfter;
-				const aged = ageLimit > 0 && age >= ageLimit;
-				if (!written && !aged) return;
+				const aged = regular && ageLimit > 0 && age >= ageLimit;
+				if (!written && !aged && !earlier) return;
 				const p = basePath(c.args.path);
 				const label = `${c.name}${p ? ` ${p}` : ""}`;
 				const approxStub = 160;
@@ -268,12 +319,14 @@ export function applyWorkingSet(
 						const where = `exact text: read ${stored.path}:1-${stored.lines}`;
 						const stub = written
 							? `[stratum: earlier view of ${label} (${text.length} chars); ${written} was edited afterwards — re-read it for current content; ${where}]`
-							: `[stratum: aged ${label} result (${text.length} chars, ${age} steps old); ${where}]`;
-						return { kind: written ? "written-view" : "aged-result", stub, archive: [stored.path] };
+							: aged
+								? `[stratum: aged ${label} result (${text.length} chars, ${age} steps old); ${where}]`
+								: `[stratum: ${label} result from an earlier task (${text.length} chars); ${where}]`;
+						return { kind: written ? "written-view" : aged ? "aged-result" : "earlier-task", stub, archive: [stored.path] };
 					},
 				});
 			} else if (m.role === "assistant" && Array.isArray(m.content)) {
-				if (i >= protectFromMsg) return;
+				if (!earlier && i >= protectFromMsg) return;
 				for (const b of m.content) {
 					if (b.type !== "toolCall" || typeof b.id !== "string") continue;
 					const key = `a:${b.id}`;
@@ -304,14 +357,6 @@ export function applyWorkingSet(
 			}
 		});
 	}
-
-	// ---- Prompt size: prefer the provider-reported size of the latest call.
-	const lastAssistant = nAssistant ? messages[assistantPositions[nAssistant - 1]] : undefined;
-	const reported = lastAssistant?.usage ? (lastAssistant.usage.input ?? 0) + (lastAssistant.usage.cacheRead ?? 0) + (lastAssistant.usage.cacheWrite ?? 0) : 0;
-	const serialLen = messages.map(m => JSON.stringify(m).length);
-	const totalChars = serialLen.reduce((a, b) => a + b, 0);
-	const promptTokens = reported > 0 ? reported : tok(totalChars);
-	stats.promptTokensEstimate = promptTokens;
 
 	// ---- Checkpoint rule with a cache break-even over the affected suffix.
 	// After a commit, everything from the first changed message onward (B tokens)
@@ -401,5 +446,5 @@ export function validateState(state: WorkingSetState, exists: (path: string) => 
 	for (const [k, d] of Object.entries(state.decisions ?? {})) {
 		if (Array.isArray(d.archive) && d.archive.length && d.archive.every(exists)) decisions[k] = d;
 	}
-	return { version: 2, decisions, checkpoints: state.checkpoints ?? 0, reasoningCutoff: state.reasoningCutoff ?? 0 };
+	return { version: 2, decisions, checkpoints: state.checkpoints ?? 0, reasoningCutoff: state.reasoningCutoff ?? 0, ...(state.activated ? { activated: true } : {}) };
 }

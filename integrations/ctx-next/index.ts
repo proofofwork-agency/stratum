@@ -18,6 +18,9 @@
 //   STRATUM_CTX_CARD          1 = inject a repo card (detected build/test commands + layout) once (default off)
 //   STRATUM_CTX_TESTHINT      1 = after a successful edit/write, append the test files that reference the
 //                             edited module (local ripgrep), steering toward targeted tests (default off)
+//   STRATUM_CTX_TAILGUARD     off/0 = disabled (default); on/1 = K=3; integer 2–20 sets K
+//   STRATUM_CTX_TAILGUARD_MODE hybrid = per-name persistence OR turn 40 (default when enabled);
+//                             streak = original consecutive-run rule
 //   STRATUM_CTX_ALLOW_REWRITE 1 = allow history rewriting (P2) even on append-only models (default off)
 
 import { createHash } from "node:crypto";
@@ -28,6 +31,7 @@ import { Archive } from "./archive";
 import { buildBriefing } from "./briefing";
 import { buildRepoCard } from "./repo-card";
 import { testHint } from "./test-hints";
+import { TailGuard, tailGuardMode, tailGuardThreshold } from "./tail-guard";
 import { slimPayload, slimSystemPrompt } from "./slim";
 import { projectLog } from "./project-log";
 import { extractTerms, mergeTerms, type Term } from "./relevance";
@@ -92,9 +96,11 @@ export default function stratumContext(pi: ExtensionAPI) {
 	const parallelOn = process.env.STRATUM_CTX_PARALLEL === "1";
 	const cardOn = process.env.STRATUM_CTX_CARD === "1";
 	const testHintOn = process.env.STRATUM_CTX_TESTHINT === "1";
+	const tailGuard = new TailGuard(tailGuardThreshold(process.env.STRATUM_CTX_TAILGUARD), tailGuardMode(process.env.STRATUM_CTX_TAILGUARD_MODE));
+	const tailGuardOn = tailGuard.threshold !== undefined;
 	// "off" disables the history levers (P1-P3); slim/briefing are independent flags,
 	// so each lever can be measured alone (ablation arms).
-	if (mode === "off" && !slimOn && !briefingOn && !parallelOn && !cardOn && !testHintOn) return;
+	if (mode === "off" && !slimOn && !briefingOn && !parallelOn && !cardOn && !testHintOn && !tailGuardOn) return;
 
 	let archive: Archive | undefined;
 	let state: WorkingSetState = newState();
@@ -150,6 +156,7 @@ export default function stratumContext(pi: ExtensionAPI) {
 	let briefed = false;
 	pi.on("before_agent_start", (event, ctx) => {
 		try {
+			tailGuard.newIssue();
 			setup(ctx);
 			const prompt = String(event.prompt ?? "");
 			objectiveTerms = mergeTerms(objectiveTerms, extractTerms(prompt));
@@ -275,6 +282,7 @@ export default function stratumContext(pi: ExtensionAPI) {
 	let requestIndex = 0;
 	pi.on("before_provider_request", (event, ctx) => {
 		try {
+			tailGuard.noteTurn();
 			setup(ctx);
 			const body = event.payload as { messages?: unknown[]; system?: unknown; tools?: unknown };
 			if (!body || typeof body !== "object" || !Array.isArray(body.messages)) return undefined;
@@ -325,34 +333,41 @@ export default function stratumContext(pi: ExtensionAPI) {
 		});
 	}
 
-	if (mode !== "full") return;
+	if (mode !== "full" && !tailGuardOn) return;
 
 	pi.on("tool_result", (event, ctx) => {
 		try {
 			if (event.toolName !== "bash") return undefined;
 			setup(ctx);
 			const raw = textOf(event.content);
-			if (raw.length <= logBudget) return undefined;
-			const normalized = normalizeOutput(raw);
-			if (normalized.length <= logBudget) return undefined;
-			const entry = archive?.put(normalized, { tool: "bash" });
-			if (!entry) return undefined; // cannot guarantee recovery → do not elide
 			const command = String((event.input as { command?: unknown })?.command ?? "");
 			const exitCode = (event.details as { exitCode?: number } | undefined)?.exitCode;
-			const projection = projectLog(normalized, {
-				budget: logBudget,
-				exitCode,
-				terms: mergeTerms(objectiveTerms, extractTerms(command)),
-				recover: r => `read ${entry.path}:${r.start}-${r.end}`,
-			});
-			if (!projection.elided) return undefined;
-			const header = `[stratum: command output ${projection.totalLines} lines → ${projection.keptLines} shown; full output (ANSI/progress-normalized): read ${entry.path}]`;
-			log({ kind: "project", tool: "bash", charsIn: raw.length, charsOut: projection.text.length + header.length, linesIn: projection.totalLines, linesOut: projection.keptLines });
-			const content = [
-				{ type: "text" as const, text: `${header}\n${projection.text}` },
-				...event.content.filter(block => block.type !== "text"),
-			];
-			return { content };
+			const observation = tailGuard.observe(command, raw, exitCode);
+			let content = event.content;
+			if (mode === "full" && raw.length > logBudget) {
+				const normalized = normalizeOutput(raw);
+				if (normalized.length > logBudget) {
+					const entry = archive?.put(normalized, { tool: "bash" });
+					if (entry) {
+						const projection = projectLog(normalized, {
+							budget: logBudget,
+							exitCode,
+							terms: mergeTerms(objectiveTerms, extractTerms(command)),
+							recover: r => `read ${entry.path}:${r.start}-${r.end}`,
+						});
+						if (projection.elided) {
+							const header = `[stratum: command output ${projection.totalLines} lines → ${projection.keptLines} shown; full output (ANSI/progress-normalized): read ${entry.path}]`;
+							log({ kind: "project", tool: "bash", charsIn: raw.length, charsOut: projection.text.length + header.length, linesIn: projection.totalLines, linesOut: projection.keptLines });
+							content = [{ type: "text" as const, text: `${header}\n${projection.text}` }, ...event.content.filter(block => block.type !== "text")];
+						}
+					}
+				}
+			}
+			if (observation.note) {
+				log({ kind: "tailguard", streak: observation.streak, names: observation.names.slice(0, 3) });
+				content = [...content, { type: "text" as const, text: observation.note }];
+			}
+			return content === event.content ? undefined : { content };
 		} catch (error) {
 			log({ kind: "error", where: "tool_result", error: String(error) });
 			return undefined;
