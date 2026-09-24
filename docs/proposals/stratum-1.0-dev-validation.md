@@ -175,7 +175,45 @@ Per-issue final grades, with turns per issue:
 
 ## 4. Requirement hits (batch B2)
 
-<!-- FILL: offline check, B2 runs, rule (a)/(b) evaluation, decision. -->
+**The lever.** For each task, requirement hits look up the task's compound identifiers and ticket-style ids in the requirement directories the repo card found. They add one hidden line naming at most three documents ([`spec-hits.ts`](../../extension/spec-hits.ts)).
+
+**Offline check** on the prepared checkouts, before any live run:
+
+| issue | hint |
+|---|---|
+| seq2-umwelt-01 issue 1 | none (no compound identifier shared with two docs) |
+| seq2-umwelt-01 issue 2 | V2-048 and V2-039 (V2-048 shows `PRODUCTION_EVIDENCE_MISSING`, the new code the task asks for) |
+| seq2-umwelt-01 issue 3 | V2-045, named in the task |
+| seq2-umwelt-02 issue 1 | none |
+| seq2-umwelt-02 issue 2 | V2-007 and V2-010 |
+| seq2-umwelt-02 issue 3 | an ADR on T36 sittings |
+| llm, ds_pi, OpenRA, unreal-agent | nothing (no requirement directories) |
+
+**Runs.**
+- **Setup:** batch `release-b2`, the pinned release candidate (`stratum-1_0`, defaults, section 3), seq2-umwelt-01 × 2 repeats, seed 5303, 01:18–01:41 CEST.
+- **Completion:** both runs finished, with no infrastructure failure.
+- **Rule:** fixed before the runs (`ds/.bench/analysis/release-1.0-check.md`). Its mechanical part was applied automatically by `release_b3_gate.sh`; the result is in `analysis/release-b2-gate.json`.
+
+| run | grades | turns (issues 1–3) | tokens | hinted documents opened |
+|---|---|---|---:|---|
+| r0 | PPF | 8, 22, 24 | 1,868,289 | issue 2: V2-039, V2-048; issue 3: V2-045 |
+| r1 | PPF | 13, 21, 24 | 2,032,252 | issue 2: V2-039, V2-048; issue 3: V2-045 |
+
+- **(a) Harm:** issue 1 passed in both runs. No extension error was logged.
+- **(b) Mechanism:** in both runs, the agent opened every hinted document while working on the issue it was hinted for.
+- **Decision: requirement hits stay on by default.**
+
+**All seq2-umwelt-01 runs so far.** The sequence is descriptive and small; one sequence, two repeats per arm.
+
+| arm | issue 2 passed | reached the V2-048 specification in issue 2 | tokens (2 runs) | turns (2 runs) |
+|---|---:|---:|---:|---:|
+| vanilla (screen 2) | 2/2 | 2/2 | 8,965,097 | 171 |
+| stratum-v2 (screen 2) | 1/2 | 1/2 | 4,224,462 | 128 |
+| stratum-v3 (pilot) | 1/2 | 1/2 | 4,305,356 | 121 |
+| stratum-v3lite (re-pilot) | 1/2 | 1/2 | 6,074,627 | 165 |
+| 1.0 RC (B2) | **2/2** | **2/2** (opened by name, after the hint) | **3,900,541** | **112** |
+
+With the pointer, the agent reached the specification in both runs. Without the pointer, the stratum arms reached it in 3 of 6 runs, and issue 2 passed exactly when they did. Issue 3 still failed in both runs, even though the agent opened its ticket (V2-045). It has been solved once in 10 runs across all arms. **Limits:** one motivating issue in one repository, two runs, historical controls. This is consistent with the mechanism, not proof of an effect.
 
 ## 5. Release check of the 1.0 bytes (batch B3)
 
