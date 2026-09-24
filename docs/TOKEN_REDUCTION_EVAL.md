@@ -21,6 +21,18 @@ The first held-out result under a frozen, pre-registered protocol ([results](pro
 - **Secondary (2 sealed three-issue sessions × 2 repeats):** 0.477× the tokens, 0.52× the cost and 0.32× the wall time, with every issue passed in both arms. The vanilla agent waited 1,254 s on backgrounded full test suites and stratum-v2 waited none. This is secondary and small (4 pairs); it does not rescue the primary endpoint.
 - DEV3 had suggested R_tok 0.684; it did not replicate on the held-out tasks.
 
+## Long-Session Gate screen 2 (2026-09-24)
+
+This is the confirmatory long-session screen under a frozen, pre-registered protocol ([results](proposals/long-session-gate-screen2-results.md), [protocol](proposals/long-session-gate-screen2-protocol.md)).
+
+- **Primary: "quality regression".** The screen ran 6 sealed three-issue sequences × 2 repeats, from 4 repositories in C#, TypeScript and Python.
+  - stratum-v2 used 0.689× the tokens of vanilla, with a sequence-cluster bootstrap 95% interval of −42% … −14%. Cost was 0.77× and wall time 0.95×.
+  - On one sequence it passed one issue fewer than vanilla: 3 vs 4 over two repeats. The pre-registered gate allows no sequence to lose issues, so the saving is not confirmed at equal quality.
+  - Over all sequences, stratum-v2 passed 28 of 36 issues and vanilla 27.
+- **Tokens and speed.** All six per-sequence token ratios were between 0.471 and 0.997, but the binding quality regression rules out a saving claim at equal quality. The three sequences that no run fully solved held 82% of the tokens. Screen 1's long-session speed-up (wall ratio 0.317) did not replicate.
+- **Uncached input + output** rose to 1.50×. stratum-v2 committed 20 checkpoints over its 12 runs.
+- **Interruption.** A macOS restart interrupted run 16. The chain was re-invoked once, as the protocol allows, and the interrupted run was retried. The results disclose both.
+
 Stratum's tested OMP extension for source questions is
 [`integrations/omp-prefetch.ts`](../integrations/omp-prefetch.ts). It uses the
 existing, explicitly indexed Stratum scope. When a prompt names one scope and
@@ -32,7 +44,7 @@ subprocess, freshness, scope, budget and cancellation checks pass with
 `bun integrations/smoke.mjs omp <installed-package-path> prefetch`.
 
 Configure `STRATUM_DB`, `STRATUM_SCOPES` and `STRATUM_PYTHON` as in the
-[README](../README.md#pi-and-oh-my-pi). If the prompt uses a different prefix
+[README](../README.md#the-python-package-v1-harness-and-retrieval-plugins). If the prompt uses a different prefix
 from the indexed scope, set an alias, for example
 `STRATUM_PREFETCH_PREFIXES='{"oh-my-pi":"omp"}'`. The prefix must still map to
 an allowed indexed scope. Use OMP's normal `read` tool with the extension so

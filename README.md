@@ -2,13 +2,17 @@
 
 **A local context runtime for LLM coding agents.** Stratum is an extension for the oh-my-pi (OMP) coding agent. It tries to cut what the agent re-reads and re-sends to the model by doing work locally.
 
-> **Status, 2026-09-23: experimental research software. The pre-registered held-out test found no token reduction on single tasks.**
+> **Status, 2026-09-24: experimental research software. Neither pre-registered held-out screen confirmed a token reduction at equal quality.**
 >
 > - **Held-out single tasks (primary endpoint): no reduction.** In Heavy Coding Gate v1, screen 1 (5 sealed tasks in TypeScript, Python, Rust, C# and Go × 2 repeats, model GLM-5.3-flash), stratum-v2 used **1.121×** the total tokens of vanilla OMP. The task-cluster bootstrap 95% interval for the change runs from −23.9% to +36.1%. Quality was equal. The pre-registered outcome is **"no reduction"**, and the 60–80% target is not met.
-> - **Long sessions (pre-registered secondary endpoint): a large saving on 4 pairs.** Over 2 sealed three-issue sequences × 2 repeats, from 2 repositories, stratum-v2 used **0.477×** the tokens and **0.317×** the wall time, and every issue passed in both arms. This evidence is small and secondary, and it does not rescue the primary endpoint.
-> - **Screen 2 is in progress.** It tests the long-session effect on new sealed sequences. There are no results yet.
+> - **Long sessions in screen 1 (secondary endpoint): a large saving on 4 pairs.** Over 2 sealed three-issue sequences × 2 repeats, from 2 repositories, stratum-v2 used **0.477×** the tokens and **0.317×** the wall time, and every issue passed in both arms. This evidence was small and secondary.
+> - **Long sessions in screen 2 (confirmatory primary endpoint): "quality regression".** The screen ran 6 new sealed three-issue sequences × 2 repeats, from 4 repositories in C#, TypeScript and Python.
+>   - stratum-v2 used **0.689×** the tokens of vanilla (bootstrap 95% interval −42% … −14%) and 0.769× the cost.
+>   - Wall time was 0.954×, so no speed-up was shown.
+>   - On one sequence, stratum-v2 passed one issue fewer than vanilla (3 vs 4). The pre-registered gate allows no sequence to lose issues, so the saving is **not confirmed at equal quality**.
+>   - Over all sequences, stratum-v2 passed 28 of 36 issues and vanilla 27.
 >
-> Sources: [screen-1 results](docs/proposals/heavy-coding-gate-v1-screen-results.md) · [screen-1 protocol](docs/proposals/heavy-coding-gate-v1-screen-protocol.md) · [screen-2 protocol](docs/proposals/long-session-gate-screen2-protocol.md)
+> Sources: [screen-1 results](docs/proposals/heavy-coding-gate-v1-screen-results.md) · [screen-1 protocol](docs/proposals/heavy-coding-gate-v1-screen-protocol.md) · [screen-2 results](docs/proposals/long-session-gate-screen2-results.md) · [screen-2 protocol](docs/proposals/long-session-gate-screen2-protocol.md)
 
 ## What Stratum is
 
@@ -371,7 +375,7 @@ flowchart TD
     C --> D["Freeze manifest: hashes of runner, batch driver, analysis script, ctx modules, arms, prices, RTK"]
     D --> E["Protocol and manifest hashes published to the ledger and ntfy"]
     E --> F["Unlock guard: sealed bundles open only while every bound hash still matches"]
-    F --> G["Sealed held-out screen: seeded order, strictly sequential, no concurrent load"]
+    F --> G["Sealed held-out screen: seeded order, strictly sequential runs, machine load logged"]
     G --> H["Frozen analysis script computes the outcome class"]
     H --> I["Report published whatever the outcome"]
     G -.->|infrastructure failure| J["One retry in the same order position, never for cap hits"]
@@ -382,7 +386,7 @@ flowchart TD
 3. **Freeze.** A manifest hashes 21 files: the runner, metrics, batch driver and analysis script, the 10 `ctx/*.ts` modules, the three arms, the price snapshot, the RTK binary and adapter, and the RTK smoke task ([protocol §10](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)).
 4. **Publish.** The sha256 of the protocol and of the freeze manifest go to the ContextRelay ledger and the operator's ntfy topic before any sealed bundle is opened.
 5. **Unlock guard.** `runner unlock` writes a record that binds the protocol, the freeze manifest and every non-task file the manifest hashes. The runner refuses sealed inputs unless `STRATUM_SCREEN_UNLOCK` points to a record whose bound files all still match. Any later change closes the guard again ([`runner.py`](evals/gate_v1/runner.py), tested in [`tests/test_gate_unlock.py`](tests/test_gate_unlock.py)).
-6. **Sealed screen.** After the unlock, the bundles are checked against the SHA256SUMS hashes committed in protocol §1. The runs are strictly sequential, in a seeded order.
+6. **Sealed screen.** After the unlock, the bundles are checked against the SHA256SUMS hashes committed in protocol §1. The runs are strictly sequential, in a seeded order. Other processes on the machine are not stopped. Screen 2 logged the machine load every minute as a descriptive covariate.
 7. **Frozen analysis.** [`screen_report.py`](evals/gate_v1/screen_report.py) was hashed before unblinding and matches its recorded sha256 `0b440e96…`. It applies the decision rules and the §9 infrastructure rule, and the report is published whatever the outcome.
 
 **Infrastructure rule (§9).** A run can die from the provider (HTTP 5xx or a connection error), the sandbox, the disk or the runner itself. Such a run is retried once, immediately, in the same order position. A cell is scored on its first valid attempt. If the retry also fails, the task × repeat pair is dropped for all arms and disclosed. Hitting a cap (turns, tokens, cost, wall) or producing a broken patch is a normal failure and is never retried. A regrade can fix a grader defect but can't turn a capped or errored run into a pass.
@@ -426,7 +430,7 @@ Two other checks cover the v1 harness: the wider Python suite (`.venv/bin/python
 
 ## Results so far
 
-### Screen 1: held-out and pre-registered (the only basis for claims)
+### Screen 1 (single tasks): held-out and pre-registered
 
 Source: [screen-1 results](docs/proposals/heavy-coding-gate-v1-screen-results.md).
 
@@ -521,22 +525,25 @@ P2 replay of the real eviction code over 6 vanilla DEV transcripts:
 
 The document concludes that on these traces, history eviction tops out around 18–23% of total tokens. Reaching 60–80% would have to come from fewer turns, not from more eviction.
 
-### Screen 2 (long sessions): in progress
+### Screen 2 (long sessions): quality regression
 
-<!-- SCREEN-2 RESULTS: to be filled in by the coordinator from the frozen screen-2 report. -->
+Screen 2 asked whether the **unchanged** stratum-v2 treatment reduces total tokens in long multi-issue sessions at equal quality, on **new** sealed sequences ([protocol](docs/proposals/long-session-gate-screen2-protocol.md), [results](docs/proposals/long-session-gate-screen2-results.md)). It ran 6 sequences of 3 issues each, from 4 repositories in C#, TypeScript and Python, as vanilla vs stratum-v2 × 2 repeats: 24 scored runs.
 
-> **There is no screen-2 result yet. Results will be added here.**
+| 6 sealed sequences × 2 repeats = 12 pairs | stratum-v2 vs vanilla |
+|---|---:|
+| R_tok | **0.689** (95% interval −42.3% … −14.2%; U 0.858) |
+| Cost ratio | 0.769 |
+| Wall-time ratio | 0.954 (interval −25.8% … +13.5%) |
+| Mean / peak prompt ratio | 0.726 / 0.733 |
+| Uncached input + output ratio | 1.503 |
+| Final-patch issues passed | 28/36 vs 27/36; fewer on 1 of 6 sequences (seq2-umwelt-01: 3 vs 4) |
 
-Screen 2 asks whether the **unchanged** stratum-v2 treatment reduces total tokens in long multi-issue sessions at equal quality, on **new** sealed sequences ([protocol](docs/proposals/long-session-gate-screen2-protocol.md)). The design is 6 sequences of 3 issues each, from at least 3 repositories in at least 3 languages, run as vanilla vs stratum-v2 × 2 repeats = 24 runs. The outcome classes are fixed in advance and checked in this order:
+The pre-registered outcome is **"quality regression"**. The quality gate is checked before any token class and allows no sequence where stratum-v2 passes fewer issues. On seq2-umwelt-01 it passed one fewer: one issue in one repeat, on the sequence with the largest token saving (ratio 0.471). The token criteria on their own met the lowest saving class ("confirms a saving", U < 1.00 and wall ratio < 1.00), not the ≥30% or ≥60% classes. Because quality is checked first, that class is not the outcome.
 
-1. An incomplete batch or insufficient data.
-2. A quality regression.
-3. "confirms a ≥60% saving": the bootstrap upper bound U ≤ 0.40.
-4. "confirms a ≥30% saving": U ≤ 0.70.
-5. "confirms a saving": U < 1.00.
-6. "saving not confirmed".
-
-Classes 3–5 also require a wall ratio < 1.00. The protocol states up front that a ≥60% confirmation is unlikely even if the screen-1 estimate holds, because the two screen-1 sequences differed widely.
+- **Tokens.** Per-sequence token ratios ranged from 0.471 to 0.997. The quality regression still rules out a saving claim at equal quality.
+- **Speed.** Screen 1's long-session speed-up (wall ratio 0.317) did not replicate.
+- **Failing sequences.** Three sequences were failed by every run of both arms, and they hold 82% of all tokens.
+- **The restart.** The Mac restarted during run 16. The chain was re-invoked once, as the protocol allows, and the interrupted run was retried. Both are disclosed in the results document.
 
 ### Earlier results (before Gate v1): superseded
 
@@ -554,7 +561,7 @@ Before Gate v1, the project reported large savings from small paired pilots ([to
 ## Limitations
 
 - **No single-task reduction on held-out tasks,** and no advantage over RTK (R_tok 1.037 against RTK).
-- **The long-session saving rests on little evidence.** It comes from 4 pairs on 2 repositories, as a secondary endpoint, for the bundled treatment, and no component was isolated.
+- **The long-session saving is not confirmed at equal quality.** Screen 2 (12 pairs, 4 repositories) measured 0.689× the tokens, but it failed its pre-registered quality gate on one of six sequences (one issue). It also showed no speed-up (wall ratio 0.954). Both screens tested the whole bundle, and no component was isolated.
 - **Cost rose more than tokens** on single tasks (cost ratio 1.172, uncached input + output ratio 1.503). The likely reason is that checkpoints re-send part of the prompt uncached.
 - **One model and one host.** Every gate run used GLM-5.3-flash (thinking low) in OMP 18.2.9. On append-only (Claude-family) models, P1 and P2 are switched off by design, so the treatment there is a different bundle that hasn't been measured.
 - **High run-to-run variance.** In DEV, single pairs moved ±20–58% on tokens from model behaviour alone.
@@ -571,8 +578,17 @@ Before Gate v1, the project reported large savings from small paired pilots ([to
 
 ## Roadmap
 
-- **Screen 2** (in progress) is the confirmatory long-session screen described [above](#screen-2-long-sessions-in-progress).
-- **v3, DEV first.** The costliest failure in screen 1 was a failing task that kept looping (ts-pi-01). Per the v3 measurements, the tokens are in the turns, so v3 aims at fewer turns rather than more eviction. The candidates built so far are in [`integrations/ctx-next/`](integrations/ctx-next/). A Codex review proposed a pre-registered DEV rule for v3: 3 paired repeats per task, no lost passes, ≥10% fewer tokens and no increase in median latency, counting local overhead and cache rebuilds ([v3 measurements](docs/proposals/v3-local-offload-measurements.md)).
+- **Screen 2 is done.** Its outcome is "quality regression" ([results](docs/proposals/long-session-gate-screen2-results.md)). Its six sequences are now development material, not held-out data.
+- **v3, DEV first.** Failing tasks were the costliest part of both screens:
+  - in screen 1, a failing task that kept looping (ts-pi-01);
+  - in screen 2, the three sequences that no run fully solved, which held 82% of all tokens.
+
+  Screen 2 did not confirm a saving at equal quality. v3 first restores per-sequence quality, then looks again at the smaller prompts and lower total tokens seen in long sessions. It targets:
+  - the quality risk;
+  - the uncached re-sends (ratio 1.503);
+  - the failing-task tails.
+
+  Per the v3 measurements, the tokens are in the turns, so v3 aims at fewer turns rather than more eviction. The candidates built so far are in [`integrations/ctx-next/`](integrations/ctx-next/). A Codex review proposed a pre-registered DEV rule for v3: 3 paired repeats per task, no lost passes, ≥10% fewer tokens and no increase in median latency, counting local overhead and cache rebuilds ([v3 measurements](docs/proposals/v3-local-offload-measurements.md)).
 - **After that, a new held-out set.** A general 60–80% claim would need a confirmation set of at least 24 unseen tasks ([screen-1 protocol §5](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)).
 
 ## Documents
@@ -580,7 +596,8 @@ Before Gate v1, the project reported large savings from small paired pilots ([to
 - **Gate v1:**
   - [screen-1 protocol (frozen)](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)
   - [screen-1 results](docs/proposals/heavy-coding-gate-v1-screen-results.md)
-  - [screen-2 protocol](docs/proposals/long-session-gate-screen2-protocol.md)
+  - [screen-2 protocol (frozen)](docs/proposals/long-session-gate-screen2-protocol.md)
+  - [screen-2 results](docs/proposals/long-session-gate-screen2-results.md)
   - [task spec](docs/proposals/heavy-coding-task-spec-v1.md)
   - [gate draft](docs/proposals/heavy-coding-gate-v1-draft.md)
 - **Design:**
