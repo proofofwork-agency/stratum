@@ -30,10 +30,11 @@ export interface StratumConfig {
 }
 
 /**
- * The 1.0 working-set defaults: the screened v2 settings plus the issue boundary (protect 1),
- * which evicts bulky results of earlier tasks once a new user task starts.
+ * The 1.0 working-set defaults are the screened v2 settings. The issue boundary stays an opt-in
+ * (`{"evictAtUserBoundary": true}`): an extension cannot tell a new task from a follow-up on the
+ * same task, and treating a follow-up as a new task would stub the task's own recent results.
  */
-export const DEFAULT_WS: WorkingSetConfig = { ...DEFAULT_CONFIG, evictAtUserBoundary: true, boundaryProtectRecent: 1 };
+export const DEFAULT_WS: WorkingSetConfig = { ...DEFAULT_CONFIG };
 
 const ON = /^(?:1|on|true|yes)$/i;
 const OFF = /^(?:0|off|false|no)$/i;
@@ -66,7 +67,7 @@ export function validateOverrides(raw: unknown, base: WorkingSetConfig, warnings
 	const integral = new Set<keyof WorkingSetConfig>(["keepReasoningLast", "protectRecentAssistant", "minResultChars", "minArgChars",
 		"ageOutAfter", "searchProtectRecent", "searchAgeOutAfter", "activateAtUserTurn", "boundaryProtectRecent"]);
 	for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
-		if (!(key in base)) {
+		if (!Object.hasOwn(base, key)) {
 			warnings.push(`STRATUM_CTX_CONFIG: unknown key ${key}; ignored`);
 			continue;
 		}
@@ -82,10 +83,11 @@ export function validateOverrides(raw: unknown, base: WorkingSetConfig, warnings
 			(ws as unknown as Record<string, unknown>)[k] = Number.POSITIVE_INFINITY;
 			continue;
 		}
-		if (typeof value === "number" && Number.isFinite(value) && value >= 0 && (!integral.has(k) || Number.isInteger(value))) {
+		const min = k === "protectRecentAssistant" ? 1 : 0; // 0 would silently disable regular eviction
+		if (typeof value === "number" && Number.isFinite(value) && value >= min && (!integral.has(k) || Number.isInteger(value))) {
 			(ws as unknown as Record<string, unknown>)[k] = value;
 		} else {
-			warnings.push(`STRATUM_CTX_CONFIG: ${key} must be a finite ${integral.has(k) ? "whole number" : "number"} ≥ 0; ignored`);
+			warnings.push(`STRATUM_CTX_CONFIG: ${key} must be a finite ${integral.has(k) ? "whole number" : "number"} ≥ ${min}; ignored`);
 		}
 	}
 	if (ws.inputToCacheReadPriceRatio < 1) {
@@ -93,6 +95,13 @@ export function validateOverrides(raw: unknown, base: WorkingSetConfig, warnings
 		ws.inputToCacheReadPriceRatio = 1;
 	}
 	return ws;
+}
+
+function archiveDirOf(env: Env, warnings: string[]): string | undefined {
+	const dir = env.STRATUM_CTX_ARCHIVE_DIR?.trim();
+	if (!dir) return undefined;
+	if (!dir.startsWith("/")) warnings.push("STRATUM_CTX_ARCHIVE_DIR is relative; it is resolved against the session's working directory");
+	return dir;
 }
 
 export function readConfig(env: Env = process.env): StratumConfig {
@@ -131,7 +140,9 @@ export function readConfig(env: Env = process.env): StratumConfig {
 	return {
 		enabled,
 		mode,
-		slim: flag(env, "STRATUM_CTX_SLIM", true, warnings),
+		// Off by default: slimming removes documentation of internal-URL schemes and read-tool inputs
+		// it cannot prove absent from a general OMP setup. The screens ran it with a restricted tool set.
+		slim: flag(env, "STRATUM_CTX_SLIM", false, warnings),
 		parallel: flag(env, "STRATUM_CTX_PARALLEL", true, warnings),
 		card: flag(env, "STRATUM_CTX_CARD", true, warnings),
 		testHint: flag(env, "STRATUM_CTX_TESTHINT", true, warnings),
@@ -141,7 +152,7 @@ export function readConfig(env: Env = process.env): StratumConfig {
 		tailGuardMode,
 		allowRewrite: flag(env, "STRATUM_CTX_ALLOW_REWRITE", false, warnings),
 		logBudget,
-		archiveDir: env.STRATUM_CTX_ARCHIVE_DIR?.trim() || undefined,
+		archiveDir: archiveDirOf(env, warnings),
 		ws,
 		warnings,
 	};

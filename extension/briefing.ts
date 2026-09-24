@@ -7,8 +7,8 @@
 // `path:line: text`. The briefing is advisory: it says it is unverified, and
 // the model is expected to read before editing.
 
-import { spawnSync } from "node:child_process";
 import { extractTerms, type Term } from "./relevance";
+import { rg } from "./rg";
 
 export interface Hit {
 	path: string;
@@ -133,23 +133,18 @@ export function pathPrior(path: string): number {
 
 const EXCLUDES = ["!.git", "!node_modules", "!target", "!dist", "!build", "!vendor", "!.venv", "!*.lock", "!*.min.*", "!*.map", "!.stratum-ctx"];
 
-/** Run ripgrep in `cwd` for the terms. Returns [] on any failure or timeout (fail open). */
-export function searchTerms(cwd: string, terms: Term[], timeoutMs = 3000): Hit[] {
+/** Run ripgrep in `cwd` for the terms (asynchronous, bounded). Returns [] on any failure or timeout. */
+export async function searchTerms(cwd: string, terms: Term[], timeoutMs = 3000): Promise<Hit[]> {
 	if (!terms.length) return [];
 	const args = ["--no-heading", "--line-number", "--fixed-strings", "--max-count", "20", "--max-columns", "240", "--max-filesize", "1M", "--no-messages"];
 	for (const g of EXCLUDES) args.push("-g", g);
 	for (const t of terms) args.push("-e", t.value);
 	args.push(".");
-	try {
-		const r = spawnSync("rg", args, { cwd, encoding: "utf8", timeout: timeoutMs, maxBuffer: 8 * 1024 * 1024 });
-		if (r.error || typeof r.stdout !== "string") return [];
-		return parseRg(r.stdout).slice(0, 4000);
-	} catch {
-		return [];
-	}
+	const out = await rg(args, cwd, timeoutMs);
+	return out === undefined ? [] : parseRg(out).slice(0, 4000);
 }
 
-export function buildBriefing(cwd: string, task: string, options: BriefingOptions = DEFAULT_BRIEFING): string | undefined {
+export async function buildBriefing(cwd: string, task: string, options: BriefingOptions = DEFAULT_BRIEFING): Promise<string | undefined> {
 	const terms = briefingTerms(task);
-	return renderBriefing(searchTerms(cwd, terms), terms, options);
+	return renderBriefing(await searchTerms(cwd, terms), terms, options);
 }

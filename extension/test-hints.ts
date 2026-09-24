@@ -2,11 +2,17 @@
 // reference the edited module, so the agent can run targeted tests instead of slow full
 // suites. The work is local and language-agnostic (package manifests, file names and a
 // fixed-string ripgrep over test paths); no test is executed. The hint is appended to
-// the new edit result at admission time, which is cache-safe.
+// the new edit result at admission time, which is cache-safe. The ripgrep calls are
+// asynchronous and share one wall-clock budget per edit, so a huge repository can delay a hint
+// (or lose it) but never freezes the host.
 
-import { spawnSync } from "node:child_process";
 import { readdirSync } from "node:fs";
 import { basename, dirname, extname, join } from "node:path";
+import { Budget, rg } from "./rg";
+
+/** Per edit: all ripgrep calls together get this much time; a single call at most PER_CALL_MS. */
+export const HINT_BUDGET_MS = 2500;
+const PER_CALL_MS = 1500;
 
 const TEST_PATH = /(^|\/)(tests?|__tests__|spec|specs|test_?utils?)(\/|$)|(^|[._-])(test|spec)[._-]|_test\.|\.test\.|\.spec\.|Tests?\.[a-z]+$|^test_/i;
 
@@ -17,14 +23,9 @@ export function moduleStem(path: string): string | undefined {
 	return stem;
 }
 
-function rgLines(cwd: string, args: string[], timeoutMs: number): string[] {
-	try {
-		const r = spawnSync("rg", args, { cwd, encoding: "utf8", timeout: timeoutMs, maxBuffer: 8 * 1024 * 1024 });
-		if (r.error || typeof r.stdout !== "string") return [];
-		return r.stdout.split("\n").map(f => f.replace(/^\.\//, "")).filter(Boolean);
-	} catch {
-		return [];
-	}
+async function rgLines(cwd: string, args: string[], budget: Budget): Promise<string[]> {
+	const out = await rg(args, cwd, budget.next());
+	return out === undefined ? [] : out.split("\n").map(f => f.replace(/^\.\//, "")).filter(Boolean);
 }
 
 const EXCLUDE_GLOBS = ["-g", "!node_modules", "-g", "!target", "-g", "!.git", "-g", "!vendor", "-g", "!third_party"];
@@ -42,10 +43,10 @@ export function proximity(a: string, b: string): number {
 const TEST_LIST_TTL_MS = 30_000;
 const testListCache = new Map<string, { at: number; files: string[] }>();
 
-function testFiles(cwd: string, timeoutMs: number): string[] {
+async function testFiles(cwd: string, budget: Budget): Promise<string[]> {
 	const hit = testListCache.get(cwd);
 	if (hit && Date.now() - hit.at < TEST_LIST_TTL_MS) return hit.files;
-	const files = rgLines(cwd, ["--files", ...EXCLUDE_GLOBS], timeoutMs).filter(f => TEST_PATH.test(f));
+	const files = (await rgLines(cwd, ["--files", ...EXCLUDE_GLOBS], budget)).filter(f => TEST_PATH.test(f));
 	testListCache.set(cwd, { at: Date.now(), files });
 	return files;
 }
@@ -103,10 +104,10 @@ export function sharedDirs(a: string, b: string): number {
 const INLINE_TEST_MARKERS = ["#[test]", "#[cfg(test)]", "@Test", "[Test]", "[Fact]", "[TestMethod]", "func Test", "def test_", "TEST("];
 
 /** Does a package directory hold tests, as test files or inline test markers? */
-function packageHasTests(cwd: string, dir: string, tests: string[], timeoutMs: number): boolean {
+async function packageHasTests(cwd: string, dir: string, tests: string[], budget: Budget): Promise<boolean> {
 	if (tests.some(f => f.startsWith(`${dir}/`))) return true;
-	return rgLines(cwd, ["-l", "--fixed-strings", "--no-messages", "--max-count", "1", "--max-filesize", "1M", ...EXCLUDE_GLOBS,
-		...INLINE_TEST_MARKERS.flatMap(m => ["-e", m]), dir], timeoutMs).length > 0;
+	return (await rgLines(cwd, ["-l", "--fixed-strings", "--no-messages", "--max-count", "1", "--max-filesize", "1M", ...EXCLUDE_GLOBS,
+		...INLINE_TEST_MARKERS.flatMap(m => ["-e", m]), dir], budget)).length > 0;
 }
 
 export interface TestHintResult {
@@ -128,22 +129,23 @@ export interface TestHintResult {
  *   4. any test in the same directory.
  * The package is reported only when it holds tests of its own.
  */
-export function findReferencingTests(cwd: string, editedPath: string, limit = 5, timeoutMs = 1500): TestHintResult {
+export async function findReferencingTests(cwd: string, editedPath: string, limit = 5,
+	budget = new Budget(HINT_BUDGET_MS, PER_CALL_MS)): Promise<TestHintResult> {
 	const pkgRoot = packageRoot(cwd, editedPath);
-	const allTests = testFiles(cwd, timeoutMs);
-	const pkg = pkgRoot.dir && pkgRoot.manifest && packageHasTests(cwd, pkgRoot.dir, allTests, timeoutMs)
+	const allTests = await testFiles(cwd, budget);
+	const pkg = pkgRoot.dir && pkgRoot.manifest && await packageHasTests(cwd, pkgRoot.dir, allTests, budget)
 		? { dir: pkgRoot.dir, manifest: pkgRoot.manifest }
 		: undefined;
 	const inPkg = (f: string) => !pkgRoot.dir || f.startsWith(`${pkgRoot.dir}/`);
 	if (!allTests.length) return { pkg, tests: [] };
 	const stem = moduleStem(editedPath);
-	const grepTests = (patterns: string[]) => new Set(patterns.length
-		? rgLines(cwd, ["-l", "--fixed-strings", "--no-messages", "--max-filesize", "1M", ...EXCLUDE_GLOBS, ...patterns.flatMap(x => ["-e", x]), "."], timeoutMs).filter(f => TEST_PATH.test(f))
+	const grepTests = async (patterns: string[]) => new Set(patterns.length
+		? (await rgLines(cwd, ["-l", "--fixed-strings", "--no-messages", "--max-filesize", "1M", ...EXCLUDE_GLOBS, ...patterns.flatMap(x => ["-e", x]), "."], budget)).filter(f => TEST_PATH.test(f))
 		: []);
-	const mentions = grepTests(stem ? [stem] : []);
+	const mentions = await grepTests(stem ? [stem] : []);
 	const parent = basename(dirname(editedPath));
 	const qualifiers = stem && parent && parent !== "." ? [`${parent}.${stem}`, `${parent}/${stem}`, `${parent}::${stem}`] : [];
-	const qualified = mentions.size ? grepTests(qualifiers) : new Set<string>();
+	const qualified = mentions.size ? await grepTests(qualifiers) : new Set<string>();
 	const stemTokens = stem ? nameTokens(stem) : [];
 	const editedDir = dirname(editedPath);
 	const scored = allTests.map(f => {
@@ -163,7 +165,7 @@ export function findReferencingTests(cwd: string, editedPath: string, limit = 5,
 		// Outside the package, keep only referencing tests that name the package (its consumers) or
 		// mirror it in their path (`OpenRA.Test/OpenRA.Game/FieldLoaderTest.cs` for `OpenRA.Game/...`).
 		const name = basename(pkgRoot.dir);
-		const users = grepTests([...new Set([name, name.replace(/-/g, "_")])]);
+		const users = await grepTests([...new Set([name, name.replace(/-/g, "_")])]);
 		const mirrors = (f: string) => dirname(f).split("/").includes(name);
 		const outside = scored.filter(x => x.tier > 0 && (users.has(x.f) || mirrors(x.f)));
 		if (outside.length) return { pkg, tests: rank(outside) };
@@ -171,23 +173,37 @@ export function findReferencingTests(cwd: string, editedPath: string, limit = 5,
 	return { pkg, tests: rank(colocated) };
 }
 
-/** Build the hint line for edited paths, or undefined when nothing relevant is found. */
-export function testHint(cwd: string, editedPaths: string[]): string | undefined {
+/**
+ * Build the hint line for edited paths. `unexamined` lists paths the time budget did not reach;
+ * they stay eligible for a hint on a later edit.
+ */
+export async function testHintFor(cwd: string, editedPaths: string[], budgetMs = HINT_BUDGET_MS): Promise<{ hint?: string; unexamined: string[] }> {
+	const budget = new Budget(budgetMs, PER_CALL_MS);
 	const seen = new Set<string>();
 	const found: string[] = [];
 	const pkgs: string[] = [];
+	const unexamined: string[] = [];
 	for (const p of editedPaths) {
 		if (TEST_PATH.test(p)) continue; // editing a test itself: no hint needed
 		if (seen.has(p)) continue;
 		seen.add(p);
-		const r = findReferencingTests(cwd, p);
+		if (found.length >= 5) continue;
+		if (budget.next() <= 0) {
+			unexamined.push(p);
+			continue;
+		}
+		const r = await findReferencingTests(cwd, p, 5, budget);
 		if (r.pkg && !pkgs.includes(`${r.pkg.dir} (${r.pkg.manifest})`)) pkgs.push(`${r.pkg.dir} (${r.pkg.manifest})`);
 		for (const t of r.tests) if (!found.includes(t)) found.push(t);
-		if (found.length >= 5) break;
 	}
-	if (!found.length && !pkgs.length) return undefined;
+	if (!found.length && !pkgs.length) return { unexamined };
 	const parts: string[] = [];
 	if (pkgs.length) parts.push(`edited file(s) are in package ${pkgs.slice(0, 3).join(", ")}; scope test runs to it, not the whole repo`);
 	if (found.length) parts.push(`likely-relevant test files: ${found.slice(0, 5).join(", ")}`);
-	return `[stratum test hint: ${parts.join("; ")} — targeted tests are much faster than a full suite]`;
+	return { hint: `[stratum test hint: ${parts.join("; ")} — targeted tests are much faster than a full suite]`, unexamined };
+}
+
+/** The hint line for edited paths, or undefined when nothing relevant is found. */
+export async function testHint(cwd: string, editedPaths: string[], budgetMs = HINT_BUDGET_MS): Promise<string | undefined> {
+	return (await testHintFor(cwd, editedPaths, budgetMs)).hint;
 }

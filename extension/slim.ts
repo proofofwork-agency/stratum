@@ -1,11 +1,14 @@
-// P4: conservative prefix slimming.
+// P4: prefix slimming for plain coding sessions (off by default in 1.0).
 //
 // The fixed prefix (system prompt + tool schemas) is re-sent on every provider
 // call; on short tasks it is most of all processed tokens. This module removes
-// ONLY text about capabilities that do not exist in the current session: disabled
-// skills, absent tools such as task/scout, MCP, GitHub caches, memory, subagent
-// URIs, and read modes irrelevant to source code (SQLite, archives, media, web,
-// ssh). Contracts, rules, safety and behavioural guidance stay verbatim.
+// text about capabilities a plain coding session does not use: disabled skills,
+// the task/scout tool when absent, internal-URL schemes whose tools are absent
+// (subagent, MCP, memory and GitHub schemes are kept when such a tool is in the
+// tool list), and read modes irrelevant to source code (SQLite, archives, media,
+// web, ssh). Those read modes still work; only their documentation goes. Because
+// some of these capabilities cannot be detected from the tool list, slimming is
+// an opt-in. Contracts, rules, safety and behavioural guidance stay verbatim.
 //
 // It is deterministic, so the prefix is byte-identical on every call and prompt
 // caching is unaffected. Every removal is a whole line or a whole section, and
@@ -24,9 +27,20 @@ export interface SlimReport {
 	removedLines: number;
 }
 
-/** Internal URI schemes that need capabilities absent from a plain coding session. */
-function unavailableSchemes(ctx: SlimContext): string[] {
-	const schemes = ["agent://", "history://", "local://", "mcp://", "issue://", "pr://", "omp://", "memory://"];
+/**
+ * Internal URI schemes treated as unavailable. A scheme whose capability shows in the tool list
+ * is kept: a task tool keeps the subagent schemes, an MCP tool `mcp://`, a memory tool
+ * `memory://`, a GitHub tool `issue://` and `pr://`.
+ */
+export function unavailableSchemes(ctx: SlimContext): string[] {
+	const names = [...ctx.tools].map(n => n.toLowerCase());
+	const has = (re: RegExp) => names.some(n => re.test(n));
+	const schemes: string[] = [];
+	if (!has(/^task$|subagent/)) schemes.push("agent://", "history://", "local://");
+	if (!has(/mcp/)) schemes.push("mcp://");
+	if (!has(/github|^gh[_-]/)) schemes.push("issue://", "pr://");
+	schemes.push("omp://");
+	if (!has(/memory/)) schemes.push("memory://");
 	if (ctx.noSkills) schemes.push("skill://");
 	return schemes;
 }

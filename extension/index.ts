@@ -30,7 +30,7 @@
 
 import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, isAbsolute, join, resolve } from "node:path";
 import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
 import { Archive } from "./archive";
 import { buildBriefing } from "./briefing";
@@ -41,7 +41,7 @@ import { extractTerms, mergeTerms, type Term } from "./relevance";
 import { slimPayload, slimSystemPrompt } from "./slim";
 import { buildSpecHint } from "./spec-hits";
 import { TailGuard } from "./tail-guard";
-import { testHint } from "./test-hints";
+import { testHintFor } from "./test-hints";
 import { normalizeOutput } from "./text";
 import { applyWorkingSet, type Msg, newState, validateState, type WorkingSetState } from "./working-set";
 
@@ -86,6 +86,17 @@ function textOf(content: unknown): string {
 	return content.map((b: { type?: string; text?: string }) => (b?.type === "text" ? (b.text ?? "") : "")).join("\n");
 }
 
+const CARD_MARK = "[stratum repo card";
+
+/** Is this (agent or session-entry) message the hidden message that carries a repo card? */
+export function isCardMessage(m: unknown): boolean {
+	const msg = m as { customType?: string; content?: unknown } | undefined;
+	if (msg?.customType !== "stratum-briefing") return false;
+	const c = msg.content;
+	const text = typeof c === "string" ? c : Array.isArray(c) ? c.map((b: { text?: string }) => b?.text ?? "").join("") : "";
+	return text.includes(CARD_MARK);
+}
+
 function ensureGitExclude(cwd: string, entry: string) {
 	try {
 		const exclude = join(cwd, ".git", "info", "exclude");
@@ -103,7 +114,12 @@ function ensureGitExclude(cwd: string, entry: string) {
 interface HostContext {
 	cwd: string;
 	model?: unknown;
-	sessionManager?: { getArtifactsDir?: () => string | undefined; getSessionId?: () => string };
+	sessionManager?: {
+		getArtifactsDir?: () => string | undefined;
+		getSessionId?: () => string;
+		getHeader?: () => { parentSession?: string } | undefined;
+		getBranch?: () => unknown[];
+	};
 }
 
 /** Everything Stratum keeps for one OMP session. A session change starts a fresh one. */
@@ -114,6 +130,9 @@ interface SessionRuntime {
 	statePath: string;
 	telemetryPath: string;
 	objectiveTerms: Term[];
+	/** A repo card is in this session's model context (seen in `context`, or in the resumed history). */
+	cardSeen: boolean;
+	/** A card was injected (used as the guard when no `context` handler runs, mode off). */
 	carded: boolean;
 	specDirs?: { dir: string; files: number }[];
 	tailGuard: TailGuard;
@@ -167,7 +186,7 @@ export default function stratumContext(pi: ExtensionAPI) {
 			current = known;
 			return known;
 		}
-		let dir = config.archiveDir;
+		let dir = config.archiveDir && !isAbsolute(config.archiveDir) ? resolve(ctx.cwd, config.archiveDir) : config.archiveDir;
 		if (!dir) {
 			let artifacts: string | undefined;
 			try {
@@ -181,15 +200,46 @@ export default function stratumContext(pi: ExtensionAPI) {
 				ensureGitExclude(ctx.cwd, ".stratum-ctx/");
 			}
 		}
-		const statePath = join(dir, `state-${key.replace(/[^\w.-]/g, "_")}.json`);
+		const stateFile = (id: string) => join(dir, `state-${id.replace(/[^\w.-]/g, "_")}.json`);
+		const statePath = stateFile(key);
+		const load = (path: string) => {
+			const loaded = JSON.parse(readFileSync(path, "utf8"));
+			return loaded?.version === 2 && loaded.decisions ? validateState(loaded, existsSync) : undefined;
+		};
 		let state = newState();
+		let inheritedFrom: string | undefined;
+		let cardSeen = false;
 		try {
-			if (existsSync(statePath)) {
-				const loaded = JSON.parse(readFileSync(statePath, "utf8"));
-				if (loaded?.version === 2 && loaded.decisions) state = validateState(loaded, existsSync);
+			if (existsSync(statePath)) state = load(statePath) ?? newState();
+			else {
+				// A fork (`/fork`) keeps the transcript and the provider cache key under a new session id:
+				// continue from the parent's decisions, so the first call after the fork is not a full
+				// cache rebuild. The parent is known in memory, or its state file was copied along with
+				// the session artifacts.
+				const parent = ctx.sessionManager?.getHeader?.()?.parentSession;
+				if (typeof parent === "string" && parent && !parent.includes("/")) {
+					const known = runtimes.get(parent);
+					if (known) {
+						state = structuredClone(known.state);
+						cardSeen = known.cardSeen;
+						inheritedFrom = parent;
+					} else if (existsSync(stateFile(parent))) {
+						state = load(stateFile(parent)) ?? newState();
+						inheritedFrom = parent;
+					}
+				}
 			}
 		} catch {
 			state = newState();
+		}
+		try {
+			// A resumed session already holds its card in the history.
+			cardSeen ||= (ctx.sessionManager?.getBranch?.() ?? []).some(entry => {
+				const e = entry as { type?: string; message?: unknown };
+				return isCardMessage(e?.type === "message" ? e.message : e);
+			});
+		} catch {
+			// best effort: without it a resumed session gets one more card
 		}
 		const previous = current?.key;
 		current = {
@@ -199,6 +249,7 @@ export default function stratumContext(pi: ExtensionAPI) {
 			statePath,
 			telemetryPath: join(dir, "telemetry.jsonl"),
 			objectiveTerms: [],
+			cardSeen,
 			carded: false,
 			tailGuard: new TailGuard(config.tailGuard, config.tailGuardMode),
 			prevHashes: [],
@@ -209,18 +260,21 @@ export default function stratumContext(pi: ExtensionAPI) {
 		runtimes.set(key, current);
 		while (runtimes.size > MAX_RUNTIMES) runtimes.delete(runtimes.keys().next().value!);
 		log(current, { kind: "start", ...describeConfig(config), session: key, ...(previous ? { previousSession: previous } : {}),
-			restoredDecisions: Object.keys(state.decisions).length, warnings: config.warnings });
+			...(inheritedFrom ? { inheritedFrom } : {}), restoredDecisions: Object.keys(state.decisions).length, cardSeen, warnings: config.warnings });
 		return current;
 	};
 
-	pi.on("before_agent_start", (event, ctx) => {
+	pi.on("before_agent_start", async (event, ctx) => {
 		try {
 			const rt = session(ctx);
 			rt.tailGuard.newIssue();
 			const prompt = String(event.prompt ?? "");
 			rt.objectiveTerms = mergeTerms(rt.objectiveTerms, extractTerms(prompt));
 			const parts: string[] = [];
-			if ((config.briefing || config.card) && !rt.carded) {
+			// The card goes in until the model context shows it. OMP may emit this event again and
+			// discard the earlier result (for example when MCP tools connect during the first prompt).
+			const needCard = mode === "off" ? !rt.carded : !rt.cardSeen;
+			if ((config.briefing || config.card) && needCard) {
 				rt.carded = true;
 				const t0 = Date.now();
 				const intro: string[] = [];
@@ -229,7 +283,7 @@ export default function stratumContext(pi: ExtensionAPI) {
 					if (card) intro.push(card.text);
 				}
 				if (config.briefing) {
-					const briefing = buildBriefing(ctx.cwd, prompt);
+					const briefing = await buildBriefing(ctx.cwd, prompt);
 					if (briefing) intro.push(briefing);
 				}
 				log(rt, { kind: "briefing", chars: intro.join("\n\n").length, card: config.card, lexical: config.briefing, ms: Date.now() - t0 });
@@ -239,7 +293,7 @@ export default function stratumContext(pi: ExtensionAPI) {
 				const t0 = Date.now();
 				rt.specDirs ??= findSpecDirs(ctx.cwd);
 				if (rt.specDirs.length) {
-					const hint = buildSpecHint(ctx.cwd, prompt, rt.specDirs.map(d => d.dir), rt.specDirs.reduce((n, d) => n + d.files, 0));
+					const hint = await buildSpecHint(ctx.cwd, prompt, rt.specDirs.map(d => d.dir), rt.specDirs.reduce((n, d) => n + d.files, 0));
 					log(rt, { kind: "spechits", chars: hint?.length ?? 0, ms: Date.now() - t0 });
 					if (hint) parts.push(hint);
 				}
@@ -266,9 +320,10 @@ export default function stratumContext(pi: ExtensionAPI) {
 				log(rt, { kind: "context", skipped: "append-only model" });
 				return undefined;
 			}
+			if (!rt.cardSeen && Array.isArray(event.messages)) rt.cardSeen = event.messages.some(isCardMessage);
 			const before = JSON.stringify(rt.state);
 			let result = applyWorkingSet(event.messages as unknown as Msg[], rt.state, ws, mode === "p1" ? undefined : rt.archive);
-			if (result.checkpointCommitted) {
+			if (result.checkpointCommitted || result.rebased) {
 				let persisted = false;
 				try {
 					mkdirSync(dirname(rt.statePath), { recursive: true });
@@ -279,7 +334,10 @@ export default function stratumContext(pi: ExtensionAPI) {
 				} catch {
 					persisted = false;
 				}
-				if (!persisted) {
+				if (!persisted && !result.checkpointCommitted) {
+					// A re-based cutoff that could not be saved is re-derived after a restart.
+					log(rt, { kind: "error", where: "persist", error: "re-based cutoff not persisted" });
+				} else if (!persisted) {
 					// Fail open: a restart could not reproduce this checkpoint, so do not take it.
 					rt.state = JSON.parse(before);
 					result = applyWorkingSet(event.messages as unknown as Msg[], rt.state, { ...ws, checkpointMinTokens: Number.POSITIVE_INFINITY }, rt.archive);
@@ -289,7 +347,7 @@ export default function stratumContext(pi: ExtensionAPI) {
 			const newDecisions = result.checkpointCommitted
 				? newCheckpointDecisions(JSON.parse(before).decisions ?? {}, rt.state.decisions) : [];
 			log(rt, { kind: "context", ...result.stats, committed: result.checkpointCommitted,
-				...(result.checkpointCommitted ? { newDecisions } : {}) });
+				...(result.checkpointCommitted ? { newDecisions } : {}), ...(result.rebased ? { rebased: true } : {}) });
 			return { messages: result.messages as unknown as typeof event.messages };
 		} catch (error) {
 			log(rt, { kind: "error", where: "context", error: String(error) });
@@ -370,7 +428,7 @@ export default function stratumContext(pi: ExtensionAPI) {
 	});
 
 	if (config.testHint) {
-		pi.on("tool_result", (event, ctx) => {
+		pi.on("tool_result", async (event, ctx) => {
 			let rt: SessionRuntime | undefined;
 			try {
 				if ((event.toolName !== "edit" && event.toolName !== "write") || event.isError) return undefined;
@@ -392,10 +450,12 @@ export default function stratumContext(pi: ExtensionAPI) {
 				});
 				const fresh = rel.filter(p => !p.startsWith("/") && !rt!.hinted.has(p));
 				if (!fresh.length) return undefined; // one hint per file per session keeps results small
-				const hint = testHint(ctx.cwd, fresh);
-				for (const p of fresh) rt.hinted.add(p);
+				const t0 = Date.now();
+				const { hint, unexamined } = await testHintFor(ctx.cwd, fresh);
+				// Paths the time budget did not reach stay eligible for a hint on a later edit.
+				for (const p of fresh) if (!unexamined.includes(p)) rt.hinted.add(p);
 				if (!hint) return undefined;
-				log(rt, { kind: "testhint", files: fresh.length, chars: hint.length });
+				log(rt, { kind: "testhint", files: fresh.length, chars: hint.length, ms: Date.now() - t0, ...(unexamined.length ? { unexamined: unexamined.length } : {}) });
 				return { content: [...event.content, { type: "text" as const, text: hint }] };
 			} catch (error) {
 				log(rt, { kind: "error", where: "testhint", error: String(error) });

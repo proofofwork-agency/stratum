@@ -132,8 +132,12 @@ export function detectLayout(root: string, maxEntries = 12): string[] {
 const SPEC_NAMES = new Set(["tickets", "ticket", "issues", "specs", "spec", "specifications", "requirements", "adr", "adrs", "decisions", "rfcs", "rfc", "design", "proposals"]);
 const DOC_ROOTS = ["docs", "doc", "documentation"];
 
-function countFiles(dir: string, cap = 2000): number {
+const DOC_EXT = /\.(md|markdown|mdx|rst|txt|adoc|asciidoc|org|textile|pdf|docx?|html?)$/i;
+
+/** Files under `dir` (bounded walk), and how many of them are written documents. */
+function countFiles(dir: string, cap = 2000): { files: number; docs: number } {
 	let count = 0;
+	let docs = 0;
 	let visited = 0;
 	const stack = [dir];
 	while (stack.length && count < cap && visited < 5000) {
@@ -150,19 +154,24 @@ function countFiles(dir: string, cap = 2000): number {
 				const s = lstatSync(join(d, k));
 				if (s.isSymbolicLink()) continue;
 				if (s.isDirectory()) stack.push(join(d, k));
-				else count++;
+				else {
+					count++;
+					if (DOC_EXT.test(k)) docs++;
+				}
 			} catch {
 				// ignore
 			}
 		}
 	}
-	return count;
+	return { files: count, docs };
 }
 
 /**
  * Directories that usually hold written requirements (tickets, specs, ADRs, RFCs), at the top
  * level or one level under a docs root. A task's expected behaviour is often specified there
- * rather than in code; an agent that searches only the source tree can miss it.
+ * rather than in code; an agent that searches only the source tree can miss it. A directory
+ * counts only when most of its files are written documents: `spec/` (RSpec, Jasmine) or
+ * `issues/` in many code bases hold code, not requirements.
  */
 export function findSpecDirs(root: string, max = 4): { dir: string; files: number }[] {
 	const out: { dir: string; files: number }[] = [];
@@ -173,7 +182,7 @@ export function findSpecDirs(root: string, max = 4): { dir: string; files: numbe
 			return;
 		}
 		const n = countFiles(join(root, rel));
-		if (n > 0) out.push({ dir: rel, files: n });
+		if (n.files > 0 && n.docs * 2 > n.files) out.push({ dir: rel, files: n.files });
 	};
 	let top: string[] = [];
 	try {

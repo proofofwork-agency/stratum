@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { slimPayload, slimSystemPrompt, slimToolDescription } from "../slim";
+import { slimPayload, slimSystemPrompt, slimToolDescription, unavailableSchemes } from "../slim";
 
 const ctx = { tools: new Set(["read", "write", "edit", "bash", "grep", "glob"]), noSkills: true };
 
@@ -70,4 +70,11 @@ describe("slim (conservative prefix pruning)", () => {
 		expect(tools[1].description).toBe("Search.");
 		expect(slimPayload({ tools: [{ type: "function", function: { name: "read", description: "Read." } }] }, ctx)).toBeUndefined();
 	});
+});
+
+test("schemes whose tools are present are kept", () => {
+	const plain = unavailableSchemes({ tools: new Set(["read", "write", "edit", "bash", "grep", "glob"]), noSkills: true });
+	expect(plain).toEqual(["agent://", "history://", "local://", "mcp://", "issue://", "pr://", "omp://", "memory://", "skill://"]);
+	const rich = unavailableSchemes({ tools: new Set(["read", "task", "mcp__linear__search", "memory_recall", "github_issue"]), noSkills: false });
+	expect(rich).toEqual(["omp://"]);
 });

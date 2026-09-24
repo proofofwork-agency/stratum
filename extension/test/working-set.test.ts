@@ -254,6 +254,18 @@ describe("v3 issue-boundary eviction (off by default)", () => {
 		expect(st.decisions[`r:${readId}`]).toBeUndefined();
 	});
 
+	test("steering and agent-sent user messages do not start a new task", () => {
+		const BOUNDARY = { ...LATE, evictAtUserBoundary: true, boundaryProtectRecent: 1 };
+		for (const extra of [{ steering: true }, { attribution: "agent" }]) {
+			const { msgs, readId } = twoTasks();
+			const task2 = msgs.findIndex(m => m.role === "user" && m.content === "Task 2: add a changelog entry");
+			msgs[task2] = { ...msgs[task2], ...extra };
+			const st = newState();
+			applyWorkingSet(msgs, st, BOUNDARY, memArchive());
+			expect(st.decisions[`r:${readId}`]).toBeUndefined();
+		}
+	});
+
 	test("with the flag, an earlier task's bulky result is stubbed with an honest label", () => {
 		const { msgs, readId } = twoTasks();
 		const st = newState();
@@ -343,4 +355,25 @@ test("duplicate anchors: an unchanged history keeps the stored cutoff exactly", 
 	expect(cutoff).toBeGreaterThan(1);
 	const again = applyWorkingSet(msgs, state, { ...EAGER, checkpointMinTokens: 1e9 }, memArchive());
 	expect(JSON.stringify(again.messages)).toBe(JSON.stringify(first.messages));
+});
+
+test("after a same-session rewind the cutoff is re-based once and then stays append-only", () => {
+	const msgs = session(14);
+	const state = newState();
+	expect(applyWorkingSet(msgs, state, EAGER, memArchive()).checkpointCommitted).toBe(true);
+	// Rewind: drop the last two assistant turns (and what followed them) in the same session.
+	const assistants = msgs.map((m, i) => (m.role === "assistant" ? i : -1)).filter(i => i >= 0);
+	let history = msgs.slice(0, assistants[assistants.length - 2]);
+	const FROZEN = { ...EAGER, checkpointMinTokens: 1e9 };
+	let previous = applyWorkingSet(history, state, FROZEN, memArchive());
+	expect(previous.rebased).toBe(true);
+	for (let i = 0; i < 6; i++) {
+		const step = call("bash", { command: `echo more ${i}` });
+		history = [...history, step.a, result(step.id, "bash", `more ${i}`)];
+		const next = applyWorkingSet(history, state, FROZEN, memArchive());
+		expect(next.rebased).toBe(false);
+		// Everything sent on the previous call is sent again unchanged.
+		expect(JSON.stringify(next.messages.slice(0, previous.messages.length))).toBe(JSON.stringify(previous.messages));
+		previous = next;
+	}
 });

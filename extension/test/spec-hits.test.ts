@@ -22,9 +22,10 @@ describe("terms", () => {
 		expect(terms.every(t => !t.includes(" "))).toBe(true);
 	});
 
-	test("taskIds finds ticket-style ids", () => {
+	test("taskIds finds ticket-style ids, not standards or encodings", () => {
 		expect(taskIds("Ticket V2-045 section 3 declares it; see also ABC-12 and RFC-7.")).toEqual(["V2-045", "ABC-12", "RFC-7"]);
 		expect(taskIds("no ids here, only v2-045 in lower case")).toEqual([]);
+		expect(taskIds("Decode UTF-8, hash with SHA-256, dates in ISO-8601, fix CVE-2024-1234, compare with GPT-4.")).toEqual([]);
 	});
 });
 
@@ -72,7 +73,7 @@ describe("ranking", () => {
 });
 
 describe.skipIf(!hasRg)("end to end with ripgrep", () => {
-	test("names the ticket that specifies the task and ignores source files and weak matches", () => {
+	test("names the ticket that specifies the task and ignores source files and weak matches", async () => {
 		const root = mkdtempSync(join(tmpdir(), "stratum-spec-"));
 		try {
 			mkdirSync(join(root, "docs", "tickets"), { recursive: true });
@@ -81,20 +82,49 @@ describe.skipIf(!hasRg)("end to end with ripgrep", () => {
 			writeFileSync(join(root, "docs", "tickets", "T-2.md"), "foo_bar was introduced here.\n");
 			writeFileSync(join(root, "docs", "tickets", "T-3.md"), "Unrelated.\n");
 			writeFileSync(join(root, "src", "a.py"), "def foo_bar():\n    return BazQux\n");
-			const hint = buildSpecHint(root, "`foo_bar` must return `NEW_CODE_X` when `BazQux` is empty.", ["docs/tickets"], 3)!;
+			const hint = (await buildSpecHint(root, "`foo_bar` must return `NEW_CODE_X` when `BazQux` is empty.", ["docs/tickets"], 3))!;
 			expect(hint).toContain("docs/tickets/T-1.md");
 			expect(hint).not.toContain("T-2.md");
 			expect(hint).not.toContain("src/a.py");
-			const named = buildSpecHint(root, "Implement T-3 exactly as written.", ["docs/tickets"], 3)!;
+			const named = (await buildSpecHint(root, "Implement T-3 exactly as written.", ["docs/tickets"], 3))!;
 			expect(named).toContain("docs/tickets/T-3.md (named in the task)");
-			expect(buildSpecHint(root, "Tidy up the README wording.", ["docs/tickets"], 3)).toBeUndefined();
-			expect(buildSpecHint(root, "`foo_bar` again", [], 0)).toBeUndefined();
+			expect(await buildSpecHint(root, "Tidy up the README wording.", ["docs/tickets"], 3)).toBeUndefined();
+			expect(await buildSpecHint(root, "`foo_bar` again", [], 0)).toBeUndefined();
 		} finally {
 			rmSync(root, { recursive: true, force: true });
 		}
 	});
 
-	test("a missing directory or a failing search gives no hint and does not throw", () => {
-		expect(buildSpecHint("/nonexistent-stratum-root", "`foo_bar` and `BazQux`", ["docs/tickets"], 3)).toBeUndefined();
+	test("a path with a newline in its name never yields a truncated document name", async () => {
+		const root = mkdtempSync(join(tmpdir(), "stratum-spec-nl-"));
+		try {
+			mkdirSync(join(root, "docs", "tickets"), { recursive: true });
+			writeFileSync(join(root, "docs", "tickets", "odd\nname.md"), "foo_bar and BazQux\n");
+			const hint = await buildSpecHint(root, "`foo_bar` must handle `BazQux`.", ["docs/tickets"], 1);
+			expect(hint ?? "").not.toContain("name.md (");
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	test("the user's ripgrep config cannot change the results", async () => {
+		const root = mkdtempSync(join(tmpdir(), "stratum-spec-rc-"));
+		const prior = process.env.RIPGREP_CONFIG_PATH;
+		try {
+			mkdirSync(join(root, "docs", "tickets"), { recursive: true });
+			writeFileSync(join(root, "docs", "tickets", "T-9.md"), "foo_bar twice: foo_bar\n");
+			writeFileSync(join(root, "rgrc"), "--column\n--glob=!*.md\n");
+			process.env.RIPGREP_CONFIG_PATH = join(root, "rgrc");
+			expect(await buildSpecHint(root, "`foo_bar` and `BazQux`", ["docs/tickets"], 1)).toBeUndefined();
+			expect(await buildSpecHint(root, "Implement T-9.", ["docs/tickets"], 1)).toContain("docs/tickets/T-9.md (named in the task)");
+		} finally {
+			if (prior === undefined) delete process.env.RIPGREP_CONFIG_PATH;
+			else process.env.RIPGREP_CONFIG_PATH = prior;
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	test("a missing directory or a failing search gives no hint and does not throw", async () => {
+		expect(await buildSpecHint("/nonexistent-stratum-root", "`foo_bar` and `BazQux`", ["docs/tickets"], 3)).toBeUndefined();
 	});
 });

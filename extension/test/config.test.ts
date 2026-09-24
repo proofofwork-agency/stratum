@@ -3,19 +3,20 @@ import { DEFAULT_WS, describeConfig, readConfig, validateOverrides, VERSION } fr
 import { DEFAULT_CONFIG } from "../working-set";
 
 describe("readConfig", () => {
-	test("1.0 defaults: the validated levers are on, the experimental ones off", () => {
+	test("1.0 defaults: the screened working set; slimming, briefing, tail guard and issue boundary off", () => {
 		const c = readConfig({});
 		expect(c).toMatchObject({
-			enabled: true, mode: "full", slim: true, parallel: true, card: true, testHint: true, specHits: true,
+			enabled: true, mode: "full", slim: false, parallel: true, card: true, testHint: true, specHits: true,
 			briefing: false, tailGuard: undefined, allowRewrite: false, logBudget: 6000, archiveDir: undefined,
 		});
-		expect(c.ws).toEqual({ ...DEFAULT_CONFIG, evictAtUserBoundary: true, boundaryProtectRecent: 1 });
+		expect(c.ws).toEqual(DEFAULT_CONFIG);
+		expect(c.ws.evictAtUserBoundary).toBe(false);
 		expect(c.warnings).toEqual([]);
 	});
 
 	test("flags accept on/off spellings; anything else falls back to the default with a warning", () => {
-		const c = readConfig({ STRATUM_CTX_SLIM: "0", STRATUM_CTX_CARD: "off", STRATUM_CTX_BRIEFING: "yes", STRATUM_CTX_TESTHINT: "maybe" });
-		expect(c.slim).toBe(false);
+		const c = readConfig({ STRATUM_CTX_SLIM: "1", STRATUM_CTX_CARD: "off", STRATUM_CTX_BRIEFING: "yes", STRATUM_CTX_TESTHINT: "maybe" });
+		expect(c.slim).toBe(true);
 		expect(c.card).toBe(false);
 		expect(c.briefing).toBe(true);
 		expect(c.testHint).toBe(true);
@@ -62,9 +63,10 @@ describe("STRATUM_CTX_CONFIG validation", () => {
 
 	test("unknown keys, wrong types, negatives and bad JSON are ignored and reported", () => {
 		const warnings: string[] = [];
-		const ws = validateOverrides({ protectRecentAssistant: "6", minResultChars: -1, evictAtUserBoundary: 1, nope: 3 }, DEFAULT_WS, warnings);
+		const ws = validateOverrides({ protectRecentAssistant: "6", minResultChars: -1, evictAtUserBoundary: 1, nope: 3, constructor: 1, toString: 2 }, DEFAULT_WS, warnings);
 		expect(ws).toEqual(DEFAULT_WS);
-		expect(warnings).toHaveLength(4);
+		expect(warnings).toHaveLength(6);
+		expect(validateOverrides({ protectRecentAssistant: 0 }, DEFAULT_WS, []).protectRecentAssistant).toBe(DEFAULT_WS.protectRecentAssistant);
 		expect(readConfig({ STRATUM_CTX_CONFIG: "{not json" }).warnings[0]).toContain("not valid JSON");
 		expect(readConfig({ STRATUM_CTX_CONFIG: "[1]" }).warnings[0]).toContain("not a JSON object");
 	});
@@ -83,6 +85,11 @@ describe("STRATUM_CTX_CONFIG validation", () => {
 		expect(c.ws.inputToCacheReadPriceRatio).toBe(1);
 		expect(c.warnings[0]).toContain("inputToCacheReadPriceRatio");
 	});
+});
+
+test("a relative archive directory is reported", () => {
+	expect(readConfig({ STRATUM_CTX_ARCHIVE_DIR: "tmp/ctx" }).warnings[0]).toContain("relative");
+	expect(readConfig({ STRATUM_CTX_ARCHIVE_DIR: "/abs/ctx" }).warnings).toEqual([]);
 });
 
 test("describeConfig is JSON-safe and carries the version", () => {

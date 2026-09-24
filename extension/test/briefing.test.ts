@@ -35,14 +35,14 @@ describe("briefing", () => {
 		expect(out.length).toBeLessThanOrEqual(600);
 	});
 
-	test("works end-to-end with ripgrep on a mixed-language tree (language-agnostic)", () => {
+	test("works end-to-end with ripgrep on a mixed-language tree (language-agnostic)", async () => {
 		const dir = mkdtempSync(join(tmpdir(), "stratum-brief-"));
 		mkdirSync(join(dir, "src"));
 		mkdirSync(join(dir, "node_modules"));
 		writeFileSync(join(dir, "src", "span.go"), "package span\n\nfunc ClampWindow(n int) int {\n\tif n > MaxSpan { return MaxSpan + 1 }\n\treturn n\n}\n");
 		writeFileSync(join(dir, "src", "span.cs"), "class Span { int Clamp() => MaxSpan; }\n");
 		writeFileSync(join(dir, "node_modules", "junk.js"), "ClampWindow MaxSpan ClampWindow\n");
-		const b = buildBriefing(dir, "ClampWindow returns MaxSpan+1 for large n; expected MaxSpan");
+		const b = await buildBriefing(dir, "ClampWindow returns MaxSpan+1 for large n; expected MaxSpan");
 		if (b === undefined) return; // ripgrep unavailable in this environment
 		expect(b).toContain("src/span.go:3:");
 		expect(b).not.toContain("node_modules");

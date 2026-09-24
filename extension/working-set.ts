@@ -135,6 +135,8 @@ export interface Archiver {
 export interface ApplyResult {
 	messages: Msg[];
 	checkpointCommitted: boolean;
+	/** The stored reasoning cutoff was re-based because the history changed under it; persist the state. */
+	rebased: boolean;
 	stats: {
 		reasoningCharsDropped: number;
 		evictedResultChars: number;
@@ -271,6 +273,15 @@ export function applyWorkingSet(
 		currentCutoff = ord >= 0 ? ord : 0;
 	}
 	currentCutoff = Math.min(currentCutoff, Math.max(0, nAssistant - config.protectRecentAssistant));
+	// Re-base (sticky): once the history moved under us, the cutoff in force becomes the stored one,
+	// so later calls do not creep back towards the old position one turn at a time (a cache break
+	// on every call). An unchanged, append-only history never gets here.
+	let rebased = false;
+	if (storedCutoff > 0 && currentCutoff !== storedCutoff) {
+		state.reasoningCutoff = currentCutoff;
+		state.reasoningAnchor = currentCutoff > 0 ? anchorOf(messages[assistantPositions[currentCutoff]]) : undefined;
+		rebased = true;
+	}
 
 	// ---- Prompt size: prefer the provider-reported size of the latest call.
 	const lastAssistant = nAssistant ? messages[assistantPositions[nAssistant - 1]] : undefined;
@@ -282,9 +293,11 @@ export function applyWorkingSet(
 
 	// ---- v3 activation gate (off by default): P2 starts only once the session is long, by
 	// prompt size or by user turns, so short tasks never pay a cache rebuild. Sticky once open.
+	// User messages that start a task. Steering typed while the agent runs, and messages the agent
+	// itself sent (IRC asides, agent-attributed prompts), continue the current task.
 	const userIdx: number[] = [];
 	messages.forEach((m, i) => {
-		if (m.role === "user") userIdx.push(i);
+		if (m.role === "user" && m.steering !== true && m.attribution !== "agent") userIdx.push(i);
 	});
 	const gated = config.activateAtPromptTokens > 0 || config.activateAtUserTurn > 0;
 	if (gated && !state.activated) {
@@ -484,7 +497,7 @@ export function applyWorkingSet(
 		return m;
 	});
 	stats.decisions = Object.keys(state.decisions).length;
-	return { messages: out, checkpointCommitted: committed, stats };
+	return { messages: out, checkpointCommitted: committed, rebased, stats };
 }
 
 /** Drop decisions whose archive files are missing, so their content returns in full. */

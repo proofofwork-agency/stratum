@@ -7,12 +7,14 @@
 // repository (DEV): it passed in exactly the runs that read the ticket specifying it.
 //
 // Local and advisory. It runs a fixed-string ripgrep limited to the requirement directories the
-// repo card detected, executes nothing else, and says the hint is unverified. It fails open:
-// any error or timeout gives no hint.
+// repo card detected, executes nothing else, and says the hint is unverified. The searches are
+// asynchronous and share one time budget, so they never block the host. It fails open: any
+// error or timeout gives no hint.
 
-import { spawnSync } from "node:child_process";
-import { basename } from "node:path";
+import { existsSync } from "node:fs";
+import { basename, join } from "node:path";
 import { extractTerms, type Term } from "./relevance";
+import { Budget, rg } from "./rg";
 
 export interface SpecDoc {
 	path: string;
@@ -69,11 +71,16 @@ export function specTerms(task: string, limit = 16): Term[] {
 		.slice(0, limit);
 }
 
-/** Ticket-style ids named in the task, e.g. `V2-045`, `ABC-123`, `RFC-7`, `ADR-0012`. */
+// Standards, encodings and model names that look like ticket ids (UTF-8, SHA-256, ISO-8601, ...).
+const NOT_TICKETS = new Set(["UTF", "UCS", "SHA", "MD", "ISO", "IEC", "IEEE", "ECMA", "ES", "CVE", "CWE", "GPT", "HTTP", "TLS", "SSL",
+	"IPV", "IP", "UUID", "BASE", "X", "H", "AES", "RSA", "ECDSA", "CRC", "PCI", "WCAG", "S", "AVX", "ARM", "C", "U", "RFC3339"]);
+
+/** Ticket-style ids named in the task, e.g. `V2-045`, `ABC-123`, `RFC-7`, `ADR-0012`; not `UTF-8` or `SHA-256`. */
 export function taskIds(task: string, limit = 8): string[] {
 	const ids = new Set<string>();
-	for (const m of task.matchAll(/\b([A-Z][A-Z0-9]{0,9}-\d{1,6})\b/g)) {
-		ids.add(m[1]);
+	for (const m of task.matchAll(/\b([A-Z][A-Z0-9]{0,9})-(\d{1,6})\b/g)) {
+		if (NOT_TICKETS.has(m[1])) continue;
+		ids.add(`${m[1]}-${m[2]}`);
 		if (ids.size >= limit) break;
 	}
 	return [...ids];
@@ -130,26 +137,17 @@ export function renderSpecHint(docs: SpecDoc[], maxChars = DEFAULT_SPEC_HITS.max
 	return parts.length ? `${head}${parts.join(" · ")}${tail}` : undefined;
 }
 
-function rg(cwd: string, args: string[], timeoutMs: number): string | undefined {
-	try {
-		const r = spawnSync("rg", args, { cwd, encoding: "utf8", timeout: timeoutMs, maxBuffer: 8 * 1024 * 1024 });
-		if (r.error || typeof r.stdout !== "string") return undefined;
-		return r.stdout;
-	} catch {
-		return undefined;
-	}
-}
-
+// --max-count bounds the matching lines per document, so a huge document cannot flood the output.
 const RG_BASE = ["--no-messages", "--max-filesize", "1M", "--hidden", "-g", "!.git"];
 
 /** Which task terms each requirement document contains (one fixed-string ripgrep call). */
-export function searchSpecDirs(cwd: string, dirs: string[], terms: Term[], timeoutMs = DEFAULT_SPEC_HITS.timeoutMs): Map<string, Set<string>> {
+export async function searchSpecDirs(cwd: string, dirs: string[], terms: Term[], budget = new Budget(DEFAULT_SPEC_HITS.timeoutMs, DEFAULT_SPEC_HITS.timeoutMs)): Promise<Map<string, Set<string>>> {
 	const out = new Map<string, Set<string>>();
 	if (!dirs.length || !terms.length) return out;
-	const args = [...RG_BASE, "--no-heading", "--no-line-number", "--null", "--only-matching", "--fixed-strings"];
+	const args = [...RG_BASE, "--no-heading", "--no-line-number", "--null", "--only-matching", "--fixed-strings", "--max-count", "50"];
 	for (const t of terms) args.push("-e", t.value);
 	args.push("--", ...dirs);
-	const stdout = rg(cwd, args, timeoutMs);
+	const stdout = await rg(args, cwd, budget.next());
 	if (stdout === undefined) return out;
 	for (const line of stdout.split("\n")) {
 		const nul = line.indexOf("\0");
@@ -160,22 +158,24 @@ export function searchSpecDirs(cwd: string, dirs: string[], terms: Term[], timeo
 		if (!set) out.set(path, (set = new Set()));
 		set.add(match);
 	}
+	// A path containing a newline is split by the line parser; keep only paths that exist.
+	for (const path of [...out.keys()]) if (!existsSync(join(cwd, path))) out.delete(path);
 	return out;
 }
 
 /** Requirement documents whose file name contains one of the ids the task names. */
-export function namedSpecDocs(cwd: string, dirs: string[], ids: string[], timeoutMs = DEFAULT_SPEC_HITS.timeoutMs): Set<string> {
+export async function namedSpecDocs(cwd: string, dirs: string[], ids: string[], budget = new Budget(DEFAULT_SPEC_HITS.timeoutMs, DEFAULT_SPEC_HITS.timeoutMs)): Promise<Set<string>> {
 	const out = new Set<string>();
 	if (!dirs.length || !ids.length) return out;
-	const stdout = rg(cwd, [...RG_BASE, "--files", "--", ...dirs], timeoutMs);
+	const stdout = await rg([...RG_BASE, "--files", "--", ...dirs], cwd, budget.next());
 	if (stdout === undefined) return out;
-	const lowered = ids.map(id => id.toLowerCase());
+	// Whole-id match: `v2-045.md` or `v2-045-title.md`, but not `v2-0451.md`.
+	const patterns = ids.map(id => new RegExp(`(^|[^a-z0-9])${id.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^0-9]|$)`));
 	for (const raw of stdout.split("\n")) {
 		const path = raw.replace(/^\.\//, "");
 		if (!path) continue;
 		const name = basename(path).toLowerCase();
-		// Whole-id match: `v2-045.md` or `v2-045-title.md`, but not `v2-0451.md`.
-		if (lowered.some(id => new RegExp(`(^|[^a-z0-9])${id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^0-9]|$)`).test(name))) out.add(path);
+		if (patterns.some(re => re.test(name)) && existsSync(join(cwd, path))) out.add(path);
 	}
 	return out;
 }
@@ -185,12 +185,14 @@ export function namedSpecDocs(cwd: string, dirs: string[], ids: string[], timeou
  * repo card's detection) and `totalDocs` their file count. Returns undefined when nothing
  * qualifies.
  */
-export function buildSpecHint(cwd: string, task: string, dirs: string[], totalDocs: number, options: SpecHitOptions = DEFAULT_SPEC_HITS): string | undefined {
+export async function buildSpecHint(cwd: string, task: string, dirs: string[], totalDocs: number, options: SpecHitOptions = DEFAULT_SPEC_HITS): Promise<string | undefined> {
 	if (!dirs.length) return undefined;
 	const terms = specTerms(task);
 	const ids = taskIds(task);
 	if (!terms.length && !ids.length) return undefined;
-	const matches = searchSpecDirs(cwd, dirs, terms, options.timeoutMs);
-	const named = namedSpecDocs(cwd, dirs, ids, options.timeoutMs);
+	// Both searches share one budget: at most `timeoutMs` for the whole hint.
+	const budget = new Budget(options.timeoutMs, options.timeoutMs);
+	const matches = await searchSpecDirs(cwd, dirs, terms, budget);
+	const named = await namedSpecDocs(cwd, dirs, ids, budget);
 	return renderSpecHint(rankSpecDocs(matches, terms, totalDocs, named, options.maxDocs), options.maxChars);
 }

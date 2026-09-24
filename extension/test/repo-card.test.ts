@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { buildRepoCard, detectCommands, detectSpecDirs } from "../repo-card";
@@ -52,4 +52,22 @@ describe("repo card (language-agnostic manifest detection)", () => {
 	test("empty directory gives no card", () => {
 		expect(buildRepoCard(mkdtempSync(join(tmpdir(), "stratum-card-empty-")))).toBeUndefined();
 	});
+});
+
+test("a spec-named directory of code (RSpec, an issues app) is not a requirements directory", () => {
+	const root = mkdtempSync(join(tmpdir(), "stratum-specdirs-"));
+	try {
+		mkdirSync(join(root, "spec", "models"), { recursive: true });
+		writeFileSync(join(root, "spec", "models", "user_spec.rb"), "describe User do\nend\n");
+		writeFileSync(join(root, "spec", "spec_helper.rb"), "require 'x'\n");
+		mkdirSync(join(root, "issues"));
+		writeFileSync(join(root, "issues", "views.py"), "def close_issue(): pass\n");
+		mkdirSync(join(root, "docs", "adr"), { recursive: true });
+		writeFileSync(join(root, "docs", "adr", "0001-record.md"), "# Decision\n");
+		writeFileSync(join(root, "docs", "adr", "0002-record.md"), "# Decision\n");
+		writeFileSync(join(root, "docs", "adr", "index.json"), "{}\n");
+		expect(detectSpecDirs(root)).toEqual(["docs/adr/ (3 files)"]);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
 });
