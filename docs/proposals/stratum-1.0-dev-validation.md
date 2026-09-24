@@ -81,21 +81,59 @@ Per-issue final grades (P = pass). The two repeats of each sequence are separate
 
 <!-- FILL after the batch: arm, runs, table, per-issue grades, rule R1–R3 evaluation, decision. -->
 
-## 3. Requirement hits (batch B2)
+## 3. Code review of the release candidate
+
+`extension/` was reviewed three times before its bytes were pinned for the live checks:
+1. Codex C20: read-only review.
+2. An independent adversarial Claude review. It drove both `extension/` and `integrations/ctx-next/` through a simulated OMP session, used OMP's real extension loader, and ran targeted reproductions.
+3. Codex C21: read-only re-review of the fixes.
+
+| Finding | Severity | Resolution |
+|---|---|---|
+| Duplicate anchors could restore stripped reasoning in an unchanged history (C20) | major in effect | The stored cutoff is kept while its position still holds the anchored message |
+| Fractional counts in `STRATUM_CTX_CONFIG` made the context handler throw (C20) | minor | Counts must be whole numbers; `protectRecentAssistant` ≥ 1 |
+| Switching sessions A → B → A dropped A's in-memory state (C20) | minor | Runtimes are kept per session id (bounded) |
+| M1: a rewind or `/tree` jump in the same session caused a cache break on every later call (up to 9) | major | The cutoff is re-based once and persisted. The harness rewind scenario now has one break at the rewind instead of 7 creeping ones |
+| M2: the issue boundary treated steering and agent-sent messages as new tasks | major | Those messages are ignored. The boundary is **off by default**, because a follow-up on the same task is indistinguishable from a new task |
+| M3: slimming removed documentation of capabilities that exist in a general OMP setup | major | Schemes whose tools are present are kept. Slimming is **off by default** (it was on in both screens, with a restricted tool set) |
+| M4: synchronous ripgrep (test hints, requirement hits) froze the whole host on huge trees (22.6 s for a 10-file edit on 93k files) | major | Async ripgrep with a deadline, an output cap and `--no-config`. Test hints share a 2.5 s budget per edit. On 186 files from 7 benchmark repositories the hints are identical to the synchronous ones |
+| M5: levers on by default without confirmatory evidence | major (process) | The issue boundary and slimming are now off. Requirement hits stay subject to the rule in section 4. The README labels the DEV-only status |
+| m1: `/fork` discarded the state and forced a full cache rebuild | minor | A fork continues from its parent's decisions. In the harness fork scenarios, 1.0 now has the same cache breaks as ctx-next |
+| m2: the card could be lost (re-emitted event) or duplicated (resume) | minor | The card goes in until the model context shows it; a resumed history is checked first |
+| m3: the user's ripgrep config changed results | minor | `--no-config` |
+| m4: `spec/` (RSpec) or `issues/` code directories were taken as requirements | minor | A majority of the files must be written documents |
+| m5: `UTF-8`, `SHA-256`, `ISO-8601`, `CVE-…` and `GPT-4` were read as ticket ids | minor | Stop-list |
+| m6: a path with a newline was split into a wrong name | minor | Hinted documents must exist |
+| m7: `/move` leaves stale archive paths (pre-existing) | minor | Not fixed; documented as a limitation |
+| m8: a relative archive dir resolved against the process cwd | minor | Resolved against the session cwd |
+| m9: inherited object keys counted as known config keys | minor | Own-property check |
+| m10: unbounded output from requirement-hit searches | minor | `--max-count` per document |
+| C21: on Claude-family models the card was re-injected at every prompt | minor | Card detection runs before the append-only guard |
+
+**Equivalence.** With the pilot's settings (`STRATUM_CTX_SLIM=1 PARALLEL=1 CARD=1 TESTHINT=1 SPECHITS=0`, boundary on with protect 1), the reviewer's harness session was compared with ctx-next. It has 3 tasks, 96 tool turns, thinking, bulky reads, greps, test logs and edits. All 294 recorded outputs are byte-identical, with the same 9 cache breaks at the same positions.
+
+**Side effect.** The reviewer's live-loader test overwrote OMP's terminal breadcrumb in `~/.omp/agent/terminal-sessions/` and added two session-registry entries. It is reported to the human; nothing under `~/.omp` was deleted.
+
+**Pinned release candidate.** Commit `e070c4d` (the worktree `ds/stratum-rc`); `extension/index.ts` sha256 `fc2c7de5…`. Arm `stratum-1_0`: the runner refuses a `.` in run ids, so the variant is not `stratum-1.0`. There is no `ctx_env`: the checks run the defaults exactly as a user gets them.
+
+**Live smoke** (`smoke-1_0-go-unrealagent-02`, DEV). PASS: 302,650 tokens, 124 s, 17 calls, one async test hint (78 ms), no extension error. The screen-3 harness retained the oracle output with its inventory. This was its first live use. The smoke ran at 23:53 CEST, concurrently with re-pilot run 2 (pi-01 r0), which is disclosed; it affects that run's wall time at most.
+
+## 4. Requirement hits (batch B2)
 
 <!-- FILL: offline check, B2 runs, rule (a)/(b) evaluation, decision. -->
 
-## 4. Release check of the 1.0 bytes (batch B3)
+## 5. Release check of the 1.0 bytes (batch B3)
 
 <!-- FILL: design, table, stop-ship evaluation, lever telemetry, drift check. -->
 
-## 5. What 1.0 ships
+## 6. What 1.0 ships
 
 <!-- FILL -->
 
-## 6. Disclosures
+## 7. Disclosures
 
-- **Historical controls.** Sections 1–3 compare against runs made one day earlier: the same model and harness, but a different provider state and machine load. The release check (section 4) adds concurrent vanilla runs for that reason.
+- **Historical controls.** Sections 1, 2 and 4 compare against runs made one day earlier: the same model and harness, but a different provider state and machine load. The release check (section 5) adds concurrent vanilla runs for that reason.
 - **A combined arm in section 1.** It could not identify a lever by itself. The attribution rests on transcripts and telemetry.
 - **Small samples.** Two repeats per sequence cannot detect small quality differences. Issue-level pass rates on these sequences range from 0% to 100%, and several issues are coin flips. The rules therefore target gross harm and mechanisms.
 - **seq2-pi-02** was copied to DEV on 2026-09-24 ~23:30, for the release check. It is byte-identical to its sealed original, which is unchanged.
+- **Defaults changed after the rules were written.** The rules in `release-1.0-check.md` assumed the issue boundary and slimming would be on. Both were turned off after the code review (M2, M3), for safety, not because of any result. The release check therefore tests the defaults a user actually gets.
