@@ -122,7 +122,11 @@ Per-issue final grades, with turns per issue:
 
 **What the re-pilot shows.**
 - **The llm-01 loss in section 1 was the tail guard.** Without it, llm-01 returned to stratum-v2's result (FPP in both runs), with 89 and 120 turns on issue 1. stratum-v2 took 92 and 102; with the guard, 224 and 129.
-- **The requirements line in the card did not change whether the agent read the ticket.** Across all 8 umwelt-01 runs, issue 2 passed exactly when the run read `docs/tickets/V2-048.md`: 5 of 5 that read it passed, and 3 of 3 that did not failed. Runs with the requirements line read it 2 times out of 4 (v3 r0, v3-lite r0), and runs without it 3 out of 4 (vanilla r0 and r1, stratum-v2 r1). That is the motivation for requirement hits, which name the document itself (section 4).
+- **The requirements line in the card did not change whether the agent reached the specification.** Across all 8 umwelt-01 runs, issue 2 passed exactly in the runs whose tool results showed V2-048's specification while they worked on it. That is either the ticket `docs/tickets/V2-048.md` or its machine-readable contract `.dogfood/tickets/V2-048.contract.yaml`.
+  - 5 of 5 such runs passed; 0 of the 3 others did.
+  - v3-lite r0 reached only the contract, through a repository-wide grep, and opened neither file. The other four passing runs opened the ticket by name.
+  - With the requirements line, 2 runs out of 4 reached the specification (v3 r0, v3-lite r0). Without it, 3 out of 4 did (vanilla r0 and r1, stratum-v2 r1).
+  - That is the motivation for requirement hits, which name the document itself (section 4).
 - **Tokens: higher than stratum-v2 on these three sequences, but not attributable to the levers.** On llm-01 and pi-01 the v3-lite arm differs from stratum-v2 only marginally:
   - the requirements line does not fire there;
   - the boundary committed "earlier-task" stubs in only 1 run of the 4 on those sequences (pi-01 r1: 3 stubs; the other was umwelt-01 r0: 1 stub).
