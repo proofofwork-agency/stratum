@@ -58,6 +58,21 @@ Both arms used model `zai/glm-5.3-flash` (thinking low) in OMP 18.2.9. The treat
 - **Leaving out any one sequence** gives an R_tok between 0.639 and 0.743.
 - **Neither changes the pre-registered result.** The three sequences that no run fully solved account for 82% of measured tokens.
 
+### Calibration of the quality gate (post hoc; cannot change the outcome)
+
+This post hoc analysis uses screen-2 outcomes to calibrate a possible future gate. It cannot revise the registered screen-2 outcome. Codex ran a 200,000-draw simulation (`ds/.bench/analysis/quality-gate-calibration.md`, C15), and Claude checked it analytically.
+
+- **Only four of the 18 issues had mixed outcomes.** Across the four runs that attempted each one, their pass rates were 0.75 (three issues) and 0.5 (one issue), each in a different sequence. The other 14 issues passed or failed in every run.
+- **In this plug-in model, the gate's estimated false-alarm rate is about 73%.** Suppose both arms had exactly these pass rates, i.e. equal quality. One sequence would then show fewer stratum-v2 passes by chance with probability 0.27 at a pass rate of 0.75, or 0.31 at 0.5. The chance that at least one of the six sequences does so is 1 − 0.7305³ × 0.6875 ≈ 73.2%. The simulation gives 73.28%, and 78.52% with three repeats.
+- **The real false-alarm rate could be higher or lower.** Each issue's probability comes from only four outcomes, 0/4 and 4/4 issues are treated as certain, and the simulation assumes independent runs and issues.
+- **The direct comparison is too small to decide.** Of the three discordant issue outcomes, two favour stratum-v2 and one favours vanilla (28 vs 27 total passes).
+  - Pairing repeat 0 with repeat 0, and 1 with 1, was arbitrary: repeat ids were not matched randomizations. The net pass count does not depend on that pairing.
+  - Three discordances cannot establish either a quality loss or equal quality.
+- **We chose a gate that this post hoc model says would often label equal-quality arms a regression. That was our design error.** The pre-registered screen-2 outcome remains "quality regression"; only a new, pre-registered screen can test a revised gate. The analysis lists candidate gates, each with its modeled false-alarm and detection rates:
+  - a margin on total passes;
+  - a per-sequence tolerance at three repeats;
+  - an exact paired test.
+
 ## Integrity record
 
 - **Manifests and records.**
@@ -113,7 +128,7 @@ This check is post hoc and outcome-blind. The frozen runner deletes each oracle'
 
 ## What this means
 
-- **Binding:** "quality regression". The screen does not confirm a long-session saving at equal quality. It also does not confirm the 60–80% target: U 0.858 is far above the ≤ 0.40 that a ≥60% saving requires.
+- **Binding:** "quality regression". Screen 2 did not confirm a long-session saving at equal quality. A post hoc calibration suggests our zero-tolerance per-sequence gate has a high false-alarm rate under a simplified equal-quality model. It does not revise this result or establish equal quality. The 60–80% target also failed: U = 0.858 exceeds the ≤ 0.40 threshold for a ≥60% saving.
 - **Consistent across both screens, for the bundled treatment in long sessions:**
   - fewer total tokens: screen 1 secondary 0.477; screen 2 0.689, with every sequence ≤ 1.0;
   - lower cost: 0.523 and 0.769;

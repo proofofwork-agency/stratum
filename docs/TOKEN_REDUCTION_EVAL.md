@@ -29,6 +29,7 @@ This is the confirmatory long-session screen under a frozen, pre-registered prot
   - stratum-v2 used 0.689× the tokens of vanilla, with a sequence-cluster bootstrap 95% interval of −42% … −14%. Cost was 0.77× and wall time 0.95×.
   - On one sequence it passed one issue fewer than vanilla: 3 vs 4 over two repeats. The pre-registered gate allows no sequence to lose issues, so the saving is not confirmed at equal quality.
   - Over all sequences, stratum-v2 passed 28 of 36 issues and vanilla 27.
+  - A post hoc, assumption-dependent calibration found a high modeled false-alarm rate for the pre-registered gate. It does not change the "quality regression" outcome. See the screen-2 results for the assumptions and counts.
 - **Tokens and speed.** All six per-sequence token ratios were between 0.471 and 0.997, but the binding quality regression rules out a saving claim at equal quality. The three sequences that no run fully solved held 82% of the tokens. Screen 1's long-session speed-up (wall ratio 0.317) did not replicate.
 - **Uncached input + output** rose to 1.50×. stratum-v2 committed 20 checkpoints over its 12 runs.
 - **Interruption.** A macOS restart interrupted run 16. The chain was re-invoked once, as the protocol allows, and the interrupted run was retried. The results disclose both.

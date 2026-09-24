@@ -561,7 +561,7 @@ Before Gate v1, the project reported large savings from small paired pilots ([to
 ## Limitations
 
 - **No single-task reduction on held-out tasks,** and no advantage over RTK (R_tok 1.037 against RTK).
-- **The long-session saving is not confirmed at equal quality.** Screen 2 (12 pairs, 4 repositories) measured 0.689× the tokens, but it failed its pre-registered quality gate on one of six sequences (one issue). It also showed no speed-up (wall ratio 0.954). Both screens tested the whole bundle, and no component was isolated.
+- **The long-session saving is not confirmed at equal quality.** Screen 2 (12 pairs, 4 repositories) measured 0.689× the tokens, but it failed its pre-registered quality gate on one of six sequences (one issue). See the [results](docs/proposals/long-session-gate-screen2-results.md#calibration-of-the-quality-gate-post-hoc-cannot-change-the-outcome) for a post hoc calibration of that gate. It also showed no speed-up (wall ratio 0.954). Both screens tested the whole bundle, and no component was isolated.
 - **Cost rose more than tokens** on single tasks (cost ratio 1.172, uncached input + output ratio 1.503). The likely reason is that checkpoints re-send part of the prompt uncached.
 - **One model and one host.** Every gate run used GLM-5.3-flash (thinking low) in OMP 18.2.9. On append-only (Claude-family) models, P1 and P2 are switched off by design, so the treatment there is a different bundle that hasn't been measured.
 - **High run-to-run variance.** In DEV, single pairs moved ±20–58% on tokens from model behaviour alone.
