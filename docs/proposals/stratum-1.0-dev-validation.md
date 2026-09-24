@@ -79,7 +79,58 @@ Per-issue final grades (P = pass). The two repeats of each sequence are separate
 
 ## 2. v3-lite re-pilot (batch `pilot-v3lite`)
 
-<!-- FILL after the batch: arm, runs, table, per-issue grades, rule R1–R3 evaluation, decision. -->
+- **Arm `stratum-v3lite`:** the pilot-v3 arm without the tail guard, on the same ctx-next bytes (`c9ceb30a…`). That leaves the issue boundary (protect 1) and the requirements line in the card.
+- **Runs:** seq2-llm-01, seq2-pi-01 and seq2-umwelt-01 × 2 repeats, seed 5302, 22:50–01:18 CEST. All 6 runs finished, with no infrastructure failure.
+- **The human approved the re-pilot** at ~22:45. Its rule (R1–R3) was written and hashed at ~23:05, before any v3-lite grade existed (`ds/.bench/analysis/v3lite-decision-rule.md`, sha256 `8ed91c8b…`).
+
+| sequence | arm | runs | final passes | tokens | cost $ | uncached in+out | turns | wall s |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| seq2-llm-01 | vanilla | 2 | 3 | 22,272,268 | 0.750 | 363,276 | 267 | 4,696 |
+| seq2-llm-01 | stratum-v2 | 2 | 4 | 13,576,113 | 0.512 | 552,881 | 278 | 4,465 |
+| seq2-llm-01 | stratum-v3lite | 2 | 4 | 15,808,226 | 0.582 | 588,194 | 297 | 3,581 |
+| seq2-pi-01 | vanilla | 2 | 3 | 15,445,590 | 0.533 | 303,126 | 276 | 3,259 |
+| seq2-pi-01 | stratum-v2 | 2 | 3 | 12,662,258 | 0.479 | 516,146 | 310 | 3,849 |
+| seq2-pi-01 | stratum-v3lite | 2 | 3 | 17,733,168 | 0.653 | 625,840 | 407 | 3,922 |
+| seq2-umwelt-01 | vanilla | 2 | 4 | 8,965,097 | 0.317 | 240,937 | 171 | 2,390 |
+| seq2-umwelt-01 | stratum-v2 | 2 | 3 | 4,224,462 | 0.180 | 327,694 | 128 | 1,360 |
+| seq2-umwelt-01 | stratum-v3lite | 2 | 3 | 6,074,627 | 0.238 | 331,715 | 165 | 1,330 |
+
+Over the 6 matched repeats, as ratios of sums:
+
+| stratum-v3lite against | tokens | cost | uncached in+out | turns | wall |
+|---|---:|---:|---:|---:|---:|
+| vanilla | 0.849 | 0.921 | 1.704 | 1.217 | 0.854 |
+| stratum-v2 | 1.300 | 1.257 | 1.107 | 1.214 | 0.913 |
+
+Per-issue final grades, with turns per issue:
+
+| run | grades | turns (issues 1–3) |
+|---|---|---|
+| llm-01 r0 | FPP | 89, 28, 15 |
+| llm-01 r1 | FPP | 120, 33, 12 |
+| pi-01 r0 | PPF | 40, 24, 161 |
+| pi-01 r1 | FPF | 27, 13, 142 |
+| umwelt-01 r0 | PPF | 13, 36, 48 |
+| umwelt-01 r1 | PFF | 15, 29, 24 |
+
+**The rule.**
+- **R1: gross harm.** Pooled final passes were 10 of 18. The threshold was ≤ 7, so it did not fire. stratum-v2 and vanilla also passed 10.
+- **R2: attribution.** Four issues nearly always passed before: llm-01 issues 2 and 3, pi-01 issue 2 and umwelt-01 issue 1. All four passed in both runs, so no attribution check was needed.
+- **R3: loops.** No run hit a cap.
+- **Decision:** under the rule, the issue boundary and the requirements line stay.
+- **Later deviation:** the code review (section 3) then turned the issue boundary off by default for a reason this pilot cannot address (M2: in interactive use a follow-up looks like a new task). That deviation is disclosed.
+
+**What the re-pilot shows.**
+- **The llm-01 loss in section 1 was the tail guard.** Without it, llm-01 returned to stratum-v2's result (FPP in both runs), with 89 and 120 turns on issue 1. stratum-v2 took 92 and 102; with the guard, 224 and 129.
+- **The requirements line in the card did not change whether the agent read the ticket.** Across all 8 umwelt-01 runs, issue 2 passed exactly when the run read `docs/tickets/V2-048.md`: 5 of 5 that read it passed, and 3 of 3 that did not failed. Runs with the requirements line read it 2 times out of 4 (v3 r0, v3-lite r0), and runs without it 3 out of 4 (vanilla r0 and r1, stratum-v2 r1). That is the motivation for requirement hits, which name the document itself (section 4).
+- **Tokens: higher than stratum-v2 on these three sequences, but not attributable to the levers.** On llm-01 and pi-01 the v3-lite arm differs from stratum-v2 only marginally:
+  - the requirements line does not fire there;
+  - the boundary committed "earlier-task" stubs in only 1 run of the 4 on those sequences (pi-01 r1: 3 stubs; the other was umwelt-01 r0: 1 stub).
+
+  The difference therefore mostly shows run-to-run variance on never-solved tails.
+  - **Spread within stratum arms:** per-run tokens on pi-01 were 5.3M and 7.4M (stratum-v2), 3.6M and 4.5M (v3) and 6.8M and 11.0M (v3-lite).
+  - **Where the extra went:** the longest v3-lite tails were pi-01 issue 3 (161 and 142 turns, against stratum-v2's 129 and 91), which has never been solved by any arm.
+  - The token claims of 1.0 do not rest on these pilots.
 
 ## 3. Code review of the release candidate
 
