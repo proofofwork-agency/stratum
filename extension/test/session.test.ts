@@ -107,3 +107,16 @@ test("a handler error leaves the host's data unchanged", () => {
 	expect(() => first(handlers, "tool_result", { toolName: "bash", content: null, input: null }, ctx)).not.toThrow();
 	expect(() => first(handlers, "before_provider_request", { payload: null }, ctx)).not.toThrow();
 });
+
+test("switching back to an earlier session keeps its runtime: no second card, no second start record", () => {
+	const handlers = load();
+	let sid = "A";
+	const ctx = { cwd: root, model: { provider: "zai", id: "glm-5.3-flash" },
+		sessionManager: { getArtifactsDir: () => join(root, `art-${sid}`), getSessionId: () => sid } };
+	expect(first(handlers, "before_agent_start", { prompt: "task one" }, ctx)?.message?.content).toContain("repo card");
+	sid = "B";
+	first(handlers, "before_agent_start", { prompt: "task two" }, ctx);
+	sid = "A";
+	expect(first(handlers, "before_agent_start", { prompt: "task three" }, ctx)?.message).toBeUndefined();
+	expect(telemetry(join(root, "art-A", "stratum-ctx")).filter(row => row.kind === "start")).toHaveLength(1);
+});

@@ -256,9 +256,18 @@ export function applyWorkingSet(
 	// ---- The reasoning cutoff in force. Without history changes this is the stored ordinal. If the
 	// anchored message moved, the cutoff follows it; if it is gone, the cutoff lapses (all reasoning
 	// is kept). Whatever the state says, reasoning in the protected tail is never removed.
-	let currentCutoff = state.reasoningCutoff ?? 0;
-	if (currentCutoff > 0 && state.reasoningAnchor) {
-		const ord = assistantPositions.findIndex(p => anchorOf(messages[p]) === state.reasoningAnchor);
+	const storedCutoff = state.reasoningCutoff ?? 0;
+	let currentCutoff = storedCutoff;
+	if (storedCutoff > 0 && state.reasoningAnchor && anchorOf(messages[assistantPositions[storedCutoff]]) !== state.reasoningAnchor) {
+		// The history changed under us (host compaction or a branch). Removing earlier turns can only
+		// move the anchored message to an earlier position, so search downwards from the stored one.
+		let ord = -1;
+		for (let k = Math.min(storedCutoff, nAssistant - 1); k >= 0; k--) {
+			if (anchorOf(messages[assistantPositions[k]]) === state.reasoningAnchor) {
+				ord = k;
+				break;
+			}
+		}
 		currentCutoff = ord >= 0 ? ord : 0;
 	}
 	currentCutoff = Math.min(currentCutoff, Math.max(0, nAssistant - config.protectRecentAssistant));

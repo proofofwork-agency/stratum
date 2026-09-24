@@ -133,6 +133,10 @@ export default function stratumContext(pi: ExtensionAPI) {
 	if (mode === "off" && !config.slim && !config.briefing && !config.parallel && !config.card && !config.testHint && !config.specHits && !tailGuardOn) return;
 
 	let current: SessionRuntime | undefined;
+	// Runtimes of recently seen sessions, so switching A → B → A keeps A's in-memory state (its card
+	// was already injected, its hinted files and task terms stay). Bounded; the oldest is dropped.
+	const runtimes = new Map<string, SessionRuntime>();
+	const MAX_RUNTIMES = 16;
 
 	const log = (rt: SessionRuntime | undefined, record: Record<string, unknown>) => {
 		if (!rt) return;
@@ -152,10 +156,17 @@ export default function stratumContext(pi: ExtensionAPI) {
 		}
 	};
 
-	/** The runtime of the context's session; created (and its saved decisions reloaded) on change. */
+	/** The runtime of the context's session; created (and its saved decisions reloaded) on first use. */
 	const session = (ctx: HostContext): SessionRuntime => {
 		const key = sessionKey(ctx);
 		if (current && current.key === key) return current;
+		const known = runtimes.get(key);
+		if (known) {
+			runtimes.delete(key); // refresh its recency
+			runtimes.set(key, known);
+			current = known;
+			return known;
+		}
 		let dir = config.archiveDir;
 		if (!dir) {
 			let artifacts: string | undefined;
@@ -195,6 +206,8 @@ export default function stratumContext(pi: ExtensionAPI) {
 			hinted: new Set(),
 			slimReported: false,
 		};
+		runtimes.set(key, current);
+		while (runtimes.size > MAX_RUNTIMES) runtimes.delete(runtimes.keys().next().value!);
 		log(current, { kind: "start", ...describeConfig(config), session: key, ...(previous ? { previousSession: previous } : {}),
 			restoredDecisions: Object.keys(state.decisions).length, warnings: config.warnings });
 		return current;

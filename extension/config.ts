@@ -62,6 +62,9 @@ export function validateOverrides(raw: unknown, base: WorkingSetConfig, warnings
 		return ws;
 	}
 	const infinite = new Set<keyof WorkingSetConfig>(["keepReasoningLast", "checkpointMinTokens"]);
+	// Counts of turns, messages or characters must be whole numbers: they index message lists.
+	const integral = new Set<keyof WorkingSetConfig>(["keepReasoningLast", "protectRecentAssistant", "minResultChars", "minArgChars",
+		"ageOutAfter", "searchProtectRecent", "searchAgeOutAfter", "activateAtUserTurn", "boundaryProtectRecent"]);
 	for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
 		if (!(key in base)) {
 			warnings.push(`STRATUM_CTX_CONFIG: unknown key ${key}; ignored`);
@@ -79,8 +82,11 @@ export function validateOverrides(raw: unknown, base: WorkingSetConfig, warnings
 			(ws as unknown as Record<string, unknown>)[k] = Number.POSITIVE_INFINITY;
 			continue;
 		}
-		if (typeof value === "number" && Number.isFinite(value) && value >= 0) (ws as unknown as Record<string, unknown>)[k] = value;
-		else warnings.push(`STRATUM_CTX_CONFIG: ${key} must be a finite number ≥ 0; ignored`);
+		if (typeof value === "number" && Number.isFinite(value) && value >= 0 && (!integral.has(k) || Number.isInteger(value))) {
+			(ws as unknown as Record<string, unknown>)[k] = value;
+		} else {
+			warnings.push(`STRATUM_CTX_CONFIG: ${key} must be a finite ${integral.has(k) ? "whole number" : "number"} ≥ 0; ignored`);
+		}
 	}
 	if (ws.inputToCacheReadPriceRatio < 1) {
 		warnings.push("STRATUM_CTX_CONFIG: inputToCacheReadPriceRatio < 1 is not meaningful; using 1");

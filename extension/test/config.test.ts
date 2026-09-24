@@ -90,3 +90,10 @@ test("describeConfig is JSON-safe and carries the version", () => {
 	expect(record.version).toBe(VERSION);
 	expect(JSON.parse(JSON.stringify(record)).ws.keepReasoningLast).toBe("Infinity");
 });
+
+test("counts must be whole numbers: fractional values are rejected", () => {
+	const c = readConfig({ STRATUM_CTX_CONFIG: JSON.stringify({ protectRecentAssistant: 1.5, horizonFactor: 0.75 }) });
+	expect(c.ws.protectRecentAssistant).toBe(DEFAULT_WS.protectRecentAssistant);
+	expect(c.ws.horizonFactor).toBe(0.75);
+	expect(c.warnings).toEqual([expect.stringContaining("whole number")]);
+});

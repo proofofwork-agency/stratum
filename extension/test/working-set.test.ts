@@ -328,3 +328,19 @@ describe("reasoning cutoff under history changes", () => {
 		expect(kept.reasoningCutoff).toBe(state.reasoningCutoff);
 	});
 });
+
+test("duplicate anchors: an unchanged history keeps the stored cutoff exactly", () => {
+	// Text-only assistant turns with one shared timestamp have identical anchors.
+	const msgs: Msg[] = [{ role: "user", content: "task" }];
+	for (let i = 0; i < 16; i++) {
+		msgs.push({ role: "assistant", timestamp: 1, content: [{ type: "thinking", thinking: "t".repeat(25_000) }, { type: "text", text: `step ${i}` }] });
+		msgs.push({ role: "user", content: `ok ${i}` });
+	}
+	const state = newState();
+	const first = applyWorkingSet(msgs, state, EAGER, memArchive());
+	expect(first.checkpointCommitted).toBe(true);
+	const cutoff = state.reasoningCutoff!;
+	expect(cutoff).toBeGreaterThan(1);
+	const again = applyWorkingSet(msgs, state, { ...EAGER, checkpointMinTokens: 1e9 }, memArchive());
+	expect(JSON.stringify(again.messages)).toBe(JSON.stringify(first.messages));
+});
