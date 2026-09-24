@@ -2,6 +2,14 @@
 
 Status: **DRAFT (not frozen)**, 2026-09-24. This document authorizes no mining, unblinding, or confirmatory claim. Decisions marked **HUMAN CHOICE** and the pilot review must be resolved before any screen-3 candidate is mined. Changing a frozen rule later starts a new protocol version.
 
+> **Update 2026-09-25 (still a draft).**
+> - **The Stage 1 question is resolved.** The combined v3 pilot's stop rule fired, and the attribution pointed at the tail guard. A re-pilot without it matched stratum-v2 (10/18 against 10/18). See the [1.0 DEV validation](stratum-1.0-dev-validation.md).
+> - **Proposed screen-3 treatment: Stratum 1.0.** That is [`extension/`](../../extension/) at tag `v1.0.0` with its built-in defaults and an empty `ctx_env`, so the screen tests what a user gets.
+> - **Current defaults:** P1–P3, the batching nudge, the repo card with requirement directories, test hints and requirement hits are on. Slimming, the issue boundary, the tail guard and the briefing are off.
+> - **§3's lever list below is superseded by those defaults.** It remains the record of what was considered.
+> - **The three HUMAN CHOICES remain open:** repositories, quality tolerance, and repeats.
+> - **Burned material (§9):** seq2-pi-02 was copied to DEV on 2026-09-24. All six screen-2 sequences are now DEV material.
+
 ## 1. Question
 
 Screen 2's binding outcome was **“quality regression”** under its pre-registered, zero-tolerance per-sequence gate. It measured R_tok 0.689, cost ratio 0.769 and wall ratio 0.954, but did not confirm a saving at equal quality. A post hoc calibration found that the quality gate has a high modeled false-alarm rate under a simplified equal-quality model. Screen 3 asks whether a *frozen v3 bundle* reduces total tokens in long, three-issue sessions at the quality level specified below. Screen 2 remains unchanged. Screen 3 is a new confirmatory test, conditional on finishing Stage 1 and any Stage 2 development work.
