@@ -14,31 +14,46 @@ Two research snapshots stay in the tree unchanged: [`integrations/ctx/`](integra
   - P1 reasoning control;
   - P2 checkpoint eviction;
   - P3 command-output projection;
-  - prefix slimming;
   - the batching nudge;
   - the repo card;
   - test hints.
-- **Issue boundary** (new default; was an opt-in in ctx-next). Once a new user task starts, bulky results of earlier tasks can be evicted without aging. Only the last assistant turn before the new task stays protected.
-- **Requirement directories in the repo card.** The card names directories that usually hold written requirements (tickets, specs, ADRs, RFCs), such as `docs/tickets/ (70 files)`.
+- **Requirement directories in the repo card.** The card names directories that usually hold written requirements (tickets, specs, ADRs, RFCs), such as `docs/tickets/ (70 files)`. Only directories whose files are mostly written documents count.
 - **Requirement hits** (new). For each task, a hidden one-line pointer names up to 3 requirement documents that mention the task's compound identifiers, or its ticket ids such as `V2-045`. They are ranked by IDF, found with a fixed-string ripgrep limited to those directories, and marked unverified.
 
-### Off by default (experimental)
+### Off by default
 
-- **Tail guard** (`STRATUM_CTX_TAILGUARD`). In the combined v3 DEV pilot, it stretched a never-solved issue to 224 turns. The sequence hit its token cap, and the issues after it were starved.
-- **Lexical source briefing** (`STRATUM_CTX_BRIEFING`). It localised poorly on user-level issue texts.
+- **Prefix slimming** (`STRATUM_CTX_SLIM`), which was on in both screens. Its removals assume a plain coding session. In a general OMP setup, some of the removed documentation describes capabilities that exist. When enabled, it keeps the schemes of tools that are present (task, MCP, memory, GitHub).
+- **Issue boundary** (`STRATUM_CTX_CONFIG={"evictAtUserBoundary": true}`). An extension cannot tell a new task from a follow-up on the same task. Steering and agent-sent messages never count as a new task.
+- **Tail guard** (`STRATUM_CTX_TAILGUARD`, experimental). In the combined v3 DEV pilot, it stretched a never-solved issue to 224 turns. The sequence hit its token cap, and the issues after it were starved.
+- **Lexical source briefing** (`STRATUM_CTX_BRIEFING`, experimental). It localised poorly on user-level issue texts.
 
 ### Stability
 
-- **All state is per OMP session.** A session switch starts a fresh runtime or resumes a known one. A new process restores a session's decisions from its state file.
+- **All state is per OMP session.**
+  - A session switch starts a fresh runtime, or returns to a known one (up to 16 are kept).
+  - A new process restores a session's decisions from its state file.
+  - A forked session continues from its parent's decisions, so the first call after `/fork` is not a full prompt-cache rebuild.
 - **The P1 reasoning cutoff is anchored to its message** (timestamp and first tool-call id):
-  - when the host compacts or branches the history, the cutoff follows the message, or lapses if the message is gone;
-  - it never reaches into the protected tail.
+  - when the host compacts, rewinds or branches the history, the cutoff follows the message once, or lapses if the message is gone;
+  - it never reaches into the protected tail;
+  - it is then stored again, so later calls stay append-only.
 
-  Earlier versions stored a bare position. That could strip reasoning from the wrong turns after OMP compaction. Benchmarks did not exercise compaction.
-- **One validated configuration module** ([`extension/config.ts`](extension/config.ts)). Flags accept on/off, 1/0, true/false and yes/no. `STRATUM_CTX=off` is a master switch. Invalid values fall back to the default and are reported as warnings.
-  - Working-set overrides are checked: known keys only, numbers finite and ≥ 0, counts whole.
+  Earlier versions stored a bare position. That could strip reasoning from the wrong turns after OMP compaction, and it caused a cache break on every call after a rewind. Benchmarks did not exercise either.
+- **The repo card is injected until the model context shows it.** A re-emitted `before_agent_start` still delivers it, and a resumed session does not get a second one.
+- **Local lookups never block the host.** Test hints, requirement hits and the briefing run ripgrep asynchronously.
+  - Each lookup has a deadline, an output cap and `--no-config`.
+  - Test hints share a 2.5 s budget per edit.
+  - On the benchmark repositories, the hints are identical to the earlier synchronous ones (186 of 186 files).
+- **One validated configuration module** ([`extension/config.ts`](extension/config.ts)).
+  - Flags accept on/off, 1/0, true/false and yes/no. `STRATUM_CTX=off` is a master switch.
+  - Invalid values fall back to the default and are reported as warnings.
+  - Working-set overrides are checked: own keys only, numbers finite and ≥ 0, counts whole, protect ≥ 1.
+  - A relative archive directory resolves against the session's working directory.
 - **A telemetry `start` record** gives the version, the effective configuration and any warnings.
-- **Tests:** a Bun suite of 108 tests (up from 75 in ctx-next). They cover configuration, requirement hits, session isolation and resumption, the anchored cutoff under history changes, and fail-open behaviour on malformed events. CI runs the suite on Linux and macOS.
+- **Reviews and tests:**
+  - Two Codex reviews found 4 issues. An independent adversarial Claude review found 5 major and 10 minor ones. All are fixed except one minor `/move` issue (see Limitations in the README).
+  - A simulated 96-turn session with the pilot's settings matches the pilot treatment byte for byte.
+  - A Bun suite of 120 tests (up from 75 in ctx-next) runs in CI on Linux and macOS.
 
 ### Evidence and limits
 

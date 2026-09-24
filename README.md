@@ -10,7 +10,7 @@
 >   - It passed 28 of 36 issues against vanilla's 27. It passed one issue fewer on one sequence, so the pre-registered outcome is **"quality regression"**. See the [post hoc calibration](docs/proposals/long-session-gate-screen2-results.md#calibration-of-the-quality-gate-post-hoc-cannot-change-the-outcome) of that gate.
 > - **Single tasks: no reduction.** In screen 1 (5 sealed tasks × 2 repeats), stratum-v2 used **1.121×** the tokens of vanilla (−24% … +36%). Quality was equal.
 > - **The 60–80% token target was not met** in either screen.
-> - **What 1.0 adds** to the screened core has DEV evidence only. That covers the issue boundary, requirement hits and the stability changes. See [what 1.0 adds](#what-10-adds-to-the-screened-core) and the [1.0 DEV validation](docs/proposals/stratum-1.0-dev-validation.md).
+> - **How 1.0 differs from the screened core** is backed by DEV evidence and code review only. It adds requirement hits and the stability changes. It turns prefix slimming off by default, because slimming can hide capabilities of a general OMP setup. The issue boundary is kept as an opt-in. See [what 1.0 adds](#what-10-adds-to-the-screened-core) and the [1.0 DEV validation](docs/proposals/stratum-1.0-dev-validation.md).
 >
 > Sources: [screen-1 results](docs/proposals/heavy-coding-gate-v1-screen-results.md) · [screen-2 results](docs/proposals/long-session-gate-screen2-results.md) · [changelog](CHANGELOG.md)
 
@@ -79,7 +79,7 @@ The extension registers handlers on four OMP extension events ([`extension/index
 |---|---|---|---|
 | `before_agent_start` | Repo card, requirement hits, briefing, nudge | `STRATUM_CTX_CARD` (on), `STRATUM_CTX_SPECHITS` (on), `STRATUM_CTX_BRIEFING` (off), `STRATUM_CTX_PARALLEL` (on) | Once per session, adds a hidden (not displayed) message with the repo card. For every task, it adds the requirement-hits pointer when a requirement document mentions the task's identifiers. Appends the fixed batching nudge to the system prompt. Also collects task terms for P3. |
 | `context` | Working set (P1 + P2) | `STRATUM_CTX_MODE` = `off`, `p1`, `p1p2` or `full` (full) | Before each provider call, rewrites the message list. Applies the sticky stub decisions and commits a new checkpoint only when it pays for itself. Skipped for append-only (Claude-family) models. |
-| `before_provider_request` | Prefix slimming | `STRATUM_CTX_SLIM` (on) | Removes whole lines or sections that document capabilities absent from the session, from tool descriptions and plain-string system prompts. |
+| `before_provider_request` | Prefix slimming | `STRATUM_CTX_SLIM` (off) | Removes whole lines or sections that document capabilities a plain coding session doesn't use, from tool descriptions and plain-string system prompts. |
 | `before_provider_request` | Prefix telemetry | Always on | Logs where each request first differs from the previous one, to check prefix-cache stability. It changes nothing. |
 | `tool_result` (edit, write) | Test hint | `STRATUM_CTX_TESTHINT` (on) | Appends one line naming the package and the likely-relevant test files. |
 | `tool_result` (bash) | P3 projection | `STRATUM_CTX_MODE=full` | Output longer than 6,000 characters is archived and cut down to failures, summaries, and the first and last lines. |
@@ -133,7 +133,11 @@ The screens tested these techniques as one bundle, so they don't show which comp
 
   The last 10 assistant turns, and everything after the oldest of them, are never touched. This is the "protect 10 / age-out 10" window chosen on DEV ([protocol §6](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)). Each stub states the item's size and why it was removed, and names `read <archive path>:1-<lines>` for the exact text.
 
-  **Issue boundary** (new in 1.0 defaults). When a new user message starts another task, bulky results and arguments of the earlier tasks no longer need to age. Everything before the new task becomes evictable, except the last assistant turn before it (`boundaryProtectRecent` 1). Their stubs say "result from an earlier task" and keep the exact archive path. Items that are also old or outdated keep those labels.
+  **Issue boundary** (opt-in: `STRATUM_CTX_CONFIG='{"evictAtUserBoundary": true}'`). When a new user message starts another task, bulky results and arguments of the earlier tasks no longer need to age.
+  - Everything before the new task becomes evictable, except the last `boundaryProtectRecent` assistant turns before it (default 3).
+  - Their stubs say "result from an earlier task" and keep the exact archive path. Items that are also old or outdated keep those labels.
+  - Steering typed while the agent works, and messages the agent sent itself, don't count as a new task.
+  - It is off by default. An extension can't tell a new task from a follow-up on the same task ("that didn't work, try X"), and treating a follow-up as a new task would stub the task's own recent results.
 - **Why:** these are the largest history-cost categories: file views 43.1%, `grep` results 13.0% and edit arguments 8.5% ([v3 measurements](docs/proposals/v3-local-offload-measurements.md)).
 - **Safety:**
   - Nothing is evicted unless its archive write succeeded.
@@ -159,7 +163,7 @@ The screens tested these techniques as one bundle, so they don't show which comp
 - **Safety:** every omitted line can be recovered by line number from the archived text. If the archive write fails, the output passes through unchanged. Non-text blocks are kept. The archive holds the normalized output, not the raw bytes, and the header says so.
 - **Evidence:** `bash` results are 5.1% of history cost in the vanilla DEV runs ([v3 measurements](docs/proposals/v3-local-offload-measurements.md)). P3 hasn't been measured on its own.
 
-### Prefix slimming ([`slim.ts`](extension/slim.ts), "P4" in the code)
+### Prefix slimming ([`slim.ts`](extension/slim.ts), "P4" in the code): off by default in 1.0
 
 - **What:** removes only whole lines or sections that document capabilities the session doesn't have:
   - internal URL schemes (`agent://`, `history://`, `local://`, `mcp://`, `issue://`, `pr://`, `omp://`, `memory://`, and `skill://` when there is no skills catalogue);
@@ -169,7 +173,11 @@ The screens tested these techniques as one bundle, so they don't show which comp
   Tool parameter schemas and all rules, contracts and safety text stay verbatim. System-prompt pruning is limited to the internal-URL catalogue section.
 - **Why:** the fixed prefix is re-sent on every call.
 - **Safety:** slimming is deterministic, so the prefix is byte-identical on every call. System prompts given as block arrays pass through untouched. Every removal is a whole line, so a plain diff audits it.
-- **Evidence:** slimming hasn't been measured on its own in the results cited here.
+- **Evidence:** slimming hasn't been measured on its own in the results cited here. Both screens ran it with the restricted tool set read/write/edit/bash/grep/glob.
+- **Status in 1.0:** off by default (`STRATUM_CTX_SLIM=on` enables it).
+  - **Why off:** in a general OMP setup, some of the removed documentation describes capabilities that exist (the release review found this). Examples are internal URLs that OMP's read tool resolves and read modes for URLs or images.
+  - **Kept when detectable:** schemes whose tools appear in the tool list are kept. A task tool keeps the subagent URLs, an MCP tool `mcp://`, a memory tool `memory://`, and a GitHub tool `issue://` and `pr://`.
+  - **What it saves:** in a one-call pre-flight it removed about 2,400 characters, roughly 650 tokens per call.
 
 ### Parallel-batching nudge ([`index.ts`](extension/index.ts))
 
@@ -298,7 +306,7 @@ Stratum 1.0 needs no configuration. [Quick start](#quick-start) covers installin
 |---|---|---|
 | `STRATUM_CTX` | Master switch; `off` disables every lever | on |
 | `STRATUM_CTX_MODE` | History levers: `off`, `p1` (no eviction), `p1p2` (no P3) or `full` | `full` |
-| `STRATUM_CTX_SLIM` | Prefix slimming | on |
+| `STRATUM_CTX_SLIM` | Prefix slimming (was on in the screens) | off |
 | `STRATUM_CTX_PARALLEL` | Batching nudge | on |
 | `STRATUM_CTX_CARD` | Repo card, with requirement directories | on |
 | `STRATUM_CTX_TESTHINT` | Test hints after edits | on |
@@ -312,7 +320,7 @@ Stratum 1.0 needs no configuration. [Quick start](#quick-start) covers installin
 | `STRATUM_CTX_ARCHIVE_DIR` | Directory for the archive, state and telemetry | `<session artifacts>/stratum-ctx`, else `<cwd>/.stratum-ctx` |
 
 `STRATUM_CTX_CONFIG` takes the keys of `WorkingSetConfig` in [`extension/working-set.ts`](extension/working-set.ts), checked against their types.
-- **The 1.0 values** are the screened ones (protect 10, age-out 10, checkpoint threshold 6,000 tokens or 15% of the prompt, price ratio 5), plus `evictAtUserBoundary: true` and `boundaryProtectRecent: 1`.
+- **The 1.0 values** are the screened ones: protect 10, age-out 10, a checkpoint threshold of 6,000 tokens or 15% of the prompt, and price ratio 5. The issue boundary is an opt-in: `{"evictAtUserBoundary": true}`, optionally with `"boundaryProtectRecent"`, default 3.
 - **Counts must be whole numbers.** `null` or `"Infinity"` means "never" for `keepReasoningLast` and `checkpointMinTokens`.
 - **Other providers.** The price ratio 5 is GLM-5.3-flash's: uncached input costs 5 times a cache read. Set `inputToCacheReadPriceRatio` to your provider's ratio.
 
@@ -325,10 +333,14 @@ STRATUM_CTX_SLIM=1 STRATUM_CTX_PARALLEL=1 STRATUM_CTX_CARD=1 STRATUM_CTX_TESTHIN
   omp -e /absolute/path/to/stratum/integrations/ctx/index.ts
 ```
 
-The same flags on 1.0 with `STRATUM_CTX_SPECHITS=off` and `STRATUM_CTX_CONFIG='{"evictAtUserBoundary": false}'` come close to stratum-v2. 1.0 still differs in three ways:
-- the requirements line in the repo card;
-- test hints for mirrored test projects (from ctx-next);
-- the anchored reasoning cutoff and the per-session state.
+On 1.0, `STRATUM_CTX_SLIM=on STRATUM_CTX_SPECHITS=off` comes close to stratum-v2. 1.0 still differs in these ways:
+- **The repo card** has a requirements line, and only document-majority directories count.
+- **Test hints** also cover mirrored test projects (from ctx-next). They run asynchronously with a 2.5 s budget per edit; on the benchmark repositories they are identical to the synchronous hints.
+- **Slimming** keeps the schemes of tools that are present. With the screens' restricted tool set it removes the same lines.
+- **Session handling:**
+  - the reasoning cutoff is anchored;
+  - state is per session, and a forked session continues from its parent's decisions;
+  - the card is injected until the model has seen it.
 
 ## The Python package (v1)
 
@@ -494,21 +506,32 @@ Tokens are provider-reported: `totalTokens = input + output + cacheRead + cacheW
 
 ### Unit and integration tests
 
-These counts were observed on 2026-09-23 (macOS, Bun 1.3.14, Python 3.14.7, pytest 9.0.2):
+These counts were observed on 2026-09-25 (macOS, Bun 1.3.14, Python 3.14.7, pytest 9.0.2):
 
 | Command | Result |
 |---|---|
+| `cd extension && bun test` | 120 pass, 0 fail (12 files, 408 `expect()` calls) |
 | `cd integrations/ctx && bun test` | 46 pass, 0 fail (7 files, 167 `expect()` calls) |
-| `cd integrations/ctx-next && bun test` | 47 pass, 0 fail (7 files, 169 `expect()` calls) |
-| `python3 -m pytest -q -p no:cacheprovider tests/test_gate_unlock.py tests/test_screen_report.py tests/test_screen2_report.py tests/test_dev_batch_retry.py tests/test_sequence_grade.py` | 42 passed |
+| `cd integrations/ctx-next && bun test` | 75 pass, 0 fail (9 files, 253 `expect()` calls) |
+| `python3 -m pytest -q -p no:cacheprovider tests/test_gate_unlock.py tests/test_screen_report.py tests/test_screen2_report.py tests/test_dev_batch_retry.py tests/test_sequence_grade.py tests/test_oracle_retention.py tests/test_pilot_report.py tests/test_release_report.py` | 56 passed |
 
-The Bun tests cover:
-- P1 and P2: default reasoning kept, sticky stubs, break-even, archive failure and reload with a missing archive;
-- P3: pytest, cargo and jest logs, and staying lossless within budget;
-- slimming: parameters never touched, deterministic output;
-- the repo card, test hints across languages, the briefing, and model-awareness.
+The Bun tests of `extension/` cover:
+- **P1 and P2:** default reasoning kept, sticky stubs, break-even, archive failure and reload with a missing archive, the anchored and re-based reasoning cutoff under compaction and rewind, and duplicate anchors;
+- **the issue boundary (opt-in):** it ignores steering and agent-sent messages;
+- **P3:** pytest, cargo and jest logs, and staying lossless within budget;
+- **slimming:** parameters never touched, deterministic output, schemes kept when their tools are present;
+- **the repo card:** document-majority requirement directories;
+- **requirement hits:** ranking, ticket ids, the user's ripgrep config ignored, paths with newlines;
+- **test hints** across languages, the briefing and model-awareness;
+- **configuration validation;**
+- **sessions:** isolation, resumption and fork inheritance, card delivery (re-emission, resume, append-only models), and fail-open behaviour on malformed events.
 
-The Python tests cover the unlock guard, the frozen screen-1 and screen-2 reports (outcome classes and the §9 rule), the batch driver's retry rule, and sequence grading.
+The Python tests cover:
+- the unlock guard;
+- the frozen screen-1 and screen-2 reports (outcome classes and the §9 rule);
+- the batch driver's retry rule and its sleep and reboot guard;
+- sequence grading and oracle-log retention;
+- the DEV pilot and 1.0 release-check reports.
 
 Two other checks cover the v1 harness: the wider Python suite (`.venv/bin/python -m unittest discover -s tests`, or `integrations/check.py` for a JSON receipt) and the [CI workflow](.github/workflows/verify.yml). Neither was re-run for this README.
 
@@ -666,6 +689,7 @@ Before Gate v1, the project reported large savings from small paired pilots ([to
   - All repositories come from one developer's projects ([screen-2 protocol §8](docs/proposals/long-session-gate-screen2-protocol.md)).
 - **What can't be recovered.** Cleared reasoning isn't archived. P3 archives the normalized output, not the raw bytes.
 - **Portability.** The Gate harness and the RTK adapter assume macOS `sandbox-exec` and the `ds/.bench` layout on the development machine. The extension has no such dependency. Without ripgrep on PATH, test hints and requirement hits silently don't appear.
+- **`/move` of a session.** Moving a session to another directory (OMP's `/move`) renames its artifacts directory. The extension keeps writing to, and pointing its stubs at, the old path. This predates 1.0. The workaround is to start a new session after a move.
 - **Disk.** The archive keeps exact copies of stubbed and projected outputs for the session's lifetime. Stratum does not prune it. With OMP's artifacts directory it lives and goes with the session. The `<cwd>/.stratum-ctx/` fallback grows until removed.
 
 ## Roadmap
