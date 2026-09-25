@@ -1,7 +1,13 @@
 # Long-Session Gate — confirmatory SCREEN 3 protocol
 
-Status: RULES FIXED 2026-09-25, before any screen-3 candidate was mined. It supersedes the [draft](long-session-gate-screen3-protocol-draft.md), which stays as the record of what was considered.
-- **Version 2 (2026-09-25, ~15:30, still before any mining).** Version 1 (commits `5462e63`, `e2e377b`) assumed that 1.1.0 would switch the turn budget on by default. Its §3 required a new version if the budget stayed opt-in.
+Status: RULES FIXED 2026-09-25. Versions 1 and 2 were fixed before any screen-3 candidate was mined; version 3 amends them after mining and before sealing. It supersedes the [draft](long-session-gate-screen3-protocol-draft.md), which stays as the record of what was considered.
+- **Version 3 (2026-09-25, 16:2x, after mining and before any sealing).**
+  - **Why.** Mining under version 2 ended "not classified: incomplete selection". It formed 5 sequences from 3 repositories in 2 languages: headless ×2 (TypeScript), umwelt ×1 (Python) and ds_pi ×2 (TypeScript). x_OpenRA, liberate and llm were exhausted without a sequence, and §2 needed 6 sequences in 3 languages.
+  - **What changed.** The screen runs on those 5 sequences, sealed exactly as formed, with no re-selection. The minimum and the numbers that depend on it (§2, §4, §5, §8) changed; every other rule is unchanged.
+  - **Why this is not steered by results.** The coordinator decided from the miner's allowlisted counts alone. It had seen no issue text, commit or result, and no screen-3 run existed.
+  - **The label.** The result is labelled a weaker test in three ways: reused repositories, 2 languages and 5 sequences. Codex reviewed version 3 before sealing (C27).
+  - **A correction to version 2's status line.** It said "~15:30"; version 2 was committed at 15:02:07, and the miner started at about 15:03.
+- **Version 2 (2026-09-25, 15:02, still before any mining).** Version 1 (commits `5462e63`, `e2e377b`) assumed that 1.1.0 would switch the turn budget on by default. Its §3 required a new version if the budget stayed opt-in.
   - The 1.1 DEV check (batch B4) kept it opt-in: one of its three rules failed.
   - Version 2 therefore names the treatment explicitly: 1.1.0 with `STRATUM_CTX_BUDGET=on`. That is exactly the configuration B4 tested.
   - Only §1, §3, §7 (the arm file) and §8 changed; every selection, design and decision rule is unchanged. Codex reviewed version 2 before mining (C26).
@@ -28,7 +34,7 @@ Does Stratum 1.1.0 with its turn budget switched on (`STRATUM_CTX_BUDGET=on`, 80
 
 ## 2. Sequences (selection rules fixed before mining)
 
-- **Count:** 6 sequences of 3 issues each, from at least 3 repositories in at least 3 languages.
+- **Count:** 6 sequences of 3 issues each, from at least 3 repositories in at least 3 languages. **Version 3:** the 5 sequences formed under these rules (3 repositories, 2 languages).
 - **Delegated decision: commit-level reuse.** The repositories below supplied screen or DEV tasks before. Only the commits, oracles and issue texts are new, so this is a **weaker generalization test**, and the result is labelled so.
   - Stratum's DEV work saw these repositories, their base commits and their conventions.
   - Reasons: their grading environments are known to work, and no source code beyond what the human already approved for the benchmark is sent to the model provider.
@@ -40,7 +46,7 @@ Does Stratum 1.1.0 with its turn budget switched on (`STRATUM_CTX_BUDGET=on`, 80
 - **Shortfall fallbacks.** Every substitution is disclosed.
   - If x_OpenRA yields fewer than 2: `liberate@6866acf3ac1c` (Rust, 34 commits, full history). It was listed as a Rust selection source in the screen-1 gate draft and has never been mined. It is tried first so that a third language survives. Then `ds_pi@7f06f9cf1626` (TypeScript), then `llm@bba5882a3669` (Python).
   - If headless or umwelt yields fewer than 2: ds_pi, then llm, then liberate.
-- **Minimum.** The final set needs at least 3 repositories and 3 languages. Otherwise the screen ends as "not classified: incomplete selection", and no batch runs.
+- **Minimum.** The final set needs at least 3 repositories and 3 languages. Otherwise the screen ends as "not classified: incomplete selection", and no batch runs. **Version 3:** that is what happened. The screen then runs on the 5 formed sequences (3 repositories, 2 languages), labelled as a weaker test.
 - **Method A only**, as in screen 2:
   - each issue is a historical non-merge commit that changes non-test source and tests;
   - its fix and new tests are reverted at the repository's pinned base B;
@@ -115,7 +121,7 @@ Does Stratum 1.1.0 with its turn budget switched on (`STRATUM_CTX_BUDGET=on`, 80
 
 ## 4. Design and capacity
 
-- **Delegated decision: 2 repeats.** 6 sequences × 2 arms × 2 repeats = 24 runs.
+- **Delegated decision: 2 repeats.** 5 sequences × 2 arms × 2 repeats = 20 runs (version 3; 24 with six).
   - Runs are strictly sequential. The arm order is shuffled per sequence by the batch seed, 5311 (§7).
   - Each sequence runs in one OMP session, with its issues back to back and no workspace reset. Each issue is graded on its snapshot and again on the final patch.
 - **Caps per run:** 360 turns, 15M tokens, $2.25, 7,200 s wall and 600 s per oracle, as in screen 2. Cap hits and broken patches are ordinary failures.
@@ -123,19 +129,20 @@ Does Stratum 1.1.0 with its turn budget switched on (`STRATUM_CTX_BUDGET=on`, 80
   - The screen therefore measures the shipped product with the budget explicitly switched on.
   - It also measures a benchmark effect: a stopped issue cannot use up the sequence caps and starve later issues.
   - Real users may choose to continue a stopped task. §8 covers this.
-- **Capacity:** screen 2's 24 runs took 7.43 h of runner wall time. Reserve about 9–12 h, including setup and grading.
+- **Capacity:** screen 2's 24 runs took 7.43 h of runner wall time. Reserve about 8–10 h for 20 runs, including setup and grading.
 
 ## 5. Metrics and decision rules
 
 - **Primary:** R_tok = Σ total processed tokens (stratum-1_1) / Σ (vanilla), cache reads included, over the matched sequence × repeat pairs.
   - The uncertainty comes from `metrics.paired_summary`, with each sequence as its cluster (10,000 resamples, seed 84137).
   - U = 1 + (upper end of the 95% `total_tokens` Δ% interval)/100.
-- **Delegated decision: quality rule, option A.** The outcome is "quality regression" when stratum-1_1's total final-patch passes are **fewer than vanilla's minus 3**, summed over the matched pairs. That means 4 or more fewer passes over the 36 issue outcomes per arm.
+- **Delegated decision: quality rule, option A.** The outcome is "quality regression" when stratum-1_1's total final-patch passes are **fewer than vanilla's minus 3**, summed over the matched pairs. That means 4 or more fewer passes over the 30 issue outcomes per arm (version 3; the margin is unchanged).
   - The draft's post hoc model estimated the false-alarm rate at 2.47% under equal quality, and detection at 82.68% for a loss of 0.2 in per-issue pass probability.
-  - Those are model estimates from screen-2 issues, not guarantees on new tasks.
+  - Those are model estimates from screen-2 issues, not guarantees on new tasks. They were computed for 6 sequences and do not apply to version 3.
+  - **Version 3's denominator.** The margin stays 3. With 5 sequences it applies to 30 outcomes per arm, where 3 fewer passes is a 10% loss. If pairs drop (§6), it can apply to as few as 15 outcomes, where it is a 20% loss. The report states the denominator, and the rule is less sensitive than the six-sequence design.
   - No quality rule shows equal quality. This one fixes an acceptable regression risk.
 - **Outcome classes**, checked in order; the first that holds is reported:
-  1. "not classified": an incomplete batch (a missing run, or one awaiting its retry), or insufficient data (after §6 drops, fewer than 5 of the 6 sequences with a matched pair);
+  1. "not classified": an incomplete batch (a missing run, or one awaiting its retry), or insufficient data (after §6 drops, fewer than max(5, N−1) of the N frozen sequences with a matched pair: with version 3's 5 sequences, all 5 must keep a matched pair);
   2. "quality regression";
   3. "confirms a ≥60% saving": U ≤ 0.40 and wall ratio < 1;
   4. "confirms a ≥30% saving": U ≤ 0.70 and wall ratio < 1;
@@ -176,7 +183,7 @@ Does Stratum 1.1.0 with its turn budget switched on (`STRATUM_CTX_BUDGET=on`, 80
 
 ## 7. Procedure
 
-1. Codex reviews this protocol once, and any amendment is made. Then the miner starts (§2).
+1. Codex reviews this protocol once, and any amendment is made. Then the miner starts (§2). (Done for versions 1 and 2. Version 3 was reviewed after mining and before sealing; the miner then seals the formed sequences as formed.)
 2. When mining ends, the allowlisted report goes into §10.
 3. The freeze covers:
    - `screen3_report.py`, which implements §5 exactly, with its tests;
@@ -206,7 +213,7 @@ Does Stratum 1.1.0 with its turn budget switched on (`STRATUM_CTX_BUDGET=on`, 80
 
 ## 8. Known limitations
 
-- **Six sequences from one developer's repositories** make a screen, not a population estimate. Reusing repositories (§2) weakens independence from the DEV work that tuned Stratum.
+- **Five sequences in two languages, from one developer's repositories** (version 3), make a screen, not a population estimate. Reusing repositories (§2) weakens independence from the DEV work that tuned Stratum, and no C#, Go or Rust sequence could be formed.
 - **Method A sequences are reverted historical fixes**, not live user tasks.
 - **The budget's thresholds were fitted on DEV runs.** A real user may answer a budget stop with "continue", which gives up that saving. The screen cannot measure how often users would do that.
 - **The treatment is a bundle.** The screen cannot isolate a lever. The budget's actions are reported (§5) to show when it acted, not to attribute a share of the saving.
