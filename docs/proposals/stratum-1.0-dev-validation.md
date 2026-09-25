@@ -243,7 +243,7 @@ With the pointer, the agent reached the specification in both runs. Without the 
 **Outcome under the rules: release.** The −3 is not reassuring. Under the equal-quality model used to set the rule, a difference of −3 or worse has a probability of 2.7% (plug-in) to 9.8% (smoothed). The rule fixed before the runs treats it as tolerable, provided no loss traces to a lever. The transcript checks found none:
 
 - **seq2-llm-01 issues 2 and 3 (one run).** The run spent all 250 turns on issue 1, which no arm has ever solved, and hit the sequence token cap of 15M before issues 2 and 3 started.
-  - **What the agent did:** it tried to enforce a memory quota natively. It wrote, compiled and injected C interposition libraries (`DYLD_INSERT_LIBRARIES`): 118 such commands, 39 `sleep` calls, no test run until its last quarter of edits.
+  - **What the agent did:** it tried to enforce a memory quota natively. It wrote, compiled and injected C interposition libraries (`DYLD_INSERT_LIBRARIES`): 118 such commands and 39 `sleep` calls. It ran no tests at all, and its 19 edits all came in the last quarter of the run.
   - **Other runs:** every llm-01 run in every arm touches this approach (1–16 native commands; vanilla 3–5). This run went much further.
   - **Evictions:** of 33 repeated calls, 5 followed an eviction of their earlier result. All 5 were re-reads of source files or a glob; none was a repeated experiment.
   - **Levers:** requirement hits, the boundary, slimming and the tail guard were all inactive on this repository.
@@ -260,7 +260,7 @@ With the pointer, the agent reached the specification in both runs. Without the 
 - **Drift check:** the concurrent vanilla runs used 1.13× the tokens of the historical screen-2 vanilla mean per repeat, within the run-to-run spread. The vanilla grades (15/18) were above their historical mean (13.5/18 per repeat). The largest single difference is umwelt-01 issue 3.
 
 **A correction to section 1.** A second llm-01 run hit the token cap in the same way, and it had no tail guard. So the guard is not established as the cause of the pilot-v3 starvation. Across the llm-01 runs:
-- stratum-family arms hit the cap in 2 of 9 runs: v3 r0 with the guard, and the 1.0 RC without it;
+- stratum-family arms hit the cap in 2 of 7 runs (stratum-v2 ×2, v3 ×2, v3-lite ×2, 1.0 RC ×1): v3 r0 with the guard, and the 1.0 RC without it;
 - vanilla hit it in 0 of 3, though one vanilla run used 14.5M tokens and lost issue 2.
 
 The guard stays off because it showed no benefit (none of its 4 fires was followed by a solve), not because it was shown to cause the starvation. Long explorations of the never-solved issues remain the largest open problem. They decide the token sums in both screens and in this check.
