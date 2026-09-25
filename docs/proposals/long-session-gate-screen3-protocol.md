@@ -235,4 +235,117 @@ Carried over from the draft's §9, which lists every screen-1, screen-2 and DEV 
 
 ## 10. Sealed sequences (filled in after mining, before the freeze)
 
+From the miner's two allowlisted reports: the mining report of 16:11 and the sealing report after version 3. The coordinator has read nothing else the miner wrote.
+
+| id | repository | language | issues | sha256 of `<id>/SHA256SUMS` |
+|---|---|---|---:|---|
+| seq3-headless-01 | headless@a447219ae06d | TypeScript | 3 | `15917cd98d6a1e925fe4b5d23b8e7930b83a7c8c19a127c46ff30bb2ef4aa5a1` |
+| seq3-headless-02 | headless@a447219ae06d | TypeScript | 3 | `446e165fcf8b29b7c81561b144cd9bb31bafea0abf127492ad586f996ab74b72` |
+| seq3-pi-01 | ds_pi@7f06f9cf1626 | TypeScript | 3 | `628697e4834582690065fd9c3537be80bfa16274863ba22ca21eb971b0a2e162` |
+| seq3-pi-02 | ds_pi@7f06f9cf1626 | TypeScript | 3 | `8452e8fb4406a1c0b6950d339ff773326a30189db764b09bc685a3b35f319a6a` |
+| seq3-umwelt-01 | umwelt@23c36d92bb7d | Python | 3 | `f90fbb0282fb2e3e1bf2310970e6f83a4d4c9902ff6f9d31bd6367b40674912c` |
+
+5 sequences from 3 repositories in 2 languages: 20 runs under version 3.
+
+**Final checks.** Each sequence passed:
+- a fresh full verification;
+- `check_bundles`;
+- a dry check of the runner's reading: the history-free workspace, and all 9 grades as expected (per issue: an empty patch fails, the issue's own reference passes, and all references pass);
+- a prepared checkout at the base SHA, clean.
+
+Two incomplete sequences stay unsealed in the leftovers: umwelt with 1 valid issue, and ds_pi with 2.
+
+**Mining counts.** A rejection is counted once per candidate per walk. Categories not shown had 0 rejections, and no timeout re-run occurred.
+
+| repository | commits scanned | candidates | sequences | rejections by category | unique rejected | skips burned / used | trials |
+|---|---:|---:|---|---|---:|---|---:|
+| headless@a447219ae06d | 400 | 61 | 2 (target) | oracle-not-failing-at-S 9, revert-conflict 4 | 8 | 0 / 3 | 16 |
+| umwelt@23c36d92bb7d | 400 | 52 | 1 (exhausted) | oracle-not-failing-at-S 31, revert-conflict 26, overlap 7, no-runnable-oracle 2 | 38 | 20 / 3 | 49 |
+| x_OpenRA@54e80dd18752 | 800 | 8 | 0 (exhausted) | overlap 2, oracle-not-failing-at-S 1, revert-conflict 1 | 4 | 4 / 0 | 2 |
+| liberate@6866acf3ac1c (fallback) | 34 (full history) | 1 | 0 (exhausted; its only candidate was the Rust-validation commit, excluded) | none | 0 | 1 / 0 | 0 |
+| ds_pi@7f06f9cf1626 (fallback) | 400 | 96 | 2 (exhausted) | revert-conflict 149, oracle-not-failing-at-S 36, ref-not-fixing-own-oracle 12, overlap 4 | 81 | 21 / 9 | 97 |
+| llm@bba5882a3669 (fallback) | 181 (full history) | 11 | 0 (exhausted) | oracle-not-failing-at-S 5, revert-conflict 2, overlap 1 | 8 | 3 / 0 | 7 |
+
+**Hashes** (sha256):
+- burned-source inventory: `72d8300c66a1835d49e0d3713b5d522bf4ecb55a362ef2717eb04a339192dcfe`
+- denylist: `dbdb717ab701e586b2322286f07113eb70744337ed5fec99ba44102fe52738b1`
+- tooling manifest: `8f446728176c610c3b96fad8b9546073984ed748fee3af23c96c9e508e413900`. It was unchanged through mining and sealing, and no later manifest exists.
+
+**Tooling validations, all passed and all matching the existing records:**
+- Python on DEV `seq-umwelt-02`: all 21 check outcomes identical;
+- TypeScript on DEV `seq-headless-02`;
+- C# on the DEV fix behind `cs-openra-02`, as a one-issue sequence in the offline sandbox;
+- Rust on liberate's newest candidate, which was then excluded.
+
+Each validation ran twice, the second time with the pinned scripts, with identical outcomes.
+
+**Deviations** (mechanical, disclosed before the unlock):
+- **Mining:**
+  - The headless, umwelt and x_OpenRA walks ran concurrently, each with its own state; the fallbacks ran afterwards, one at a time.
+  - ds_pi used `npm ci --offline` inside the network-denying sandbox, instead of screen 2's `--prefer-offline`.
+  - The miner deleted its own build intermediates in the validation directory.
+  - The first run stopped before issue texts and sealing, as §2's minimum required. Version 3 then had the formed sequences sealed as formed.
+- **Sealing:**
+  - `runner.py` changed after mining: a coordinator commit added `screen3_report.py` to its frozen-hash list. Bundle reading and grading are unchanged, and the sealing and dry checks used the current file.
+  - The work area was moved back to its original path for sealing, because the pinned scripts hardcode it, and then returned.
+  - Finalization ran as two sequential chains at once (headless; then umwelt followed by ds_pi). No repository ran two verifications at once.
+
+**Interpretations** (where the rules were silent), summarized from the miner's reports:
+- **Burned leftovers:** "a task or sequence in the leftovers" means a formed sequence, including a valid issue left open at exhaustion. Trials and screens of rejected candidates are not burned.
+- **Overlap rules 2–4:** measured at base B. Burned fixes from other bases are mapped to B when they reverse-apply there. Test ids are extracted statically, and patch ids cover a fix's git diff, its stored patch and its reference patch. Rule 4 excluded no candidate that the other rules had not.
+- **Timeouts:** a timeout was looked for only in a deciding check's output. The re-run rule never triggered.
+- **TypeScript under bun:** a test file that fails to load counts as an error, not a failing test.
+- **Fallback allocation:** ds_pi was asked for 3 sequences and llm for the remaining 1.
+- **Issue texts:**
+  - where an oracle pins a public interface (names, options, fields, return values, messages), the text states it as expected behaviour;
+  - a function the fix edits is described by its role; one text asks for an existing function to be exported under its current name;
+  - no text names a fix file, an edited function or a commit, and all are at most 180 words.
+
+**Environment:**
+- **Network:** pip downloads for the umwelt and llm Python environments. npm, NuGet, cargo and bun used local caches only, offline, and nothing else went to the network. No agent or LLM ran on any candidate.
+- **Disk:** the lowest free space was 64.7 GiB.
+- **Wall time:** mining about 1 h 08 min (15:03–16:11) and sealing about 1 h 05 min.
+- **Leftovers:** in `tasks/sealed/_miner-s3-leftovers/`, and the validation evidence in `work/_miner-s3-validation/`.
+
 ## 11. Freeze record (filled in at the freeze, before the unlock)
+
+- **Treatment:**
+  - **Code:** tag `v1.1.0`, commit `9cc3056`. The batch runs from `ds/stratum-s3`, detached at the commit that adds this record; its `extension/` equals `v1.1.0`. `extension/index.ts` has sha256 `5cfac60cdb4cfffa8146305ca4360a103e5aa1408b21e010dc8b68cd40eb59d8`.
+  - **Treatment arm:** `config/arms/stratum-1_1-s3.json`, sha256 `7f02c5cf15fb2ec1887d781b5f6e7f0345e1ec2f42c83cd35a93b6cdf5002fe7`. Name `stratum`, variant `stratum-1_1`, `ctx_mode` `full`, `ctx_env` `{"STRATUM_CTX_BUDGET": "on"}`, which gives a budget limit of 80 and the note at 70.
+  - **Vanilla arm:** `config/arms/vanilla.json`, sha256 `b43a553aff0a7790c0b5da7b97b7e5a3f7e043c835df6f55e155221dce955c98`.
+- **B4 equivalence:** `git diff 2023606 v1.1.0 -- extension` touches 4 files:
+  - `budget.ts`: the default and the invalid-value fallback are now off, and comments changed;
+  - `config.ts`: one warning text;
+  - `index.ts`: one comment;
+  - `test/budget.test.ts`.
+
+  With `STRATUM_CTX_BUDGET=on`, the treatment behaves as B4's release candidate did.
+- **Freeze manifest:** `ds/.bench/manifests/freeze-s3.json`, sha256 `05a82dde2adcf4a12e103b341f052fcf014cfcc266289734a7cd95848db72080`. It has 25 hashed files, OMP 18.2.9 and order seed 5310, including:
+
+  | file | sha256 |
+  |---|---|
+  | `runner.py` | `0cb47f85d89143ab3beba61f501f88ea9ae8174f0cdaa5091d3cdf9fa0a7afe7` |
+  | `dev_batch.py` | `cc2262c4ffd0b1ea883bbcc617515c7480b131ec579749afb28ee5ad711dd8a9` |
+  | `metrics.py` | `b1edc66c5976a774dc147afcc891df3b96d689a177bbfeb733c0902597acb7d1` |
+  | `screen_report.py` | `0b440e969200d3776ed5a284d63382260b00993691f79fc7ae70dc0b06d2cf34` |
+  | `screen3_report.py` | `f257d76ce87bf697f58f384a548bd8aa7259c5d98ea4ed81d0c5191d202216b1` |
+  | price snapshot | `7552ea38002a24f1c86eee03c33c2507ea07fa586cc5feed51b51d74b28ce317` |
+
+  It also covers both arms and every `extension/*.ts`. `screen3_report.py` is unchanged since it was first committed with the version-1 rules.
+- **Chain script:** `ds/.bench/handoff/screen3_chain.sh`, sha256 `526be949cb4c241c349a57cba2073f3df4eb74deb9515667f6c89c5ed0dccfcf`, with its ntfy relay at `4330ffcad8897fc6cf40194fb6a2fa00ee767ef7df92a8f8a94ff23e5419881a`. The runner does not verify these; they are recorded here.
+- **Frozen settings:**
+  - quality option A (margin 3), 2 repeats, sleep guard 120 s on |drift|;
+  - start rule: a 5-minute load ≤ 24, or 60 minutes after the unlock;
+  - batch id `screen3-seq`; batch seed and screen-manifest order seed 5311;
+  - the §10 sequences in id order.
+- **Smoke** (DEV `rs-grok-build-01`, under `freeze-s3.json`, batch `s3-smoke-b`, 17:21–17:26):
+  - **vanilla:** passed, 125,558 tokens, 14 turns;
+  - **stratum-1_1:** passed, 145,111 tokens, 14 turns.
+  - **No infrastructure error.** The treatment's telemetry `start` record shows `version: 1.1.0`, `budget: 80` and no warnings.
+  - **An earlier batch failed.** `s3-smoke`, at 17:20, failed at the start in all four attempts with "Invalid prepared input". The DEV task's prepared checkout had been archived on 2026-09-24 to save disk. It was restored from its lossless archive, with its SHA256SUMS verified, and the smoke re-ran as `s3-smoke-b`.
+- **Evidence checks (§6):**
+  - **Smoke runs:** both kept the oracle's stdout, stderr and metadata in the run directory.
+  - **Sequence runs:** in B3 and B4, each issue kept them for the snapshot grade (`grade-issue-NN/`) and the final grade (`grade-issue-NN/final/`).
+  - **Telemetry:** B4's telemetry has P2 decision kinds and budget events.
+- **Machine at the freeze:** 65 GiB free, 5-minute load 14.8.
+- **Publication:** this protocol's sha256 and the freeze manifest's go to the ContextRelay ledger and ntfy before the unlock.
