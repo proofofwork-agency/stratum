@@ -136,7 +136,7 @@ export function readConfig(env: Env = process.env): StratumConfig {
 	const rawBudget = env.STRATUM_CTX_BUDGET?.trim();
 	const budget = budgetLimit(rawBudget);
 	if (rawBudget && !/^(?:0|1|on|off|true|false|yes|no)$/i.test(rawBudget) && String(budget) !== String(Number(rawBudget))) {
-		warnings.push(`STRATUM_CTX_BUDGET=${JSON.stringify(rawBudget)} must be on/off or an integer 20–10000; using ${budget}`);
+		warnings.push(`STRATUM_CTX_BUDGET=${JSON.stringify(rawBudget)} must be on/off or an integer 20–10000; using off`);
 	}
 	const rawGuard = env.STRATUM_CTX_TAILGUARD?.trim();
 	const tailGuard = tailGuardThreshold(rawGuard);

@@ -22,7 +22,7 @@
 //   STRATUM_CTX_TESTHINT      after an edit, name the tests that reference the edited module [on]
 //   STRATUM_CTX_SPECHITS      per task, name requirement docs that mention its identifiers [on]
 //   STRATUM_CTX_BRIEFING      lexical source briefing before the first call [off; experimental]
-//   STRATUM_CTX_BUDGET        turn budget per user task: on (80), off, or an integer 20–10000 [on]
+//   STRATUM_CTX_BUDGET        turn budget per user task: on (80), off, or an integer 20–10000 [off]
 //   STRATUM_CTX_TAILGUARD     failing-tail note, on = K 3, or an integer 2–20 [off; experimental]
 //   STRATUM_CTX_TAILGUARD_MODE hybrid | streak [hybrid]
 //   STRATUM_CTX_ALLOW_REWRITE allow P1/P2 on append-only (Claude-family) models [off]

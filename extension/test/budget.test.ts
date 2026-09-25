@@ -41,16 +41,27 @@ describe("TurnBudget", () => {
 	});
 
 	test("STRATUM_CTX_BUDGET parsing", () => {
-		expect(budgetLimit(undefined)).toBe(DEFAULT_TURN_BUDGET);
+		expect(budgetLimit(undefined)).toBeUndefined(); // opt-in since the 1.1 check
+		expect(budgetLimit("")).toBeUndefined();
 		expect(budgetLimit("on")).toBe(DEFAULT_TURN_BUDGET);
+		expect(budgetLimit("1")).toBe(DEFAULT_TURN_BUDGET);
 		expect(budgetLimit("off")).toBeUndefined();
 		expect(budgetLimit("0")).toBeUndefined();
 		expect(budgetLimit("120")).toBe(120);
-		expect(budgetLimit("5")).toBe(DEFAULT_TURN_BUDGET);
-		expect(readConfig({}).budget).toBe(80);
+		expect(budgetLimit("5")).toBeUndefined(); // invalid: the default, off
+		expect(readConfig({}).budget).toBeUndefined();
+		expect(readConfig({ STRATUM_CTX_BUDGET: "on" }).budget).toBe(DEFAULT_TURN_BUDGET);
 		expect(readConfig({ STRATUM_CTX_BUDGET: "off" }).budget).toBeUndefined();
 		expect(readConfig({ STRATUM_CTX_BUDGET: "lots" }).warnings[0]).toContain("STRATUM_CTX_BUDGET");
+		expect(readConfig({ STRATUM_CTX_BUDGET: "lots" }).budget).toBeUndefined();
 		expect(readConfig({ STRATUM_CTX_BUDGET: "150" }).warnings).toEqual([]);
+		for (const bad of ["5", "10001", "80.5", "lots"]) {
+			const c = readConfig({ STRATUM_CTX_BUDGET: bad });
+			expect(c.budget).toBeUndefined();
+			expect(c.warnings).toEqual([expect.stringContaining("using off")]);
+		}
+		expect(readConfig({ STRATUM_CTX_BUDGET: " on " }).budget).toBe(DEFAULT_TURN_BUDGET);
+		expect(readConfig({ STRATUM_CTX_BUDGET: " on " }).warnings).toEqual([]);
 	});
 });
 
@@ -89,6 +100,7 @@ describe("the budget through the extension's handlers", () => {
 	const turn = (h: Map<string, Handler[]>) => emit(h, "turn_start", { type: "turn_start", turnIndex: 0, timestamp: 0 }, ctx);
 
 	test("wrap-up note at turn 70, blocked tool calls from turn 80, reset by the next task", async () => {
+		process.env.STRATUM_CTX_BUDGET = "on";
 		const h = load();
 		await emit(h, "before_agent_start", { prompt: "task one" }, ctx);
 		for (let i = 0; i < 69; i++) await turn(h);
@@ -110,6 +122,7 @@ describe("the budget through the extension's handlers", () => {
 	});
 
 	test("provider retries and side requests do not count as turns", async () => {
+		process.env.STRATUM_CTX_BUDGET = "on";
 		const h = load();
 		await emit(h, "before_agent_start", { prompt: "task" }, ctx);
 		for (let i = 0; i < 200; i++) await emit(h, "before_provider_request", { payload: { messages: [] } }, ctx);
@@ -133,6 +146,32 @@ describe("the budget through the extension's handlers", () => {
 		expect(aborts).toBe(1);
 		await emit(h, "turn_end", withTools, actx);
 		expect(aborts).toBe(1);
+	});
+
+	test("by default (unset) there is no budget: no note, no block, and the start record says off", async () => {
+		const h = load();
+		await emit(h, "before_agent_start", { prompt: "task" }, ctx);
+		for (let i = 0; i < 200; i++) await turn(h);
+		expect(await emit(h, "tool_call", { toolName: "bash", input: {} }, ctx)).toBeUndefined();
+		const content = await emit(h, "tool_result", { toolName: "read", input: { path: "x" }, content: [{ type: "text", text: "b" }] }, ctx);
+		expect(JSON.stringify(content)).not.toContain("stratum budget");
+		const rows = readFileSync(join(root, "archive", "telemetry.jsonl"), "utf8").trim().split("\n").map(l => JSON.parse(l));
+		expect(rows.find(r => r.kind === "start").budget).toBe("off");
+		expect(rows.some(r => r.kind === "budget")).toBe(false);
+	});
+
+	test("unset, it registers exactly 1.0's handlers; on, it adds the four budget handlers; the master switch still wins", () => {
+		const names = () => {
+			const list: string[] = [];
+			stratumContext({ on: (name: string) => list.push(name) } as any);
+			return list;
+		};
+		const v10 = ["before_agent_start", "context", "before_provider_request", "tool_result", "tool_result", "tool_result"];
+		expect(names()).toEqual(v10); // the v1.0.0 extension registers this same list with default settings
+		process.env.STRATUM_CTX_BUDGET = "on";
+		expect(names()).toEqual([...v10, "turn_start", "turn_end", "tool_call", "tool_result"]);
+		process.env.STRATUM_CTX = "off";
+		expect(names()).toEqual([]);
 	});
 
 	test("STRATUM_CTX_BUDGET=off never blocks", async () => {

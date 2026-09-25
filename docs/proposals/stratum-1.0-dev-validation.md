@@ -1,6 +1,6 @@
-# Stratum 1.0: DEV validation (pilots and release check)
+# Stratum 1.0 and 1.1: DEV validation (pilots and release checks)
 
-Status: DEV evidence, written 2026-09-24/25.
+Status: DEV evidence, written 2026-09-24/25. Sections 1–7 cover 1.0; section 8 covers 1.1's turn budget.
 - **Sequences:** every run here uses DEV copies of the six screen-2 sequences. They were burned when screen 2 finished and are not held-out data.
 - **Controls:** unless a section says otherwise, the controls are the historical screen-2 runs of the same sequences: the same model (GLM-5.3-flash, thinking low), OMP 18.2.9, the same caps and machine, one day earlier.
 - **Decision rules:** every rule that decided a lever was written down before the results it used (files and hashes below).
@@ -289,3 +289,115 @@ Section 5's rules allow the release. The tag `v1.0.0` marks it.
 - **Small samples.** Two repeats per sequence cannot detect small quality differences. Issue-level pass rates on these sequences range from 0% to 100%, and several issues are coin flips. The rules therefore target gross harm and mechanisms.
 - **seq2-pi-02** was copied to DEV on 2026-09-24 ~23:30, for the release check. It is byte-identical to its sealed original, which is unchanged.
 - **Defaults changed after the rules were written.** The rules in `release-1.0-check.md` assumed the issue boundary and slimming would be on. Both were turned off after the code review (M2, M3), for safety, not because of any result. The release check therefore tests the defaults a user actually gets.
+
+## 8. Stratum 1.1: the turn budget (batch B4)
+
+**The lever** ([`extension/budget.ts`](../../extension/budget.ts), described in the [technical overview](../../TECHNICAL_OVERVIEW.md#turn-budget-budgetts-new-in-11-opt-in)):
+- **Counting:** the budget counts model turns per user task on OMP's `turn_start` event.
+- **Note:** ten turns before the limit, a one-time note asks the agent to wrap up.
+- **Block:** at the limit, every tool call is blocked, and the reason reaches the model as the tool's error.
+- **Abort:** after 3 turns that still call tools, the run is aborted.
+
+**Offline basis** (127 recorded runs with per-turn usage, 254 issues, 288,281,785 tokens; recomputed from the run files for this section):
+- 191 issues were solved: median 18 turns, 95th percentile 39, maximum 84. 190 of them took at most 50 turns. The one above 50 was openra-01 issue 3, solved at turn 84 in the 1.0 release check; the six other runs that solved it took 14–18 turns.
+- 26 issues ran past 60 turns, and 1 was solved. Together they used 48.3% of all tokens (139,195,905); their turns after turn 60 alone used 25.9% (74,764,787).
+- The turns after turn 80 used 17.7% of all tokens (50,953,570). That is an accounting of the tail, not a measured saving. A real stop changes what happens next, so the live saving and any lost solves are unknown.
+
+**Live smoke** (before B4): two OMP 18.2.9 sessions with a limit of 20. In one, the agent was blocked at turn 20 and reported at turn 21; in the other, it wrapped up after the note, at turn 12.
+
+**Design.**
+- **Runs:** the release candidate `ds/stratum-rc` at `2023606`, whose defaults then had the budget on at 80. Arm `stratum-1_1`, empty `ctx_env`, manifest `release-b4.json` (46 hashed files, including `budget.ts`).
+  - 6 DEV sequences × 2 repeats = 12 runs, seed 5306, strictly sequential, 11:28–14:48 CEST.
+  - Same caps and harness as B3. All 12 runs finished, with no infrastructure failure or retry.
+- **Controls:** historical only; concurrent vanilla runs were dropped to save time. The controls are every earlier scored run of the same sequences: vanilla (screen 2 and B3), stratum-v2 (screen 2) and 1.0 (B2 and B3).
+- **Rules:** written before the batch in `ds/.bench/analysis/release-1.1-check.md` (sha256 `ff1483d3…`, modified 11:27:25; the batch started at 11:28:00).
+  - The file itself says "~11:45"; that is a slip, recorded in the ledger at 11:28.
+  - The report script that applies the rules, `evals/gate_v1/budget_report.py`, was committed at 11:29:46 (`082a14d`). That was after the batch started, and about 20 minutes before its first issue ended.
+
+**Runs.**
+
+| run | grades | turns per issue | tokens | budget events |
+|---|---|---|---:|---|
+| llm-01 r0 | FPP | 83, 22, 11 | 5,163,546 | issue 1: note at 70, block at 80 |
+| llm-01 r1 | FPP | 84, 29, 12 | 5,575,240 | issue 1: note at 70, block at 80 |
+| openra-01 r0 | PPP | 21, 8, 9 | 989,003 | none |
+| openra-01 r1 | PPP | 15, 8, 28 | 1,167,349 | none |
+| pi-01 r0 | FPF | 19, 16, 72 | 3,620,551 | issue 3: note at 70 |
+| pi-01 r1 | FPF | 26, 14, 59 | 3,014,582 | none |
+| pi-02 r0 | FPP | 33, 20, 14 | 1,578,176 | none |
+| pi-02 r1 | PPP | 48, 11, 20 | 2,295,476 | none |
+| umwelt-01 r0 | PPF | 14, 47, 14 | 2,610,967 | none |
+| umwelt-01 r1 | PFF | 14, 25, 42 | 2,950,763 | none |
+| umwelt-02 r0 | PPP | 19, 10, 13 | 1,289,620 | none |
+| umwelt-02 r1 | PPP | 12, 10, 18 | 1,248,665 | none |
+
+**Rules and outcome.**
+
+| rule | observed | verdict |
+|---|---|---|
+| R1: pooled final passes ≤ 24 of 36 keeps the budget opt-in | 26 of 36 | not triggered |
+| R2: each failed issue with a prior pass rate ≥ 0.75 gets a transcript check; if the budget ended it while the fix was converging, the limit goes to 120 or the budget stays opt-in | 2 such issues; neither had a budget event (below) | not triggered |
+| R3: in ≥ 90% of blocked tasks, the agent ends within 3 turns of the block, without the abort | 2 blocked tasks: one ended at turn 83, the other at turn 84; no abort. Compliance 1 of 2 | **triggered** |
+
+**Outcome under the rules: the budget ships opt-in** (`STRATUM_CTX_BUDGET=on`), as the rules require when any of R1–R3 triggers.
+
+**R2 transcript checks.**
+- **pi-02 r0, issue 1** (prior 6 of 6).
+  - The agent finished on its own at turn 33 with a report, and no budget event happened in the issue.
+  - All 3 oracle tests failed with "expected undefined to be true". The agent had added `handleMouse` overrides that return `{ handled: true }`, but the hidden tests' calls returned `undefined`.
+  - Not the budget.
+- **umwelt-01 r1, issue 2** (prior 9 of 12).
+  - The agent finished on its own at turn 25, reporting that all 17 tests of the visible test file passed. No budget event happened in the issue.
+  - The hidden oracle failed 1 of its 17 tests (`test_production_append_requires_admitted_evidence_and_refuses_synthetic`).
+  - Not the budget.
+
+**R3: what happened after each block.** Both blocked tasks were llm-01 issue 1, which no run of any arm has ever solved.
+- **r0:**
+  - Blocked at turn 80, on a `grep` the agent sent while a full test run was in the background.
+  - At turn 81 the agent replied with its report and no tool call.
+  - The background job then finished, and OMP resumed the agent with the job's output. At turn 82 the agent tried to rerun the suite, which was blocked; at turn 83 it reported again.
+  - The issue ended at turn 83, within the rule.
+- **r1:**
+  - Blocked at turn 80, with a report at turn 81.
+  - Two background jobs finished later, and each resumed the agent. After the first, one tool call was blocked at turn 82 and the agent reported at turn 83. After the second, it reported at turn 84 without calling a tool.
+  - The issue ended at turn 84, 4 turns after the block, where the rule allowed 3.
+- **The alternative reading.** Under a different reading of "ends", the agent's first reply after the block, both tasks comply. The report script, committed before any result, reads the rule as the issue's last turn ≤ limit + 3. That reading decides, so R3 triggers.
+- **A product finding.** The budget does not stop OMP background jobs from resuming an agent after its report. Each resumption adds at least one turn, and sometimes a blocked tool call. This is the first thing to fix before the budget can be on by default.
+- **The note.** In both llm-01 runs, the agent kept working after the note at turn 70, running tests and editing, until the block at turn 80. In pi-01 r0, the note arrived while the agent was already finishing: its test suite was green, and it was checking for a changelog. It ended at turn 72, and the hidden oracle failed that issue.
+
+**Tokens, cost and passes (R4, descriptive; per round = the sum over the six sequences of the per-run means).**
+
+| sequence | 1.1 passes / tokens per run | vanilla | stratum-v2 | 1.0 |
+|---|---|---|---|---|
+| seq2-llm-01 | 2.0 / 5,369,393 | 1.7 / 9,896,143 (n=3) | 2.0 / 6,788,056 (n=2) | 0.0 / 15,034,301 (n=1) |
+| seq2-openra-01 | 3.0 / 1,078,176 | 2.7 / 1,662,696 (n=3) | 3.0 / 1,080,904 (n=2) | 3.0 / 3,371,233 (n=1) |
+| seq2-pi-01 | 1.0 / 3,317,566 | 1.3 / 9,383,219 (n=3) | 1.5 / 6,331,129 (n=2) | 1.0 / 2,923,639 (n=1) |
+| seq2-pi-02 | 2.5 / 1,936,826 | 3.0 / 2,298,848 (n=3) | 3.0 / 1,748,801 (n=2) | 3.0 / 2,639,188 (n=1) |
+| seq2-umwelt-01 | 1.5 / 2,780,865 | 2.3 / 4,478,764 (n=3) | 1.5 / 2,112,231 (n=2) | 2.0 / 2,385,332 (n=3) |
+| seq2-umwelt-02 | 3.0 / 1,269,142 | 3.0 / 1,217,448 (n=3) | 3.0 / 1,049,536 (n=2) | 3.0 / 939,253 (n=1) |
+| **per round** | **13.0 / 15,751,969 ($0.614)** | 14.0 / 28,937,117 ($0.998) | 14.0 / 19,110,657 ($0.737) | 12.0 / 27,292,946 ($1.043) |
+
+- **Ratios:** 1.1 against vanilla, 0.544× the tokens and 0.616× the cost; against stratum-v2, 0.824× and 0.833×; against 1.0, 0.577× and 0.589×.
+- **Attribution.** The budget acted in 3 of the 12 runs.
+  - **Against vanilla,** the two largest per-run differences are pi-01 (6.1M) and llm-01 (4.5M). The budget blocked both llm-01 runs. In pi-01 it sent only one note, to an agent that was already finishing, and 1.0's one earlier pi-01 run was about as small as 1.1's. So pi-01's difference cannot be attributed to the budget.
+  - **Against 1.0,** the largest difference is llm-01 (9.7M). There, 1.0's one earlier run hit the 15M cap on issue 1, while both 1.1 runs stopped at turn 83–84 and passed issues 2 and 3.
+  - With earlier runs as controls, the budget's own share of the difference can't be separated from the other levers and from run-to-run variation.
+- **Quality:** 13.0 against 14.0 issues per round for vanilla, and 12.0 for 1.0. The two reliably solved issues that were lost are checked above; neither involved the budget.
+
+**What 1.1.0 ships.** The release candidate with the budget's default turned off.
+- **Changes to `extension/` since `2023606`:**
+  - in `budget.ts`, an unset or invalid `STRATUM_CTX_BUDGET` now means off, where it meant 80 before;
+  - comments;
+  - the warning text in `config.ts`;
+  - the tests.
+- **With `STRATUM_CTX_BUDGET=on`,** the release behaves as the release candidate did in B4.
+- **With the default settings,** it registers exactly the handlers 1.0 registers, and so behaves as 1.0. The telemetry `start` record gains a `budget` field.
+
+**Disclosures.**
+- **Historical controls.** The controls are earlier runs: screen 2 on 2026-09-24, and B2 and B3 in the night before B4. They used the same model, harness and machine, but a different provider state and machine load. During B4, the 5-minute load average had a median of 17 and a maximum of 57 on 12 CPUs, from the batch's own test runs and the user's other sessions. The coordinator's own work during B4 was documentation, test suites of under a minute, and read-only Codex reviews.
+- **Thresholds fitted on the same runs.** The budget's thresholds come from the same 127 runs as the offline basis. B4 ran on burned sequences. Only the held-out screen 3 can test the budget ([protocol](long-session-gate-screen3-protocol.md)).
+- **Two wording corrections to the frozen rules file:**
+  - it says the issues past 60 turns "used 26% of all tokens": their turns after turn 60 did, and the whole issues used 48%;
+  - it says the other runs solved openra-01 issue 3 in "14–19 turns": the six runs that solved it took 14–18 turns, and the 19-turn run failed it.
+
+  The release candidate's code comment had the first imprecision too, and the release corrects it.

@@ -1,5 +1,7 @@
 # Stratum — less repeated context, more verified work
 
+> **Historical document.** This describes the earlier v1 Python harness (0.1.0), not the current product. The current product is the OMP context extension: see the [README](README.md) and the [technical overview](TECHNICAL_OVERVIEW.md).
+
 ## The 30-second explanation
 
 Stratum is a working experimental coding harness: software that connects a
@@ -17,7 +19,7 @@ We built the harness, native Pi/Oh My Pi retrieval plugins, reproducible checks
 and a small live-model comparison. We have **not** established superiority over
 other harnesses, an 80% end-to-end saving, or production-grade isolation.
 
-For setup, see the [technical README](README.md). For execution and recovery
+For setup, see the [technical overview](TECHNICAL_OVERVIEW.md#the-python-package-v1). For execution and recovery
 details, see the [coding guide](docs/CODING_HARNESS.md).
 
 ## 1. The business problem

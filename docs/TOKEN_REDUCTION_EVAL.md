@@ -52,7 +52,7 @@ subprocess, freshness, scope, budget and cancellation checks pass with
 `bun integrations/smoke.mjs omp <installed-package-path> prefetch`.
 
 Configure `STRATUM_DB`, `STRATUM_SCOPES` and `STRATUM_PYTHON` as in the
-[README](../README.md#the-python-package-v1). If the prompt uses a different prefix
+[technical overview](../TECHNICAL_OVERVIEW.md#the-python-package-v1). If the prompt uses a different prefix
 from the indexed scope, set an alias, for example
 `STRATUM_PREFETCH_PREFIXES='{"oh-my-pi":"omp"}'`. The prefix must still map to
 an allowed indexed scope. Use OMP's normal `read` tool with the extension so

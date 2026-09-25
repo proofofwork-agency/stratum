@@ -68,6 +68,7 @@ jobs:
           python -m pytest -q -p no:cacheprovider tests/test_gate_unlock.py tests/test_screen_report.py
           tests/test_screen2_report.py tests/test_dev_batch_retry.py tests/test_sequence_grade.py
           tests/test_oracle_retention.py tests/test_pilot_report.py tests/test_release_report.py
+          tests/test_budget_report.py tests/test_screen3_report.py
       - name: Verify impact shadow path with the full suite
         if: runner.os == 'Linux' && matrix.python == '3.12'
         run: |

@@ -137,7 +137,7 @@ alone do not demonstrate lower task cost.
 ## Evidence and documentation discipline
 
 Existing experiments and their limitations are linked from
-[README: evidence so far](../README.md#results) and the
+[technical overview: evidence so far](../TECHNICAL_OVERVIEW.md#results) and the
 [business overview](../BUSINESS_README.md). They are development evidence, not
 substitutes for the gates above.
 

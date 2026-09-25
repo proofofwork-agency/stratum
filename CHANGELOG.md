@@ -2,6 +2,46 @@
 
 All notable changes to Stratum. The product is the OMP context extension in [`extension/`](extension/). The Python package in [`stratum/`](stratum/) (0.1.0) is the earlier v1 harness. It is versioned separately and unchanged by these releases.
 
+## 1.1.0 (2026-09-25)
+
+1.0 plus an opt-in turn budget. **With the default settings, 1.1 behaves exactly like 1.0:** it registers the same handlers, and a test checks this. The telemetry `start` record reports version 1.1.0 and gains a `budget` field.
+
+### New: turn budget ([`extension/budget.ts`](extension/budget.ts)), opt-in
+
+- **What it does.** It counts model turns per user task with OMP's `turn_start` event, so provider retries and side requests don't count.
+  - **Ten turns before the limit,** a one-time note on the newest tool result asks the agent to leave the code consistent, run the relevant tests once, and stop and report.
+  - **At the limit,** every tool call is blocked. OMP returns the reason to the model as the tool's error, so the agent can only answer with its report: what it changed, what still fails and what it would try next.
+  - **Backstop:** if the model still calls tools on 3 turns after the limit, the run is aborted.
+  - **A new user message** starts a fresh budget.
+- **Switching it on.** `STRATUM_CTX_BUDGET=on` sets 80 turns; an integer from 20 to 10,000 sets another limit. It is off when the variable is unset or `off`, and any other value falls back to off with a warning. The telemetry records `budget` events (`warn`, `block`, `abort`).
+- **Why.** Long explorations of tasks the agent could not solve decided every token sum so far. Offline, over 127 recorded runs (254 issues, all arms):
+  - solved issues took a median of 18 turns, and 190 of 191 took at most 50;
+  - 26 issues ran past 60 turns, and 1 of them was solved. Together they used 48% of all tokens; their turns after turn 60 alone used 26%;
+  - the turns after turn 80 used 17.7% of all tokens.
+- **The DEV check** (batch B4, with the rules written before it ran): 6 burned sequences × 2 repeats with the budget at 80, against the earlier runs of the same sequences. All 12 runs finished.
+  - **Tokens:** 15.8M per round of the six sequences, against 28.9M for the earlier vanilla runs (0.54×; cost 0.62×), 19.1M for stratum-v2 and 27.3M for 1.0.
+  - **Issues passed:** 13.0 of 18 per round, against 14.0 for vanilla and stratum-v2 and 12.0 for 1.0. The pooled count, 26 of 36, cleared the rule's floor of 25.
+  - **Where the budget acted:** in 3 of the 12 runs. It blocked both llm-01 runs on the issue that no run has ever solved, and both runs then passed the next two issues. It sent the wrap-up note once, in a pi-01 run. The two reliably solved issues that were lost ended without any budget event.
+  - **Attribution:** most of the gap to vanilla came from sequences where the budget stopped nothing. pi-01 alone is 46% of it, and there the budget sent one note to an agent that was already finishing. The controls are earlier runs, so the budget's own share can't be separated from the other levers and from run-to-run variation.
+- **Why it is opt-in.** One pre-registered rule failed: at least 90% of blocked tasks had to end within 3 turns of the block, and 1 of the 2 did.
+  - **In both runs,** the agent's first reply after the block was its report, with no tool call.
+  - **What added the turns:** OMP background jobs that finished afterwards woke the agent again. In one run this added three more turns, one of which tried a tool that was blocked, so the task ended 4 turns after the block.
+  - The rule's decision for this case is opt-in, and 1.1 follows it. Details are in the [DEV validation](docs/proposals/stratum-1.0-dev-validation.md), section 8.
+- **Limits.**
+  - The thresholds were chosen on the same runs that measured them.
+  - B4 used burned DEV sequences and earlier runs as controls.
+  - In real use, a user may answer a stop with "continue", which gives up the saving.
+  - The held-out screen 3 tests the budget next ([protocol](docs/proposals/long-session-gate-screen3-protocol.md)).
+- **Tests.** 130 Bun tests, 10 of them new for the budget, in CI on Linux and macOS.
+
+### Documentation and tooling
+
+- **The README is now a short introduction.** The former README is the [technical overview](TECHNICAL_OVERVIEW.md). `BUSINESS_README.md` is marked as describing the historical v1 harness.
+- **Report scripts:**
+  - `evals/gate_v1/budget_report.py` applies the B4 rules;
+  - `evals/gate_v1/screen3_report.py` implements screen 3's decision rule, written before any screen-3 task exists.
+- **The batch driver's sleep guard** now also catches a wall clock that steps backwards during a run.
+
 ## 1.0.0 (2026-09-25)
 
 The first stable release of the context extension. It is a new directory, [`extension/`](extension/), with the recommended configuration built in. A single `omp -e /path/to/stratum/extension/index.ts` enables it, with no environment variables needed.
@@ -51,13 +91,13 @@ Two research snapshots stay in the tree unchanged: [`integrations/ctx/`](integra
   - A relative archive directory resolves against the session's working directory.
 - **A telemetry `start` record** gives the version, the effective configuration and any warnings.
 - **Reviews and tests:**
-  - Two Codex reviews found 4 issues. An independent adversarial Claude review found 5 major and 10 minor ones. All are fixed except one minor `/move` issue (see Limitations in the README).
+  - Two Codex reviews found 4 issues. An independent adversarial Claude review found 5 major and 10 minor ones. All are fixed except one minor `/move` issue (see [Limitations](TECHNICAL_OVERVIEW.md#limitations) in the technical overview).
   - A simulated 96-turn session with the pilot's settings matches the pilot treatment byte for byte.
   - A Bun suite of 120 tests (up from 75 in ctx-next) runs in CI on Linux and macOS.
 
 ### Evidence and limits
 
-See the [README](README.md#results) for the measured results and the [1.0 DEV validation](docs/proposals/stratum-1.0-dev-validation.md) for the pilots and the release check.
+See the [technical overview](TECHNICAL_OVERVIEW.md#results) for the measured results and the [1.0 DEV validation](docs/proposals/stratum-1.0-dev-validation.md) for the pilots and the release check.
 
 - **Pre-registered held-out screens** tested the stratum-v2 bundle on GLM-5.3-flash in OMP 18.2.9:
   - single tasks: no reduction;
