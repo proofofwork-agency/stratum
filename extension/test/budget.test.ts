@@ -86,7 +86,7 @@ describe("the budget through the extension's handlers", () => {
 		return name === "tool_result" ? event.content : last;
 	};
 	const ctx = { cwd: "/tmp", model: { provider: "zai", id: "glm-5.3-flash" }, sessionManager: { getSessionId: () => "s" } };
-	const turn = (h: Map<string, Handler[]>) => emit(h, "before_provider_request", { payload: { messages: [] } }, ctx);
+	const turn = (h: Map<string, Handler[]>) => emit(h, "turn_start", { type: "turn_start", turnIndex: 0, timestamp: 0 }, ctx);
 
 	test("wrap-up note at turn 70, blocked tool calls from turn 80, reset by the next task", async () => {
 		const h = load();
@@ -107,6 +107,32 @@ describe("the budget through the extension's handlers", () => {
 		const rows = readFileSync(join(root, "archive", "telemetry.jsonl"), "utf8").trim().split("\n").map(l => JSON.parse(l));
 		expect(rows.filter(r => r.kind === "budget").map(r => r.event)).toEqual(["warn", "block"]);
 		expect(rows.find(r => r.kind === "start").budget).toBe(80);
+	});
+
+	test("provider retries and side requests do not count as turns", async () => {
+		const h = load();
+		await emit(h, "before_agent_start", { prompt: "task" }, ctx);
+		for (let i = 0; i < 200; i++) await emit(h, "before_provider_request", { payload: { messages: [] } }, ctx);
+		expect(await emit(h, "tool_call", { toolName: "bash", input: {} }, ctx)).toBeUndefined();
+	});
+
+	test("a model that keeps calling blocked tools is aborted after three such turns, once", async () => {
+		process.env.STRATUM_CTX_BUDGET = "20";
+		const h = load();
+		let aborts = 0;
+		const actx = { ...ctx, abort: () => { aborts++; } };
+		await emit(h, "before_agent_start", { prompt: "task" }, actx);
+		for (let i = 0; i < 20; i++) await turn(h);
+		const withTools = { type: "turn_end", turnIndex: 0, message: { role: "assistant", content: [{ type: "toolCall", id: "x", name: "bash", arguments: {} }] }, toolResults: [] };
+		const textOnly = { type: "turn_end", turnIndex: 0, message: { role: "assistant", content: [{ type: "text", text: "report" }] }, toolResults: [] };
+		await emit(h, "turn_end", textOnly, actx);
+		await emit(h, "turn_end", withTools, actx);
+		await emit(h, "turn_end", withTools, actx);
+		expect(aborts).toBe(0);
+		await emit(h, "turn_end", withTools, actx);
+		expect(aborts).toBe(1);
+		await emit(h, "turn_end", withTools, actx);
+		expect(aborts).toBe(1);
 	});
 
 	test("STRATUM_CTX_BUDGET=off never blocks", async () => {

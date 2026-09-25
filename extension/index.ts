@@ -422,7 +422,6 @@ export default function stratumContext(pi: ExtensionAPI) {
 		try {
 			const rt = session(ctx);
 			rt.tailGuard.noteTurn();
-			rt.budget.noteTurn();
 			const body = event.payload as { messages?: unknown[]; system?: unknown; tools?: unknown };
 			if (!body || typeof body !== "object" || !Array.isArray(body.messages)) return undefined;
 			const hashes = body.messages.map(m => createHash("sha256").update(JSON.stringify(m)).digest("hex").slice(0, 16));
@@ -527,6 +526,31 @@ export default function stratumContext(pi: ExtensionAPI) {
 	});
 
 	if (config.budget !== undefined) {
+		// One agent turn = one model call in the agent loop (turn_start), not counting provider
+		// retries or side requests that go through before_provider_request.
+		pi.on("turn_start", (_event, ctx) => {
+			try {
+				session(ctx).budget.noteTurn();
+			} catch {
+				// fail open
+			}
+			return undefined;
+		});
+		// Backstop: if the model keeps calling (blocked) tools after the limit, abort the run.
+		pi.on("turn_end", (event, ctx) => {
+			try {
+				const rt = session(ctx);
+				const message = (event as { message?: { content?: unknown } }).message;
+				const calledTools = Array.isArray(message?.content) && message.content.some((b: { type?: string }) => b?.type === "toolCall");
+				if (calledTools && rt.budget.noteDefiantTurn()) {
+					log(rt, { kind: "budget", event: "abort", turns: rt.budget.turns, limit: rt.budget.limit });
+					(ctx as { abort?: () => void }).abort?.();
+				}
+			} catch {
+				// fail open
+			}
+			return undefined;
+		});
 		// Once a task has used its turns, every tool call is blocked; the host returns the reason to
 		// the model as the tool's error, so the agent can only reply with its report.
 		pi.on("tool_call", (_event, ctx) => {

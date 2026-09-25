@@ -13,6 +13,8 @@
 
 export const DEFAULT_TURN_BUDGET = 80;
 export const WARN_BEFORE = 10;
+/** Turns after the limit in which the model still called tools before the run is aborted. */
+export const DEFIANT_TURNS_TO_ABORT = 3;
 
 /** STRATUM_CTX_BUDGET: off/0 = no budget; on/1 = the default; an integer 20–10000 sets the limit. */
 export function budgetLimit(value: string | undefined): number | undefined {
@@ -28,6 +30,8 @@ export class TurnBudget {
 	#turns = 0;
 	#warned = false;
 	#blocked = 0;
+	#defiant = 0;
+	#aborted = false;
 
 	constructor(readonly limit: number | undefined, readonly warnBefore = WARN_BEFORE) {}
 
@@ -44,11 +48,31 @@ export class TurnBudget {
 		return this.#blocked;
 	}
 
+	/** The limit is reached: further tool calls are blocked. */
+	get exhausted(): boolean {
+		return this.limit !== undefined && this.#turns >= this.limit;
+	}
+
 	/** A new user task starts a fresh budget. */
 	newTask(): void {
 		this.#turns = 0;
 		this.#warned = false;
 		this.#blocked = 0;
+		this.#defiant = 0;
+		this.#aborted = false;
+	}
+
+	/**
+	 * A turn ended after the limit and the model still called tools (they were blocked). Returns
+	 * true once, when this has happened on DEFIANT_TURNS_TO_ABORT turns: the caller then aborts the
+	 * run, so a model that ignores the blocks cannot keep spending turns.
+	 */
+	noteDefiantTurn(): boolean {
+		if (!this.exhausted || this.#aborted) return false;
+		this.#defiant++;
+		if (this.#defiant < DEFIANT_TURNS_TO_ABORT) return false;
+		this.#aborted = true;
+		return true;
 	}
 
 	/** One model call in the current task. */
