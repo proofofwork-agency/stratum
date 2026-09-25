@@ -2,10 +2,11 @@
 // Invalid values never throw; they fall back to the default and are reported as warnings in the
 // telemetry `start` record.
 
+import { budgetLimit } from "./budget";
 import { type TailGuardMode, tailGuardThreshold } from "./tail-guard";
 import { DEFAULT_CONFIG, type WorkingSetConfig } from "./working-set";
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.1.0";
 
 export type Mode = "off" | "p1" | "p1p2" | "full";
 
@@ -19,6 +20,8 @@ export interface StratumConfig {
 	testHint: boolean;
 	specHits: boolean;
 	briefing: boolean;
+	/** Turn budget per user task, or undefined when off. */
+	budget: number | undefined;
 	/** Tail-guard threshold K, or undefined when off (experimental; off by default). */
 	tailGuard: number | undefined;
 	tailGuardMode: TailGuardMode;
@@ -130,6 +133,11 @@ export function readConfig(env: Env = process.env): StratumConfig {
 		if (Number.isFinite(n) && n > 500) logBudget = n;
 		else warnings.push("STRATUM_CTX_LOG_BUDGET must be a number > 500; using 6000");
 	}
+	const rawBudget = env.STRATUM_CTX_BUDGET?.trim();
+	const budget = budgetLimit(rawBudget);
+	if (rawBudget && !/^(?:0|1|on|off|true|false|yes|no)$/i.test(rawBudget) && String(budget) !== String(Number(rawBudget))) {
+		warnings.push(`STRATUM_CTX_BUDGET=${JSON.stringify(rawBudget)} must be on/off or an integer 20–10000; using ${budget}`);
+	}
 	const rawGuard = env.STRATUM_CTX_TAILGUARD?.trim();
 	const tailGuard = tailGuardThreshold(rawGuard);
 	if (rawGuard && tailGuard === undefined && !OFF.test(rawGuard)) warnings.push("STRATUM_CTX_TAILGUARD must be on/off or an integer 2–20; using off");
@@ -148,6 +156,7 @@ export function readConfig(env: Env = process.env): StratumConfig {
 		testHint: flag(env, "STRATUM_CTX_TESTHINT", true, warnings),
 		specHits: flag(env, "STRATUM_CTX_SPECHITS", true, warnings),
 		briefing: flag(env, "STRATUM_CTX_BRIEFING", false, warnings),
+		budget,
 		tailGuard,
 		tailGuardMode,
 		allowRewrite: flag(env, "STRATUM_CTX_ALLOW_REWRITE", false, warnings),
@@ -164,7 +173,7 @@ export function describeConfig(c: StratumConfig): Record<string, unknown> {
 	for (const [k, v] of Object.entries(c.ws)) ws[k] = typeof v === "number" && !Number.isFinite(v) ? "Infinity" : v;
 	return {
 		version: VERSION, enabled: c.enabled, mode: c.mode, slim: c.slim, parallel: c.parallel, card: c.card,
-		testHint: c.testHint, specHits: c.specHits, briefing: c.briefing, tailGuard: c.tailGuard ?? "off",
+		testHint: c.testHint, specHits: c.specHits, briefing: c.briefing, budget: c.budget ?? "off", tailGuard: c.tailGuard ?? "off",
 		tailGuardMode: c.tailGuardMode, allowRewrite: c.allowRewrite, logBudget: c.logBudget, ws,
 	};
 }

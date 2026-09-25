@@ -6,7 +6,9 @@
 //                              eviction, including results of earlier tasks (deterministic, sticky)
 //   before_provider_request → prefix slimming; cache-prefix telemetry (logging only)
 //   tool_result             → P3 projection of oversized command output (archived for exact
-//                              recovery with the native `read <path>:a-b`); test hints after edits
+//                              recovery with the native `read <path>:a-b`); test hints after edits;
+//                              the turn budget's wrap-up note
+//   tool_call               → the turn budget: once a task has used its turns, tool calls are blocked
 //
 // Every handler fails open: after any error the host's original data passes through unchanged.
 // All state is per OMP session and is re-established when the session changes.
@@ -20,6 +22,7 @@
 //   STRATUM_CTX_TESTHINT      after an edit, name the tests that reference the edited module [on]
 //   STRATUM_CTX_SPECHITS      per task, name requirement docs that mention its identifiers [on]
 //   STRATUM_CTX_BRIEFING      lexical source briefing before the first call [off; experimental]
+//   STRATUM_CTX_BUDGET        turn budget per user task: on (80), off, or an integer 20–10000 [on]
 //   STRATUM_CTX_TAILGUARD     failing-tail note, on = K 3, or an integer 2–20 [off; experimental]
 //   STRATUM_CTX_TAILGUARD_MODE hybrid | streak [hybrid]
 //   STRATUM_CTX_ALLOW_REWRITE allow P1/P2 on append-only (Claude-family) models [off]
@@ -33,6 +36,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeF
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
 import { Archive } from "./archive";
+import { TurnBudget } from "./budget";
 import { buildBriefing } from "./briefing";
 import { describeConfig, readConfig } from "./config";
 import { projectLog } from "./project-log";
@@ -136,6 +140,7 @@ interface SessionRuntime {
 	carded: boolean;
 	specDirs?: { dir: string; files: number }[];
 	tailGuard: TailGuard;
+	budget: TurnBudget;
 	prevHashes: string[];
 	requestIndex: number;
 	hinted: Set<string>;
@@ -149,7 +154,8 @@ export default function stratumContext(pi: ExtensionAPI) {
 	const tailGuardOn = config.tailGuard !== undefined;
 	// "off" disables the history levers (P1–P3); the other levers are independent flags,
 	// so each can be measured alone (ablation arms).
-	if (mode === "off" && !config.slim && !config.briefing && !config.parallel && !config.card && !config.testHint && !config.specHits && !tailGuardOn) return;
+	if (mode === "off" && !config.slim && !config.briefing && !config.parallel && !config.card && !config.testHint && !config.specHits && !tailGuardOn
+		&& config.budget === undefined) return;
 
 	let current: SessionRuntime | undefined;
 	// Runtimes of recently seen sessions, so switching A → B → A keeps A's in-memory state (its card
@@ -252,6 +258,7 @@ export default function stratumContext(pi: ExtensionAPI) {
 			cardSeen,
 			carded: false,
 			tailGuard: new TailGuard(config.tailGuard, config.tailGuardMode),
+			budget: new TurnBudget(config.budget),
 			prevHashes: [],
 			requestIndex: 0,
 			hinted: new Set(),
@@ -268,6 +275,7 @@ export default function stratumContext(pi: ExtensionAPI) {
 		try {
 			const rt = session(ctx);
 			rt.tailGuard.newIssue();
+			rt.budget.newTask();
 			const prompt = String(event.prompt ?? "");
 			rt.objectiveTerms = mergeTerms(rt.objectiveTerms, extractTerms(prompt));
 			const parts: string[] = [];
@@ -414,6 +422,7 @@ export default function stratumContext(pi: ExtensionAPI) {
 		try {
 			const rt = session(ctx);
 			rt.tailGuard.noteTurn();
+			rt.budget.noteTurn();
 			const body = event.payload as { messages?: unknown[]; system?: unknown; tools?: unknown };
 			if (!body || typeof body !== "object" || !Array.isArray(body.messages)) return undefined;
 			const hashes = body.messages.map(m => createHash("sha256").update(JSON.stringify(m)).digest("hex").slice(0, 16));
@@ -477,9 +486,7 @@ export default function stratumContext(pi: ExtensionAPI) {
 		return undefined;
 	});
 
-	if (mode !== "full" && !tailGuardOn) return;
-
-	pi.on("tool_result", (event, ctx) => {
+	if (mode === "full" || tailGuardOn) pi.on("tool_result", (event, ctx) => {
 		let rt: SessionRuntime | undefined;
 		try {
 			if (event.toolName !== "bash") return undefined;
@@ -518,4 +525,33 @@ export default function stratumContext(pi: ExtensionAPI) {
 			return undefined;
 		}
 	});
+
+	if (config.budget !== undefined) {
+		// Once a task has used its turns, every tool call is blocked; the host returns the reason to
+		// the model as the tool's error, so the agent can only reply with its report.
+		pi.on("tool_call", (_event, ctx) => {
+			try {
+				const rt = session(ctx);
+				const reason = rt.budget.blockReason();
+				if (!reason) return undefined;
+				if (rt.budget.blocked === 1) log(rt, { kind: "budget", event: "block", turns: rt.budget.turns, limit: rt.budget.limit });
+				return { block: true, reason };
+			} catch {
+				return undefined;
+			}
+		});
+		// Ten turns before the limit: a one-time wrap-up note on the newest tool result (cache-safe),
+		// registered last so projection and hints run first and the note stays at the end.
+		pi.on("tool_result", (event, ctx) => {
+			try {
+				const rt = session(ctx);
+				const note = rt.budget.warning();
+				if (!note) return undefined;
+				log(rt, { kind: "budget", event: "warn", turns: rt.budget.turns, limit: rt.budget.limit });
+				return { content: [...(event.content ?? []), { type: "text" as const, text: note }] };
+			} catch {
+				return undefined;
+			}
+		});
+	}
 }
