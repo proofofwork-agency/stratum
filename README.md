@@ -11,6 +11,9 @@
 > - **Single tasks: no reduction.** In screen 1 (5 sealed tasks × 2 repeats), stratum-v2 used **1.121×** the tokens of vanilla (−24% … +36%). Quality was equal.
 > - **The 60–80% token target was not met** in either screen.
 > - **How 1.0 differs from the screened core** is backed by DEV evidence and code review only. It adds requirement hits and the stability changes. It turns prefix slimming off by default, because slimming can hide capabilities of a general OMP setup. The issue boundary is kept as an opt-in. See [what 1.0 adds](#what-10-adds-to-the-screened-core) and the [1.0 DEV validation](docs/proposals/stratum-1.0-dev-validation.md).
+> - **The 1.0 release check** ran 6 burned sequences × 1 repeat against concurrent vanilla (DEV).
+>   - It passed its pre-registered rules. 1.0 solved 12 issues against vanilla's 15; the stop-ship line was −4. No loss traced to a lever. There was no extension error.
+>   - It showed **no token saving**: tokens 0.90×, cost 1.00×. One run explored a never-solved issue until the sequence's 15M token cap.
 >
 > Sources: [screen-1 results](docs/proposals/heavy-coding-gate-v1-screen-results.md) · [screen-2 results](docs/proposals/long-session-gate-screen2-results.md) · [changelog](CHANGELOG.md)
 
@@ -250,7 +253,7 @@ flowchart TD
 ### Tail guard ([`tail-guard.ts`](extension/tail-guard.ts)): off, experimental
 
 - **What:** recognises test runs and failing-test names across common runners. When one test keeps failing within a task, or the task passes 40 turns with a failing last run, it appends one step-back note: re-read the task, and search the whole repository, including docs and specs, for the expected behaviour.
-- **Status:** off by default. In the combined v3 DEV pilot, its note fired on never-solved issues and stretched one of them to 224 turns. That run hit its token cap, and the two issues after it got almost no turns ([1.0 DEV validation](docs/proposals/stratum-1.0-dev-validation.md)).
+- **Status:** off by default. In the combined v3 DEV pilot, one run with the guard spent 224 turns on a never-solved issue, hit its token cap and starved the two issues after it. A later 1.0 run without the guard hit the cap on the same issue, so the guard is not established as the cause. It stays off because none of its four fires was followed by a solve ([1.0 DEV validation](docs/proposals/stratum-1.0-dev-validation.md)).
 
 ## Memory management
 
@@ -656,7 +659,15 @@ The pre-registered outcome is **"quality regression"**. The quality gate is chec
 
 Three things were added to the screened stratum-v2 core for 1.0: the issue boundary, the requirements line and requirement hits, and the stability changes. They were chosen on DEV evidence: offline replays, then live pilots on DEV copies of the burned screen-2 sequences against historical controls, then a release check against concurrent vanilla runs. Each step's decision rule was written down before its results. Details and every run are in the [1.0 DEV validation](docs/proposals/stratum-1.0-dev-validation.md). DEV evidence can't support a general claim.
 
-<!-- 1.0-DEV-RESULTS: filled in from the validation document -->
+| Step (DEV) | What ran | Result |
+|---|---|---|
+| Combined v3 pilot | 5 sequences × 2, historical controls | The stop rule fired on llm-01 and pi-01. The llm-01 loss was a run starved by the token cap after a 224-turn issue (tail guard on). pi-01 lost a coin-flip issue |
+| v3-lite re-pilot (no tail guard) | 3 sequences × 2 | 10/18 issues, the same as stratum-v2 and vanilla. No cap hit |
+| Code review of the release candidate | 2 Codex reviews and 1 independent adversarial review | Codex found 4 issues; the independent review found 5 major and 10 minor ones. All are fixed except `/move`. Slimming and the issue boundary were turned off by default |
+| Requirement hits | umwelt-01 × 2 | Issue 2 passed in both runs (4/6 before). The agent opened the hinted tickets in both runs |
+| Release check | 6 sequences × 1 against concurrent vanilla | 12 vs 15 issues (−3; the stop line was −4). The 3 losses were traced to model behaviour: a cap-starved run and a hard issue. Tokens 0.90×, cost 1.00×: no saving shown |
+
+Section numbers and every run are in the [1.0 DEV validation](docs/proposals/stratum-1.0-dev-validation.md).
 
 ### Earlier results (before Gate v1): superseded
 
@@ -680,7 +691,11 @@ Before Gate v1, the project reported large savings from small paired pilots ([to
 - **The 1.0 additions are DEV-validated only.** The issue boundary, requirement hits and the stability changes were not part of either held-out screen. Requirement hits rest on one motivating issue in one repository, and they act only in repositories with requirement directories.
 - **High run-to-run variance.** In DEV, single pairs moved ±20–58% on tokens from model behaviour alone.
 - **Ceilings.** The fixed prefix is about 41% of processed tokens on DEV sessions. Eviction tops out around 18–23% in replays, and most turn-saving ideas are capped at ≤4% of turns. Large savings would need fewer turns.
-- **A failing task can loop.** ts-pi-01 took 90 turns in one stratum-v2 run.
+- **A failing task can loop, and loops decide the token sums.**
+  - ts-pi-01 took 90 turns in one stratum-v2 run in screen 1.
+  - In screen 2, the three never-solved issues took 55% of all tokens.
+  - In the 1.0 release check, one run spent its whole 15M-token budget exploring a never-solved issue. The two issues after it never started. Across llm-01 runs, stratum-family arms hit the cap in 2 of 7 runs and vanilla in 0 of 3.
+  - Stratum does not detect or stop such loops. The one attempt, the tail guard, showed no benefit and is off.
 - **The task set:**
   - There is no JavaScript task.
   - The two Method-B tasks are mutations, not historical fixes.
@@ -703,7 +718,7 @@ Before Gate v1, the project reported large savings from small paired pilots ([to
   - which repositories may supply new sequences;
   - the quality tolerance;
   - 2 or 3 repeats.
-- **Where the tokens are.** In screen 2, the three issues that no run solved took 55% of all tokens, and their sequences 82%. Trimming history is close to its mechanical ceiling (replays: 18–23% on DEV sessions). Further large savings need fewer turns on tasks the agent cannot solve. The one attempt so far, the tail guard, made that worse and is off.
+- **Where the tokens are.** In screen 2, the three issues that no run solved took 55% of all tokens, and their sequences 82%. In the 1.0 release check, one such exploration decided the whole token sum. Trimming history is close to its mechanical ceiling (replays: 18–23% on DEV sessions). Further large savings need fewer turns on tasks the agent cannot solve. The one attempt so far, the tail guard, showed no benefit and is off.
 - **A 60–80% claim** would need a confirmation set of at least 24 unseen tasks ([screen-1 protocol §5](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)). Nothing measured so far is near that target.
 
 ## Documents

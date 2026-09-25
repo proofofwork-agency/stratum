@@ -24,7 +24,7 @@ Two research snapshots stay in the tree unchanged: [`integrations/ctx/`](integra
 
 - **Prefix slimming** (`STRATUM_CTX_SLIM`), which was on in both screens. Its removals assume a plain coding session. In a general OMP setup, some of the removed documentation describes capabilities that exist. When enabled, it keeps the schemes of tools that are present (task, MCP, memory, GitHub).
 - **Issue boundary** (`STRATUM_CTX_CONFIG={"evictAtUserBoundary": true}`). An extension cannot tell a new task from a follow-up on the same task. Steering and agent-sent messages never count as a new task.
-- **Tail guard** (`STRATUM_CTX_TAILGUARD`, experimental). In the combined v3 DEV pilot, it stretched a never-solved issue to 224 turns. The sequence hit its token cap, and the issues after it were starved.
+- **Tail guard** (`STRATUM_CTX_TAILGUARD`, experimental). None of its four fires in the DEV pilot was followed by a solve. A pilot run with the guard hit the token cap on a never-solved issue. A later 1.0 run without it did the same, so the guard is not established as the cause.
 - **Lexical source briefing** (`STRATUM_CTX_BRIEFING`, experimental). It localised poorly on user-level issue texts.
 
 ### Stability
@@ -62,7 +62,8 @@ See the [README](README.md#results) for the measured results and the [1.0 DEV va
 - **Pre-registered held-out screens** tested the stratum-v2 bundle on GLM-5.3-flash in OMP 18.2.9:
   - single tasks: no reduction;
   - long multi-issue sessions: 0.689× the tokens and 0.769× the cost, not confirmed at equal quality.
-- **The 1.0 additions** (issue boundary, requirement hits, stability changes) have DEV evidence only.
+- **The 1.0 additions** (requirement hits, stability changes) have DEV evidence only.
+- **The 1.0 release check** (DEV: 6 burned sequences × 1 against concurrent vanilla) passed its pre-registered rules. 1.0 solved 12 issues against 15 for vanilla; the stop-ship line was −4, and no loss traced to a lever. It showed no token saving: tokens 0.90×, cost 1.00×. One run spent its whole token budget exploring a never-solved issue.
 
 ## stratum-v2 (screened; 2026-09-23 to 2026-09-24)
 
