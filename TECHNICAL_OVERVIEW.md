@@ -6,24 +6,29 @@ This is the full technical description: how each technique works, how to configu
 
 > **Status, 2026-09-25: Stratum 1.1.** 1.0 was the first stable release of the context extension; 1.1 adds an opt-in turn budget and otherwise behaves exactly like 1.0. "Stable" means a fixed, tested configuration. It fails open on every error and keeps its state per session. It does not mean a proven saving.
 >
+> - **Long multi-issue sessions: a confirmed saving (screen 3, a weaker test).**
+>   - **Design:** 5 new sealed three-issue sequences × 2 repeats, from 3 previously used repositories in TypeScript and Python, on GLM-5.3-flash. The treatment is 1.1.0 with `STRATUM_CTX_BUDGET=on`.
+>   - **Tokens:** **0.696×** vanilla OMP (bootstrap 95% interval −59% … −5%; U 0.951). Cost was **0.758×** and wall time 0.911×.
+>   - **Outcome:** it passed 27 of 30 issues against vanilla's 25, so the pre-registered outcome is **"confirms a saving"**. That confirms a saving above zero, not the ≥30% class.
+>   - **Caveats:** one sequence carried 81% of the gap; without it, the ratio is 0.912×. After the unlock, a grader defect on two Python issues was found. Both were regraded symmetrically in both arms, as the protocol requires, and the class could not change. See the [screen-3 results](docs/proposals/long-session-gate-screen3-results.md).
 > - **1.1's turn budget is opt-in** (`STRATUM_CTX_BUDGET=on`).
 >   - **In its DEV check** (6 burned sequences × 2, with earlier runs as controls), 1.1 with the budget on used 15.8M tokens per round of the six sequences, against 28.9M for the earlier vanilla runs: 0.54×, and cost 0.62×.
 >   - **Quality:** it passed 13.0 of 18 issues per round, against vanilla's 14.0.
 >   - **Attribution:** the budget acted in 3 of the 12 runs, and most of the gap came from sequences where it stopped nothing. The controls are earlier runs, so its share can't be separated.
 >   - **Why opt-in:** one pre-registered rule failed. After a block, OMP background jobs woke the agent again, and one blocked task ended a turn past the allowed margin, so the budget ships opt-in. See [the turn budget](#turn-budget-budgetts-new-in-11-opt-in).
->   - **Next:** the held-out screen 3 tests it.
-> - **Long multi-issue sessions: fewer tokens and lower cost, not confirmed at equal quality.**
+>   - **Held-out:** in screen 3 it sent 2 wrap-up notes on one task and never blocked, so screen 3 says little about the budget itself. It stays opt-in.
+> - **Screen 2, the screened 1.0 core in long sessions: fewer tokens and lower cost, not confirmed at equal quality.**
 >   - The source is the pre-registered screen 2: 6 sealed three-issue sequences × 2 repeats, from 4 repositories in C#, TypeScript and Python, on GLM-5.3-flash.
 >   - The screened core of 1.0 (stratum-v2) used **0.689×** the tokens of vanilla OMP (bootstrap 95% interval −42% … −14%) and **0.769×** the cost. Wall time was 0.954×, so no speed-up was shown.
 >   - It passed 28 of 36 issues against vanilla's 27. It passed one issue fewer on one sequence, so the pre-registered outcome is **"quality regression"**. See the [post hoc calibration](docs/proposals/long-session-gate-screen2-results.md#calibration-of-the-quality-gate-post-hoc-cannot-change-the-outcome) of that gate.
 > - **Single tasks: no reduction.** In screen 1 (5 sealed tasks × 2 repeats), stratum-v2 used **1.121×** the tokens of vanilla (−24% … +36%). Quality was equal.
-> - **The 60–80% token target was not met** in either screen.
+> - **The 60–80% token target was not met** in any screen.
 > - **How 1.0 differs from the screened core** is backed by DEV evidence and code review only. It adds requirement hits and the stability changes. It turns prefix slimming off by default, because slimming can hide capabilities of a general OMP setup. The issue boundary is kept as an opt-in. See [what 1.0 adds](#what-10-adds-to-the-screened-core) and the [1.0 DEV validation](docs/proposals/stratum-1.0-dev-validation.md).
 > - **The 1.0 release check** ran 6 burned sequences × 1 repeat against concurrent vanilla (DEV).
 >   - It passed its pre-registered rules. 1.0 solved 12 issues against vanilla's 15; the stop-ship line was −4. No loss traced to a lever. There was no extension error.
 >   - It showed **no token saving**: tokens 0.90×, cost 1.00×. One run explored a never-solved issue until the sequence's 15M token cap.
 >
-> Sources: [screen-1 results](docs/proposals/heavy-coding-gate-v1-screen-results.md) · [screen-2 results](docs/proposals/long-session-gate-screen2-results.md) · [changelog](CHANGELOG.md)
+> Sources: [screen-1 results](docs/proposals/heavy-coding-gate-v1-screen-results.md) · [screen-2 results](docs/proposals/long-session-gate-screen2-results.md) · [screen-3 results](docs/proposals/long-session-gate-screen3-results.md) · [changelog](CHANGELOG.md)
 
 ## Quick start
 
@@ -35,6 +40,7 @@ omp -e /absolute/path/to/stratum/extension/index.ts
 
 - **No environment variables needed.** The recommended configuration is the default.
 - **To switch it off** without removing `-e`, set `STRATUM_CTX=off`.
+- **The configuration screen 3 confirmed** is the default plus `STRATUM_CTX_BUDGET=on`.
 - **Turn budget (opt-in, new in 1.1).** With `STRATUM_CTX_BUDGET=on`, the agent is asked to wrap up after 70 model turns on one task. At 80, its tool calls are blocked, and it replies with a report of what works, what fails and what it would try next. Your next message starts a fresh budget. An integer sets a different limit.
 - **To see what it did,** read `stratum-ctx/telemetry.jsonl` in the session's artifacts directory. When OMP gives no artifacts directory, the files go to `<cwd>/.stratum-ctx/`, which is added to `.git/info/exclude`. The first record gives the version, the effective configuration and any configuration warnings.
 - **Every setting** is listed under [Configuration](#configuration).
@@ -44,7 +50,7 @@ omp -e /absolute/path/to/stratum/extension/index.ts
 The product is the OMP extension in [`extension/`](extension/) (1.1).
 
 Two research snapshots stay in the repository unchanged, because frozen evaluation manifests hash their files:
-- [`integrations/ctx/`](integrations/ctx/) is stratum-v2, the treatment the two held-out screens measured;
+- [`integrations/ctx/`](integrations/ctx/) is stratum-v2, the treatment held-out screens 1 and 2 measured;
 - [`integrations/ctx-next/`](integrations/ctx-next/) is the v3 pilot treatment.
 
 The repository also holds the earlier Python harness ([`stratum/`](stratum/), 0.1.0): a local evidence index, retrieval plugins for Pi and OMP, and a verified edit/test runner. The extension does not use it.
@@ -277,13 +283,17 @@ flowchart TD
 - **Evidence:** offline, from the 127 runs above.
   - **The tail:** the turns after turn 80 used 17.7% of all tokens. That is an accounting of the tail, not a measured saving. A real stop changes what happens next, for example which later issues get their turns, so the live saving and any lost solves are unknown.
   - **Late solves:** in the recorded runs, one issue was solved after turn 80: at turn 84. The six other runs that solved it took 14–18 turns.
-  - **Overfitting:** the thresholds were chosen on these same runs, so they may be overfitted until a held-out screen tests them.
+  - **Overfitting:** the thresholds were chosen on these same runs, so they may be overfitted. Screen 3 barely exercised them (below).
 - **DEV check (batch B4, pre-registered rules):** 6 burned sequences × 2 with the budget at 80, against the earlier runs of the same sequences ([DEV validation](docs/proposals/stratum-1.0-dev-validation.md), section 8).
   - **Tokens:** 15.8M per round, against 28.9M for vanilla (0.54×, cost 0.62×), 19.1M for stratum-v2 and 27.3M for 1.0.
   - **Issues passed:** 13.0 of 18 per round, against 14.0, 14.0 and 12.0. The pass-count rule held: 26 of 36, where 24 or fewer would have kept it opt-in.
   - **Where it acted:** it blocked both llm-01 runs on the issue no run has ever solved, and both then passed the next two issues. It sent one wrap-up note, in a pi-01 run. The two reliably solved issues that were lost had no budget event.
   - **The rule that failed:** after a block, the task had to end within 3 turns. In both blocked runs, the agent's first reply after the block was its report. OMP background jobs that finished later woke it again, and one run ended 4 turns after the block. Under the rule written before the check, the budget therefore ships opt-in.
   - **Attribution:** the budget acted in only 3 of the 12 runs. Most of the gap to vanilla came from sequences where it stopped nothing; pi-01 alone is 46% of it. The controls are earlier runs, so the budget's share can't be separated from the other levers or from run-to-run variation.
+- **Held-out (screen 3, budget on):** it sent the wrap-up note on one issue, in both treatment runs of seq3-headless-02, and never blocked or aborted ([results](docs/proposals/long-session-gate-screen3-results.md#what-the-turn-budget-did-pre-registered-secondary)).
+  - **After the note:** one run finished and passed at turn 79. In the other, the agent reported at once. Background-job notices then woke it for five more turns, and the issue failed, where vanilla solved it twice.
+  - **Long issues:** across both arms, 3 of the 4 issue runs that went past 60 turns were solved, against 1 of 26 in the offline basis.
+  - **Default:** the screen tells little about the budget, which stays opt-in.
 
 ### Lexical briefing ([`briefing.ts`](extension/briefing.ts), [`relevance.ts`](extension/relevance.ts)): off
 
@@ -698,6 +708,30 @@ The pre-registered outcome is **"quality regression"**. The quality gate is chec
 - **Failing sequences.** Three sequences were failed by every run of both arms, and they hold 82% of all tokens.
 - **The restart.** The Mac restarted during run 16. The chain was re-invoked once, as the protocol allows, and the interrupted run was retried. Both are disclosed in the results document.
 
+### Screen 3 (long sessions): confirms a saving
+
+Screen 3 asked whether Stratum 1.1.0 with its turn budget switched on uses fewer total tokens than vanilla OMP in long three-issue sessions, at a calibrated quality level, on sequences never used before ([protocol](docs/proposals/long-session-gate-screen3-protocol.md), [results](docs/proposals/long-session-gate-screen3-results.md)).
+- **Design:** 5 sequences of 3 issues each, from headless and ds_pi (TypeScript) and umwelt (Python), as vanilla vs stratum-1_1 × 2 repeats: 20 scored runs.
+- **Why it is weaker than planned:** the repositories were used before, and mining ended short of the planned 6 sequences in 3 languages. Protocol version 3 then ran the 5 formed sequences, a change recorded before sealing.
+
+| 5 sealed sequences × 2 repeats = 10 pairs | stratum-1_1 vs vanilla |
+|---|---:|
+| R_tok | **0.696** (95% interval −58.9% … −4.9%; U 0.951) |
+| Cost ratio | 0.758 (interval −51.1% … +1.8%) |
+| Wall-time ratio | 0.911 (interval −41.2% … +16.7%) |
+| Mean / peak prompt ratio | 0.734 / 0.707 |
+| Uncached input + output ratio | 1.304 |
+| Final-patch issues passed | 27/30 vs 25/30. The quality rule allows up to 3 fewer |
+
+The pre-registered outcome is **"confirms a saving"** (U < 1.00 and wall ratio < 1.00). It is not "≥30%" (U ≤ 0.70) or "≥60%" (U ≤ 0.40).
+- **Tokens.** Every sequence used fewer tokens with Stratum; the per-sequence ratios ran from 0.299 to 0.974. seq3-pi-01 carried 81% of the gap, and without it R_tok is 0.912.
+  - Summed per sequence, tokens per turn were lower in every sequence (0.61–0.85×). The mean prompt per call was 0.734× overall, though not in every run pair.
+  - Turns went both ways: 759 against 798 in total, and 633 against 541 without pi-01.
+- **The budget** sent 2 notes on one issue and never blocked, so the screen says little about the budget itself.
+- **The grader defect.** Two umwelt issues could not be graded in any run: umwelt's own test setup aborted on Python bytecode that the grading environment let it write.
+  - The protocol's grader rule required a regrade in both arms. It raised both arms by 4 passes (from 23 vs 21) and could not change the class.
+  - Both reports are kept.
+
 ### What 1.0 adds to the screened core
 
 Three things were added to the screened stratum-v2 core for 1.0: the issue boundary, the requirements line and requirement hits, and the stability changes. They were chosen on DEV evidence: offline replays, then live pilots on DEV copies of the burned screen-2 sequences against historical controls, then a release check against concurrent vanilla runs. Each step's decision rule was written down before its results. Details and every run are in the [1.0 DEV validation](docs/proposals/stratum-1.0-dev-validation.md). DEV evidence can't support a general claim.
@@ -722,7 +756,7 @@ Section numbers and every run are in the [1.0 DEV validation](docs/proposals/str
 | Live smoke | 2 OMP sessions with a limit of 20 | Blocked at 20 with a report at turn 21; wrapped up after the note, at turn 12 |
 | Budget check (B4) | 6 sequences × 2, earlier runs as controls | 0.54× the tokens of earlier vanilla runs (cost 0.62×), mostly from sequences where the budget stopped nothing; 13.0 vs 14.0 issues per round. Pass-count and attribution rules held. The stop rule failed (1 of 2 blocked tasks ended within 3 turns), so the budget is opt-in |
 
-Section 8 of the [DEV validation](docs/proposals/stratum-1.0-dev-validation.md) has every run.
+Section 8 of the [DEV validation](docs/proposals/stratum-1.0-dev-validation.md) has every run. The held-out test of 1.1 with the budget on is [screen 3](#screen-3-long-sessions-confirms-a-saving).
 
 ### Earlier results (before Gate v1): superseded
 
@@ -740,10 +774,15 @@ Before Gate v1, the project reported large savings from small paired pilots ([to
 ## Limitations
 
 - **No single-task reduction on held-out tasks,** and no advantage over RTK (R_tok 1.037 against RTK).
-- **The long-session saving is not confirmed at equal quality.** Screen 2 (12 pairs, 4 repositories) measured 0.689× the tokens, but it failed its pre-registered quality gate on one of six sequences (one issue). See the [results](docs/proposals/long-session-gate-screen2-results.md#calibration-of-the-quality-gate-post-hoc-cannot-change-the-outcome) for a post hoc calibration of that gate. It also showed no speed-up (wall ratio 0.954). Both screens tested the whole bundle, and no component was isolated.
+- **The long-session saving is confirmed only on a weaker test, and only as a saving above zero.**
+  - **Screen 3** (5 sequences, 2 languages, reused repositories) confirmed it for 1.1 with the budget on: 0.696×, with U 0.951. One sequence carried 81% of the gap.
+  - **Screen 2** measured 0.689× for the 1.0 core but failed its pre-registered quality gate on one issue. See its [post hoc calibration](docs/proposals/long-session-gate-screen2-results.md#calibration-of-the-quality-gate-post-hoc-cannot-change-the-outcome).
+  - **Neither showed a confirmed speed-up.** Every screen tested the whole bundle, and no component was isolated.
 - **Cost rose more than tokens** on single tasks (cost ratio 1.172, uncached input + output ratio 1.503). The likely reason is that checkpoints re-send part of the prompt uncached.
 - **One model and one host.** Every gate run used GLM-5.3-flash (thinking low) in OMP 18.2.9. On append-only (Claude-family) models, P1 and P2 are switched off by design, so the treatment there is a different bundle that hasn't been measured. The checkpoint rule's price ratio (5) is GLM's; other providers should set theirs.
-- **The 1.0 additions are DEV-validated only.** The issue boundary, requirement hits and the stability changes were not part of either held-out screen. Requirement hits rest on one motivating issue in one repository, and they act only in repositories with requirement directories.
+- **The 1.0 additions were tested held-out only inside the bundle.**
+  - Screen 3 ran 1.1.0, which includes requirement hits and the stability changes. The issue boundary stays opt-in and was not tested.
+  - Requirement hits rest on one motivating issue in one repository, and they act only in repositories with requirement directories.
 - **High run-to-run variance.** In DEV, single pairs moved ±20–58% on tokens from model behaviour alone.
 - **Ceilings.** The fixed prefix is about 41% of processed tokens on DEV sessions. Eviction tops out around 18–23% in replays, and most turn-saving ideas are capped at ≤4% of turns. Large savings would need fewer turns.
 - **A failing task can loop, and loops decide the token sums.**
@@ -764,19 +803,16 @@ Before Gate v1, the project reported large savings from small paired pilots ([to
 
 ## Roadmap
 
-- **1.0 and 1.1 are released.** The 1.0 core was measured in two pre-registered held-out screens:
-  - single tasks: no reduction;
-  - long sessions: a saving, not confirmed at equal quality.
-
-  1.0's additions and 1.1's opt-in turn budget have DEV evidence only.
-- **Screen 3 (in progress): 1.1 with the turn budget switched on, on new held-out long sessions.**
-  - **Rules:** the [protocol](docs/proposals/long-session-gate-screen3-protocol.md) was fixed before any task was mined. Its quality rule is calibrated, because screen 2's gate had a ~73% false-alarm rate under equal quality.
-  - **Version 2:** version 1 assumed the budget would be on by default and required a new version otherwise. After B4 kept it opt-in, version 2 names the treatment explicitly: 1.1.0 with `STRATUM_CTX_BUDGET=on`. It was written before any mining.
-  - **Choices:** the human delegated the open choices.
-    - The tasks are new commits from repositories used before, a weaker generalization test that is labelled as such.
-    - A difference of 4 or more passes out of 36 counts as a quality regression.
-    - Each task runs twice.
-  - **Outcome:** if it confirms a saving at that quality level, the budget can become the default.
+- **1.0 and 1.1 are released.** Three pre-registered held-out screens measured them:
+  - **single tasks** (screen 1, the 1.0 core): no reduction;
+  - **long sessions, the 1.0 core** (screen 2): a saving, not confirmed at equal quality;
+  - **long sessions, 1.1 with the budget on** (screen 3): **a confirmed saving**, on a weaker test (reused repositories, 2 languages, 5 sequences).
+- **Screen 3 is done** ([results](docs/proposals/long-session-gate-screen3-results.md)).
+  - Its [protocol](docs/proposals/long-session-gate-screen3-protocol.md) was fixed before any task was mined and amended once after mining, before sealing. Its quality rule is calibrated: 4 or more fewer passes out of 30 count as a regression.
+  - It confirmed a saving above zero (U 0.951), with a point estimate of 30% and 27 against 25 issues passed.
+- **The budget's default stays off.** The protocol made the default a separate decision, and screen 3 barely exercised the budget: 2 notes and no block.
+  - Before it can become the default, OMP background jobs must stop waking the agent after its report. The 1.1 check saw this after a block, and screen 3 after a note.
+  - A new check must then pass the 1.1 (B4) rules.
 - **Where the tokens are.** In screen 2, the three issues that no run solved took 55% of all tokens, and their sequences 82%. In the 1.0 release check, one such exploration decided the whole token sum. Trimming history is close to its mechanical ceiling (replays: 18–23% on DEV sessions). Further large savings need fewer turns on tasks the agent cannot solve. The tail guard showed no benefit and is off; 1.1's opt-in turn budget is the current attempt.
 - **A 60–80% claim** would need a confirmation set of at least 24 unseen tasks ([screen-1 protocol §5](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)). Nothing measured so far is near that target.
 
@@ -787,6 +823,7 @@ Before Gate v1, the project reported large savings from small paired pilots ([to
   - [DEV validation of 1.0 and 1.1: pilots and release checks](docs/proposals/stratum-1.0-dev-validation.md)
   - [v3 Stage 0: offline candidates](docs/proposals/v3-stage0-findings.md)
   - [screen-3 protocol (rules fixed before mining)](docs/proposals/long-session-gate-screen3-protocol.md) and its [draft](docs/proposals/long-session-gate-screen3-protocol-draft.md)
+  - [screen-3 results](docs/proposals/long-session-gate-screen3-results.md)
 - **Gate v1:**
   - [screen-1 protocol (frozen)](docs/proposals/heavy-coding-gate-v1-screen-protocol.md)
   - [screen-1 results](docs/proposals/heavy-coding-gate-v1-screen-results.md)

@@ -2,6 +2,19 @@
 
 All notable changes to Stratum. The product is the OMP context extension in [`extension/`](extension/). The Python package in [`stratum/`](stratum/) (0.1.0) is the earlier v1 harness. It is versioned separately and unchanged by these releases.
 
+## Unreleased: the screen-3 result (2026-09-25, documentation only)
+
+No code changed; the extension is still 1.1.0.
+
+- **Screen 3 confirms a saving** ([results](docs/proposals/long-session-gate-screen3-results.md)). It was the held-out test of 1.1 with `STRATUM_CTX_BUDGET=on`, run on 5 new sealed three-issue sequences × 2 repeats against vanilla OMP.
+  - **Numbers:** 0.696× the tokens (U 0.951), 0.758× the cost and 0.911× the wall time. It passed 27 issues against vanilla's 25.
+  - **Limits:** it is a weaker test than planned: reused repositories, 2 languages and 5 sequences. It confirms a saving above zero, not the ≥30% class, and one sequence carried 81% of the gap.
+- **The turn budget stays opt-in.** In screen 3 it sent 2 wrap-up notes on one issue and never blocked, so the screen says little about the budget itself. Making it the default waits for two things: a fix for OMP background jobs that wake the agent after its report, and a new check.
+- **Grader defect, handled under the protocol.**
+  - **What went wrong:** two umwelt issues aborted before any test ran, in every run of both arms. The miner had verified with `PYTHONDONTWRITEBYTECODE=1`, and the bundles did not carry it to the grader.
+  - **How it was handled:** under the protocol's pre-registered rule, both arms were regraded with that variable, which added 4 passes to each arm and could not change the class. The rule says "before any outcome is computed"; here the automatic report came first, a disclosed deviation in timing. Both reports are kept.
+- **README and technical overview** now report the screen-3 result.
+
 ## 1.1.0 (2026-09-25)
 
 1.0 plus an opt-in turn budget. **With the default settings, 1.1 behaves exactly like 1.0:** it registers the same handlers, and a test checks this. The telemetry `start` record reports version 1.1.0 and gains a `budget` field.

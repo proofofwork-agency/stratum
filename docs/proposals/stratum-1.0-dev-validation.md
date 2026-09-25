@@ -395,7 +395,7 @@ Section 5's rules allow the release. The tag `v1.0.0` marks it.
 
 **Disclosures.**
 - **Historical controls.** The controls are earlier runs: screen 2 on 2026-09-24, and B2 and B3 in the night before B4. They used the same model, harness and machine, but a different provider state and machine load. During B4, the 5-minute load average had a median of 17 and a maximum of 57 on 12 CPUs, from the batch's own test runs and the user's other sessions. The coordinator's own work during B4 was documentation, test suites of under a minute, and read-only Codex reviews.
-- **Thresholds fitted on the same runs.** The budget's thresholds come from the same 127 runs as the offline basis. B4 ran on burned sequences. Only the held-out screen 3 can test the budget ([protocol](long-session-gate-screen3-protocol.md)).
+- **Thresholds fitted on the same runs.** The budget's thresholds come from the same 127 runs as the offline basis. B4 ran on burned sequences. Only the held-out screen 3 can test the budget ([protocol](long-session-gate-screen3-protocol.md)). Screen 3 later confirmed a saving for 1.1 with the budget on, but the budget itself sent only 2 wrap-up notes and never blocked ([results](long-session-gate-screen3-results.md)).
 - **Two wording corrections to the frozen rules file:**
   - it says the issues past 60 turns "used 26% of all tokens": their turns after turn 60 did, and the whole issues used 48%;
   - it says the other runs solved openra-01 issue 3 in "14–19 turns": the six runs that solved it took 14–18 turns, and the 19-turn run failed it.

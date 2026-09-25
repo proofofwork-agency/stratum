@@ -71,11 +71,15 @@ Every number below comes from our own benchmark, on one model (GLM-5.3-flash wit
 | Screen 2: long sessions | held-out, 6 three-issue sessions × 2 | **0.69×** (cost 0.77×) | 28 vs 27 | A real saving, but one session lost an issue, so the pre-registered outcome is "quality regression". The saving is not confirmed at equal quality. |
 | 1.0 release check | DEV, 6 sessions, run alongside plain OMP | 0.90× (cost 1.00×) | 12 vs 15 | No saving in this check. One run spent its whole token budget on an issue that no run has ever solved. |
 | 1.1 with the turn budget on | DEV, 6 sessions × 2, against earlier runs | **0.54×** (cost 0.62×) | 13.0 vs 14.0 per round | About half the tokens on reused tasks, compared with earlier runs. The budget stopped a task in only 2 of the 12 runs, and most of the gap came from sessions where it stopped nothing, so this is not the budget's effect alone. One pre-registered rule failed, so the budget ships opt-in. |
-| Screen 3: long sessions | held-out, new sealed sessions | in progress | in progress | The confirmation test for 1.1. |
+| **Screen 3: long sessions** | held-out, 5 new sealed three-issue sessions × 2 | **0.70×** (cost 0.76×) | **27 vs 25** | **Confirms a saving**, on a weaker test than planned: the repositories were used before, and it covers 2 languages and 5 sessions. The pre-registered bound confirms a saving above zero, not one of 30%. One session carried 81% of the saving; without it the ratio is 0.91×. The turn budget sent 2 wrap-up notes and never blocked. |
 
-**What this means.** The screened bundle, which is 1.0's core, used fewer tokens only in long sessions, and that saving was not confirmed at equal quality. Its parts were never tested one by one. The biggest waste is runaway sessions on tasks the agent cannot solve, and 1.1's turn budget targets exactly those. With the budget switched on, 1.1 used about half the tokens of earlier plain-OMP runs on reused tasks, at a similar pass rate, but most of that gap came from sessions where the budget stopped nothing. Screen 3 decides whether that holds on tasks nobody has seen. The 60–80% saving we set out to reach has not been reached.
+**What this means.** On sealed long sessions it had never seen, Stratum 1.1 with the turn budget on used about 30% fewer tokens than plain OMP and solved at least as many issues (27 against 25). That is the first held-out result that confirms a saving at the agreed quality level.
+- **The saving is real but uneven.** Its confirmed lower bound is only about 5%, and one session carried most of it.
+- **It matches screen 2** (0.69×). In both screens, Stratum's prompts per call averaged about 0.73× plain OMP's, while the number of turns went both ways.
+- **It says little about the turn budget.** The budget stepped in on only one task, so it stays opt-in.
+- **Single tasks still show no saving,** and the 60–80% saving we set out to reach has not been reached.
 
-Sources: [screen 1](docs/proposals/heavy-coding-gate-v1-screen-results.md) · [screen 2](docs/proposals/long-session-gate-screen2-results.md) · [1.0 and 1.1 DEV checks](docs/proposals/stratum-1.0-dev-validation.md) · [screen-3 protocol](docs/proposals/long-session-gate-screen3-protocol.md)
+Sources: [screen 1](docs/proposals/heavy-coding-gate-v1-screen-results.md) · [screen 2](docs/proposals/long-session-gate-screen2-results.md) · [1.0 and 1.1 DEV checks](docs/proposals/stratum-1.0-dev-validation.md) · [screen 3](docs/proposals/long-session-gate-screen3-results.md)
 
 ## Quick start
 
@@ -86,7 +90,7 @@ git clone https://github.com/proofofwork-agency/stratum.git   # private reposito
 omp -e "$PWD/stratum/extension/index.ts"
 ```
 
-That is all: the recommended configuration is the default. Some common settings:
+That is all: the recommended configuration is the default. To run exactly the configuration that screen 3 confirmed, also set `STRATUM_CTX_BUDGET=on`. Some common settings:
 
 | To | Set |
 |---|---|
@@ -98,7 +102,7 @@ Every setting is listed in the technical overview, under [Configuration](TECHNIC
 
 ## Who it is for
 
-- **Developers and teams who run OMP for long, multi-task sessions** and pay per token. That is where Stratum saved the most.
+- **Developers and teams who run OMP for long, multi-task sessions** and pay per token. That is where Stratum saved tokens, and where the held-out screen 3 confirmed it.
 - **Anyone who wants to see where an agent's tokens go.** Stratum writes a telemetry log for every session: what it trimmed, when it checkpointed and when the budget stepped in.
 
 It helps least on short, single tasks. There, the held-out test showed no saving.
@@ -107,7 +111,7 @@ It helps least on short, single tasks. There, the held-out test showed no saving
 
 - **Not a new agent or model.** It plugs into OMP and changes only what OMP sends to the model.
 - **Not a summarizer.** No model call rewrites your history.
-- **Not a proven 60–80% saving.** That was the goal, and no test has reached it.
+- **Not a proven 60–80% saving.** That was the goal, and no test has reached it. The confirmed result is a saving in long sessions, with a point estimate of 30%.
 - **Not tested beyond one model.** All the results above come from GLM-5.3-flash in OMP 18.2.9.
 
 ## FAQ
@@ -129,19 +133,22 @@ Every handler fails open, so OMP's own data passes through unchanged. To take St
 **Why should I trust these numbers?**
 - The held-out screens were pre-registered and ran on sealed tasks.
 - Every run is reported, including the negative results above.
+- Screen 3's grader turned out to be broken for two issues, and the break was found only after the automatic report. Both sides were then regraded under a rule fixed in advance, and both reports are published. The outcome could not have changed.
 - An earlier round of larger savings claims was withdrawn after a [claims-integrity audit](docs/audits/2026-09-23-claims-integrity/REPORT.md).
 
 ## Roadmap
 
 - ✅ **1.0:** the stable extension (2026-09-25).
 - ✅ **1.1:** the opt-in turn budget (2026-09-25).
-- ⏳ **Screen 3:** a held-out test of 1.1 with the budget switched on, on new sealed long sessions. Its rules were fixed before any task was built. They were revised once, when the budget became opt-in, still before any task existed.
-- ⬜ **The budget's default**, decided by screen 3.
-- ⬜ **Background jobs after a budget stop.** OMP's background jobs can wake the agent after it has reported; the 1.1 check saw this add a few turns.
+- ✅ **Screen 3:** the held-out test of 1.1 with the budget switched on confirmed a saving in long sessions (2026-09-25).
+  - Its rules were fixed before any task was built.
+  - They were amended once after mining and before sealing: mining formed only 5 sequences in 2 languages, and the screen ran those 5 as a weaker test.
+- ⬜ **Background jobs after the agent reports.** OMP's background jobs can wake the agent after its final report. The 1.1 check saw this after a budget stop, and screen 3 after a wrap-up note.
+- ⬜ **The budget's default.** It stays opt-in until the background-job wake-ups are fixed and a new check passes the 1.1 rules. Screen 3 could not decide this, because the budget never had to block.
 
 ## Learn more
 
 - [Technical overview](TECHNICAL_OVERVIEW.md): every technique, every setting, every result and its caveats.
 - [Changelog](CHANGELOG.md)
 - [DEV validation of 1.0 and 1.1](docs/proposals/stratum-1.0-dev-validation.md)
-- Results of [screen 1](docs/proposals/heavy-coding-gate-v1-screen-results.md) and [screen 2](docs/proposals/long-session-gate-screen2-results.md), and the [screen-3 protocol](docs/proposals/long-session-gate-screen3-protocol.md)
+- Results of [screen 1](docs/proposals/heavy-coding-gate-v1-screen-results.md), [screen 2](docs/proposals/long-session-gate-screen2-results.md) and [screen 3](docs/proposals/long-session-gate-screen3-results.md), and the [screen-3 protocol](docs/proposals/long-session-gate-screen3-protocol.md)
