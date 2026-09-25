@@ -54,7 +54,7 @@ jobs:
         if: runner.os == 'macOS'
         run: brew install ripgrep
       - name: Install Stratum
-        run: python -m pip install -e '.[tokens]' numpy
+        run: python -m pip install -e '.[tokens]' numpy pytest
       - name: Prepare isolated oracle image
         if: runner.os == 'Linux'
         run: docker pull python:3.12-slim
@@ -62,6 +62,12 @@ jobs:
         run: stratum-doctor --json --require-tokens --require-bun > doctor-ci.json
       - name: Verify local suite and source stability
         run: python integrations/check.py --output local-tests-ci.json
+      - name: Gate harness and report tests (pytest)
+        if: runner.os == 'macOS'
+        run: >-
+          python -m pytest -q -p no:cacheprovider tests/test_gate_unlock.py tests/test_screen_report.py
+          tests/test_screen2_report.py tests/test_dev_batch_retry.py tests/test_sequence_grade.py
+          tests/test_oracle_retention.py tests/test_pilot_report.py tests/test_release_report.py
       - name: Verify impact shadow path with the full suite
         if: runner.os == 'Linux' && matrix.python == '3.12'
         run: |

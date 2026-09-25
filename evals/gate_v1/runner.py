@@ -50,7 +50,10 @@ TOOLCHAIN_RW = (".cargo", "Library/Caches/go-build")
 GATE_MODEL = "zai/glm-5.3-flash"
 GATE_THINKING = "low"
 sys.path.insert(0, str(RPC_SRC))
-from omp_rpc import RpcClient  # noqa: E402
+try:
+    from omp_rpc import RpcClient  # noqa: E402
+except ImportError:  # The client ships with the OMP checkout beside the bench; tests and CI import this module without it.
+    RpcClient = None  # type: ignore[assignment,misc]
 
 
 def sha(path: Path) -> str:
@@ -152,7 +155,10 @@ def force_rmtree(path: Path) -> None:
         except Exception:
             pass
     if path.exists():
-        shutil.rmtree(path, onexc=onexc)
+        if sys.version_info >= (3, 12):
+            shutil.rmtree(path, onexc=onexc)
+        else:  # Python 3.11: same handler; its third argument (exc_info vs exception) is unused
+            shutil.rmtree(path, onerror=onexc)
 
 
 def task_layout(task: dict[str, Any]) -> tuple[str, list[str], dict[str, str]]:
@@ -761,6 +767,8 @@ def metrics_with_warmup(metrics: dict[str, Any], warm: dict[str, Any]) -> dict[s
 
 
 def run(args: argparse.Namespace) -> None:
+    if RpcClient is None:
+        raise RuntimeError(f"The OMP RPC client (omp_rpc) was not found at {RPC_SRC}; live runs need the local bench layout")
     manifest_path = Path(args.manifest).resolve()
     manifest = verify_manifest(manifest_path)
     sequence_path = Path(args.sequence).resolve() if args.sequence else None
