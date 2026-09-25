@@ -425,7 +425,8 @@ def required_hashes(arms: list[Path], tasks: list[Path], price: Path,
     # The batch driver (order, §9 retries) and the pre-registered analysis are part of the frozen
     # treatment too: changing either afterwards makes run() and the sealed unlock refuse.
     paths = [Path(__file__), Path(__file__).with_name("metrics.py"), Path(__file__).with_name("dev_batch.py"),
-             Path(__file__).with_name("screen_report.py"), Path(__file__).with_name("screen2_report.py"), price, *arms]
+             Path(__file__).with_name("screen_report.py"), Path(__file__).with_name("screen2_report.py"),
+             Path(__file__).with_name("screen3_report.py"), price, *arms]
     paths.extend(sequences or [])
     for arm_path in arms:
         arm = load_json(arm_path)

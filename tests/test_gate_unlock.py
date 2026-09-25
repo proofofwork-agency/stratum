@@ -74,5 +74,5 @@ def test_batch_driver_and_analysis_are_frozen_with_the_runner(tmp_path):
     price = tmp_path / "price.json"
     price.write_text("{}")
     hashed = set(R.required_hashes([], [], price))
-    for name in ("runner.py", "metrics.py", "dev_batch.py", "screen_report.py", "screen2_report.py"):
+    for name in ("runner.py", "metrics.py", "dev_batch.py", "screen_report.py", "screen2_report.py", "screen3_report.py"):
         assert str(Path(R.__file__).with_name(name).resolve()) in hashed
