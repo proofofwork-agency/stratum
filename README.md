@@ -664,8 +664,8 @@ Three things were added to the screened stratum-v2 core for 1.0: the issue bound
 | Combined v3 pilot | 5 sequences × 2, historical controls | The stop rule fired on llm-01 and pi-01. The llm-01 loss was a run starved by the token cap after a 224-turn issue (tail guard on). pi-01 lost a coin-flip issue |
 | v3-lite re-pilot (no tail guard) | 3 sequences × 2 | 10/18 issues, the same as stratum-v2 and vanilla. No cap hit |
 | Code review of the release candidate | 2 Codex reviews and 1 independent adversarial review | Codex found 4 issues; the independent review found 5 major and 10 minor ones. All are fixed except `/move`. Slimming and the issue boundary were turned off by default |
-| Requirement hits | umwelt-01 × 2 | Issue 2 passed in both runs (4/6 before). The agent opened the hinted tickets in both runs |
-| Release check | 6 sequences × 1 against concurrent vanilla | 12 vs 15 issues (−3; the stop line was −4). The 3 losses were traced to model behaviour: a cap-starved run and a hard issue. Tokens 0.90×, cost 1.00×: no saving shown |
+| Requirement hits | umwelt-01 × 2 | Issue 2 passed in both runs (5/8 in all earlier runs). The agent opened the hinted tickets in both runs |
+| Release check | 6 sequences × 1 against concurrent vanilla | 12 vs 15 issues (−3; the stop line was −4). The transcript checks linked none of the 3 losses to a 1.0 lever: two came from a cap-starved run, one from a hard issue. Tokens 0.90×, cost 1.00×: no saving shown |
 
 Section numbers and every run are in the [1.0 DEV validation](docs/proposals/stratum-1.0-dev-validation.md).
 

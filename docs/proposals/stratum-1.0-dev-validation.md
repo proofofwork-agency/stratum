@@ -247,11 +247,11 @@ With the pointer, the agent reached the specification in both runs. Without the 
   - **Other runs:** every llm-01 run in every arm touches this approach (1–16 native commands; vanilla 3–5). This run went much further.
   - **Evictions:** of 33 repeated calls, 5 followed an eviction of their earlier result. All 5 were re-reads of source files or a glob; none was a repeated experiment.
   - **Levers:** requirement hits, the boundary, slimming and the tail guard were all inactive on this repository.
-  - **Verdict:** model behaviour on a never-solved issue, not a lever.
-- **seq2-umwelt-01 issue 3.** The final patch failed one of four oracle tests (`test_ood_suite_fixture_is_frozen_with_constructed_provenance`; retained oracle log). Vanilla passed all four, its first solve of this issue; it has now been solved in 2 of 13 runs across all arms.
+  - **Verdict:** no link to a 1.0 lever found. The run's own choices on a never-solved issue used up the token budget.
+- **seq2-umwelt-01 issue 3.** The final patch failed one of four oracle tests (`test_ood_suite_fixture_is_frozen_with_constructed_provenance`; retained oracle log). Vanilla passed all four, its first solve of this issue; it has now been solved in 2 of 12 umwelt-01 runs across all arms.
   - The requirement hint named V2-045, the ticket the task itself names, and the agent read it.
   - The only eviction during issue 3 was an early locator `grep`.
-  - **Verdict:** an implementation miss on a hard issue, not a lever.
+  - **Verdict:** no link to a 1.0 lever found. The final patch missed one fixture-provenance test on a hard issue.
 
 **Tokens, cost and time (descriptive; the rules did not use them).**
 - **Over the 6 pairs:** tokens 0.898, cost 1.003, uncached input + output 1.945, turns 1.205 and wall time 1.367.
@@ -275,7 +275,7 @@ The guard stays off because it showed no benefit (none of its 4 fires was follow
 | Requirement hits | on | Section 4 (B2): the rule passed; the hinted tickets were opened in both runs |
 | Prefix slimming | **off** (was on in both screens) | Section 3, M3: it can hide capabilities of a general OMP setup |
 | Issue boundary | **off** (opt-in) | Section 3, M2: it cannot tell a follow-up from a new task. Its mechanical gain in replay was small (+1.6 pp) |
-| Tail guard | **off** (experimental) | Section 1: it stretched a never-solved issue until the token cap |
+| Tail guard | **off** (experimental) | Sections 1 and 5: no benefit (none of 4 fires was followed by a solve). A run with the guard hit the token cap, and so did a later run without it, so causation is uncertain |
 | Lexical briefing | off (experimental) | Screen-1 protocol §6: poor localisation |
 
 The release candidate's bytes are the release's bytes: `extension/` at `e070c4d` = tag `v1.0.0`; later commits change only documentation.
