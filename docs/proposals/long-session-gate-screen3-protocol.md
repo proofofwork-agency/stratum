@@ -1,7 +1,7 @@
 # Long-Session Gate — confirmatory SCREEN 3 protocol
 
 Status: RULES FIXED 2026-09-25. Versions 1 and 2 were fixed before any screen-3 candidate was mined; version 3 amends them after mining and before sealing. It supersedes the [draft](long-session-gate-screen3-protocol-draft.md), which stays as the record of what was considered.
-- **Version 3 (2026-09-25, 16:2x, after mining and before any sealing).**
+- **Version 3 (2026-09-25, 16:14, after mining and before any sealing).**
   - **Why.** Mining under version 2 ended "not classified: incomplete selection". It formed 5 sequences from 3 repositories in 2 languages: headless ×2 (TypeScript), umwelt ×1 (Python) and ds_pi ×2 (TypeScript). x_OpenRA, liberate and llm were exhausted without a sequence, and §2 needed 6 sequences in 3 languages.
   - **What changed.** The screen runs on those 5 sequences, sealed exactly as formed, with no re-selection. The minimum and the numbers that depend on it (§2, §4, §5, §8) changed; every other rule is unchanged.
   - **Why this is not steered by results.** The coordinator decided from the miner's allowlisted counts alone. It had seen no issue text, commit or result, and no screen-3 run existed.
