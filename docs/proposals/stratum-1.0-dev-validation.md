@@ -57,7 +57,7 @@ Per-issue final grades (P = pass). The two repeats of each sequence are separate
 
 **The stop rule fired on seq2-llm-01 (2 against 4) and seq2-pi-01 (2 against 3).** Attribution:
 
-- **seq2-llm-01: the tail guard.**
+- **seq2-llm-01: the tail guard (attribution later weakened, see section 5).**
   - **r0.** The guard fired at issue-1 turn 74. Issue 1 then ran to 224 turns and hit the sequence token cap, which ended the run. Issues 2 and 3 got 12 and 0 turns, and all three failed. stratum-v2 took 92 and 102 turns on the same issue before moving on.
   - **r1.** Issue 1 ran 129 turns, and issues 2 and 3 passed.
   - None of the four guard fires in the pilot was followed by a solve.
@@ -74,7 +74,7 @@ Per-issue final grades (P = pass). The two repeats of each sequence are separate
 - **Archive read-backs.** One run (umwelt-01 r1) read an archived copy back twice.
 
 **Decisions.** Both were taken before the re-pilot and are recorded in `ds/.bench/analysis/v3lite-decision-rule.md` (sha256 `8ed91c8b…`):
-- **The tail guard is off in 1.0.** It stays an opt-in, marked experimental.
+- **The tail guard is off in 1.0.** It stays an opt-in, marked experimental. Section 5 later found the same cap starvation without the guard, so the decision now rests on the guard's lack of benefit, not on causation.
 - **The pi-01 loss is treated as noise.**
 
 ## 2. v3-lite re-pilot (batch `pilot-v3lite`)
@@ -121,7 +121,7 @@ Per-issue final grades, with turns per issue:
 - **Later deviation:** the code review (section 3) then turned the issue boundary off by default for a reason this pilot cannot address (M2: in interactive use a follow-up looks like a new task). That deviation is disclosed.
 
 **What the re-pilot shows.**
-- **The llm-01 loss in section 1 was the tail guard.** Without it, llm-01 returned to stratum-v2's result (FPP in both runs), with 89 and 120 turns on issue 1. stratum-v2 took 92 and 102; with the guard, 224 and 129.
+- **Without the tail guard, llm-01 returned to stratum-v2's result** (FPP in both runs), with 89 and 120 turns on issue 1. stratum-v2 took 92 and 102; with the guard, 224 and 129. This was consistent with the guard causing the section-1 loss. Section 5 later found the same starvation without the guard, so the attribution is uncertain.
 - **The requirements line in the card did not change whether the agent reached the specification.** Across all 8 umwelt-01 runs, issue 2 passed exactly in the runs whose tool results showed V2-048's specification while they worked on it. That is either the ticket `docs/tickets/V2-048.md` or its machine-readable contract `.dogfood/tickets/V2-048.contract.yaml`.
   - 5 of 5 such runs passed; 0 of the 3 others did.
   - v3-lite r0 reached only the contract, through a repository-wide grep, and opened neither file. The other four passing runs opened the ticket by name.
@@ -217,7 +217,53 @@ With the pointer, the agent reached the specification in both runs. Without the 
 
 ## 5. Release check of the 1.0 bytes (batch B3)
 
-<!-- FILL: design, table, stop-ship evaluation, lever telemetry, drift check. -->
+**Design.**
+- **Runs:** the pinned release candidate (`stratum-1_0`, defaults, no `ctx_env`) against vanilla OMP 18.2.9, run concurrently in a seeded order (seed 5304). 6 DEV sequences × 1 repeat = 12 runs, 01:41–05:41 CEST.
+- **Completion:** all 12 finished, with no infrastructure failure, retry or dropped cell. It was the first batch on the screen-3 harness; oracle logs were retained.
+- **Rules:** fixed before any 1.0 run (`ds/.bench/analysis/release-1.0-check.md`).
+
+| sequence | 1.0 grades | vanilla grades | 1.0 tokens | vanilla tokens | ratio | 1.0 turns | vanilla turns |
+|---|---|---|---:|---:|---:|---:|---:|
+| seq2-llm-01 | FFF | FPP | 15,034,301 | 7,416,160 | 2.03 | 250 | 103 |
+| seq2-openra-01 | PPP | PPP | 3,371,233 | 2,355,787 | 1.43 | 114 | 74 |
+| seq2-pi-01 | FPF | FPF | 2,923,639 | 12,704,066 | 0.23 | 101 | 197 |
+| seq2-pi-02 | PPP | PPP | 2,639,188 | 3,389,067 | 0.78 | 91 | 66 |
+| seq2-umwelt-01 | PPF | PPP | 3,255,455 | 4,471,196 | 0.73 | 79 | 81 |
+| seq2-umwelt-02 | PPP | PPP | 939,253 | 1,031,514 | 0.91 | 36 | 36 |
+
+**Stop-ship rules.**
+
+| rule | observed | verdict |
+|---|---|---|
+| Quality: 1.0 final passes ≤ vanilla's − 4 | 12 against 15, a difference of **−3** | not triggered |
+| Quality: at ≤ −2, a transcript check of each lost issue | 3 lost issues checked (below) | none traced to a 1.0 lever |
+| Stability: an extension `error` record in any 1.0 run | none | pass |
+| Levers visible where they apply | a `start` record with the 1.0 defaults and no warnings, the card, test hints and checkpoints in all six runs, P3 projections in two, requirement hits in both umwelt runs | pass |
+
+**Outcome under the rules: release.** The −3 is not reassuring. Under the equal-quality model used to set the rule, a difference of −3 or worse has a probability of 2.7% (plug-in) to 9.8% (smoothed). The rule fixed before the runs treats it as tolerable, provided no loss traces to a lever. The transcript checks found none:
+
+- **seq2-llm-01 issues 2 and 3 (one run).** The run spent all 250 turns on issue 1, which no arm has ever solved, and hit the sequence token cap of 15M before issues 2 and 3 started.
+  - **What the agent did:** it tried to enforce a memory quota natively. It wrote, compiled and injected C interposition libraries (`DYLD_INSERT_LIBRARIES`): 118 such commands, 39 `sleep` calls, no test run until its last quarter of edits.
+  - **Other runs:** every llm-01 run in every arm touches this approach (1–16 native commands; vanilla 3–5). This run went much further.
+  - **Evictions:** of 33 repeated calls, 5 followed an eviction of their earlier result. All 5 were re-reads of source files or a glob; none was a repeated experiment.
+  - **Levers:** requirement hits, the boundary, slimming and the tail guard were all inactive on this repository.
+  - **Verdict:** model behaviour on a never-solved issue, not a lever.
+- **seq2-umwelt-01 issue 3.** The final patch failed one of four oracle tests (`test_ood_suite_fixture_is_frozen_with_constructed_provenance`; retained oracle log). Vanilla passed all four, its first solve of this issue; it has now been solved in 2 of 13 runs across all arms.
+  - The requirement hint named V2-045, the ticket the task itself names, and the agent read it.
+  - The only eviction during issue 3 was an early locator `grep`.
+  - **Verdict:** an implementation miss on a hard issue, not a lever.
+
+**Tokens, cost and time (descriptive; the rules did not use them).**
+- **Over the 6 pairs:** tokens 0.898, cost 1.003, uncached input + output 1.945, turns 1.205 and wall time 1.367.
+- **This check did not reproduce the screen-2 saving** (0.689, 12 pairs). One capped run decides the sum. Per-sequence ratios range from 0.23 to 2.03.
+- **A post hoc sensitivity** without seq2-llm-01 gives 0.548. It is shown only to size that run's effect; it is not a result.
+- **Drift check:** the concurrent vanilla runs used 1.13× the tokens of the historical screen-2 vanilla mean per repeat, within the run-to-run spread. The vanilla grades (15/18) were above their historical mean (13.5/18 per repeat). The largest single difference is umwelt-01 issue 3.
+
+**A correction to section 1.** A second llm-01 run hit the token cap in the same way, and it had no tail guard. So the guard is not established as the cause of the pilot-v3 starvation. Across the llm-01 runs:
+- stratum-family arms hit the cap in 2 of 9 runs: v3 r0 with the guard, and the 1.0 RC without it;
+- vanilla hit it in 0 of 3, though one vanilla run used 14.5M tokens and lost issue 2.
+
+The guard stays off because it showed no benefit (none of its 4 fires was followed by a solve), not because it was shown to cause the starvation. Long explorations of the never-solved issues remain the largest open problem. They decide the token sums in both screens and in this check.
 
 ## 6. What 1.0 ships
 
@@ -234,7 +280,7 @@ With the pointer, the agent reached the specification in both runs. Without the 
 
 The release candidate's bytes are the release's bytes: `extension/` at `e070c4d` = tag `v1.0.0`; later commits change only documentation.
 
-<!-- B3-RESULT: section 5 decides whether the tag is made -->
+Section 5's rules allow the release. The tag `v1.0.0` marks it.
 
 ## 7. Disclosures
 
