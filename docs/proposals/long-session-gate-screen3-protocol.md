@@ -1,7 +1,7 @@
 # Long-Session Gate — confirmatory SCREEN 3 protocol
 
 Status: RULES FIXED 2026-09-25, before any screen-3 candidate was mined. It supersedes the [draft](long-session-gate-screen3-protocol-draft.md), which stays as the record of what was considered.
-- **Choices.** The draft left four choices to the human: repositories, repeats, quality tolerance and the sleep threshold. At 11:16 CEST the human delegated them ("just make it work man, you do what you think is needed"), and at 12:20 confirmed with "do it". The coordinator (Claude) made them, and each is marked **delegated decision** below.
+- **Choices.** The draft left four choices to the human: repositories, repeats, quality tolerance and the sleep threshold. At 11:16 CEST the human delegated them ("just make it work man, you do what you think is needed"), and at 12:20 confirmed with "do it". The coordinator (Claude) made them, and each is marked **delegated decision** below. At 12:49 the human read a summary of the four choices, including the weaker-generalization label and the reason for it, and replied "do it".
 - **Review.** Codex reviewed this protocol once before mining (C24, 12:31–12:38). The transport cut off the first two outputs, so the review was run three times, and the findings are their union. It found no blocker, 5 major and 2 minor issues, all applied here: the overlap and denylist rules, pinned tooling, the treatment fixed before mining, the exact batch commands, the sleep guard for negative drift, and the report's secondary evidence.
 - **After mining:** §10 and §11 are filled in before the unlock.
 - **Changes:** changing a rule after mining starts is a new protocol version.
