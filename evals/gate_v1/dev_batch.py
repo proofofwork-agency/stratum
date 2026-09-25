@@ -64,7 +64,8 @@ def interruption_reason(before: dict, after: dict, threshold: float) -> str | No
     if b0 is not None and b1 is not None and b0 != b1:
         return "host rebooted during run"
     drift = (after["wall_seconds"] - before["wall_seconds"]) - (after["monotonic_seconds"] - before["monotonic_seconds"])
-    return f"host slept or wall clock jumped: drift {drift:.1f}s > {threshold:.1f}s" if drift > threshold else None
+    # A sleep shows as positive drift; a wall clock stepped back during the run shows as negative drift.
+    return f"host slept or wall clock jumped: drift {drift:.1f}s, |drift| > {threshold:.1f}s" if abs(drift) > threshold else None
 
 
 def record_interruption(run_dir: Path, before: dict, after: dict, reason: str, threshold: float) -> None:
@@ -115,7 +116,8 @@ def main() -> int:
     ap.add_argument("--infra-retries", type=int, default=0, choices=(0, 1),
                     help="protocol §9: retry a run once after an infrastructure failure")
     ap.add_argument("--sleep-drift-seconds", type=float, default=120,
-                    help="stop and mark infrastructure if wall minus monotonic drift exceeds this threshold")
+                    help="mark a run as an infrastructure failure (then the retry rule applies) if |wall minus monotonic drift| "
+                         "exceeds this threshold")
     a = ap.parse_args()
     if a.sleep_drift_seconds <= 0:
         raise SystemExit("--sleep-drift-seconds must be positive")

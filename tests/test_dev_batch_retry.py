@@ -103,9 +103,13 @@ def test_clock_guard_uses_injected_clocks():
     normal = B.sample_clock(lambda: 1010.0, lambda: 20.0, lambda: 123)
     sleep = B.sample_clock(lambda: 1200.0, lambda: 20.0, lambda: 123)
     reboot = B.sample_clock(lambda: 1010.0, lambda: 20.0, lambda: 124)
+    backwards = B.sample_clock(lambda: 800.0, lambda: 20.0, lambda: 123)
     assert B.interruption_reason(first, normal, 120) is None
     assert "slept" in B.interruption_reason(first, sleep, 120)
     assert "rebooted" in B.interruption_reason(first, reboot, 120)
+    assert "drift -210.0s" in B.interruption_reason(first, backwards, 120)  # a clock stepped back is caught too
+    at_limit = B.sample_clock(lambda: 1130.0, lambda: 20.0, lambda: 123)
+    assert B.interruption_reason(first, at_limit, 120) is None  # drift exactly at the threshold passes
 
 
 def test_sleep_marks_result_infrastructure_and_retries_in_order(bench, monkeypatch, capsys):
