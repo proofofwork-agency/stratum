@@ -1,6 +1,10 @@
 # Long-Session Gate — confirmatory SCREEN 3 protocol
 
 Status: RULES FIXED 2026-09-25, before any screen-3 candidate was mined. It supersedes the [draft](long-session-gate-screen3-protocol-draft.md), which stays as the record of what was considered.
+- **Version 2 (2026-09-25, ~15:30, still before any mining).** Version 1 (commits `5462e63`, `e2e377b`) assumed that 1.1.0 would switch the turn budget on by default. Its §3 required a new version if the budget stayed opt-in.
+  - The 1.1 DEV check (batch B4) kept it opt-in: one of its three rules failed.
+  - Version 2 therefore names the treatment explicitly: 1.1.0 with `STRATUM_CTX_BUDGET=on`. That is exactly the configuration B4 tested.
+  - Only §1, §3, §7 (the arm file) and §8 changed; every selection, design and decision rule is unchanged. Codex reviewed version 2 before mining (C26).
 - **Choices.** The draft left four choices to the human: repositories, repeats, quality tolerance and the sleep threshold. At 11:16 CEST the human delegated them ("just make it work man, you do what you think is needed"), and at 12:20 confirmed with "do it". The coordinator (Claude) made them, and each is marked **delegated decision** below. At 12:49 the human read a summary of the four choices, including the weaker-generalization label and the reason for it, and replied "do it".
 - **Review.** Codex reviewed this protocol once before mining (C24, 12:31–12:38). The transport cut off the first two outputs, so the review was run three times, and the findings are their union. It found no blocker, 5 major and 2 minor issues, all applied here: the overlap and denylist rules, pinned tooling, the treatment fixed before mining, the exact batch commands, the sleep guard for negative drift, and the report's secondary evidence.
 - **After mining:** §10 and §11 are filled in before the unlock.
@@ -10,12 +14,15 @@ Nothing here is a result.
 
 ## 1. Question
 
-Does Stratum as released, 1.1.0 with its built-in defaults, use fewer total tokens than vanilla OMP in long three-issue sessions, at the quality level of §5, on sequences never used before?
+Does Stratum 1.1.0 with its turn budget switched on (`STRATUM_CTX_BUDGET=on`, 80 turns), and otherwise its built-in defaults, use fewer total tokens than vanilla OMP in long three-issue sessions, at the quality level of §5, on sequences never used before?
 
 **Background.**
 - **Screen 2** measured R_tok 0.689. Its outcome was "quality regression", under a zero-tolerance gate that a later calibration found to have a high false-alarm rate.
 - **The 1.0 release check** (DEV) showed no saving (0.90). There, as in both screens, long explorations of issues the agent could not solve decided the token sums.
-- **1.1 adds a turn budget** per task against those explorations: a wrap-up note ten turns before a limit, and tool calls blocked at the limit. The release candidate's limit is 80 turns; the DEV check that decides 1.1.0's defaults can raise it to 120 or leave the budget opt-in (§3). Its thresholds were fitted on DEV runs. This screen is their first held-out test.
+- **1.1 adds a turn budget** per task against those explorations: a wrap-up note ten turns before the limit, and tool calls blocked at the limit of 80 turns. Its thresholds were fitted on DEV runs. This screen is their first held-out test.
+- **The DEV check B4 kept the budget opt-in.** 1.1 with the budget on used 0.54× the tokens of earlier vanilla runs of the same sequences, at 13.0 against 14.0 issues per round.
+  - Most of that gap came from sequences where the budget stopped nothing, and the controls were earlier runs.
+  - One rule failed: after a block, OMP background jobs resumed the agent, and one blocked task ended 4 turns after the block, where the rule allowed 3.
 
 **A-priori expectation.** The saving depends on how often the arms run long on the new tasks. If no issue comes within ten turns of the limit, the budget never acts, and the result reflects the 1.0 levers. Those gave 0.689 in screen 2 and no saving in the 1.0 release check.
 
@@ -100,11 +107,10 @@ Does Stratum as released, 1.1.0 with its built-in defaults, use fewer total toke
 ## 3. Arms and treatment
 
 - **Arms:** `vanilla` and `stratum-1_1`. RTK is not run.
-- **Treatment:** the released `extension/` at tag `v1.1.0`, loaded from a checkout whose `extension/` equals that tag, with an empty `ctx_env`, so its built-in defaults apply. The arm file and every `extension/*.ts` sha256 go into the freeze manifest.
-- **Fixed before mining.** Mining starts only after two things exist: the decision of the pre-registered DEV check `ds/.bench/analysis/release-1.1-check.md` (batch `release-b4`) on 1.1.0's defaults, and the tag `v1.1.0`. Those rules were written before B4 and before this protocol.
-  - The check allows three outcomes: the budget on at 80 turns; on at 120 turns, if it ended a reliably solved issue while the fix was still converging; or the budget opt-in.
-  - **With the budget on,** the treatment is 1.1.0's defaults, with whichever limit they carry, and the note comes ten turns before it. §11 records the limit.
-  - **If the budget stays opt-in,** this protocol is not used for mining. A new version is written first.
+- **Treatment:** the released `extension/` at tag `v1.1.0`, loaded from a checkout whose `extension/` equals that tag, with `ctx_env` `{"STRATUM_CTX_BUDGET": "on"}` and otherwise its built-in defaults. The arm file and every `extension/*.ts` sha256 go into the freeze manifest.
+  - **B4 equivalence.** With this setting, 1.1.0 behaves as B4's release candidate `2023606` did: budget at 80, note at 70. The two differ only in the budget's default when the variable is unset or invalid, one warning text, comments and tests.
+  - **Not the default.** The screen tests a switched-on configuration, not 1.1.0's default. If it confirms a saving, making the budget the default is a later, separate decision.
+- **Fixed before mining.** Mining starts only after two things exist: B4's decision (the budget stays opt-in) and the tag `v1.1.0`.
 - **Model and harness:** `zai/glm-5.3-flash` with low thinking, OMP 18.2.9, and price snapshot `config/price-snapshot-2026-09-23.json`. The harness is the one used by release batches B3 and B4, which retains oracle logs and has a sleep guard. The extension logs each P2 decision's kind in its telemetry. The harness is hashed at the freeze.
 
 ## 4. Design and capacity
@@ -114,7 +120,7 @@ Does Stratum as released, 1.1.0 with its built-in defaults, use fewer total toke
   - Each sequence runs in one OMP session, with its issues back to back and no workspace reset. Each issue is graded on its snapshot and again on the final patch.
 - **Caps per run:** 360 turns, 15M tokens, $2.25, 7,200 s wall and 600 s per oracle, as in screen 2. Cap hits and broken patches are ordinary failures.
 - **The budget in this design.** The vanilla arm has no turn budget. The treatment's budget stops a task soon after its limit (§3), and the next issue then arrives as in any sequence.
-  - The screen therefore measures the product as shipped.
+  - The screen therefore measures the shipped product with the budget explicitly switched on.
   - It also measures a benchmark effect: a stopped issue cannot use up the sequence caps and starve later issues.
   - Real users may choose to continue a stopped task. §8 covers this.
 - **Capacity:** screen 2's 24 runs took 7.43 h of runner wall time. Reserve about 9–12 h, including setup and grading.
@@ -164,7 +170,7 @@ Does Stratum as released, 1.1.0 with its built-in defaults, use fewer total toke
 - **Start rule.** After the unlock, the batch starts at the first one-minute sample whose 5-minute load average is ≤ 24 (twice the 12 CPUs). It starts 60 minutes after the unlock at the latest, whatever the load. There are no discretionary pauses or reruns.
 - **Evidence checks before the unlock.**
   - **Smoke runs (§7):** each issue's oracle stdout, stderr and metadata are kept under the run directory, for the snapshot grade and for the final grade, and the treatment's telemetry starts with a `start` record that shows version 1.1.0 and its effective configuration.
-  - **Telemetry of the same extension bytes in B4:** P2 decisions with their kinds, and the budget's events. Archive read-backs are logged when they occur.
+  - **Telemetry from B4's release candidate `2023606`**, which with the budget on behaves as the treatment does: P2 decisions with their kinds, and the budget's events. Archive read-backs are logged when they occur. The bytes differ, and §11 records `git diff 2023606 v1.1.0 -- extension`: the default and invalid-value fallback, one warning text, comments and tests. The treatment's own smoke run (§7) must also show its `start` record with `budget: 80`.
   - A missing item blocks the unlock until it is fixed and the smoke is repeated.
 - **Load.** The coordinator runs no benchmark, mining or model load of its own during the batch. The user's other sessions are not stopped. A minute-by-minute log of load, swap and free disk is reported as a covariate.
 
@@ -188,7 +194,7 @@ Does Stratum as released, 1.1.0 with its built-in defaults, use fewer total toke
   - `PY=ds/stratum/.venv/bin/python`, the bench interpreter of B3 and B4;
   - `A=../.bench/config/arms` and `S=../.bench/tasks/sealed`;
   - `CAPS=(--max-turns 120 --max-tokens 5000000 --max-cost-usd 0.75 --wall-cap-seconds 2400 --oracle-cap-seconds 600 --min-free-bytes 6000000000)`. `dev_batch` multiplies these by the 3 issues of a sequence, which gives the §4 caps.
-- **Treatment arm:** `stratum-1_1-s3.json`, with name `stratum`, variant `stratum-1_1`, `zai/glm-5.3-flash`, thinking `low`, `ctx_mode` `full`, an empty `ctx_env`, and `extension_path` set to `ds/stratum-s3/extension/index.ts` with its sha256.
+- **Treatment arm:** `stratum-1_1-s3.json`, with name `stratum`, variant `stratum-1_1`, `zai/glm-5.3-flash`, thinking `low`, `ctx_mode` `full`, `ctx_env` `{"STRATUM_CTX_BUDGET": "on"}`, and `extension_path` set to `ds/stratum-s3/extension/index.ts` with its sha256.
 - **Freeze:** `$PY -m evals.gate_v1.runner freeze --task ../.bench/tasks/dev/rs-grok-build-01 --arm $A/vanilla.json --arm $A/stratum-1_1-s3.json --price ../.bench/config/price-snapshot-2026-09-23.json --order-seed 5310 --output ../.bench/manifests/freeze-s3.json`.
 - **Smoke:** one vanilla run and one stratum-1_1 run of DEV `rs-grok-build-01` under `freeze-s3.json`, with batch id `s3-smoke`.
 - **Unlock:** `$PY -m evals.gate_v1.runner unlock --manifest ../.bench/manifests/freeze-s3.json --protocol docs/proposals/long-session-gate-screen3-protocol.md --output ../.bench/screen/unlock-s3.json`, then `export STRATUM_SCREEN_UNLOCK=<absolute path>`.
@@ -204,6 +210,7 @@ Does Stratum as released, 1.1.0 with its built-in defaults, use fewer total toke
 - **Method A sequences are reverted historical fixes**, not live user tasks.
 - **The budget's thresholds were fitted on DEV runs.** A real user may answer a budget stop with "continue", which gives up that saving. The screen cannot measure how often users would do that.
 - **The treatment is a bundle.** The screen cannot isolate a lever. The budget's actions are reported (§5) to show when it acted, not to attribute a share of the saving.
+- **The treatment is not 1.1.0's default.** It switches the budget on. A confirmed saving would be a result for that configuration.
 - **Single model and host.** Provider variability and machine load affect wall time, and can affect behaviour. The quality calibration is post hoc and model-dependent.
 
 ## 9. Burned material: exclusion register
