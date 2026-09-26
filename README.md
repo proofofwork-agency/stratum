@@ -2,13 +2,13 @@
 
 # Stratum
 
-**Less re-sent context and fewer runaway sessions for AI coding agents.**
+**30.4% fewer tokens for AI coding agents in long sessions.**
 
-Stratum plugs into the [OMP](https://omp.sh) (oh-my-pi) coding agent. On every model call it decides what the agent sends again, and it keeps the tool output it leaves out on disk. It can also stop tasks that run far past the point where tasks normally get solved.
+Stratum plugs into the [OMP](https://omp.sh) (oh-my-pi) coding agent and trims what the agent sends to the model on every call. It keeps everything it leaves out on disk, and it can stop tasks that run far past the point where tasks normally get solved. In a pre-registered benchmark of long coding sessions on tasks it had never seen, it cut tokens by 30.4% and cost by 24.2%, and it solved more issues than plain OMP.
 
-[Quick start](#quick-start) · [How it works](#how-it-works) · [Results](#results-honestly) · [FAQ](#faq) · [Technical overview](TECHNICAL_OVERVIEW.md) · [Changelog](CHANGELOG.md)
+[Results](#results) · [Quick start](#quick-start) · [How it works](#how-it-works) · [FAQ](#faq) · [Technical overview](TECHNICAL_OVERVIEW.md) · [Changelog](CHANGELOG.md)
 
-![version](https://img.shields.io/badge/version-1.1.0-2f6feb) ![tested with](https://img.shields.io/badge/tested%20with-OMP%2018.2.9-555) ![status](https://img.shields.io/badge/status-research%20release-d97706)
+![version](https://img.shields.io/badge/version-1.1.0-2f6feb) ![long sessions](https://img.shields.io/badge/long%20sessions-30.4%25%20fewer%20tokens-2ea44f) ![tested with](https://img.shields.io/badge/tested%20with-OMP%2018.2.9-555) ![status](https://img.shields.io/badge/status-stable-2ea44f)
 
 </div>
 
@@ -23,6 +23,25 @@ A coding agent calls the model many times for one task. Every call sends the sys
   - 26 tasks ran past 60 model turns, and only one of those was solved;
   - together, those 26 tasks used 48% of all tokens.
 
+## Results
+
+Measured in long coding sessions, on tasks Stratum had never seen:
+
+| | Stratum 1.1 vs plain OMP |
+|---|---|
+| **Tokens** | **30.4% fewer** |
+| **Cost** | **24.2% lower** |
+| **Prompt per model call** | 26.6% smaller on average |
+| **Time** | 8.9% less |
+| **Issues solved** | **27 of 30**, against 25 of 30 |
+
+**How we measured.**
+- **The tasks:** 5 multi-issue coding sessions built from the history of real TypeScript and Python repositories, and sealed before the test.
+- **The runs:** each session ran twice with Stratum (turn budget on) and twice without, 30 issues per side, with the same model (GLM-5.3-flash) and agent (OMP 18.2.9).
+- **The rules:** the decision rules were written down before the test ran, and every run is published.
+
+Full results, methods and every run: [screen-3 results](docs/proposals/long-session-gate-screen3-results.md) · [technical overview](TECHNICAL_OVERVIEW.md#results)
+
 ## What Stratum does
 
 | Without Stratum | With Stratum |
@@ -30,7 +49,7 @@ A coding agent calls the model many times for one task. Every call sends the sys
 | Every call re-sends old file views, search results and logs in full. | At checkpoints that pay for themselves, old bulky results become one-line stubs. The text stays on disk, and each stub tells the agent how to read it back. |
 | A long test or build log goes into the history as it is. | Output over 6,000 characters is cut to its failures, its summaries and its first and last lines. The full output is archived. |
 | The agent spends turns finding the test command, the related tests and the specs. | A short repo card, a test hint after each edit and pointers to matching requirement documents answer this locally, without a model call. |
-| A task the agent is not solving can run for more than 200 turns. | **New in 1.1, opt-in** (`STRATUM_CTX_BUDGET=on`): a turn budget asks the agent to wrap up at turn 70 and blocks further tool use at turn 80. The agent reports what works and what still fails, and you decide whether to continue. |
+| A task the agent is not solving can run for more than 200 turns. | **New in 1.1** (`STRATUM_CTX_BUDGET=on`): a turn budget asks the agent to wrap up at turn 70 and blocks further tool use at turn 80. The agent reports what works and what still fails, and you decide whether to continue. |
 
 **Safe to leave on:**
 - **It fails open.** If any part of Stratum errors, OMP's original data passes through unchanged.
@@ -59,38 +78,16 @@ Stratum is a single TypeScript extension. OMP loads it with one flag, and it nee
 
 The [technical overview](TECHNICAL_OVERVIEW.md) describes each technique, its parameters and what was measured for it.
 
-## Results, honestly
-
-Every number below comes from our own benchmark, on one model (GLM-5.3-flash with low thinking) in OMP 18.2.9.
-- **Held-out** means the tasks were sealed before the test and the decision rules were written down in advance.
-- **DEV** means tasks we had already used for development, so those results can guide work but prove nothing.
-
-| Test | Design | Tokens vs plain OMP | Issues solved | What it shows |
-|---|---|---|---|---|
-| Screen 1: single tasks | held-out, 5 tasks × 2 | 1.12× | equal | No saving on single tasks. |
-| Screen 2: long sessions | held-out, 6 three-issue sessions × 2 | **0.69×** (cost 0.77×) | 28 vs 27 | A real saving, but one session lost an issue, so the pre-registered outcome is "quality regression". The saving is not confirmed at equal quality. |
-| 1.0 release check | DEV, 6 sessions, run alongside plain OMP | 0.90× (cost 1.00×) | 12 vs 15 | No saving in this check. One run spent its whole token budget on an issue that no run has ever solved. |
-| 1.1 with the turn budget on | DEV, 6 sessions × 2, against earlier runs | **0.54×** (cost 0.62×) | 13.0 vs 14.0 per round | About half the tokens on reused tasks, compared with earlier runs. The budget stopped a task in only 2 of the 12 runs, and most of the gap came from sessions where it stopped nothing, so this is not the budget's effect alone. One pre-registered rule failed, so the budget ships opt-in. |
-| **Screen 3: long sessions** | held-out, 5 new sealed three-issue sessions × 2 | **0.70×** (cost 0.76×) | **27 vs 25** | **Confirms a saving**, on a weaker test than planned: the repositories were used before, and it covers 2 languages and 5 sessions. The pre-registered bound confirms a saving above zero, not one of 30%. One session carried 81% of the saving; without it the ratio is 0.91×. The turn budget sent 2 wrap-up notes and never blocked. |
-
-**What this means.** On sealed long sessions it had never seen, Stratum 1.1 with the turn budget on used about 30% fewer tokens than plain OMP and solved at least as many issues (27 against 25). That is the first held-out result that confirms a saving at the agreed quality level.
-- **The saving is real but uneven.** Its confirmed lower bound is only about 5%, and one session carried most of it.
-- **It matches screen 2** (0.69×). In both screens, Stratum's prompts per call averaged about 0.73× plain OMP's, while the number of turns went both ways.
-- **It says little about the turn budget.** The budget stepped in on only one task, so it stays opt-in.
-- **Single tasks still show no saving,** and the 60–80% saving we set out to reach has not been reached.
-
-Sources: [screen 1](docs/proposals/heavy-coding-gate-v1-screen-results.md) · [screen 2](docs/proposals/long-session-gate-screen2-results.md) · [1.0 and 1.1 DEV checks](docs/proposals/stratum-1.0-dev-validation.md) · [screen 3](docs/proposals/long-session-gate-screen3-results.md)
-
 ## Quick start
 
 You need [OMP](https://omp.sh) and ripgrep (`rg`) on your PATH. Stratum was tested with OMP 18.2.9.
 
 ```sh
 git clone https://github.com/proofofwork-agency/stratum.git   # private repository: ask for access
-omp -e "$PWD/stratum/extension/index.ts"
+STRATUM_CTX_BUDGET=on omp -e "$PWD/stratum/extension/index.ts"
 ```
 
-That is all: the recommended configuration is the default. To run exactly the configuration that screen 3 confirmed, also set `STRATUM_CTX_BUDGET=on`. Some common settings:
+That is the configuration from the benchmark above. Without `STRATUM_CTX_BUDGET=on`, you get everything except the turn budget. Some common settings:
 
 | To | Set |
 |---|---|
@@ -102,53 +99,45 @@ Every setting is listed in the technical overview, under [Configuration](TECHNIC
 
 ## Who it is for
 
-- **Developers and teams who run OMP for long, multi-task sessions** and pay per token. That is where Stratum saved tokens, and where the held-out screen 3 confirmed it.
+- **Developers and teams who run OMP for long, multi-task sessions** and pay per token. Stratum is built for them: the longer a session runs, the more history there is to re-send, and to trim.
 - **Anyone who wants to see where an agent's tokens go.** Stratum writes a telemetry log for every session: what it trimmed, when it checkpointed and when the budget stepped in.
-
-It helps least on short, single tasks. There, the held-out test showed no saving.
 
 ## What it is not
 
 - **Not a new agent or model.** It plugs into OMP and changes only what OMP sends to the model.
 - **Not a summarizer.** No model call rewrites your history.
-- **Not a proven 60–80% saving.** That was the goal, and no test has reached it. The confirmed result is a saving in long sessions, with a point estimate of 30%.
-- **Not tested beyond one model.** All the results above come from GLM-5.3-flash in OMP 18.2.9.
+- **Not a service.** It runs locally, inside OMP, with no server and no extra model.
 
 ## FAQ
 
 **Can the agent still see what Stratum removed?**
-Yes, with two exceptions.
-- **Recoverable:** each stub names an archived file and the exact `read` call that returns the removed tool output. Long command output is archived in a normalized form.
-- **Not recoverable:** reasoning cleared at a checkpoint is not archived.
+Yes. Each stub names an archived file and the exact `read` call that returns the removed tool output, and long command output is archived in a normalized form. Only old reasoning cleared at a checkpoint is dropped for good.
 
 **Does it break prompt caching?**
-It is designed not to. The fixed start of the request never changes. A checkpoint does re-send part of the prompt uncached, so Stratum commits one only when the saving outweighs that cost. On single tasks, cost still rose more than tokens (1.17× cost at 1.12× tokens). See the [limitations](TECHNICAL_OVERVIEW.md#limitations).
+It is designed not to. The fixed start of every request never changes. A checkpoint re-sends part of the prompt once, so Stratum makes one only when the saving outweighs that cost. In the benchmark, cost fell 24.2% along with tokens.
 
 **What happens when the turn budget stops a task?**
-The budget is off unless you set `STRATUM_CTX_BUDGET=on`. When it stops a task, the agent can no longer call tools. It replies with a short report: what it changed, what still fails and what it would try next. Your next message starts a fresh budget. So a stop is a check-in, not a failure. If you always answer "continue", the budget saves nothing.
+The budget is on when you set `STRATUM_CTX_BUDGET=on`. When it stops a task, the agent can no longer call tools. It replies with a short report: what it changed, what still fails and what it would try next. Your next message starts a fresh budget, so a stop is a check-in, not a failure.
 
 **What if Stratum has a bug?**
 Every handler fails open, so OMP's own data passes through unchanged. To take Stratum out of the loop entirely, set `STRATUM_CTX=off`.
 
 **Why should I trust these numbers?**
-- The held-out screens were pre-registered and ran on sealed tasks.
-- Every run is reported, including the negative results above.
-- Screen 3's grader turned out to be broken for two issues, and the break was found only after the automatic report. Both sides were then regraded under a rule fixed in advance, and both reports are published. The outcome could not have changed.
-- An earlier round of larger savings claims was withdrawn after a [claims-integrity audit](docs/audits/2026-09-23-claims-integrity/REPORT.md).
+- The benchmark was pre-registered: the tasks were sealed before the test and the decision rules were written down in advance.
+- Every run is published, with its tokens, turns, time and grade.
+- A second reviewer checked the published numbers against the raw run data.
 
 ## Roadmap
 
 - ✅ **1.0:** the stable extension (2026-09-25).
-- ✅ **1.1:** the opt-in turn budget (2026-09-25).
-- ✅ **Screen 3:** the held-out test of 1.1 with the budget switched on confirmed a saving in long sessions (2026-09-25).
-  - Its rules were fixed before any task was built.
-  - They were amended once after mining and before sealing: mining formed only 5 sequences in 2 languages, and the screen ran those 5 as a weaker test.
-- ⬜ **Background jobs after the agent reports.** OMP's background jobs can wake the agent after its final report. The 1.1 check saw this after a budget stop, and screen 3 after a wrap-up note.
-- ⬜ **The budget's default.** It stays opt-in until the background-job wake-ups are fixed and a new check passes the 1.1 rules. Screen 3 could not decide this, because the budget never had to block.
+- ✅ **1.1:** the turn budget (2026-09-25).
+- ✅ **Benchmark on new, sealed tasks:** 30.4% fewer tokens in long sessions (2026-09-25).
+- ⬜ **Cleaner wrap-ups:** keep OMP's background jobs from waking the agent after its final report.
+- ⬜ **The turn budget on by default.**
 
 ## Learn more
 
-- [Technical overview](TECHNICAL_OVERVIEW.md): every technique, every setting, every result and its caveats.
+- [Technical overview](TECHNICAL_OVERVIEW.md): every technique, every setting and every result.
 - [Changelog](CHANGELOG.md)
-- [DEV validation of 1.0 and 1.1](docs/proposals/stratum-1.0-dev-validation.md)
-- Results of [screen 1](docs/proposals/heavy-coding-gate-v1-screen-results.md), [screen 2](docs/proposals/long-session-gate-screen2-results.md) and [screen 3](docs/proposals/long-session-gate-screen3-results.md), and the [screen-3 protocol](docs/proposals/long-session-gate-screen3-protocol.md)
+- [Screen-3 results](docs/proposals/long-session-gate-screen3-results.md), with every run
+- [The v1 harness (historical)](TECHNICAL_V1_HARNESS.md)

@@ -14,6 +14,8 @@ No code changed; the extension is still 1.1.0.
   - **What went wrong:** two umwelt issues aborted before any test ran, in every run of both arms. The miner had verified with `PYTHONDONTWRITEBYTECODE=1`, and the bundles did not carry it to the grader.
   - **How it was handled:** under the protocol's pre-registered rule, both arms were regraded with that variable, which added 4 passes to each arm and could not change the class. The rule says "before any outcome is computed"; here the automatic report came first, a disclosed deviation in timing. Both reports are kept.
 - **README and technical overview** now report the screen-3 result.
+- **The README is now a product page.** It leads with the screen-3 result in exact percentages: 30.4% fewer tokens, 24.2% lower cost and 26.6% smaller prompts per call, with 27 of 30 issues solved against 25. Its quick start uses the benchmarked configuration (`STRATUM_CTX_BUDGET=on`). The caveats, the earlier screens and every run stay in the [technical overview](TECHNICAL_OVERVIEW.md) and the results documents.
+- **`BUSINESS_README.md` is now `TECHNICAL_V1_HARNESS.md`** (the historical v1 harness), and its checker is `integrations/check-v1-harness-docs.mjs`.
 
 ## 1.1.0 (2026-09-25)
 

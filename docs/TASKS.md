@@ -110,7 +110,7 @@ own directory and [interim audit](audits/2026-09-22-v2-interim-audit.json).
 | O06 | CLI phase progress: index, verify, call n/N, stalled | Pending runtime change. Evaluator prints task start/end only. Use stderr, keep JSON receipt source-of-truth and model packets unchanged. Includes the explicit stop-after-current-task flag, which is frozen out until 48 rows exist (freeze hash covers `evals/factorial.py`). |
 | O07 | Short README, three-command start, evidence table; consolidate lab index | Current README/architecture updated; full condensation/eval index remains pending. Detailed review archive belongs in separate MD, per user's correction. |
 | O08 | Generated test counts, not prose duplicates | Fixed stale 118-test sentence in OUTSIDE_REVIEW.md. README links generated local-tests.json. Local receipt generation now hashes nested Stratum source too; regenerate tracked `evals/local-tests.json` only when publishing a dated evidence snapshot, not from an unrelated CI environment. |
-| O09 | Technical/business overview with Mermaid and examples | BUSINESS_README.md exists. Keep diagrams and local links validated; synchronize claims through artifact links, not copied headline numbers. |
+| O09 | Technical/business overview with Mermaid and examples | TECHNICAL_V1_HARNESS.md (formerly BUSINESS_README.md) exists. Keep diagrams and local links validated; synchronize claims through artifact links, not copied headline numbers. |
 | O10 | Preserve negative results and explicit non-claims | Ongoing requirement: no universal savings, production readiness, new-mechanism novelty, atomic apply or plugin history-savings claims without corresponding evidence. |
 
 ## Remaining scope

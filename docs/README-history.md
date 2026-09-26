@@ -2,7 +2,7 @@
 
 # Stratum
 
-[Business and technical overview, with diagrams and examples](BUSINESS_README.md)
+[Technical overview of the v1 harness, with diagrams and examples](TECHNICAL_V1_HARNESS.md)
 
 [Architecture and implementation map](docs/ARCHITECTURE.md) ·
 [Roadmap and validation gates](docs/ROADMAP.md) ·

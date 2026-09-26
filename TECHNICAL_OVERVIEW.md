@@ -8,7 +8,7 @@ This is the full technical description: how each technique works, how to configu
 >
 > - **Long multi-issue sessions: a confirmed saving (screen 3, a weaker test).**
 >   - **Design:** 5 new sealed three-issue sequences × 2 repeats, from 3 previously used repositories in TypeScript and Python, on GLM-5.3-flash. The treatment is 1.1.0 with `STRATUM_CTX_BUDGET=on`.
->   - **Tokens:** **0.696×** vanilla OMP (bootstrap 95% interval −59% … −5%; U 0.951). Cost was **0.758×** and wall time 0.911×.
+>   - **Tokens:** **0.696×** vanilla OMP, i.e. **30.4% fewer** (bootstrap 95% interval −59% … −5%; U 0.951). Cost was **0.758×** (24.2% lower) and wall time 0.911× (8.9% less).
 >   - **Outcome:** it passed 27 of 30 issues against vanilla's 25, so the pre-registered outcome is **"confirms a saving"**. That confirms a saving above zero, not the ≥30% class.
 >   - **Caveats:** one sequence carried 81% of the gap; without it, the ratio is 0.912×. After the unlock, a grader defect on two Python issues was found. Both were regraded symmetrically in both arms, as the protocol requires, and the class could not change. See the [screen-3 results](docs/proposals/long-session-gate-screen3-results.md).
 > - **1.1's turn budget is opt-in** (`STRATUM_CTX_BUDGET=on`).
@@ -38,7 +38,7 @@ You need OMP and ripgrep (`rg`) on PATH. The release was tested with OMP 18.2.9 
 omp -e /absolute/path/to/stratum/extension/index.ts
 ```
 
-- **No environment variables needed.** The recommended configuration is the default.
+- **No environment variables needed:** the defaults work as they are. The README's quick start adds `STRATUM_CTX_BUDGET=on`, the configuration screen 3 measured.
 - **To switch it off** without removing `-e`, set `STRATUM_CTX=off`.
 - **The configuration screen 3 confirmed** is the default plus `STRATUM_CTX_BUDGET=on`.
 - **Turn budget (opt-in, new in 1.1).** With `STRATUM_CTX_BUDGET=on`, the agent is asked to wrap up after 70 model turns on one task. At 80, its tool calls are blocked, and it replies with a report of what works, what fails and what it would try next. Your next message starts a fresh budget. An integer sets a different limit.
@@ -471,7 +471,7 @@ The Bun tests are in [`extension/test/`](extension/test/). Changes are listed in
 | [`bridge.mjs`](integrations/bridge.mjs) | Process boundary for the plugins. Validates operator configuration and runs `python -m stratum` with a timeout, an output cap and abort handling | Shared |
 | [`smoke.mjs`](integrations/smoke.mjs) | Native-loader smoke test for the Pi and OMP plugins, with a real Python subprocess and no provider call | Test tool |
 | [`check.py`](integrations/check.py) | Runs the Python unittest suite and writes a JSON receipt with counts and source hashes | Test tool |
-| [`check-business-docs.mjs`](integrations/check-business-docs.mjs) | Parses the mermaid blocks in `BUSINESS_README.md` and checks its local links | Docs tool |
+| [`check-v1-harness-docs.mjs`](integrations/check-v1-harness-docs.mjs) | Parses the mermaid blocks in `TECHNICAL_V1_HARNESS.md` and checks its local links | Docs tool |
 
 ### `stratum/` (Python package `stratum-context-runtime` 0.1.0)
 
@@ -716,7 +716,7 @@ Screen 3 asked whether Stratum 1.1.0 with its turn budget switched on uses fewer
 
 | 5 sealed sequences × 2 repeats = 10 pairs | stratum-1_1 vs vanilla |
 |---|---:|
-| R_tok | **0.696** (95% interval −58.9% … −4.9%; U 0.951) |
+| R_tok | **0.696**, i.e. 30.4% fewer tokens (95% interval −58.9% … −4.9%; U 0.951) |
 | Cost ratio | 0.758 (interval −51.1% … +1.8%) |
 | Wall-time ratio | 0.911 (interval −41.2% … +16.7%) |
 | Mean / peak prompt ratio | 0.734 / 0.707 |
@@ -844,5 +844,5 @@ Before Gate v1, the project reported large savings from small paired pilots ([to
   - [roadmap](docs/ROADMAP.md)
   - [product gate](docs/PRODUCT_GATE.md)
   - [OMP plugin check](docs/OMP_PLUGIN_EVAL.md)
-  - [business overview of the v1 harness (historical)](BUSINESS_README.md)
+  - [technical overview of the v1 harness (historical)](TECHNICAL_V1_HARNESS.md)
 - **Previous README:** [kept verbatim](docs/README-history.md)

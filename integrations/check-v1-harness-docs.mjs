@@ -13,7 +13,7 @@ globalThis.window = window;
 globalThis.document = window.document;
 const { default: mermaid } = await import(pathToFileURL(require.resolve('mermaid')));
 mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });
-const source = await readFile(resolve(root, 'BUSINESS_README.md'), 'utf8');
+const source = await readFile(resolve(root, 'TECHNICAL_V1_HARNESS.md'), 'utf8');
 const blocks = [...source.matchAll(/```mermaid\s*\n([\s\S]*?)```/g)];
 for (const [index, block] of blocks.entries()) {
   const parsed = await mermaid.parse(block[1]);

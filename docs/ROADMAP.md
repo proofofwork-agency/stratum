@@ -138,7 +138,7 @@ alone do not demonstrate lower task cost.
 
 Existing experiments and their limitations are linked from
 [technical overview: evidence so far](../TECHNICAL_OVERVIEW.md#results) and the
-[business overview](../BUSINESS_README.md). They are development evidence, not
+[v1 harness overview](../TECHNICAL_V1_HARNESS.md). They are development evidence, not
 substitutes for the gates above.
 
 For each material behavior change:

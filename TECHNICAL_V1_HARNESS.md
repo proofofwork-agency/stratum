@@ -1,4 +1,4 @@
-# Stratum — less repeated context, more verified work
+# Stratum v1 harness: technical overview (historical)
 
 > **Historical document.** This describes the earlier v1 Python harness (0.1.0), not the current product. The current product is the OMP context extension: see the [README](README.md) and the [technical overview](TECHNICAL_OVERVIEW.md).
 
